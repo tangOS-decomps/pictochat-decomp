@@ -1,19 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x023322a8 name=CARD_Init
-#include "include/card_common.h"
+#include "include/card_request.h"
 
-#define CARD_STAT_INIT 0x0001
 #define CARD_THREAD_PRIORITY_DEFAULT 4
 #define OS_BOOTTYPE_ROM 1
-
-// The request fields that follow the shared part of CARDiCommon.
-typedef struct CARDiCommonRequest {
-    CARDiCommon common;
-    u32 src;                // 0x4fc
-    u32 dst;                // 0x500
-    u32 len;                // 0x504
-    u32 dma;                // 0x508: DMA channel, -1 for CPU copies
-    u32 unk_50c;
-} CARDiCommonRequest;
 
 extern u32 G_023c10d0;
 
@@ -29,7 +18,7 @@ void FUN_02332670(void);
 // thread and the PXI handlers.
 void CARD_Init(void)
 {
-    CARDiCommonRequest *cmn = (CARDiCommonRequest *)CARDi_COMMON;
+    CARDiCommonRequest *cmn = CARDi_REQUEST;
 
     if (cmn->common.flag)
         return;

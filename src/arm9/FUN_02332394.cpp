@@ -14,12 +14,12 @@ extern char G_023c0b40[];
 extern void FUN_0233746c(int, void *, int);
 extern void FUN_02331504(void *, int);
 extern void FUN_023382ac(int, void *);
-extern void FUN_023324d0(void);
+extern void CARDi_OnFifoRecv(void);
 void FUN_02332394(void)
 {
     G_023c0ba0 = G_023c0b40;
     FUN_0233746c(0, G_023c0b40, 0x60);
     FUN_02331504(G_023c0b40, 0x60);
-    FUN_023382ac(0xb, (void *)FUN_023324d0);
+    FUN_023382ac(0xb, (void *)CARDi_OnFifoRecv);
 }
 }
