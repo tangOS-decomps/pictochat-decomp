@@ -12,7 +12,7 @@ BOOL NNSi_SndArcLoadSingleWave(SNDWaveArc *waveArc, u32 index, u32 fileId, NNSSn
     if (FUN_023381cc(waveArc, index) != NULL)
         return TRUE;
 
-    waveCount = FUN_023381a8(waveArc);
+    waveCount = GetContextField14(waveArc);
     // The file offsets sit waveCount words past waveOffset (see the wave
     // archive table loader), so read them through a view shifted that far.
     shifted = (const SNDWaveArc *)((const u32 *)waveArc + (waveArc->waveCount + index));
@@ -29,7 +29,7 @@ BOOL NNSi_SndArcLoadSingleWave(SNDWaveArc *waveArc, u32 index, u32 fileId, NNSSn
     if (NNSi_SndArcReadFile(fileId, wave, size, offset) != size)
         return FALSE;
 
-    FUN_023314e8(wave, size);
+    DC_StoreRange(wave, size);
     FUN_023381ac(waveArc, index, wave);
     return TRUE;
 }

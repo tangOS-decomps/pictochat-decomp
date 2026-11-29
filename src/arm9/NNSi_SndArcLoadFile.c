@@ -19,6 +19,6 @@ void *NNSi_SndArcLoadFile(u32 fileId, NNSSndHeapDisposeCallback callback, u32 da
     if (NNSi_SndArcReadFile(fileId, buffer, fileSize, 0) != fileSize)
         return NULL;
 
-    FUN_023314e8(buffer, fileSize);
+    DC_StoreRange(buffer, fileSize);
     return buffer;
 }

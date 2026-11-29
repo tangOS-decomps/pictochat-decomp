@@ -820,3 +820,8 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d7444	FUN_022d7444	FUN_022d7444	kept	sets bits 4/5 of work+0x33a and W reg 0x290; meaning of those bits waits on the unmatched callers of the FUN_022d7518 family
 2026-11-29	arm7	0x022dbc7c	FUN_022dbc7c	FUN_022dbc7c	kept	posts indication 0x86 with BSSID, seq and SSID; meaning of 0x86 waits on its unmatched callers and the ARM9 side that reads it
 2026-11-29	arm7	0x022deb1c	FUN_022deb1c	FUN_022deb1c	kept	writes 0xc0 to W 0xb4 and clears tx+0x50/+0x64 under the IRQ lock; meaning waits on FUN_022d80f8 (unmatched)
+2026-11-29	unk_autoload_0	0x023314e8	FUN_023314e8	DC_StoreRange	coined-callers	
+2026-11-29	unk_autoload_0	0x02332080	FUN_02332080	OS_DisableInterrupts	coined-callers	
+2026-11-29	unk_autoload_0	0x02332094	FUN_02332094	OS_RestoreInterrupts	coined-callers	
+2026-11-29	unk_autoload_0	0x02336710	FUN_02336710	VRAM_GetEngineBBaseAddr	coined-callers	
+2026-11-29	unk_autoload_0	0x023381a8	FUN_023381a8	GetContextField14	coined-callers	

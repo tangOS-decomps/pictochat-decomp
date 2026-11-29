@@ -8,14 +8,14 @@
 
 #pragma thumb on
 extern "C" {
-extern void *FUN_02336710(void);
+extern void *VRAM_GetEngineBBaseAddr(void);
 extern void FUN_02337240(int, int, int, unsigned int, int);
 extern void FUN_02337454(int, int, unsigned int);
 extern int G_0236a17c[];
 
 void FUN_02336c60(int a, int b, unsigned int n, int d)
 {
-    void *p = FUN_02336710();
+    void *p = VRAM_GetEngineBBaseAddr();
     if (G_0236a17c[0] != -1 && n > 0x30) {
         FUN_02337240(G_0236a17c[0], a, (int)p + b, n, 1);
         return;
