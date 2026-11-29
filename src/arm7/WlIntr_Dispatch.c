@@ -16,7 +16,7 @@ extern void FUN_022c2134(void);
 extern void FUN_022c2518(void);
 extern void WlIntr_CountOverflow(void);
 extern void WlIntr_TxEnd(void);
-extern void FUN_022c29d4(int);
+extern void WlIntr_MpEnd(int);
 
 void WlIntr_Dispatch(void)
 {
@@ -62,7 +62,7 @@ void WlIntr_Dispatch(void)
             WlIntr_TxEnd();
         }
         if (pend & 0x1000) {
-            FUN_022c29d4(1);
+            WlIntr_MpEnd(1);
         }
     }
 

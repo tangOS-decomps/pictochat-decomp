@@ -4,21 +4,21 @@
 
 // Under an interrupt lock: kicks the wifi block at +0x34 of 0x04808210, spins
 // up to 100 times waiting for the status halfword to change, then clears
-// 0x04808244 and runs FUN_022c29d4.
+// 0x04808244 and runs WlIntr_MpEnd.
 //
 // 0x04808244 is reached two different ways - once as +0x34 off the 0x04808210
 // base, once through its own pool word - so the two accesses have to be spelled
 // differently in source or mwcc folds them onto one base.
 //
-// FUN_022c29d4 TAKES AN ARGUMENT, and that is what pins the registers: the ROM
+// WlIntr_MpEnd TAKES AN ARGUMENT, and that is what pins the registers: the ROM
 // puts the store's address in r1 and the zero in r0, because the same zero is
 // still live in r0 across the following `bl` - it is the call's argument, not
-// just the value being stored. Declared `void FUN_022c29d4(void)` the colouring
+// just the value being stored. Declared `void WlIntr_MpEnd(void)` the colouring
 // comes out inverted and nothing else fixes it.
 
 extern unsigned int OS_DisableIrqMask(unsigned int mask);
 extern unsigned int OS_EnableIrqMask(unsigned int mask);
-extern void FUN_022c29d4(int mode);
+extern void WlIntr_MpEnd(int mode);
 
 void FUN_022c2f08(void)
 {
@@ -37,6 +37,6 @@ void FUN_022c2f08(void)
         i--;
     }
     *q = 0;
-    FUN_022c29d4(0);
+    WlIntr_MpEnd(0);
     OS_EnableIrqMask(saved);
 }

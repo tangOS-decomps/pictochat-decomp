@@ -80,7 +80,7 @@ extern void FUN_022c2e40(void);
 // live in r0 at this call, i.e. mwcc materialised it once as the call's
 // argument and reused it for the store. Declaring it void inverts the
 // colouring of the whole surrounding block (see the batch lever notes).
-extern void FUN_022c29d4(int mode);
+extern void WlIntr_MpEnd(int mode);
 extern void WlTask_Add(int a, int b);
 
 void WlIntr_TxEnd(void)
@@ -178,7 +178,7 @@ void WlIntr_TxEnd(void)
                 if (*(volatile unsigned short *)0x04808010 & 0x1000) {
                     c->fac++;
                 } else {
-                    FUN_022c29d4(2);
+                    WlIntr_MpEnd(2);
                 }
                 c->faa++;
             }
