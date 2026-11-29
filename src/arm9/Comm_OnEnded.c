@@ -1,10 +1,10 @@
-// decomp: module=unk_autoload_0 addr=0x02329af4 name=FUN_02329af4
+// decomp: module=unk_autoload_0 addr=0x02329af4 name=Comm_OnEnded
 #include "include/comm_state.h"
 
 void Comm_SetState(int state);
 void Comm_Release(void);
 
-void FUN_02329af4(const CommCallbackArg *arg)
+void Comm_OnEnded(const CommCallbackArg *arg)
 {
     if (arg->result == 0) {
         if (G_023bd5e0.unk_8 == 0) {
