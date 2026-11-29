@@ -6,10 +6,10 @@
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
 
-void FUN_02329bcc(void);
+void Comm_ClearBusy(void);
 BOOL Comm_HandleRequest(void);
-void FUN_02329bd8(int state);
-u8 FUN_02329dac(void);
+void Comm_SetState(int state);
+u8 CommChannels_GetRoom(void);
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
 void CommLink_Reset(void);
 
@@ -18,24 +18,24 @@ void Comm_OnLinkClosed(const CommCallbackArg *arg)
     int room;
 
     if (arg->command == 1) {
-        FUN_02329bcc();
+        Comm_ClearBusy();
     }
     if (Comm_HandleRequest()) {
         return;
     }
     if (arg->result == 0) {
-        FUN_02329bd8(1);
+        Comm_SetState(1);
         G_023bd698.aid = 0xffff;
         G_023bd698.leaveRequested = 0;
         G_023bd698.leaving = 0;
         if (G_023bd698.unk_2c != 0) {
             G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;
-            room = FUN_02329dac();
+            room = CommChannels_GetRoom();
             Comm_OpenRoom(room, TRUE, TRUE, 500 + (G_023bd698.randSeed % 200) * 2);
         } else {
             CommLink_Reset();
         }
     } else {
-        FUN_02329bd8(12);
+        Comm_SetState(12);
     }
 }

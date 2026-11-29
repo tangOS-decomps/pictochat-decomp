@@ -4,9 +4,9 @@
 #pragma thumb on
 
 BOOL Comm_HandleRequest(void);
-void FUN_02329bd8(int state);
-void FUN_0232ae88(void);
-void FUN_0232b00c(int unk);
+void Comm_SetState(int state);
+void Comm_EndWMParent(void);
+void Comm_WMDisconnect(int unk);
 
 void Comm_OnDataSharingEnded(const CommCallbackArg *arg)
 {
@@ -16,12 +16,12 @@ void Comm_OnDataSharingEnded(const CommCallbackArg *arg)
     if (arg->result == 0) {
         if (G_023bd698.leaveRequested != 0) {
             if (G_023bd698.aid == 0) {
-                FUN_0232ae88();
+                Comm_EndWMParent();
             } else if (G_023bd698.aid != 0) {
-                FUN_0232b00c(0);
+                Comm_WMDisconnect(0);
             }
         }
     } else {
-        FUN_02329bd8(12);
+        Comm_SetState(12);
     }
 }

@@ -3,9 +3,9 @@
 #include "include/game_common.h"
 
 extern int G_0238dbf4;
-extern const u16 *FUN_02321d20(int id, int language);
+extern const u16 *StringTable_GetStringForLanguage(int id, int language);
 
 const u16 *StringTable_GetString(int id)
 {
-    return FUN_02321d20(id, G_0238dbf4);
+    return StringTable_GetStringForLanguage(id, G_0238dbf4);
 }

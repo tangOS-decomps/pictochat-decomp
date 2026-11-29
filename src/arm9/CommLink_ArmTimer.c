@@ -9,7 +9,7 @@
 
 u64 OS_GetTick(void);
 void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *arg), void *arg);
-void FUN_0232aa8c(void *arg);
+void CommLink_OnTimeout(void *arg);
 
 void CommLink_ArmTimer(void)
 {
@@ -22,6 +22,6 @@ void CommLink_ArmTimer(void)
     G_023bd698.unk_1c = 0;
     if (G_023bd698.unk_54 == 0) {
         G_023bd698.unk_54 = 1;
-        OS_SetAlarm(G_023bd6fc, LINK_ALARM_TICKS, FUN_0232aa8c, NULL);
+        OS_SetAlarm(G_023bd6fc, LINK_ALARM_TICKS, CommLink_OnTimeout, NULL);
     }
 }

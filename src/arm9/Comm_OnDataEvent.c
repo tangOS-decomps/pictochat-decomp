@@ -10,13 +10,13 @@
 #define COMM_EVENT_MPACK_IND   13
 
 BOOL Comm_HandleRequest(void);
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 u8 *Comm_GetStatusBuffer(void);
 void FUN_0232a648(u16 aid, const u8 *macAddress);
 void FUN_0232a7c4(void);
 BOOL CommLink_CheckLeaving(void);
-BOOL FUN_0232c0dc(void);
-void FUN_0232a8b8(void);
+BOOL CommSendQueue_IsIdle(void);
+void CommLink_SendKeepAlive(void);
 
 void Comm_OnDataEvent(const CommCallbackArg *arg)
 {
@@ -29,20 +29,20 @@ void Comm_OnDataEvent(const CommCallbackArg *arg)
             G_023bd698.unk_1c = 0;
             if (G_023bd698.aid == 0) {
                 FUN_0232a648(0, Comm_GetStatusBuffer() + 0xe0);
-                if (FUN_0232996c() == 8) {
-                    FUN_02329bd8(10);
+                if (Comm_GetState() == 8) {
+                    Comm_SetState(10);
                 }
             } else {
-                if (FUN_0232996c() == 8) {
-                    FUN_02329bd8(9);
+                if (Comm_GetState() == 8) {
+                    Comm_SetState(9);
                 }
                 FUN_0232a7c4();
             }
             break;
         case COMM_EVENT_MPEND_IND:
             CommLink_CheckLeaving();
-            if (FUN_0232c0dc()) {
-                FUN_0232a8b8();
+            if (CommSendQueue_IsIdle()) {
+                CommLink_SendKeepAlive();
             }
             break;
         case COMM_EVENT_MP_IND:
@@ -52,6 +52,6 @@ void Comm_OnDataEvent(const CommCallbackArg *arg)
             break;
         }
     } else if (arg->result != 9 && arg->result != 13 && arg->result != 15) {
-        FUN_02329bd8(12);
+        Comm_SetState(12);
     }
 }

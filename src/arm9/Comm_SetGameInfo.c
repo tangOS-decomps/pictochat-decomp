@@ -8,7 +8,7 @@
 #define COMM_TAG_KEEP   0xe34d
 
 void FUN_02337584(const void *src, void *dest, u32 size);
-u8 FUN_02329dac(void);
+u8 CommChannels_GetRoom(void);
 
 void Comm_SetGameInfo(u16 tag, u8 unk_5)
 {
@@ -21,7 +21,7 @@ void Comm_SetGameInfo(u16 tag, u8 unk_5)
     }
     G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;
     info.unk_2 = G_023bd698.randSeed;
-    info.room = FUN_02329dac();
+    info.room = CommChannels_GetRoom();
     info.unk_5 = unk_5;
     info.version = COMM_GAME_INFO_VERSION;
     FUN_02337584(&info, G_023bd698.buf_34, sizeof(info));

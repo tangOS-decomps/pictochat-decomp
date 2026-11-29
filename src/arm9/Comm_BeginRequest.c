@@ -3,9 +3,9 @@
 
 #pragma thumb on
 
-void FUN_02329bf0(int unk);
+void Comm_ForceState(int unk);
 int FUN_0232cae8(CommCallback callback);
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 
 void Comm_BeginRequest(CommCallback callback, BOOL force)
 {
@@ -15,14 +15,14 @@ void Comm_BeginRequest(CommCallback callback, BOOL force)
         return;
     }
     if (force) {
-        FUN_02329bf0(2);
-    } else if (FUN_0232996c() >= 12) {
+        Comm_ForceState(2);
+    } else if (Comm_GetState() >= 12) {
         return;
     }
     result = FUN_0232cae8(callback);
     G_023bd5e0.unk_10 = 1;
     if (result != 2) {
-        FUN_02329bd8(12);
+        Comm_SetState(12);
         G_023bd5e0.unk_10 = 0;
     }
 }

@@ -5,10 +5,10 @@
 
 #define CHANNEL_BITS 16
 
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 u16 WM_GetAllowedChannel(void);
-void FUN_02329d24(u16 channel);
-void FUN_0232a4fc(u16 channel);
+void CommChannels_SetScanChannel(u16 channel);
+void CommLink_SetChannel(u16 channel);
 
 void Comm_SelectChannel(int room)
 {
@@ -16,7 +16,7 @@ void Comm_SelectChannel(int room)
     int bit;
     int channel;
 
-    if (FUN_0232996c() != 0 && FUN_0232996c() != 1) {
+    if (Comm_GetState() != 0 && Comm_GetState() != 1) {
         return;
     }
     mask = WM_GetAllowedChannel();
@@ -36,9 +36,9 @@ void Comm_SelectChannel(int room)
             }
             bit = channel & (CHANNEL_BITS - 1);
         } while (--room >= 0);
-        FUN_02329d24(channel);
-        FUN_0232a4fc(channel);
+        CommChannels_SetScanChannel(channel);
+        CommLink_SetChannel(channel);
     } else {
-        FUN_02329bd8(14);
+        Comm_SetState(14);
     }
 }

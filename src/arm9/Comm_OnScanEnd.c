@@ -6,8 +6,8 @@
 #define CHANNEL_ENTRY_SIZE 16
 
 BOOL Comm_HandleRequest(void);
-void FUN_02329bd8(int state);
-int FUN_0232b68c(u8 *entry);
+void Comm_SetState(int state);
+int CommChannel_GetHostCount(u8 *entry);
 BOOL Comm_JoinBestHost(void);
 void Comm_StartHost(int unk);
 
@@ -20,15 +20,15 @@ void Comm_OnScanEnd(const CommCallbackArg *arg)
     }
     if (arg->result == 0) {
         joined = FALSE;
-        FUN_02329bd8(1);
+        Comm_SetState(1);
         if (G_023bd60c.unk_10 != 0
-            && FUN_0232b68c(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE) > 0) {
+            && CommChannel_GetHostCount(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE) > 0) {
             joined = Comm_JoinBestHost();
         }
         if (G_023bd60c.unk_8 != 0 && !joined) {
             Comm_StartHost(1);
         }
     } else {
-        FUN_02329bd8(12);
+        Comm_SetState(12);
     }
 }

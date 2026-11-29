@@ -12,7 +12,7 @@ typedef struct {
     s32 kind;               /* 0x54 */
 } CommPacket;
 
-const u8 *FUN_02329994(void);
+const u8 *Comm_GetMacAddress(void);
 int memcmp(const void *a, const void *b, u32 size);
 
 static inline BOOL IsSameMac(const u8 *a, const u8 *b)
@@ -23,7 +23,7 @@ static inline BOOL IsSameMac(const u8 *a, const u8 *b)
 /* Returns the payload of a kind-2 packet unless it came from this console. */
 u8 *Comm_GetPeerPayload(CommPacket *packet)
 {
-    if (packet->kind == 2 && !IsSameMac(FUN_02329994(), packet->macAddress)) {
+    if (packet->kind == 2 && !IsSameMac(Comm_GetMacAddress(), packet->macAddress)) {
         return packet->data;
     }
     return NULL;

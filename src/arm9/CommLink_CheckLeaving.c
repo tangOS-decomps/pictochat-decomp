@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void FUN_0232b1c0(void);
+void Comm_EndWMMP(void);
 
 BOOL CommLink_CheckLeaving(void)
 {
@@ -12,7 +12,7 @@ BOOL CommLink_CheckLeaving(void)
     }
     if (G_023bd698.leaveRequested != 0) {
         G_023bd698.leaving = 1;
-        FUN_0232b1c0();
+        Comm_EndWMMP();
         return TRUE;
     }
     return FALSE;

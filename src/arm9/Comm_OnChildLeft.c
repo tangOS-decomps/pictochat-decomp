@@ -5,10 +5,10 @@
 
 void FUN_0232a648(u16 aid, const u8 *macAddress);
 void CommLink_SendPeerTable(void);
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 void CommPort_Reset(void);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
-void FUN_0232b270(const CommCallbackArg *arg);
+void Comm_ReopenRoom(const CommCallbackArg *arg);
 
 void Comm_OnChildLeft(const CommParentEventArg *arg)
 {
@@ -17,10 +17,10 @@ void Comm_OnChildLeft(const CommParentEventArg *arg)
     G_023bd698.memberCount--;
     G_023bd698.unk_38 = 1;
     if (G_023bd698.memberCount <= 1) {
-        FUN_02329bd8(2);
+        Comm_SetState(2);
         if (G_023bd698.leaveRequested == 0) {
             CommPort_Reset();
-            Comm_BeginRequest(FUN_0232b270, FALSE);
+            Comm_BeginRequest(Comm_ReopenRoom, FALSE);
         }
     }
 }

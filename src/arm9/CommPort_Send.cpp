@@ -13,14 +13,14 @@ extern "C" {
 
 extern const void *G_02369d04;
 
-BOOL FUN_0232b95c(void);
+BOOL CommPort_CanSend(void);
 void CommPort_AnnounceSend(void);
 
 BOOL CommPort_Send(const void *data, u32 size)
 {
     u32 saved = IRQ::Disable();
 
-    if (FUN_0232b95c()) {
+    if (CommPort_CanSend()) {
         G_023bd814.sending = 1;
         G_023bd814.sendSize = size;
         G_02369d04 = data;

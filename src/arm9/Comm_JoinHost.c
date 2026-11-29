@@ -3,14 +3,14 @@
 
 #pragma thumb on
 
-void FUN_02329bd8(int state);
-void FUN_0232af28(u8 *bssDesc);
+void Comm_SetState(int state);
+void Comm_StartWMConnect(u8 *bssDesc);
 
 void Comm_JoinHost(CommHost *host, u32 unk_48)
 {
-    if (FUN_0232996c() == 1) {
-        FUN_02329bd8(5);
+    if (Comm_GetState() == 1) {
+        Comm_SetState(5);
         G_023bd698.unk_48 = unk_48;
-        FUN_0232af28(host->bssDesc);
+        Comm_StartWMConnect(host->bssDesc);
     }
 }

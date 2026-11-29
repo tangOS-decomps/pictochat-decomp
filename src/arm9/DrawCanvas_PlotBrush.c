@@ -4,7 +4,7 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-void FUN_02322d64(void);
+void ColorCycle_EmptyHook(void);
 
 void DrawCanvas_PlotBrush(DrawCanvas *canvas, int x, int y)
 {
@@ -35,7 +35,7 @@ void DrawCanvas_PlotBrush(DrawCanvas *canvas, int x, int y)
             break;
         case RAINBOW_CYCLE:
             color = canvas->rainbowCounter / RAINBOW_FRAMES_PER_COLOR % RAINBOW_COLOR_COUNT + RAINBOW_FIRST_COLOR;
-            FUN_02322d64();
+            ColorCycle_EmptyHook();
             break;
         }
         canvas->rainbowCounter++;

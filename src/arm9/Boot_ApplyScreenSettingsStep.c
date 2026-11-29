@@ -21,13 +21,13 @@ static inline u32 UserConfig_GetBacklight(void)
     return USER_CONFIG->backlight;
 }
 
-extern int FUN_02322800(int, u16, void (*callback)(int, int), int arg);
+extern int PMi_WriteRegisterAsync(int, u16, void (*callback)(int, int), int arg);
 extern UnkStatus *System_GetState(void);
 extern int FUN_02339318(int, int, void (*callback)(int, int), int arg);
 extern void OS_EndAlarm(void);
 extern void OS_CancelAlarm(void *alarm);
 extern void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
-extern void FUN_023202a4(void *arg);
+extern void Boot_RetryScreenSettingsStep(void *arg);
 
 extern u8 G_0236a1a8[];
 extern u32 G_0236a1a0[];
@@ -39,7 +39,7 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
     if (result == 0) {
         switch (step) {
         case 0:
-            if (FUN_02322800(4, UserConfig_GetBacklight(), Boot_ApplyScreenSettingsStep, 1)) {
+            if (PMi_WriteRegisterAsync(4, UserConfig_GetBacklight(), Boot_ApplyScreenSettingsStep, 1)) {
                 retry = 1;
             }
             break;
@@ -65,6 +65,6 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
 
     if (retry) {
         OS_CancelAlarm(G_0236a1a8);
-        OS_SetAlarm(G_0236a1a8, 0x20B, FUN_023202a4, (void *)step);
+        OS_SetAlarm(G_0236a1a8, 0x20B, Boot_RetryScreenSettingsStep, (void *)step);
     }
 }

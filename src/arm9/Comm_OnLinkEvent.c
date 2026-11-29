@@ -17,7 +17,7 @@ void Comm_OnLinkEvent(const CommCallbackArg *arg)
     if (Comm_HandleRequest() || CommLink_CheckLeaving()) {
         return;
     }
-    state = FUN_0232996c();
+    state = Comm_GetState();
     if (state != 7 && state != 6 && state != 10 && state != 9) {
         return;
     }

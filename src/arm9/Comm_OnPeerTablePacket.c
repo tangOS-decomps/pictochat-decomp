@@ -5,7 +5,7 @@
 
 void FUN_02337584(const void *src, void *dest, u32 size);
 void CommLink_SendPeerTable(void);
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 
 void Comm_OnPeerTablePacket(const void *data)
 {
@@ -13,7 +13,7 @@ void Comm_OnPeerTablePacket(const void *data)
 
     FUN_02337584(data, &header, sizeof(header));
     CommLink_SendPeerTable();
-    if (FUN_0232996c() == 10) {
-        FUN_02329bd8(7);
+    if (Comm_GetState() == 10) {
+        Comm_SetState(7);
     }
 }

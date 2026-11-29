@@ -14,7 +14,7 @@ typedef struct {
 
 CommPeer *Comm_FindPeer(const u8 *macAddress);
 void *FUN_023260bc(void);
-void *FUN_02329994(void);
+void *Comm_GetMacAddress(void);
 void wcsncpy(u16 *dest, const u16 *src, u32 length);
 int TextLayout_DrawText(u16 *out, u32 format, const u16 *name);
 int TextLayout_SetFont(u16 *out, const u16 *name);
@@ -23,7 +23,7 @@ void FUN_023274f8(void);
 
 static inline BOOL IsOwnMac(const u8 *macAddress)
 {
-    return memcmp(FUN_02329994(), macAddress, MAC_ADDRESS_LENGTH) == 0 ? TRUE : FALSE;
+    return memcmp(Comm_GetMacAddress(), macAddress, MAC_ADDRESS_LENGTH) == 0 ? TRUE : FALSE;
 }
 
 static inline CommPeer *FindFreePeer(void)

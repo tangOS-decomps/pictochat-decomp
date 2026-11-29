@@ -9,19 +9,19 @@
 
 void Comm_LeaveRoom(void);
 void Comm_WaitForReady(int unk);
-void FUN_0232987c(void);
+void Comm_RequestStop(void);
 
 void Comm_StopAndWait(void)
 {
-    if (FUN_0232996c() == COMM_STATE_STOPPED) {
+    if (Comm_GetState() == COMM_STATE_STOPPED) {
         return;
     }
     Comm_LeaveRoom();
     Comm_WaitForReady(1);
-    if (FUN_0232996c() == COMM_STATE_IDLE) {
+    if (Comm_GetState() == COMM_STATE_IDLE) {
         return;
     }
-    FUN_0232987c();
-    while (FUN_0232996c() != COMM_STATE_STOPPED) {
+    Comm_RequestStop();
+    while (Comm_GetState() != COMM_STATE_STOPPED) {
     }
 }

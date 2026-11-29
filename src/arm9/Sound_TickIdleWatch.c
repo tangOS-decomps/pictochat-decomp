@@ -5,7 +5,7 @@
 #define SOUND_IDLE_RESET_FRAMES 40
 
 extern BOOL Sound_IsBusy(void);
-extern void FUN_023209c4(void);
+extern void Sound_RestartEffects(void);
 
 void Sound_TickIdleWatch(void)
 {
@@ -15,7 +15,7 @@ void Sound_TickIdleWatch(void)
     if (G_0236b73c.idleFrames >= SOUND_IDLE_GRACE_FRAMES) {
         if (!Sound_IsBusy()) {
             if (++G_0236b73c.idleFrames >= SOUND_IDLE_RESET_FRAMES) {
-                FUN_023209c4();
+                Sound_RestartEffects();
                 G_0236b73c.idleFrames = 0;
             }
         } else {

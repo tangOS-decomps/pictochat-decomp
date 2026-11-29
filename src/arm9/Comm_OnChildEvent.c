@@ -13,14 +13,14 @@
 #define COMM_RESULT_NO_ENTRY    12
 
 BOOL Comm_HandleRequest(void);
-void FUN_02329734(void);
-void FUN_02329bd8(int state);
-void FUN_0232acb4(const CommConnectArg *arg);
+void Comm_ScheduleReset(void);
+void Comm_SetState(int state);
+void Comm_OnBeaconLost(const CommConnectArg *arg);
 void Comm_OnConnected(const CommConnectArg *arg);
-void FUN_0232acd4(const CommConnectArg *arg);
+void Comm_OnBeaconRecv(const CommConnectArg *arg);
 void Comm_OnDisconnected(const CommConnectArg *arg);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
-void FUN_0232b320(const CommCallbackArg *arg);
+void Comm_RetryOpenRoom(const CommCallbackArg *arg);
 
 void Comm_OnChildEvent(const CommConnectArg *arg)
 {
@@ -28,36 +28,36 @@ void Comm_OnChildEvent(const CommConnectArg *arg)
         return;
     }
     if (arg->result == 0 && arg->state == COMM_EVENT_DISCONNECTED && G_023bd698.leaveRequested != 0) {
-        FUN_02329734();
+        Comm_ScheduleReset();
         return;
     }
     if (arg->result == 0) {
         switch (arg->state) {
         case COMM_EVENT_BEACON_LOST:
-            FUN_0232acb4(arg);
+            Comm_OnBeaconLost(arg);
             break;
         case COMM_EVENT_CONNECTED:
             Comm_OnConnected(arg);
             break;
         case COMM_EVENT_BEACON_RECV:
-            FUN_0232acd4(arg);
+            Comm_OnBeaconRecv(arg);
             break;
         case COMM_EVENT_DISCONNECTED:
             Comm_OnDisconnected(arg);
             break;
         default:
-            FUN_02329bd8(12);
+            Comm_SetState(12);
             break;
         }
     } else if (arg->result == COMM_RESULT_FAILED) {
         if (G_023bd698.unk_48 != 0) {
-            Comm_BeginRequest(FUN_0232b320, FALSE);
+            Comm_BeginRequest(Comm_RetryOpenRoom, FALSE);
         } else {
-            FUN_02329bd8(1);
+            Comm_SetState(1);
         }
     } else if (arg->result == COMM_RESULT_NO_ENTRY) {
-        FUN_02329bd8(13);
+        Comm_SetState(13);
     } else {
-        FUN_02329bd8(12);
+        Comm_SetState(12);
     }
 }

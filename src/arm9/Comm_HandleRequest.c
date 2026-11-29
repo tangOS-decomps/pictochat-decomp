@@ -4,9 +4,9 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-void FUN_023298c0(void);
-void FUN_02329858(void);
-void FUN_0232987c(void);
+void Comm_RequestReset(void);
+void Comm_RequestEnd(void);
+void Comm_RequestStop(void);
 
 /* Carries out a pending request; TRUE when something was busy or done. */
 BOOL Comm_HandleRequest(void)
@@ -18,15 +18,15 @@ BOOL Comm_HandleRequest(void)
     } else {
         switch (G_023bd5e0.request) {
         case 1:
-            FUN_023298c0();
+            Comm_RequestReset();
             handled = TRUE;
             break;
         case 2:
-            FUN_02329858();
+            Comm_RequestEnd();
             handled = TRUE;
             break;
         case 3:
-            FUN_0232987c();
+            Comm_RequestStop();
             handled = TRUE;
             break;
         }

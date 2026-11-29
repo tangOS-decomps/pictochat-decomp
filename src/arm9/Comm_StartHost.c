@@ -3,18 +3,18 @@
 
 #pragma thumb on
 
-void FUN_0232aabc(void);
-void FUN_02329bd8(int state);
+void CommLink_CancelTimer(void);
+void Comm_SetState(int state);
 void Comm_SetupParentParam(void);
-void FUN_0232ada8(void);
+void Comm_SetWMParentParam(void);
 
 void Comm_StartHost(u32 unk_2c)
 {
-    if (FUN_0232996c() == 1) {
-        FUN_0232aabc();
-        FUN_02329bd8(4);
+    if (Comm_GetState() == 1) {
+        CommLink_CancelTimer();
+        Comm_SetState(4);
         G_023bd698.unk_2c = unk_2c;
         Comm_SetupParentParam();
-        FUN_0232ada8();
+        Comm_SetWMParentParam();
     }
 }

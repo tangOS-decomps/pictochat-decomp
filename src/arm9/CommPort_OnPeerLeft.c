@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void FUN_0232b854(CommRing *ring);
+void CommRing_Clear(CommRing *ring);
 void CommPort_HostNextAnnounce(void);
 
 void CommPort_OnPeerLeft(const CommPortRecvArg *arg)
@@ -20,6 +20,6 @@ void CommPort_OnPeerLeft(const CommPortRecvArg *arg)
         }
     }
     G_023bd814.unk_20 = -1;
-    FUN_0232b854(&G_023bd854);
+    CommRing_Clear(&G_023bd854);
     CommPort_HostNextAnnounce();
 }

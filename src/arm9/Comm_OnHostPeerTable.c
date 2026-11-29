@@ -4,8 +4,8 @@
 #pragma thumb on
 
 void FUN_02337584(const void *src, void *dest, u32 size);
-void FUN_0232a9f8(void);
-void FUN_02329bd8(int state);
+void CommLink_DumpPeerTable(void);
+void Comm_SetState(int state);
 
 void Comm_OnHostPeerTable(const u8 *data)
 {
@@ -13,8 +13,8 @@ void Comm_OnHostPeerTable(const u8 *data)
 
     FUN_02337584(data, &header, sizeof(header));
     FUN_02337584(data + sizeof(header), G_023bd7b4, sizeof(G_023bd7b4));
-    FUN_0232a9f8();
-    if (FUN_0232996c() == 8 || FUN_0232996c() == 9) {
-        FUN_02329bd8(6);
+    CommLink_DumpPeerTable();
+    if (Comm_GetState() == 8 || Comm_GetState() == 9) {
+        Comm_SetState(6);
     }
 }

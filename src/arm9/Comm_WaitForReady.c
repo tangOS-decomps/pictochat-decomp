@@ -7,25 +7,25 @@
 #define TICKS_PER_64MS       0x82ea   /* (ticks << 6) / this = milliseconds */
 
 u64 OS_GetTick(void);
-void FUN_02329bd8(int state);
-void FUN_023298c0(void);
+void Comm_SetState(int state);
+void Comm_RequestReset(void);
 
 void Comm_WaitForReady(BOOL stateZeroEndsWait)
 {
     u64 start = OS_GetTick();
 
-    while (FUN_0232996c() != 1 && (!stateZeroEndsWait || FUN_0232996c() != 0)) {
-        if (FUN_0232996c() == 14) {
+    while (Comm_GetState() != 1 && (!stateZeroEndsWait || Comm_GetState() != 0)) {
+        if (Comm_GetState() == 14) {
             return;
         }
-        if (!stateZeroEndsWait && FUN_0232996c() == 0) {
-            FUN_02329bd8(14);
+        if (!stateZeroEndsWait && Comm_GetState() == 0) {
+            Comm_SetState(14);
             return;
         }
-        if (((OS_GetTick() - start) << 6) / TICKS_PER_64MS > COMM_WAIT_TIMEOUT_MS || FUN_0232996c() >= 12) {
+        if (((OS_GetTick() - start) << 6) / TICKS_PER_64MS > COMM_WAIT_TIMEOUT_MS || Comm_GetState() >= 12) {
             G_023bd5e0.unk_10 = 0;
-            FUN_023298c0();
-            FUN_02329bd8(2);
+            Comm_RequestReset();
+            Comm_SetState(2);
             start = OS_GetTick();
         }
     }

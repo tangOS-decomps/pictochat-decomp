@@ -8,10 +8,10 @@ int WM_GetLinkLevel(void);
 
 int Comm_GetLinkLevel(void)
 {
-    if (FUN_0232996c() == 0 || FUN_0232996c() >= 12) {
+    if (Comm_GetState() == 0 || Comm_GetState() >= 12) {
         return 5;
     }
-    if (FUN_0232996c() == 7 || FUN_0232996c() == 6) {
+    if (Comm_GetState() == 7 || Comm_GetState() == 6) {
         switch (WM_GetLinkLevel()) {
         case 0:
             return 0;
