@@ -33,10 +33,11 @@ typedef struct SNDCommandState {
     int queueWrite;
     int waitingCount;
     u32 currentTag;
-    SNDCommand *queue[SND_PXI_FIFO_MESSAGE_BUFSIZE + 1];
 } SNDCommandState;
 
 extern SNDCommandState G_023c1960;
+// sCommandMesgBuffer: lists handed to the ARM7, read back in order
+extern SNDCommand *G_023c1984[SND_PXI_FIFO_MESSAGE_BUFSIZE + 1];
 extern SNDCommand G_023c1c40[SND_COMMAND_NUM]; // sCommandArray
 extern u8 G_023c19c0[];                        // sSharedWork
 extern void *G_023c34a0;                       // SNDi_SharedWork

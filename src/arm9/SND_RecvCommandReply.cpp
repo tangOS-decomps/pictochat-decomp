@@ -25,7 +25,7 @@ extern "C" const SNDCommand *SND_RecvCommandReply(u32 flags)
         }
     }
 
-    commandList = G_023c1960.queue[G_023c1960.queueRead];
+    commandList = G_023c1984[G_023c1960.queueRead];
     G_023c1960.queueRead++;
     if (G_023c1960.queueRead > SND_PXI_FIFO_MESSAGE_BUFSIZE) {
         G_023c1960.queueRead = 0;
