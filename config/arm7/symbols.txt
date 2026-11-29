@@ -263,7 +263,7 @@ name=FUN_022d2fb8 module=arm7 addr=0x022d2fb8 size=0x134
 name=WMSP_EndMP module=arm7 addr=0x022d30f4 size=0x110
 name=FUN_022d3210 module=arm7 addr=0x022d3210 size=0x34
 name=WMSP_StartDCF module=arm7 addr=0x022d3244 size=0x88
-name=FUN_022d32d0 module=arm7 addr=0x022d32d0 size=0xf4
+name=WMSP_SetDCFData module=arm7 addr=0x022d32d0 size=0xf4
 name=WMSP_EndDCF module=arm7 addr=0x022d33c8 size=0xb8
 name=WMSP_SetWEPKey module=arm7 addr=0x022d3484 size=0xa4
 name=WMSP_StartTestMode module=arm7 addr=0x022d378c size=0x24

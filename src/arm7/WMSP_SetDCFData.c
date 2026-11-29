@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d32d0 name=FUN_022d32d0
+// decomp: module=arm7 addr=0x022d32d0 name=WMSP_SetDCFData
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
@@ -50,7 +50,7 @@ extern WlConfirm *WlReq_MaData(WlRequest *req, WlTxFrame *frame);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *reply);
 
-void FUN_022d32d0(WlSetDcfDataMsg *msg)
+void WMSP_SetDCFData(WlSetDcfDataMsg *msg)
 {
     WlDcfConn *conn = G_023190dc.conn;
     WlTxFrame frame;
