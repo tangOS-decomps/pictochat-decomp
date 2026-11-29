@@ -29,10 +29,22 @@ typedef struct {
 
 /* A console in the room, found by MAC address. */
 typedef struct {
+    u16 name[10];
+    u16 comment[26];        /* 0x14 */
+    u16 unk_48;
+    u8 birthMonth;          /* 0x4a */
+    u8 birthDay;            /* 0x4b */
+} CommProfile;
+
+typedef struct {
     u8 macAddress[MAC_ADDRESS_LENGTH];
-    u8 unk_6[0x4e];
-    BOOL active;            /* 0x54 */
+    CommProfile profile;    /* 0x06 */
+    u16 pad_52;
+    BOOL active;            /* 0x54: 0 free, else a COMM_PEER_* value */
 } CommPeer;
+
+#define COMM_PEER_JOINED    1
+#define COMM_PEER_KNOWN     2
 
 extern CommSlot G_023a5500[COMM_SLOT_COUNT];
 extern CommQueue G_023bd5c0;
