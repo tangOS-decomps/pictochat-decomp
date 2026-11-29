@@ -49,3 +49,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232e9d8	FUN_0232e9d8	NNS_SndPlayerSetTempoRatio	sdk	NitroSystem snd player.c: forwards to SND 02337720 with the SND player number (+0x3c) of a valid handle.
 2026-11-29	unk_autoload_0	0x0232e9ec	FUN_0232e9ec	NNS_SndPlayerSetTrackPitch	sdk	NitroSystem snd player.c: forwards track mask and value to SND 02337730 for a valid handle.
 2026-11-29	unk_autoload_0	0x0232ea00	FUN_0232ea00	NNS_SndPlayerSetTrackPan	sdk	NitroSystem snd player.c: forwards track mask and value to SND 02337740 for a valid handle.
+2026-11-29	unk_autoload_0	0x0232ef28	FUN_0232ef28	NNS_SndStrmStop	sdk	NitroSystem snd strm.c: force-stops the stream (NNSi_SndStrmForceStop) if it is active (bit 0 of +0x2c).
+2026-11-29	unk_autoload_0	0x0232efcc	FUN_0232efcc	NNSi_SndStrmShutdown	sdk	snd strm.c static ShutdownStream: frees the stream's alarm (+0x48), removes it from the stream list G_023bee48 and clears its active bit.

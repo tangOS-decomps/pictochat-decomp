@@ -187,14 +187,40 @@ typedef struct NNSSndStrm {
     PMSleepCallbackInfo preSleepCallback;   // 0x08
     PMSleepCallbackInfo postSleepCallback;  // 0x18
     u32 unk_28;
-    u32 activeFlag : 1;                     // 0x2c
-    u32 startFlag : 1;
-    u32 unk_2c_2 : 30;
-    u8 unk_30[0x18];
+    int activeFlag : 1;                     // 0x2c
+    int startFlag : 1;
+    int unk_2c_2 : 30;
+    u8 unk_30[0x14];
+    int volume;                             // 0x44
     int alarmNo;                            // 0x48
     u32 chBitFlag;                          // 0x4c: channels locked for the stream
     int numChannels;                        // 0x50
+    u8 chNo[16];                            // 0x54
 } NNSSndStrm;
+
+// Per hardware channel settings a stream adds to its own volume.
+typedef struct NNSiSndStrmChannel {
+    u32 unk_00;
+    int volume;                             // 0x04: in 1/10 dB
+} NNSiSndStrmChannel;
+
+extern NNSFndList G_023bee48;
+#define sStrmList G_023bee48
+extern NNSiSndStrmChannel G_023bee54[16];
+#define sStrmChannel G_023bee54
+
+void FUN_02337768(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);   // SND_StartTimer
+void FUN_02337784(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);   // SND_StopTimer
+void FUN_02339890(PMSleepCallbackInfo *info);       // PM_DeletePreSleepCallback
+void FUN_023398a0(PMSleepCallbackInfo *info);       // PM_DeletePostSleepCallback
+void FUN_02337c68(u32 commandTag);                  // SND_WaitForCommandProc
+int FUN_02337f4c(int decibel);                      // SND_CalcChannelVolume: shift << 8 | volume
+void FUN_02337848(u32 chBitMask, int volume, int shift);   // SND_SetChannelVolume
+
+#define SND_COMMAND_BLOCK 1
+
+void NNSi_SndStrmForceStop(NNSSndStrm *stream);
+void NNSi_SndStrmShutdown(NNSSndStrm *stream);
 
 extern NNSiSndMainWork G_023be530;
 #define sSndMain G_023be530
