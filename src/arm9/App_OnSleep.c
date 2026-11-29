@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x023260d8 name=FUN_023260d8
+// decomp: module=unk_autoload_0 addr=0x023260d8 name=App_OnSleep
 #include "include/game_common.h"
 
 #define REG_DISPCNT    (*(vu32 *)0x04000000)
@@ -23,7 +23,7 @@ extern void Comm_ResetPeers(int unk);
 extern int Comm_GetState(void);
 extern void Comm_StopAndWait(void);
 
-void FUN_023260d8(void *arg)
+void App_OnSleep(void *arg)
 {
     FUN_02336334();
     REG_DB_DISPCNT &= ~0x10000;
