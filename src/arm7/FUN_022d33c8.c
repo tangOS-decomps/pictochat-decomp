@@ -6,7 +6,7 @@
 // "Disconnect" request handler. Only legal while the connection block is in
 // state 0xb; otherwise it answers immediately with indication 0x13 result 3
 // (bad state). In state 0xb it clears the pending-reason word, moves to
-// state 8 and issues the teardown command through FUN_022d03e8 using a
+// state 8 and issues the teardown command through WlReq_MaClrData using a
 // 0x200-byte scratch frame on the stack. A non-zero status word in the
 // command result is reported as indication 0x13 result 1 with the failing
 // code in the 0x104 slot; success answers 0x13 result 0.
@@ -32,7 +32,7 @@ extern int func_037cb520(void);
 extern void func_037cb534(int state);
 extern void *func_037d14bc(void);
 extern void func_037d1464(void *ind);
-extern CmdResult *FUN_022d03e8(void *frame, int cmd);
+extern CmdResult *WlReq_MaClrData(void *frame, int cmd);
 
 void FUN_022d33c8(void)
 {
@@ -53,7 +53,7 @@ void FUN_022d33c8(void)
         conn->state = 8;
         func_037cb534(irq);
 
-        status = FUN_022d03e8(frame, 7)->status;
+        status = WlReq_MaClrData(frame, 7)->status;
         if (status != 0) {
             ind = (unsigned short *)func_037d14bc();
             ind[0] = 0x13;

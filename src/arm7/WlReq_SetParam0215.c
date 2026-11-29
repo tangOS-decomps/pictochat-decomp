@@ -1,7 +1,7 @@
-// decomp: module=arm7 addr=0x022d06e0 name=FUN_022d06e0
+// decomp: module=arm7 addr=0x022d06e0 name=WlReq_SetParam0215
 // flags: -O4,s -noThumb
 //
-// Sibling of FUN_022d0684 - same command-block prologue, opcode 0x215.
+// Sibling of WlReq_SetParam0212 - same command-block prologue, opcode 0x215.
 
 typedef struct CmdBlock {
     unsigned short f00;
@@ -17,7 +17,7 @@ typedef struct CmdBlock {
 
 extern void WlReq_Send(CmdBlock *p);
 
-unsigned short *FUN_022d06e0(CmdBlock *p, unsigned short a)
+unsigned short *WlReq_SetParam0215(CmdBlock *p, unsigned short a)
 {
     CmdBlock *tail;
 

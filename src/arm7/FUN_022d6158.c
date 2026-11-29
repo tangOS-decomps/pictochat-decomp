@@ -28,10 +28,10 @@ extern Root G_023190dc;
 extern Rsp *FUN_022d0904(void *buf);
 extern Rsp *FUN_022d08d4(void *buf);
 extern Rsp *FUN_022d0890(void *buf);
-extern void FUN_022d061c(void *buf, int a, int b, int c);
+extern void WlReq_SetParam0211(void *buf, int a, int b, int c);
 extern Rsp *FUN_022d0930(void *buf);
 extern Rsp *FUN_022d0878(void *buf);
-extern Rsp *FUN_022d06e0(void *buf, int a);
+extern Rsp *WlReq_SetParam0215(void *buf, int a);
 
 extern unsigned short FUN_037d1510(unsigned int v);
 extern void FUN_037cb78c(void *src, void *dst, int n);
@@ -77,7 +77,7 @@ int FUN_022d6158(unsigned short *stage, unsigned short *status)
     *(unsigned short *)(base + 0x1f4) = (unsigned short)chan;
     *(unsigned short *)(base + 0x1f6) = FUN_037d1510((chan << 15) >> 16);
 
-    FUN_022d061c(buf, 0xffff, 0x28, 5);
+    WlReq_SetParam0211(buf, 0xffff, 0x28, 5);
     *(int *)(base + 0x7b8) = 0x001ff621;
     *(int *)(base + 0x7bc) = 0;
     *(unsigned short *)(base + 0x1ec) = 2;
@@ -103,7 +103,7 @@ int FUN_022d6158(unsigned short *stage, unsigned short *status)
     }
     FUN_037cb8b4((unsigned char *)r + 6, base + 0xe0, 6);
 
-    r = FUN_022d06e0(buf, 1);
+    r = WlReq_SetParam0215(buf, 1);
     if (r->status != 0) {
         *stage = 0x215;
         *status = r->status;

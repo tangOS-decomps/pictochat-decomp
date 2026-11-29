@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d02e8 name=FUN_022d02e8
+// decomp: module=arm7 addr=0x022d02e8 name=WlReq_MaKeyData
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
@@ -10,7 +10,7 @@ typedef struct WlKeyDataParam {
 
 extern void WlReq_Send(WlRequest *req);
 
-WlConfirm *FUN_022d02e8(WlRequest *req, unsigned short length, unsigned short wmHeader,
+WlConfirm *WlReq_MaKeyData(WlRequest *req, unsigned short length, unsigned short wmHeader,
                         void *keyData)
 {
     WlKeyDataParam *param = (WlKeyDataParam *)req->param;

@@ -32,7 +32,7 @@ extern Mgr0f98 G_023190dc;
 extern void func_037cb8b4(void *dst, const void *src, int len);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *ind);
-extern unsigned short *FUN_022d0684(void *buf, unsigned short a);
+extern unsigned short *WlReq_SetParam0212(void *buf, unsigned short a);
 
 void FUN_022d0f98(Req0f98 *req)
 {
@@ -48,7 +48,7 @@ void FUN_022d0f98(Req0f98 *req)
         ind[1] = 6;
         FUN_037d1464(ind);
     } else {
-        v = FUN_022d0684(buf, b->ff8)[2];
+        v = WlReq_SetParam0212(buf, b->ff8)[2];
         if (v != 0) {
             ind = FUN_037d14bc();
             ind[0] = 7;

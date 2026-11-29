@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d0080 name=FUN_022d0080
+// decomp: module=arm7 addr=0x022d0080 name=WlReq_MlmeAssoc
 // flags: -O4,s -noThumb
 
 // Frame builder for type 6: zeroes the six header halfwords, writes
@@ -17,7 +17,7 @@ typedef struct Frame0080 {
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 extern void WlReq_Send(Frame0080 *f);
 
-unsigned short *FUN_022d0080(Frame0080 *p, const void *src, unsigned short c,
+unsigned short *WlReq_MlmeAssoc(Frame0080 *p, const void *src, unsigned short c,
                              unsigned short d)
 {
     unsigned short n;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d07f4 name=FUN_022d07f4
+// decomp: module=arm7 addr=0x022d07f4 name=WlReq_SetGameInfo
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
@@ -10,7 +10,7 @@ typedef struct WlGameInfoParam {
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 extern void WlReq_Send(WlRequest *req);
 
-WlConfirm *FUN_022d07f4(WlRequest *req, unsigned short gameInfoLength, const void *gameInfo)
+WlConfirm *WlReq_SetGameInfo(WlRequest *req, unsigned short gameInfoLength, const void *gameInfo)
 {
     WlGameInfoParam *param = (WlGameInfoParam *)req->param;
     WlConfirm *cfm;

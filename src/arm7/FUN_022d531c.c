@@ -12,7 +12,7 @@ extern int FUN_022d5310(int mask);
 extern void FUN_037c9c2c(int code);
 extern void FUN_022cfa90(void);
 extern int FUN_022d5c68(int a, int b, int mask, int d);
-extern void FUN_022d0350(void *buf, int kind, int a, int b,
+extern void WlReq_MaMp(void *buf, int kind, int a, int b,
                          unsigned short mask, int extra, int beacon,
                          int pad, unsigned short caps, int tail);
 
@@ -51,7 +51,7 @@ void FUN_022d531c(int arg)
         caps &= ~0x8000;
         extra = 0;
     }
-    FUN_022d0350(buf, 0x800c, 0, 0,
+    WlReq_MaMp(buf, 0x800c, 0, 0,
                  (unsigned short)mask, extra, beacon, 0,
                  (unsigned short)caps, 0);
 }

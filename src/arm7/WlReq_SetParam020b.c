@@ -1,6 +1,6 @@
-// decomp: module=arm7 addr=0x022d05c0 name=FUN_022d05c0
+// decomp: module=arm7 addr=0x022d04f0 name=WlReq_SetParam020b
 // flags: -O4,s -noThumb
-typedef struct Frame05c0 {
+typedef struct Frame04f0 {
     unsigned short f0;
     unsigned short f2;
     unsigned short f4;
@@ -10,11 +10,11 @@ typedef struct Frame05c0 {
     unsigned short type;
     unsigned short count;
     unsigned short body[1];
-} Frame05c0;
+} Frame04f0;
 
-extern void WlReq_Send(Frame05c0 *frame);
+extern void WlReq_Send(Frame04f0 *frame);
 
-unsigned short *FUN_022d05c0(Frame05c0 *frame, unsigned short arg) {
+unsigned short *WlReq_SetParam020b(Frame04f0 *frame, unsigned short arg) {
     unsigned short *p;
     frame->f0 = 0;
     frame->f2 = 0;
@@ -22,7 +22,7 @@ unsigned short *FUN_022d05c0(Frame05c0 *frame, unsigned short arg) {
     frame->f6 = 0;
     frame->f8 = 0;
     frame->fa = 0;
-    frame->type = 0x20e;
+    frame->type = 0x20b;
     frame->count = 1;
     frame->body[0] = arg;
     p = (unsigned short *)frame + frame->count;

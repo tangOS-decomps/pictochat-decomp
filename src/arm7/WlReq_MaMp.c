@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d0350 name=FUN_022d0350
+// decomp: module=arm7 addr=0x022d0350 name=WlReq_MaMp
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
@@ -10,7 +10,7 @@ typedef struct WlMpParam {
 
 extern void WlReq_Send(WlRequest *req);
 
-WlConfirm *FUN_022d0350(WlRequest *req, unsigned short s0, unsigned short s1, unsigned short s2,
+WlConfirm *WlReq_MaMp(WlRequest *req, unsigned short s0, unsigned short s1, unsigned short s2,
                         unsigned short s3, unsigned short s4, unsigned short s5,
                         unsigned short s6, unsigned short s7, void *data)
 {

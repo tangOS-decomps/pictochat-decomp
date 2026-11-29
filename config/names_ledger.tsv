@@ -121,3 +121,21 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022ce1d8	FUN_022ce1d8	WlReq_Send	coined	Queues a request to the firmware task (0x023180dc), waits for its confirm (0x02318134), and on result 0xe reports a fatal error indication; every WlReq_* builder ends with it
 2026-11-29	arm7	0x022ce3e8	WlMlme_SendJoinReq	WlParam_SendSetAll	coined	Copies the current parent's MAC, SSID, mode and rates into a PARAM-SET-ALL request (WlReq_ParamSetAll) and posts an error reply on a non-zero result
 2026-11-29	arm7	0x022cff88	FUN_022cff88	WlReq_MlmeAuth	coined	Builds request code 4 with peer MAC, algorithm and timeout (5 params), confirm length 6, sends it via WlReq_Send; MLME-AUTHENTICATE.request layout
+2026-11-29	arm7	0x022d0008	FUN_022d0008	WlReq_MlmeDeauth	coined	Request code 5 with peer MAC and reason (4 params); MLME-DEAUTHENTICATE.request layout, built and sent like the other WlReq_* builders
+2026-11-29	arm7	0x022d0080	FUN_022d0080	WlReq_MlmeAssoc	coined	Request code 6 with peer MAC, listen interval and timeout (5 params), confirm length 3; MLME-ASSOCIATE.request layout
+2026-11-29	arm7	0x022d00fc	FUN_022d00fc	WlReq_MlmeStart	coined	Request code 9: SSID, beacon period, DTIM period, channel, basic/supported rate sets and game info; MLME-START.request layout
+2026-11-29	arm7	0x022d01bc	FUN_022d01bc	WlReq_MlmeMeasChan	coined	Request code 0xa: CCA mode, ED threshold, measure time and an 8-entry channel list, confirm length 0x12; channel measurement request
+2026-11-29	arm7	0x022d023c	FUN_022d023c	WlReq_MaData	coined	Request code 0x100 with 0x18 params (frame header and data); MA-DATA.request
+2026-11-29	arm7	0x022d02e8	FUN_022d02e8	WlReq_MaKeyData	coined	Request code 0x101: length, header halfword and a key-data pointer; MA-KEYDATA.request
+2026-11-29	arm7	0x022d0350	FUN_022d0350	WlReq_MaMp	coined	Request code 0x102: eight MP settings and a frame pointer; MA-MP.request
+2026-11-29	arm7	0x022d03e8	FUN_022d03e8	WlReq_MaClrData	coined	Request code 0x104 with one param; MA-CLRDATA.request
+2026-11-29	arm7	0x022d0494	FUN_022d0494	WlReq_SetParam0207	coined	Parameter-set request code 0x0207 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d04f0	FUN_022d04f0	WlReq_SetParam020b	coined	Parameter-set request code 0x020b built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d054c	FUN_022d054c	WlReq_SetParam020d	coined	Parameter-set request code 0x020d built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d05c0	FUN_022d05c0	WlReq_SetParam020e	coined	Parameter-set request code 0x020e built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d061c	FUN_022d061c	WlReq_SetParam0211	coined	Parameter-set request code 0x0211 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d0684	FUN_022d0684	WlReq_SetParam0212	coined	Parameter-set request code 0x0212 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d06e0	FUN_022d06e0	WlReq_SetParam0215	coined	Parameter-set request code 0x0215 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d073c	FUN_022d073c	WlReq_SetParam0216	coined	Parameter-set request code 0x0216 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d0798	FUN_022d0798	WlReq_SetParam0242	coined	Parameter-set request code 0x0242 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d07f4	FUN_022d07f4	WlReq_SetGameInfo	coined	Request code 0x245: game-info length and the game info itself; FUN_022d5d10 sends the WlBeacon_SetGameInfo output through it

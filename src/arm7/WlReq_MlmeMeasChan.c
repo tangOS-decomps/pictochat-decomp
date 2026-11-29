@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d01bc name=FUN_022d01bc
+// decomp: module=arm7 addr=0x022d01bc name=WlReq_MlmeMeasChan
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
@@ -13,7 +13,7 @@ typedef struct WlMeasChanParam {
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 extern void WlReq_Send(WlRequest *req);
 
-WlConfirm *FUN_022d01bc(WlRequest *req, unsigned short ccaMode, unsigned short edThreshold,
+WlConfirm *WlReq_MlmeMeasChan(WlRequest *req, unsigned short ccaMode, unsigned short edThreshold,
                         unsigned short measureTime, const void *channelList)
 {
     WlMeasChanParam *param = (WlMeasChanParam *)req->param;

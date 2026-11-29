@@ -1,7 +1,7 @@
-// decomp: module=arm7 addr=0x022d054c name=FUN_022d054c
+// decomp: module=arm7 addr=0x022d054c name=WlReq_SetParam020d
 // flags: -O4,s -noThumb
 
-// Sibling of FUN_022d04f0 / FUN_022d05c0 for frame type 0x20d: zeroes the six
+// Sibling of WlReq_SetParam020b / WlReq_SetParam020e for frame type 0x20d: zeroes the six
 // header halfwords, writes type/count at +0x0c/+0x0e, copies a 0x20-byte
 // payload into the body, then opens the next element (type = the header's own
 // type, length 1) at the window that starts p->count halfwords into the frame.
@@ -19,7 +19,7 @@ typedef struct Frame054c {
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 extern void WlReq_Send(Frame054c *f);
 
-unsigned short *FUN_022d054c(Frame054c *p, const void *src)
+unsigned short *WlReq_SetParam020d(Frame054c *p, const void *src)
 {
     unsigned short n;
     Frame054c *q;

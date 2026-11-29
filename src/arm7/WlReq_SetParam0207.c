@@ -1,12 +1,12 @@
-// decomp: module=arm7 addr=0x022d0494 name=FUN_022d0494
+// decomp: module=arm7 addr=0x022d0494 name=WlReq_SetParam0207
 // flags: -O4,s -noThumb
 
-// Sibling of FUN_022d03e8 for frame type 0x207: zeroes the six header
+// Sibling of WlReq_MaClrData for frame type 0x207: zeroes the six header
 // halfwords, writes the type/count pair at +0xc/+0xe, drops `arg` into the
 // first body slot and opens the next element (type = the header's own type,
 // length 1) at the window that starts p->count halfwords into the frame.
 // WlReq_Send posts the frame; the new element's address is returned.
-// See FUN_022d03e8 for why the element is addressed by sliding the header type
+// See WlReq_MaClrData for why the element is addressed by sliding the header type
 // forward instead of indexing body[].
 // NOTE: verify with --size 0x5c, not funcs.json's 0x58 - the boundary excludes
 // this function's own trailing pool word (0x207 is not an ARM immediate).
@@ -20,7 +20,7 @@ typedef struct Frame {
 
 extern void WlReq_Send(Frame *f);
 
-unsigned short *FUN_022d0494(Frame *p, unsigned short arg)
+unsigned short *WlReq_SetParam0207(Frame *p, unsigned short arg)
 {
     unsigned short n;
     Frame *q;

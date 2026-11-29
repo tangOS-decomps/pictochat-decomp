@@ -1,11 +1,11 @@
-// decomp: module=arm7 addr=0x022d073c name=FUN_022d073c
+// decomp: module=arm7 addr=0x022d073c name=WlReq_SetParam0216
 // flags: -noThumb
 
 // FUN_022cfda4 command builder with opcode 0x216 and a single argument.
 
 extern void WlReq_Send(void *blk);
 
-unsigned short *FUN_022d073c(unsigned short *p, unsigned short a)
+unsigned short *WlReq_SetParam0216(unsigned short *p, unsigned short a)
 {
     unsigned short *q;
 

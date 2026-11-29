@@ -39,7 +39,7 @@ typedef struct Msg {
 
 extern Ctx *G_023190dc[];
 extern void WlBeacon_SetGameInfo(void *dst, void *src);
-extern Res *FUN_022d07f4(void *dst, unsigned short len, void *src);
+extern Res *WlReq_SetGameInfo(void *dst, unsigned short len, void *src);
 extern Msg *func_037d14bc(void);
 extern void func_037d1464(void);
 
@@ -53,7 +53,7 @@ void FUN_022d5d10(Arg *a)
 
     c->ff6 = (unsigned short)a->f04;
     WlBeacon_SetGameInfo(small, c->fe8);
-    r = FUN_022d07f4(large, (unsigned short)(c->fec + 0x10), small);
+    r = WlReq_SetGameInfo(large, (unsigned short)(c->fec + 0x10), small);
 
     m = func_037d14bc();
     m->f00 = 0x21;

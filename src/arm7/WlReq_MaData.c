@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d023c name=FUN_022d023c
+// decomp: module=arm7 addr=0x022d023c name=WlReq_MaData
 // flags: -O4,s -noThumb
 
 // Initializes two related control structures: clears the first six halfword
@@ -12,7 +12,7 @@
 extern void FUN_037cb78c(void *dst, void *src, unsigned int n);
 extern void WlReq_Send(void *ctx);
 
-void *FUN_022d023c(void *a0, void *a1)
+void *WlReq_MaData(void *a0, void *a1)
 {
     unsigned char *p0 = (unsigned char *)a0;
     unsigned char *p1;

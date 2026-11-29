@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d00fc name=FUN_022d00fc
+// decomp: module=arm7 addr=0x022d00fc name=WlReq_MlmeStart
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
@@ -17,7 +17,7 @@ typedef struct WlStartParam {
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 extern void WlReq_Send(WlRequest *req);
 
-WlConfirm *FUN_022d00fc(WlRequest *req, unsigned short ssidLength, const void *ssid,
+WlConfirm *WlReq_MlmeStart(WlRequest *req, unsigned short ssidLength, const void *ssid,
                         unsigned short beaconPeriod, unsigned short dtimPeriod,
                         unsigned short channel, unsigned short basicRateSet,
                         unsigned short supportedRateSet, unsigned short gameInfoLength,

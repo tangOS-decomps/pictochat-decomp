@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d03e8 name=FUN_022d03e8
+// decomp: module=arm7 addr=0x022d03e8 name=WlReq_MaClrData
 // flags: -O4,s -noThumb
 
 // Starts a type-0x104 frame in `p`: zeroes the six header halfwords, writes
@@ -26,7 +26,7 @@ typedef struct Frame {
 
 extern void WlReq_Send(Frame *f);
 
-unsigned short *FUN_022d03e8(Frame *p, unsigned short arg)
+unsigned short *WlReq_MaClrData(Frame *p, unsigned short arg)
 {
     unsigned short n;
     Frame *q;

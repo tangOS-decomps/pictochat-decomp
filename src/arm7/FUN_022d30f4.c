@@ -22,8 +22,8 @@ extern int FUN_037cb520(void);
 extern void FUN_037cb534(int state);
 extern void FUN_022d3bd4(void);
 extern void FUN_022ce658(void);
-extern unsigned short *FUN_022d073c(unsigned short *buf, unsigned short a);
-extern unsigned short *FUN_022d03e8(unsigned short *buf, unsigned short a);
+extern unsigned short *WlReq_SetParam0216(unsigned short *buf, unsigned short a);
+extern unsigned short *WlReq_MaClrData(unsigned short *buf, unsigned short a);
 extern void FUN_022d3210(unsigned short code, unsigned short status);
 extern void FUN_022d5870(unsigned short mask);
 
@@ -72,13 +72,13 @@ void FUN_022d30f4(void)
     }
     FUN_037cb534(lock);
 
-    status = FUN_022d073c(buf, 0)[2];
+    status = WlReq_SetParam0216(buf, 0)[2];
     if (status != 0) {
         FUN_022d3210(0x216, status);
         return;
     }
 
-    status = FUN_022d03e8(buf, 7)[2];
+    status = WlReq_MaClrData(buf, 7)[2];
     if (status != 0) {
         FUN_022d3210(0x104, status);
         return;

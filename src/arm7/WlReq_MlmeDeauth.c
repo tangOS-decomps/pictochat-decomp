@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d0008 name=FUN_022d0008
+// decomp: module=arm7 addr=0x022d0008 name=WlReq_MlmeDeauth
 // flags: -noThumb
 
 // Sibling of WlReq_MlmeJoin: same fixed-header-plus-trailer shape (type=5,
@@ -17,7 +17,7 @@ typedef struct {
 extern void FUN_037cb78c(int value, void *dest, unsigned int size);
 extern void WlReq_Send(void *conn);
 
-void *FUN_022d0008(Hdr022d0008 *hdr, unsigned short fillValue, unsigned short f16val)
+void *WlReq_MlmeDeauth(Hdr022d0008 *hdr, unsigned short fillValue, unsigned short f16val)
 {
     hdr->f0 = 0;
     hdr->f2 = 0;

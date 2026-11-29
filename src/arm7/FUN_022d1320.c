@@ -17,7 +17,7 @@ extern void FUN_037cb8b4(const void *src, void *dst, unsigned int size);
 // the slot-clearing block is coloured one register higher.
 extern int FUN_037cb520(void);          // enter slot-table critical section
 extern void FUN_037cb534(int token);    // leave slot-table critical section
-extern void *FUN_022d0008(void *work, const void *mac, int reason);
+extern void *WlReq_MlmeDeauth(void *work, const void *mac, int reason);
 extern void *FUN_022cfda4(void *work, int mode);
 extern void *FUN_022d08d4(void *work);
 extern void FUN_022d2ad8(int what, unsigned short slot, const void *mac);
@@ -90,7 +90,7 @@ void FUN_022d1320(void)
 
             n = 0;
             while (n < 2) {
-                r = (Res *)FUN_022d0008(work, mac, 3);
+                r = (Res *)WlReq_MlmeDeauth(work, mac, 3);
                 if (r->status == 0) {
                     break;
                 }
