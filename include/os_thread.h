@@ -114,6 +114,10 @@ enum {
 
 #define OS_PROCMODE_IRQ 0x12
 
+// Guard words at both ends of every thread stack.
+#define OSi_STACK_CHECKNUM_BOTTOM 0xfddb597d
+#define OSi_STACK_CHECKNUM_TOP 0x7bf9dd5b
+
 u32 ARMProcessorMode(void);     // OS_GetProcMode
 int FUN_02331148(OSContext *context);   // OS_SaveContext
 void FUN_02331194(OSContext *context);  // OS_LoadContext
@@ -141,6 +145,12 @@ void OS_SleepThread(OSThreadQueue *queue);
 void OS_WakeupThread(OSThreadQueue *queue);
 void OS_WakeupThreadDirect(OSThread *thread);
 void OS_RescheduleThread(void);
+void OS_InitThread(void);
+void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
+OSSwitchThreadCallback FUN_02331064(OSSwitchThreadCallback callback);   // OS_SetSwitchThreadCallback
+void FUN_02331080(void *arg);   // OSi_IdleThreadProc (no symbols.txt row)
+void FUN_023310d4(OSThread *thread, void (*destructor)(void *));   // OS_SetThreadDestructor
+void FUN_02337440(u32 value, void *dst, u32 size);      // MIi_CpuClear32
 OSThread *OS_SelectThread(void);
 int OS_SetThreadPriority(OSThread *thread, u32 prio);
 
