@@ -882,8 +882,8 @@ name=FUN_02334b80 module=unk_autoload_0 addr=0x02334b80 size=0x194
 name=FUN_02334dbc module=unk_autoload_0 addr=0x02334dbc size=0xf8
 name=__num2dec module=unk_autoload_0 addr=0x02334eb4 size=0x5e
 name=FUN_02334f14 module=unk_autoload_0 addr=0x02334f14 size=0x66
-name=FUN_02334f88 module=unk_autoload_0 addr=0x02334f88 size=0xe
-name=FUN_02334f98 module=unk_autoload_0 addr=0x02334f98 size=0x46
+name=__signbitd module=unk_autoload_0 addr=0x02334f88 size=0xe
+name=__fpclassifyd module=unk_autoload_0 addr=0x02334f98 size=0x46
 name=FUN_02334fe8 module=unk_autoload_0 addr=0x02334fe8 size=0x304
 name=FUN_02335300 module=unk_autoload_0 addr=0x02335300 size=0x88
 name=_dmul module=unk_autoload_0 addr=0x0233538c size=0x360

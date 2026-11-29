@@ -183,3 +183,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02334b20	FUN_02334b20	__str2dec	sdk	
 2026-11-29	unk_autoload_0	0x02334a18	FUN_02334a18	__timesdec	sdk	
 2026-11-29	unk_autoload_0	0x02334eb4	FUN_02334eb4	__num2dec	sdk	
+2026-11-29	unk_autoload_0	0x02334f88	FUN_02334f88	__signbitd	sdk	
+2026-11-29	unk_autoload_0	0x02334f98	FUN_02334f98	__fpclassifyd	sdk	
