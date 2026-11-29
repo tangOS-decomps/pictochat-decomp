@@ -9,5 +9,5 @@ void ColorCycle_Apply(void)
 
     FUN_02334564(text, "plt_number %d \n", G_0238ede0.paletteNumber);
     FUN_02334564(text, "init plt_number %d \n", G_0238ede0.skipPaletteNumber);
-    FUN_02328e04(G_0238ede0.paletteNumber);
+    ColorCycle_LoadColor(G_0238ede0.paletteNumber);
 }
