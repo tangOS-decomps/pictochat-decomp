@@ -5,7 +5,7 @@
 
 void FUN_02329bcc(void);
 void FUN_02329bd8(int state);
-int FUN_02329ad4(void);
+int Comm_EndWM(void);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
 
 #define COMM_RETRY_LIMIT 16
@@ -18,7 +18,7 @@ void Comm_OnBeginRequest(const CommCallbackArg *arg)
         G_023bd5e0.retryCount = 0;
         FUN_02329bd8(1);
         if (G_023bd5e0.unk_8 == 0 || G_023bd5e0.unk_8 == 11) {
-            FUN_02329ad4();
+            Comm_EndWM();
         }
     } else {
         G_023bd5e0.retryCount++;
