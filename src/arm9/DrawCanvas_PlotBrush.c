@@ -44,13 +44,13 @@ void DrawCanvas_PlotBrush(DrawCanvas *canvas, int x, int y)
 
     switch (canvas->pen.shape) {
     case PEN_SHAPE_DOT:
-        FUN_0232529c(canvas->pixels, x, y, color);
+        FUN_0232529c(canvas->layers[0].pixels, x, y, color);
         break;
     case PEN_SHAPE_SQUARE:
         half = size / 2;
         for (row = 0; row < size; row++) {
             for (col = 0; col < size; col++) {
-                FUN_0232529c(canvas->pixels, x - half + col, y - half + row, color);
+                FUN_0232529c(canvas->layers[0].pixels, x - half + col, y - half + row, color);
             }
         }
         break;

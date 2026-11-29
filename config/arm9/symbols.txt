@@ -217,11 +217,11 @@ name=FUN_0232529c module=unk_autoload_0 addr=0x0232529c size=0x6c
 name=DrawCanvas_PlotBrush module=unk_autoload_0 addr=0x02325308 size=0xd4
 name=DrawCanvas_GetCycleColor module=unk_autoload_0 addr=0x023253ec size=0x16
 name=DrawCanvas_UpdatePen module=unk_autoload_0 addr=0x02325408 size=0x22e
-name=FUN_0232563c module=unk_autoload_0 addr=0x0232563c size=0x18
-name=FUN_02325654 module=unk_autoload_0 addr=0x02325654 size=0xc4
-name=FUN_0232571c module=unk_autoload_0 addr=0x0232571c size=0x3e
+name=DrawCanvas_UploadDisplay module=unk_autoload_0 addr=0x0232563c size=0x18
+name=DrawCanvas_Init module=unk_autoload_0 addr=0x02325654 size=0xc4
+name=DrawCanvas_Clear module=unk_autoload_0 addr=0x0232571c size=0x3e
 name=FUN_0232575c module=unk_autoload_0 addr=0x0232575c size=0xc
-name=FUN_02325774 module=unk_autoload_0 addr=0x02325774 size=0x3a
+name=DrawCanvas_InitScreenMap module=unk_autoload_0 addr=0x02325774 size=0x3a
 name=FUN_023257b4 module=unk_autoload_0 addr=0x023257b4 size=0x50
 name=FUN_02325804 module=unk_autoload_0 addr=0x02325804 size=0x2e
 name=FUN_02325834 module=unk_autoload_0 addr=0x02325834 size=0xce
