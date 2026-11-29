@@ -12,7 +12,7 @@
 // here (elsewhere in src/ it is int) because this call site narrows to 8 bits;
 // the bl reloc is wildcarded so the two declarations do not have to agree.
 
-extern int FUN_022d9ffc(int sel);
+extern int WlWork_GetStationState(int sel);
 extern unsigned int FUN_022da0e8(int sel);
 extern int FUN_037c9084(int lock);
 extern void FUN_037c904c(int token);
@@ -27,7 +27,7 @@ void FUN_022da1e4(int sel)
     int token;
     unsigned int bit;
 
-    if (FUN_022d9ffc(sel) != 0x40) {
+    if (WlWork_GetStationState(sel) != 0x40) {
         return;
     }
 

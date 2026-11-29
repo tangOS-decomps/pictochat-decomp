@@ -8,7 +8,7 @@
 
 extern unsigned char *G_0380fff4;
 
-extern int FUN_022d9ffc(int port);
+extern int WlWork_GetStationState(int port);
 extern unsigned int FUN_022da0e8(int port);
 extern unsigned char WlMem_ReadByte(unsigned char *addr);
 extern void WlMem_WriteByte(unsigned char *addr, unsigned char value);
@@ -21,7 +21,7 @@ void FUN_022da128(int port)
     int token;
     unsigned int bit;
 
-    if (FUN_022d9ffc(port) != 0x40) {
+    if (WlWork_GetStationState(port) != 0x40) {
         return;
     }
     if ((*(unsigned short *)(G_0380fff4 + 0x534) & (1 << port)) != 0) {

@@ -391,7 +391,7 @@ name=FUN_022d9c60 module=arm7 addr=0x022d9c60 size=0xe4
 name=FUN_022d9d68 module=arm7 addr=0x022d9d68 size=0x50
 name=FUN_022d9dc4 module=arm7 addr=0x022d9dc4 size=0x3c
 name=FUN_022d9f7c module=arm7 addr=0x022d9f7c size=0x7c
-name=FUN_022d9ffc module=arm7 addr=0x022d9ffc size=0x1c
+name=WlWork_GetStationState module=arm7 addr=0x022d9ffc size=0x1c
 name=FUN_022da01c module=arm7 addr=0x022da01c size=0x1c
 name=FUN_022da03c module=arm7 addr=0x022da03c size=0x1c
 name=FUN_022da0e8 module=arm7 addr=0x022da0e8 size=0x1c

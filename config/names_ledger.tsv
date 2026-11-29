@@ -205,3 +205,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d84b0	FUN_022d84b0	WlMem_IsSameMac	coined	returns 1 when two 3-halfword MAC addresses are equal
 2026-11-29	arm7	0x022d8e04	FUN_022d8e04	WlMem_UpdateCrc16	coined	nibble-table CRC-16 update of one byte (table G_023163f8); WlWork_CheckConfigCrc runs the firmware config block through it
 2026-11-29	arm7	0x022d9088	FUN_022d9088	WlWork_RaiseError	coined	ORs the bits into work+0x3f4 under IRQ lock 0x01000000 and posts event (2, 0x15); FUN_022dbc7c calls it with 1 when an indication cannot be allocated
+2026-11-29	arm7	0x022d9ffc	FUN_022d9ffc	WlWork_GetStationState	coined	returns stations[aid].state (u16 at +0 of the 0x1c-byte record at work+0x31c); FUN_022da290 reads the old state with it before dropping a station
