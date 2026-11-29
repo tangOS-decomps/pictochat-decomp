@@ -364,13 +364,13 @@ name=CommLink_Reset module=unk_autoload_0 addr=0x0232a1e4 size=0x70
 name=CommLink_Init module=unk_autoload_0 addr=0x0232a264 size=0x90
 name=CommLink_Release module=unk_autoload_0 addr=0x0232a304 size=0x5a
 name=Comm_EnterRoom module=unk_autoload_0 addr=0x0232a368 size=0xa6
-name=FUN_0232a428 module=unk_autoload_0 addr=0x0232a428 size=0x50
-name=FUN_0232a480 module=unk_autoload_0 addr=0x0232a480 size=0x3e
+name=Comm_LeaveRoom module=unk_autoload_0 addr=0x0232a428 size=0x50
+name=Comm_DropLink module=unk_autoload_0 addr=0x0232a480 size=0x3e
 name=FUN_0232a4c8 module=unk_autoload_0 addr=0x0232a4c8 size=0x12
 name=FUN_0232a4e8 module=unk_autoload_0 addr=0x0232a4e8 size=0x6
 name=FUN_0232a4f4 module=unk_autoload_0 addr=0x0232a4f4 size=0x4
 name=FUN_0232a4fc module=unk_autoload_0 addr=0x0232a4fc size=0x1a
-name=FUN_0232a51c module=unk_autoload_0 addr=0x0232a51c size=0x4e
+name=Comm_SetGameInfo module=unk_autoload_0 addr=0x0232a51c size=0x4e
 name=FUN_0232a57c module=unk_autoload_0 addr=0x0232a57c size=0x74
 name=FUN_0232a5f8 module=unk_autoload_0 addr=0x0232a5f8 size=0x24
 name=FUN_0232a620 module=unk_autoload_0 addr=0x0232a620 size=0x22

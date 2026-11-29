@@ -1,0 +1,36 @@
+//cpp
+// decomp: module=unk_autoload_0 addr=0x0232a428 name=Comm_LeaveRoom
+#include "include/comm_state.h"
+
+#pragma thumb on
+
+namespace IRQ {
+u32 Disable();
+void Restore(u32 saved);
+}
+
+extern "C" {
+
+void FUN_02331ef0(void *alarm);
+void FUN_02329d0c(int unk);
+void FUN_02329734(void);
+void FUN_023298d8(int unk);
+
+void Comm_LeaveRoom(void)
+{
+    u32 saved = IRQ::Disable();
+
+    G_023bd698.unk_14 = 0;
+    FUN_02331ef0(G_023bd728);
+    FUN_02329d0c(0);
+    if (FUN_0232996c() == 7) {
+        G_023bd698.unk_30 = 1;
+        G_023bd698.unk_2c = 0;
+    } else if (FUN_0232996c() != 0 && FUN_0232996c() != 1) {
+        FUN_02329734();
+    }
+    IRQ::Restore(saved);
+    FUN_023298d8(0);
+}
+
+}

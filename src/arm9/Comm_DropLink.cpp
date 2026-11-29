@@ -1,0 +1,35 @@
+//cpp
+// decomp: module=unk_autoload_0 addr=0x0232a480 name=Comm_DropLink
+#include "include/comm_state.h"
+
+#pragma thumb on
+
+namespace IRQ {
+u32 Disable();
+void Restore(u32 saved);
+}
+
+extern "C" {
+
+void FUN_02331ef0(void *alarm);
+void FUN_02329d0c(int unk);
+void FUN_0232b1c0(void);
+
+void Comm_DropLink(void)
+{
+    u32 saved;
+
+    if (FUN_0232996c() == 7) {
+        saved = IRQ::Disable();
+        G_023bd698.unk_14 = 0;
+        FUN_02331ef0(G_023bd728);
+        FUN_02329d0c(0);
+        G_023bd698.unk_30 = 1;
+        G_023bd698.unk_2c = 0;
+        IRQ::Restore(saved);
+        G_023bd698.unk_40 = 1;
+        FUN_0232b1c0();
+    }
+}
+
+}

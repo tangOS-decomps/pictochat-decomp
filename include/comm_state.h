@@ -3,6 +3,10 @@
 
 #include "include/game_common.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Tag word in a scanned host's record: JOIN_NOW hosts are taken at once,
    JOIN_LATER hosts only after a short timer (see Comm_OnScanResult). */
 #define COMM_TAG_JOIN_NOW   0xbd8a
@@ -134,5 +138,9 @@ extern u8 G_023bd6fc[0x2c];     /* OSAlarm */
 extern u8 G_023bd728[0x2c];     /* OSAlarm */
 extern CommMacAddr G_023bd754[COMM_PEER_COUNT];
 extern CommMacAddr G_023bd7b4[COMM_PEER_COUNT];
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
