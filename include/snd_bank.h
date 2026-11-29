@@ -23,7 +23,7 @@ typedef struct SNDBankData {
     u8 blockHeader[8];
     SNDWaveArcLink waveArcLink[SND_BANK_TO_WAVEARC_MAX];
     u32 instCount;
-    u32 instOffset[1];
+    u32 instOffset[];
 } SNDBankData;
 
 // Every bank that uses this archive is chained from topLink.
@@ -33,7 +33,7 @@ typedef struct SNDWaveArc {
     SNDWaveArcLink *topLink;
     u32 reserved[7];
     u32 waveCount;
-    u32 waveOffset[1];
+    u32 waveOffset[];
 } SNDWaveArc;
 
 typedef struct SNDInstPos {
