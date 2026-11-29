@@ -1,9 +1,6 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232aabc name=CommLink_CancelTimer
 
-// Releases the registration at G_023bd698+0x54 through OS_CancelAlarm and clears
-// the slot, but only if it is occupied.
-
 #pragma thumb on
 extern "C" {
 extern void OS_CancelAlarm(int *);

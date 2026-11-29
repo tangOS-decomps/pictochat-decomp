@@ -1,9 +1,6 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232ada8 name=Comm_SetWMParentParam
 
-// Registers Comm_OnParentParamSet through WM_SetParentParameter, passing the field at
-// G_023bd698+0x50 as the argument.
-
 #pragma thumb on
 extern "C" {
 extern int Comm_HasFailed(void);

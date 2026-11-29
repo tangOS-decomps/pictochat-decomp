@@ -1,10 +1,6 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232b00c name=Comm_WMDisconnect
 
-// Registers Comm_OnDisconnectDone through WM_Disconnect and reports a fault when the
-// registration does not return 2. The pool word is the Thumb address of the
-// immediately following function.
-
 #pragma thumb on
 extern "C" {
 extern int Comm_HasFailed(void);

@@ -1,10 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x0232bf8c name=CommPort_OnSendDone
 
-// Completion callback for the bulk-transfer channel. On a data ack it either
-// re-sends the queued control block, finishes the transfer (notifying the
-// owner and resetting the cursor), or ships the next slice; on the control
-// opcode it clears the pending flag and lets the idle path run again.
-
 typedef unsigned short u16;
 typedef unsigned char u8;
 

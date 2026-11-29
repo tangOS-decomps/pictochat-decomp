@@ -1,9 +1,6 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232ade8 name=Comm_StartWMParent
 
-// Registers Comm_OnParentEvent through WM_StartParent, zeroing the field at
-// G_023bd698+0x58 before registering.
-
 #pragma thumb on
 extern "C" {
 extern int Comm_HasFailed(void);

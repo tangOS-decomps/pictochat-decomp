@@ -1,9 +1,6 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232ae88 name=Comm_EndWMParent
 
-// The Comm_EndWMScan shape without the Comm_HasFailed guard, registering
-// Comm_OnLinkClosed through WM_EndParent.
-
 #pragma thumb on
 extern "C" {
 extern int WM_EndParent(void (*)(void));

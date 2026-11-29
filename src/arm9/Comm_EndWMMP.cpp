@@ -1,8 +1,6 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232b1c0 name=Comm_EndWMMP
 
-// The Comm_EndWMScan shape registering Comm_OnDataSharingEnded through WM_EndMP.
-
 #pragma thumb on
 extern "C" {
 extern int Comm_HasFailed(void);

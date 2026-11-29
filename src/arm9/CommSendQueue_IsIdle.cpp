@@ -1,8 +1,6 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232c0dc name=CommSendQueue_IsIdle
 
-// True when CommRing_IsEmpty accepts G_023bd878 and the flag at G_023bd874 is clear.
-
 #pragma thumb on
 extern "C" {
 extern int CommRing_IsEmpty(void *);
