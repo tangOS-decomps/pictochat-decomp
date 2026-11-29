@@ -29,8 +29,8 @@ extern void FUN_02331ef0(void *alarm);
 extern void FUN_02331ea8(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
 extern void FUN_023202a4(void *arg);
 
-extern u8 gMainAlarm[];
-extern u32 gUnk_0236a1a0[];
+extern u8 G_0236a1a8[];
+extern u32 G_0236a1a0[];
 
 void Boot_ApplyScreenSettingsStep(int result, int step)
 {
@@ -54,7 +54,7 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
             break;
         }
         case 2:
-            gUnk_0236a1a0[0] = 1;
+            G_0236a1a0[0] = 1;
             FUN_02331dac();
             break;
         }
@@ -64,7 +64,7 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
     }
 
     if (retry) {
-        FUN_02331ef0(gMainAlarm);
-        FUN_02331ea8(gMainAlarm, 0x20B, FUN_023202a4, (void *)step);
+        FUN_02331ef0(G_0236a1a8);
+        FUN_02331ea8(G_0236a1a8, 0x20B, FUN_023202a4, (void *)step);
     }
 }

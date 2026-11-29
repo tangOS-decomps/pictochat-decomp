@@ -7,8 +7,8 @@ extern void FUN_02336900(const void *src, u32 offset, u32 size);
 
 void Oam_TransferPending(void)
 {
-    if (gOamSystem.transferPending) {
-        FUN_023368c0(gOamSystem.main.entries, 0, sizeof(gOamSystem.main.entries));
-        FUN_02336900(gOamSystem.sub.entries, 0, sizeof(gOamSystem.sub.entries));
+    if (G_0236c8a8.transferPending) {
+        FUN_023368c0(G_0236c8a8.main.entries, 0, sizeof(G_0236c8a8.main.entries));
+        FUN_02336900(G_0236c8a8.sub.entries, 0, sizeof(G_0236c8a8.sub.entries));
     }
 }

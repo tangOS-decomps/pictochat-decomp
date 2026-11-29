@@ -5,5 +5,5 @@ extern void FUN_0232fdec(u32 *handle, int player, int seq);
 
 void Sound_PlaySeq(int seq)
 {
-    FUN_0232fdec(&gSound.handle, 0, seq);
+    FUN_0232fdec(&G_0236b73c.handle, 0, seq);
 }

@@ -4,5 +4,5 @@
 
 OamBuffer *Oam_GetMainBuffer(void)
 {
-    return &gOamSystem.main;
+    return &G_0236c8a8.main;
 }

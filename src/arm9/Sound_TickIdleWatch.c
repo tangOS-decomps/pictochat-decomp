@@ -9,17 +9,17 @@ extern void FUN_023209c4(void);
 
 void Sound_TickIdleWatch(void)
 {
-    if (gSound.idleFrames < SOUND_IDLE_GRACE_FRAMES) {
-        gSound.idleFrames++;
+    if (G_0236b73c.idleFrames < SOUND_IDLE_GRACE_FRAMES) {
+        G_0236b73c.idleFrames++;
     }
-    if (gSound.idleFrames >= SOUND_IDLE_GRACE_FRAMES) {
+    if (G_0236b73c.idleFrames >= SOUND_IDLE_GRACE_FRAMES) {
         if (!Sound_IsBusy()) {
-            if (++gSound.idleFrames >= SOUND_IDLE_RESET_FRAMES) {
+            if (++G_0236b73c.idleFrames >= SOUND_IDLE_RESET_FRAMES) {
                 FUN_023209c4();
-                gSound.idleFrames = 0;
+                G_0236b73c.idleFrames = 0;
             }
         } else {
-            gSound.idleFrames = SOUND_IDLE_GRACE_FRAMES;
+            G_0236b73c.idleFrames = SOUND_IDLE_GRACE_FRAMES;
         }
     }
 }

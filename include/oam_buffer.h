@@ -61,6 +61,6 @@ typedef struct {
     BOOL transferPending;
 } OamSystem;
 
-extern OamSystem gOamSystem;
+extern OamSystem G_0236c8a8;
 
 #endif

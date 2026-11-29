@@ -4,9 +4,9 @@
 
 void Oam_ClearAll(void)
 {
-    gOamSystem.sub.entryCount = 0;
-    gOamSystem.main.entryCount = 0;
-    gOamSystem.sub.unk_604 = 0;
-    gOamSystem.main.unk_604 = 0;
-    gOamSystem.transferPending = FALSE;
+    G_0236c8a8.sub.entryCount = 0;
+    G_0236c8a8.main.entryCount = 0;
+    G_0236c8a8.sub.unk_604 = 0;
+    G_0236c8a8.main.unk_604 = 0;
+    G_0236c8a8.transferPending = FALSE;
 }

@@ -4,5 +4,5 @@
 
 OamBuffer *Oam_GetSubBuffer(void)
 {
-    return &gOamSystem.sub;
+    return &G_0236c8a8.sub;
 }

@@ -17,6 +17,6 @@ typedef struct {
     SoundState state;
 } SoundContext;
 
-extern SoundContext gSound;
+extern SoundContext G_0236b73c;
 
 #endif

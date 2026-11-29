@@ -12,7 +12,7 @@ void OamBuffer_LoadCharacters(OamBuffer *buf, void *charData)
     buf->charLoads[buf->charLoadCount].charData = charData;
     buf->charLoads[buf->charLoadCount].vramOffset = buf->charVramOffset;
 
-    if (buf == &gOamSystem.main) {
+    if (buf == &G_0236c8a8.main) {
         FUN_02336940(FUN_0232dfe8(charData), buf->charVramOffset, FUN_0232dff0(charData));
     } else {
         FUN_0233697c(FUN_0232dfe8(charData), buf->charVramOffset, FUN_0232dff0(charData));

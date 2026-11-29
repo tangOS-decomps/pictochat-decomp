@@ -5,6 +5,6 @@ extern void FUN_023301a0(void);
 
 void FUN_023209ec(void)
 {
-    gSound.state = SOUND_STATE_2;
+    G_0236b73c.state = SOUND_STATE_2;
     FUN_023301a0();
 }

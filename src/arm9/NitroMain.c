@@ -62,10 +62,10 @@ extern void FUN_02320970(void);
 extern void FUN_02320190(void);
 extern void FUN_023201a8(void *);
 
-extern u8 gUnk_02339f1c[];
-extern u8 gMainAlarm[];
-extern u32 gUnk_0236a1a0[];
-extern u8 gUnk_0236a1d4[];
+extern u8 G_02339f1c[];
+extern u8 G_0236a1a8[];
+extern u32 G_0236a1a0[];
+extern u8 G_0236a1d4[];
 
 void NitroMain(void)
 {
@@ -75,14 +75,14 @@ void NitroMain(void)
     int nextMode;
     int result;
 
-    FUN_0232d108(gUnk_02339f1c);
+    FUN_0232d108(G_02339f1c);
     FUN_02331554();
     FUN_02331c10();
     FUN_02331d84();
     FUN_02322d8c();
-    FUN_02331dd4(gMainAlarm);
+    FUN_02331dd4(G_0236a1a8);
     FUN_02336234();
-    FUN_02331ea8(gMainAlarm, 0x2CBEF, FUN_023201a8, 0);
+    FUN_02331ea8(G_0236a1a8, 0x2CBEF, FUN_023201a8, 0);
     FUN_02338c74();
 
     FUN_0233702c(0x1FF);
@@ -106,7 +106,7 @@ void NitroMain(void)
     FUN_02322554();
     FUN_0232270c();
     FUN_0232d260(0x10000);
-    FUN_02331ef0(gMainAlarm);
+    FUN_02331ef0(G_0236a1a8);
     FUN_02322c18();
     FUN_0232d168();
     FUN_02322940();
@@ -114,11 +114,11 @@ void NitroMain(void)
     FUN_02321c70();
     Sound_Init();
     FUN_023202b0(0);
-    gUnk_0236a1a0[1] = 0;
+    G_0236a1a0[1] = 0;
 
     nextMode = 2;
     pending = 1;
-    FUN_0233219c(gUnk_0236a1d4);
+    FUN_0233219c(G_0236a1d4);
     FUN_02322c1c();
 
     points = USER_TOUCH_CALIBRATION;

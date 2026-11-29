@@ -3,5 +3,5 @@
 
 void Sound_StartIdleWatch(void)
 {
-    gSound.state = SOUND_STATE_IDLE_WATCH;
+    G_0236b73c.state = SOUND_STATE_IDLE_WATCH;
 }

@@ -4,13 +4,13 @@
 extern void FUN_023301a0(void);
 extern void FUN_0233016c(void *buffer, u32 size, int);
 
-extern u8 gSoundHeap[];
+extern u8 G_0236b7e0[];
 
 void FUN_023209c4(void)
 {
     FUN_023301a0();
-    FUN_0233016c(gSoundHeap, 0x1000, 1);
-    if (gSound.state == SOUND_STATE_NONE) {
-        gSound.state = SOUND_STATE_IDLE_WATCH;
+    FUN_0233016c(G_0236b7e0, 0x1000, 1);
+    if (G_0236b73c.state == SOUND_STATE_NONE) {
+        G_0236b73c.state = SOUND_STATE_IDLE_WATCH;
     }
 }
