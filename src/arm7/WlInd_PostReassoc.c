@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022dbd74 name=FUN_022dbd74
+// decomp: module=arm7 addr=0x022dbd74 name=WlInd_PostReassoc
 // flags: -O4,s -noThumb
 // size: 0xec - the stated 0xe8 excludes the trailing pool word (0x0380fff4).
 //
@@ -32,7 +32,7 @@ extern void WlMem_CopyMac(void *dst, const void *src);
 extern unsigned char WlMem_ReadByte(const void *p);
 extern void WlMem_WriteByte(void *p, int v);
 
-int FUN_022dbd74(const void *addr, unsigned short b, const unsigned char *src)
+int WlInd_PostReassoc(const void *addr, unsigned short b, const unsigned char *src)
 {
     Msg *m;
     unsigned int i;

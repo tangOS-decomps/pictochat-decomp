@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022dbc00 name=FUN_022dbc00
+// decomp: module=arm7 addr=0x022dbe60 name=WlInd_PostDisassoc
 #pragma thumb off
 #pragma optimize_for_size on
 
@@ -9,13 +9,13 @@ extern void WlMem_CopyMac(unsigned short *dst, const unsigned short *src);
 
 typedef struct Cmd {
     char pad[0xc];
-    unsigned short type;   /* 0x0c */
-    unsigned short len;    /* 0x0e */
-    unsigned short mac[3]; /* 0x10 */
-    unsigned short arg;    /* 0x16 */
+    unsigned short type;
+    unsigned short len;
+    unsigned short mac[3];
+    unsigned short arg;
 } Cmd;
 
-int FUN_022dbc00(const unsigned short *mac, unsigned short arg)
+int WlInd_PostDisassoc(const unsigned short *mac, unsigned short arg)
 {
     Cmd *c = (Cmd *)FUN_037c58fc((char *)*(void **)0x0380fff4 + 0x188, 0x18);
     int result;
@@ -24,7 +24,7 @@ int FUN_022dbc00(const unsigned short *mac, unsigned short arg)
         WlWork_RaiseError(1);
         result = 0;
     } else {
-        c->type = 0x85;
+        c->type = 0x88;
         c->len = 4;
         WlMem_CopyMac(c->mac, mac);
         c->arg = arg;

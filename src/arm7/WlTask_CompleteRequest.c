@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022dbb30 name=FUN_022dbb30
+// decomp: module=arm7 addr=0x022dbb30 name=WlTask_CompleteRequest
 // flags: -O4,s -noThumb
 
 // Clears the "busy" bit of the state block's +0x428 control halfword, hands the
@@ -13,7 +13,7 @@ typedef struct Ctl {
     unsigned short flags;
 } Ctl;
 
-void FUN_022dbb30(void)
+void WlTask_CompleteRequest(void)
 {
     char *base = *(char **)0x0380fff4;
     Ctl *ctl = (Ctl *)(base + 0x424);

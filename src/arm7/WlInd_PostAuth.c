@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022dbb84 name=FUN_022dbb84
+// decomp: module=arm7 addr=0x022dbb84 name=WlInd_PostAuth
 // flags: -O4,s -noThumb
 
 // Allocates a 0x18-byte command block out of the pool at +0x188, fills it in as
@@ -18,7 +18,7 @@ typedef struct Cmd {
     unsigned short arg;    /* 0x16 */
 } Cmd;
 
-int FUN_022dbb84(const unsigned short *mac, unsigned short arg)
+int WlInd_PostAuth(const unsigned short *mac, unsigned short arg)
 {
     Cmd *c = (Cmd *)FUN_037c58fc((char *)*(void **)0x0380fff4 + 0x188, 0x18);
 

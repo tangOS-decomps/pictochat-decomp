@@ -23,7 +23,7 @@ typedef struct St {
 } St;
 
 extern void FUN_037c6220(void);
-extern void FUN_022dbb30(void);
+extern void WlTask_CompleteRequest(void);
 extern void WlHw_StopRf(void);
 extern unsigned int FUN_037c56e0(int chan);
 extern void FUN_037c5628(int chan, int what);
@@ -37,7 +37,7 @@ void WlWork_Stop(void)
         if ((*(St **)0x0380fff4)->pending != 0) {
             (*(St **)0x0380fff4)->pending = 0;
             (*(St **)0x0380fff4)->sub->state = 6;
-            FUN_022dbb30();
+            WlTask_CompleteRequest();
         }
         WlHw_StopRf();
     }

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022dbc7c name=FUN_022dbc7c
+// decomp: module=arm7 addr=0x022dbc7c name=WlInd_PostAssoc
 // flags: -O4,s -noThumb
 //
 // Posts indication 0x86 (length 0x15) carrying a BSSID, a 12-bit sequence
@@ -29,7 +29,7 @@ extern void WlMem_CopyMac(unsigned short *dst, const unsigned short *src);
 extern unsigned int WlMem_ReadByte(const unsigned char *addr);
 extern void WlMem_WriteByte(unsigned char *addr, unsigned int value);
 
-int FUN_022dbc7c(const unsigned short *bssid, unsigned int seq, const unsigned char *ssidIe)
+int WlInd_PostAssoc(const unsigned short *bssid, unsigned int seq, const unsigned char *ssidIe)
 {
     WlSsidInd *ind;
     unsigned int i;

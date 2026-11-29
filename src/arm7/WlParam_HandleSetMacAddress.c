@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022dc1e0 name=FUN_022dc1e0
+// decomp: module=arm7 addr=0x022dc1e0 name=WlParam_HandleSetMacAddress
 // flags: -noThumb
 
 // Stamps 1 into the caller's status halfword and reports success. Only when
@@ -7,7 +7,7 @@
 
 extern int WlParam_SetMacAddress(void *);
 
-int FUN_022dc1e0(char *pkt, unsigned short *status)
+int WlParam_HandleSetMacAddress(char *pkt, unsigned short *status)
 {
     int r = 1;
     status[1] = 1;

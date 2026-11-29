@@ -52,7 +52,7 @@ extern void WlWork_SetAlarm(unsigned short id, char *tag);
 extern void WlTx_ResetQueue(int chan);
 extern void FUN_022dec8c(int chan);
 extern void WlTx_FlushList(int chan, int flag);
-extern void FUN_022dbb30(void);
+extern void WlTask_CompleteRequest(void);
 extern void func_037c5628(int a, int b);
 
 void WlMlme_StepAuth(void)
@@ -84,7 +84,7 @@ void WlMlme_StepAuth(void)
         FUN_022dec8c(1);
         WlTx_FlushList(1, 0);
         c->state = 0;
-        FUN_022dbb30();
+        WlTask_CompleteRequest();
         break;
     }
 }

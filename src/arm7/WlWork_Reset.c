@@ -15,7 +15,7 @@ extern void WlWork_ClearBufLists(void);
 extern void WlWork_ResetSlotLists(void);
 extern void WlParam_Reset(int a, unsigned short b);
 extern void FUN_022da700(void);
-extern void FUN_022dc0cc(void);
+extern void WlWork_ClearPendingJob(void);
 extern void WlWork_InitStationTable(void);
 extern void WlParam_LoadFromFirmware(void);
 
@@ -29,7 +29,7 @@ void WlWork_Reset(void) {
     c = G_0380fff4;
     WlParam_Reset(c->f31c, c->f320);
     FUN_022da700();
-    FUN_022dc0cc();
+    WlWork_ClearPendingJob();
     WlWork_InitStationTable();
     WlParam_LoadFromFirmware();
 }
