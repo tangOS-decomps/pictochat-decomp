@@ -7,11 +7,28 @@
 #define OAM_AFFINE_COUNT   32
 #define OAM_MAX_CHAR_LOADS 4
 
-typedef struct {
-    u16 attr0;
-    u16 attr1;
-    u16 attr2;
-    s16 affineParam;
+typedef union {
+    struct {
+        u16 attr0;
+        u16 attr1;
+        u16 attr2;
+        s16 affineParam;
+    };
+    struct {
+        u32 y : 8;
+        u32 affineMode : 2;
+        u32 objMode : 2;
+        u32 mosaic : 1;
+        u32 colorMode : 1;
+        u32 shape : 2;
+        u32 x : 9;
+        u32 affineIndex : 5;
+        u32 size : 2;
+        u32 charNo : 10;
+        u32 priority : 2;
+        u32 palette : 4;
+        u32 : 16;
+    };
 } OamEntry;
 
 /* fx32 affine matrix, packed into the affineParam slots of four OAM entries. */
@@ -31,10 +48,10 @@ typedef struct {
 typedef struct {
     OamEntry entries[OAM_ENTRY_COUNT];      /* 0x000 */
     OamAffine affine[OAM_AFFINE_COUNT];     /* 0x400 */
-    u32 entryCount;                         /* 0x600 */
+    s32 entryCount;                         /* 0x600 */
     u32 unk_604;                            /* 0x604 */
     OamCharLoad charLoads[OAM_MAX_CHAR_LOADS]; /* 0x608 */
-    u32 charLoadCount;                      /* 0x628 */
+    s32 charLoadCount;                      /* 0x628 */
     u32 charVramOffset;                     /* 0x62c */
 } OamBuffer;
 
