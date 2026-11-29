@@ -7,9 +7,23 @@ whole pret/decomp community holds to.
 
 Source that, compiled with the pinned `mwccarm` version and flags, produces
 object code **byte-identical** to the real binary - every instruction word,
-and every relocation slot pointing at the correct destination (a raw byte
-diff alone would wildcard a wrong callee/global sitting in a reloc slot;
-`tools/match.py` checks both).
+and every relocation slot pointing at the correct destination.
+
+What the gates check: `match.py`, `fdiff.py`, `verify_batch.py` and
+`pr_linkcheck.py` compare bytes with the bytes each relocation occupies
+wildcarded, so on their own they pass a call to the wrong function or a load of
+the wrong global. The destination check is `tools/reloccheck.py`: it decodes what
+the ROM holds at every relocation slot (ARM/Thumb branch target or pool word) and
+compares it with the address the referenced symbol names. `verify_batch.py` and
+`pr_linkcheck.py` run it on every byte match and fail on WRONG-TARGET;
+UNRESOLVED (a name with no known address, e.g. a bare `G` or an SDK name nobody
+has placed) is a warning to check by hand. `match.py` alone only checks names
+that carry an address suffix. Run `python tools/reloccheck.py --files <path>`
+before committing a match that calls anything or touches a global.
+
+A name that spells an address must spell the TARGET's address: `G_0234a120`
+means the global at 0x0234a120, never "the global used by the function at
+0x0234a120". Name an unknown global after the pool word's value.
 
 Nothing is "close enough." A function that's off by one instruction is not
 matched - keep iterating, or leave it unmatched and move on rather than
@@ -26,7 +40,12 @@ every C++ source file. Functions with C linkage should be wrapped in `extern "C"
 `src/arm9/<name>.cpp` or `src/arm7/<name>.cpp`, named after the function's real
 symbol name if known (e.g. `_ZN3IRQ10DisableAllEv.cpp`), otherwise `FUN_<hex_address>.cpp`.
 If a real symbol name collides across modules, disambiguate with
-`<name>_<hex_address>.cpp` (see `tools/sync_ledger.py`). Small groups of
+`<name>_<hex_address>.cpp` (see `tools/sync_ledger.py`).
+
+Rename with `tools/rename.py OLD NEW` (or `--sheet` for a naming sheet): it
+renames definition, marker, externs, calls, the symbols.txt row and a file named
+after the old name in one go, records the evidence in config/names_ledger.tsv and
+re-verifies the touched files. Do not hand-rename across files. Small groups of
 tightly related functions (e.g. a getter/setter pair) in one file are fine;
 whole subsystems in one file are not.
 
