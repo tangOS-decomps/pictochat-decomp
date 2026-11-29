@@ -845,7 +845,7 @@ name=SVC_CustomCall module=unk_autoload_0 addr=0x02332d4e size=0x4
 name=__wctomb_noconv module=unk_autoload_0 addr=0x02332d84 size=0xe
 name=wctomb module=unk_autoload_0 addr=0x02332d94 size=0xc
 name=wcstombs module=unk_autoload_0 addr=0x02332da4 size=0x50
-name=memcpy_bytes module=unk_autoload_0 addr=0x02332df4 size=0x1a
+name=memcpy module=unk_autoload_0 addr=0x02332df4 size=0x1a
 name=FUN_02332e10 module=unk_autoload_0 addr=0x02332e10 size=0xc
 name=memchr module=unk_autoload_0 addr=0x02332e1c size=0x1c
 name=memcmp module=unk_autoload_0 addr=0x02332e38 size=0x36
@@ -859,7 +859,7 @@ name=FUN_02333a38 module=unk_autoload_0 addr=0x02333a38 size=0x4b8
 name=FUN_02333f20 module=unk_autoload_0 addr=0x02333f20 size=0x594
 name=FUN_02334528 module=unk_autoload_0 addr=0x02334528 size=0x38
 name=FUN_02334564 module=unk_autoload_0 addr=0x02334564 size=0x1e
-name=strlen_s8 module=unk_autoload_0 addr=0x02334584 size=0x14
+name=strlen module=unk_autoload_0 addr=0x02334584 size=0x14
 name=strncpy module=unk_autoload_0 addr=0x02334598 size=0x36
 name=FUN_023345d0 module=unk_autoload_0 addr=0x023345d0 size=0x2c
 name=wcslen module=unk_autoload_0 addr=0x023345fc size=0x12
