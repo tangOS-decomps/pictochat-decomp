@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d8c1c name=FUN_022d8c1c
+// decomp: module=arm7 addr=0x022d8c1c name=WlHw_ReadRxBuf
 // flags: -O4,s -noThumb
 //
 // Copies a halfword-rounded block out of the MAC RX ring in W RAM, wrapping
@@ -14,7 +14,7 @@ typedef struct WlWork {
 
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 
-void FUN_022d8c1c(void *dst, unsigned int src, unsigned int length)
+void WlHw_ReadRxBuf(void *dst, unsigned int src, unsigned int length)
 {
     unsigned int first;
     unsigned int rest;

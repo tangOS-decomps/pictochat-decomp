@@ -366,7 +366,7 @@ name=WlHw_InitFromFirmware module=arm7 addr=0x022d87fc size=0x17c
 name=FUN_022d8984 module=arm7 addr=0x022d8984 size=0x50
 name=FUN_022d8b1c module=arm7 addr=0x022d8b1c size=0x5c
 name=FUN_022d8bfc module=arm7 addr=0x022d8bfc size=0x18
-name=FUN_022d8c1c module=arm7 addr=0x022d8c1c size=0x74
+name=WlHw_ReadRxBuf module=arm7 addr=0x022d8c1c size=0x74
 name=FUN_022d8c98 module=arm7 addr=0x022d8c98 size=0x1c
 name=FUN_022d8cb8 module=arm7 addr=0x022d8cb8 size=0x44
 name=FUN_022d8cfc module=arm7 addr=0x022d8cfc size=0x44
