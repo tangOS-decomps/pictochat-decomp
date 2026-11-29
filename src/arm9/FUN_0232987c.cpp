@@ -1,7 +1,7 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232987c name=FUN_0232987c
 
-// The FUN_02329858 shape, setting the state word to 0xb instead of clearing it.
+// The Comm_RequestEnd shape, setting the state word to 0xb instead of clearing it.
 
 #pragma thumb on
 extern "C" {

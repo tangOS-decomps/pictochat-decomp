@@ -4,7 +4,7 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-void FUN_02329858(void);
+void Comm_RequestEnd(void);
 void Comm_Release(void);
 void FUN_02329bd8(int unk);
 
@@ -12,7 +12,7 @@ void FUN_02329780(void)
 {
     G_023bd5e0.unk_8 = FALSE;
     if (Comm_GetState() == 1 || (Comm_GetState() >= 12 && Comm_GetState() != 14)) {
-        FUN_02329858();
+        Comm_RequestEnd();
         return;
     }
     if (Comm_GetState() == 11) {

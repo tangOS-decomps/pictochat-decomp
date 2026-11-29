@@ -5,7 +5,7 @@
 #pragma optimize_for_size on
 
 void Comm_RequestReset(void);
-void FUN_02329858(void);
+void Comm_RequestEnd(void);
 void FUN_0232987c(void);
 
 /* Carries out a pending request; TRUE when something was busy or done. */
@@ -22,7 +22,7 @@ BOOL Comm_HandleRequest(void)
             handled = TRUE;
             break;
         case 2:
-            FUN_02329858();
+            Comm_RequestEnd();
             handled = TRUE;
             break;
         case 3:
