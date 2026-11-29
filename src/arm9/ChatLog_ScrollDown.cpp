@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02327d68 name=FUN_02327d68
+// decomp: module=unk_autoload_0 addr=0x02327d68 name=ChatLog_ScrollDown
 
 #pragma thumb on
 extern "C" {
@@ -10,7 +10,7 @@ extern int Input_GetTouchX(void);
 extern int Input_GetTouchY(void);
 extern int HitBoxTable_FindAt(int *, int, int);
 extern int G_0233b4d8[];
-void FUN_02327d68(void)
+void ChatLog_ScrollDown(void)
 {
     if (ChatLog_StepCursor(8, 1) != 0) { Sound_PlaySeq(0xc); return; }
     if (Input_GetTouchState() == 1) {

@@ -188,7 +188,7 @@ extern void DrawCanvas_ClearWithSound(void *);
 extern void ChatLog_CursorUp(void);
 extern void ChatLog_ScrollUp(void);
 extern void ChatLog_CursorDown(void);
-extern void FUN_02327d68(void);
+extern void ChatLog_ScrollDown(void);
 extern void NameTag_DrawFrame(void);
 extern int ButtonPanel_GetButtonFrame(int, int);
 extern void SubScreen_SetDimmed(int);
@@ -476,7 +476,7 @@ void FUN_02327e80(void)
                     G_0239fe68.dir = 3;
                     G_0239fe68.repeat = (G_0239fe68.repeat + 1) % 10;
                     if (G_0239fe68.repeat == 0) {
-                        FUN_02327d68();
+                        ChatLog_ScrollDown();
                     }
                 }
                 if (!(held & 0x200)) {
