@@ -6,7 +6,7 @@
 void FUN_0232a648(u16 aid, const u8 *macAddress);
 void CommLink_SendPeerTable(void);
 void FUN_02329bd8(int state);
-void FUN_0232b9e4(void);
+void CommPort_Reset(void);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
 void FUN_0232b270(const CommCallbackArg *arg);
 
@@ -19,7 +19,7 @@ void Comm_OnChildLeft(const CommParentEventArg *arg)
     if (G_023bd698.memberCount <= 1) {
         FUN_02329bd8(2);
         if (G_023bd698.leaveRequested == 0) {
-            FUN_0232b9e4();
+            CommPort_Reset();
             Comm_BeginRequest(FUN_0232b270, FALSE);
         }
     }

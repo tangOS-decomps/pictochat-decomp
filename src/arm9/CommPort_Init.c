@@ -17,7 +17,7 @@ void CommPort_Init(u32 size)
     G_023bd814.unk_38 = 0;
     G_023bd814.unk_0 = 0xffff;
     G_023bd814.unk_4 = 0;
-    G_023bd814.unk_3c = 0;
+    G_023bd814.onReceive = NULL;
     G_023bd814.unk_20 = -1;
     if (CommAlloc_023bd5fc != NULL) {
         G_023bd814.buf_30 = CommAlloc_023bd5fc(size, 0x20);

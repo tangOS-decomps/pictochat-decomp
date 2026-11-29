@@ -3,14 +3,14 @@
 
 #pragma thumb on
 
-void FUN_0232b9e4(void);
+void CommPort_Reset(void);
 void FUN_0232a648(u16 aid, const u8 *macAddress);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
 void FUN_0232b270(const CommCallbackArg *arg);
 
 void Comm_OnDisconnected(void)
 {
-    FUN_0232b9e4();
+    CommPort_Reset();
     FUN_0232a648(0, NULL);
     if (G_023bd698.leaveRequested == 0) {
         if (FUN_0232996c() == 6) {

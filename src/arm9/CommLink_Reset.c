@@ -4,7 +4,7 @@
 #pragma thumb on
 
 void FUN_023374f0(void *dest, u8 value, u32 size);
-void FUN_0232b9e4(void);
+void CommPort_Reset(void);
 void FUN_0232c0c4(void);
 
 void CommLink_Reset(void)
@@ -34,6 +34,6 @@ void CommLink_Reset(void)
         G_023bd7b4[i] = none;
         G_023bd754[i] = none;
     }
-    FUN_0232b9e4();
+    CommPort_Reset();
     FUN_0232c0c4();
 }

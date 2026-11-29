@@ -1,6 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232b0d0 name=FUN_0232b0d0
 extern int FUN_02329c00(void);
-extern void FUN_0232b9e4(void);
+extern void CommPort_Reset(void);
 extern void FUN_0232c0c4(void);
 extern void Comm_OnDataEvent(void);
 extern int FUN_0232cf20(void (*)(void), int, unsigned short, int, unsigned short, int, int, int, int, int, int);
@@ -11,7 +11,7 @@ void FUN_0232b0d0(void)
 {
     if (FUN_02329c00() == 0)
     {
-        FUN_0232b9e4();
+        CommPort_Reset();
         FUN_0232c0c4();
 
         G_023bd698[4] = 0;

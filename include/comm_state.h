@@ -231,7 +231,7 @@ typedef struct {
     u32 packetSize;     /* 0x08 */
     void *buf_c;        /* 0xc0 bytes */
     void *buf_10;       /* 0xc0 bytes */
-    u32 sending;        /* 0x14 */
+    s32 sending;          /* 0x14: 0 idle, 1 sending, 2 acknowledged */
     u32 unk_18;
     u32 unk_1c;
     s32 unk_20;
@@ -240,9 +240,20 @@ typedef struct {
     u32 unk_2c;
     void *buf_30;
     void *buf_34;       /* 0xc0 bytes */
-    u32 unk_38;
-    u32 unk_3c;
+    volatile u32 unk_38;
+    void (*onReceive)(u16 sender, void *data, u32 size); /* 0x3c */
 } CommPort;
+
+/* Control message on the data port (passed to the port 13/14 handlers). */
+typedef struct {
+    u32 unk_0;
+    u8 sender;          /* 0x04: aid */
+    u8 pad_5[3];
+    u32 size;           /* 0x08 */
+    u8 unk_c;
+    u8 pad_d[3];
+    u32 serial;         /* 0x10 */
+} CommPortMsg;
 
 extern CommPort G_023bd814;
 extern CommRing G_023bd854;
