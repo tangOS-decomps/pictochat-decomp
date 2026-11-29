@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c1ff4 name=FUN_022c1ff4
+// decomp: module=arm7 addr=0x022c1ff4 name=WlIntr_CountOverflow
 // flags: -O4,s -noThumb
 
 // Runs the wireless-hardware reset helper, then clears every pending source in
@@ -14,7 +14,7 @@
 // but the callee identity is still unknown and must not be treated as settled.
 extern void func_00dd3a08(void);
 
-void FUN_022c1ff4(void)
+void WlIntr_CountOverflow(void)
 {
     func_00dd3a08();
     *(volatile unsigned short *)0x048081ac = 0xffff;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c1b84 name=FUN_022c1b84
+// decomp: module=arm7 addr=0x022c1b84 name=WlIntr_Dispatch
 // flags: -O4,s -noThumb
 
 // Wireless interrupt dispatcher. Loops while (W_IE & W_IF) at 0x04808010 has
@@ -7,18 +7,18 @@
 
 extern void FUN_022c2ac4(void);
 extern void FUN_022c2bd0(void);
-extern void FUN_022c1c58(void);
+extern void WlIntr_PreBeacon(void);
 extern void FUN_022c1ce4(void);
-extern void FUN_022c1f88(void);
+extern void WlIntr_PostBeacon(void);
 extern void FUN_00dd506c(void);
-extern void FUN_022c2024(void);
+extern void WlIntr_TxErrorCount(void);
 extern void FUN_022c2134(void);
 extern void FUN_022c2518(void);
-extern void FUN_022c1ff4(void);
-extern void FUN_022c22b0(void);
+extern void WlIntr_CountOverflow(void);
+extern void WlIntr_TxEnd(void);
 extern void FUN_022c29d4(int);
 
-void FUN_022c1b84(void)
+void WlIntr_Dispatch(void)
 {
     unsigned int pend;
 
@@ -35,19 +35,19 @@ void FUN_022c1b84(void)
             FUN_022c2bd0();
         }
         if (pend & 0x8000) {
-            FUN_022c1c58();
+            WlIntr_PreBeacon();
         }
         if (pend & 0x4000) {
             FUN_022c1ce4();
         }
         if (pend & 0x2000) {
-            FUN_022c1f88();
+            WlIntr_PostBeacon();
         }
         if (pend & 0x0800) {
             FUN_00dd506c();
         }
         if (pend & 0x0008) {
-            FUN_022c2024();
+            WlIntr_TxErrorCount();
         }
         if (pend & 0x0004) {
             FUN_022c2134();
@@ -56,10 +56,10 @@ void FUN_022c1b84(void)
             FUN_022c2518();
         }
         if (pend & 0x0030) {
-            FUN_022c1ff4();
+            WlIntr_CountOverflow();
         }
         if (pend & 0x0002) {
-            FUN_022c22b0();
+            WlIntr_TxEnd();
         }
         if (pend & 0x1000) {
             FUN_022c29d4(1);

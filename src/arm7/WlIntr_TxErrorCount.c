@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c2024 name=FUN_022c2024
+// decomp: module=arm7 addr=0x022c2024 name=WlIntr_TxErrorCount
 // flags: -O4,s -noThumb
 //
 // Per-frame WiFi housekeeping.  Kicks the register at 0x04808010, optionally
@@ -31,7 +31,7 @@ typedef struct Slot2024 {
 // mwcc reach 0x0480819c / 0x04808290 with an `add` off the base it already
 // materialised, instead of emitting relocated pool words of its own.
 
-void FUN_022c2024(void) {
+void WlIntr_TxErrorCount(void) {
     unsigned char *base;
     unsigned char *chan;
     unsigned int i;

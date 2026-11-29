@@ -14,7 +14,7 @@
 // FUN_022c6300 taking the new head as its argument (inferred from register
 // liveness at the bl) is what pins `next` to r0; spelled void() every register
 // in the body shifts by one against the ROM.  Its declaration elsewhere in
-// src/ (src/arm7/FUN_022c1ae0.c-style void externs) does not cover this callee.
+// src/ (src/arm7/WlMac_SetState.c-style void externs) does not cover this callee.
 
 typedef struct Item {
     int queued;             /* +0x00 */

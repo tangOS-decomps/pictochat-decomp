@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c1f88 name=FUN_022c1f88
+// decomp: module=arm7 addr=0x022c1f88 name=WlIntr_PostBeacon
 // flags: -O4,s -noThumb
 
 // Wifi interrupt/ack path: acks bit 0x2000, re-arms the register at +0x9c, then
@@ -6,7 +6,7 @@
 // anything else falls through to the "TX done" cleanup that clears +0x38 unless
 // the pending count at +0x08 is exactly 0x40.
 
-void FUN_022c1f88(void)
+void WlIntr_PostBeacon(void)
 {
     unsigned short *w = (unsigned short *)((*(char **)0x0380fff4) + 0x344);
     volatile unsigned short *io = (volatile unsigned short *)0x04808010;

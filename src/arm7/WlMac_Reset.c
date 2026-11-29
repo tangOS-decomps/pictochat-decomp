@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c1a40 name=FUN_022c1a40
+// decomp: module=arm7 addr=0x022c1a40 name=WlMac_Reset
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xa0, not the nominal 0x90 - the stated size
 // excludes this function's own trailing 4-word literal pool.
@@ -21,19 +21,19 @@ typedef struct Ctx {
 } Ctx;
 
 extern void FUN_022c6600(void *q);
-extern void FUN_022c1ae0(unsigned int mode);
+extern void WlMac_SetState(unsigned int mode);
 extern void func_00ddaa18(void);
 extern void func_00dda744(void);
 extern void func_00dd25a0(void);
 
-void FUN_022c1a40(void)
+void WlMac_Reset(void)
 {
     unsigned char *base = *(unsigned char **)0x0380fff4;
     Ctx *ctx = (Ctx *)(base + 0x344);
 
     FUN_022c6600(base + 0x608);
     FUN_022c6600(*(unsigned char **)0x0380fff4 + 0x634);
-    FUN_022c1ae0(0x20);
+    WlMac_SetState(0x20);
 
     ctx->fa4 = 0;
     ctx->f12 = 0;

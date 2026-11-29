@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c1ae0 name=FUN_022c1ae0
+// decomp: module=arm7 addr=0x022c1ae0 name=WlMac_SetState
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xa4, not the nominal 0x98 - the stated size
 // excludes this function's own trailing 3-word literal pool.
@@ -7,7 +7,7 @@
 // block, running the necessary enter/leave hooks. A no-op if the requested
 // mode already matches the current one. Leaving mode 0x40 tears it down via
 // FUN_022c6600; entering mode 0 starts a driver via FUN_00dd3550; entering
-// mode 0x10 clears a hardware register and (re)inits via FUN_022c1a40;
+// mode 0x10 clears a hardware register and (re)inits via WlMac_Reset;
 // entering mode 0x40 optionally flushes a pending write (state +0x350 == 2)
 // then logs a fixed-size event via FUN_00dd4218.
 
@@ -19,13 +19,13 @@ typedef struct Ctx {
 } Ctx;
 
 extern void FUN_022c6600(void *p);
-extern void FUN_022c1a40(void);
+extern void WlMac_Reset(void);
 extern void FUN_00dd3550(void);
 extern void FUN_00dd35d8(void);
 extern void FUN_00dd373c(void);
 extern void FUN_00dd4218(int a, void *b);
 
-void FUN_022c1ae0(unsigned int mode)
+void WlMac_SetState(unsigned int mode)
 {
     unsigned char *base = *(unsigned char **)0x0380fff4;
     Ctx *ctx = (Ctx *)(base + 0x344);
@@ -40,7 +40,7 @@ void FUN_022c1ae0(unsigned int mode)
             break;
         case 0x10:
             *(volatile unsigned short *)0x04808040 = 0;
-            FUN_022c1a40();
+            WlMac_Reset();
             FUN_00dd35d8();
             break;
         case 0x40:

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c22b0 name=FUN_022c22b0
+// decomp: module=arm7 addr=0x022c22b0 name=WlIntr_TxEnd
 // flags: -O4,s -noThumb
 // size: 0x250 - the stated 0x248 excludes the trailing pool words.
 //
@@ -83,7 +83,7 @@ extern void FUN_022c2e40(void);
 extern void FUN_022c29d4(int mode);
 extern void WlTask_Add(int a, int b);
 
-void FUN_022c22b0(void)
+void WlIntr_TxEnd(void)
 {
     volatile unsigned short *io = (volatile unsigned short *)0x04808010;
     volatile unsigned short *ack;
