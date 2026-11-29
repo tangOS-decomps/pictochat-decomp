@@ -35,7 +35,7 @@ extern void OS_DisableIrqMask(unsigned int mask);
 extern unsigned long long OS_GetTick(void);
 extern void OSi_SetTimer(OSAlarm *alarm);
 // Third argument inferred from the r1/r2 pair set up at the call site.
-extern void FUN_022c63f0(OSAlarm *alarm, int a, int b);
+extern void OSi_InsertAlarm(OSAlarm *alarm, int a, int b);
 
 void FUN_022c6698(void)
 {
@@ -78,7 +78,7 @@ void FUN_022c6698(void)
 
     if (alarm->period != 0) {
         alarm->handler = handler;
-        FUN_022c63f0(alarm, 0, 0);
+        OSi_InsertAlarm(alarm, 0, 0);
     }
 
     if (G_03805200.head != 0) {

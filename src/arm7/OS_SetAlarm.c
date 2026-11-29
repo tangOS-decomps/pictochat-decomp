@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c651c name=FUN_022c651c
+// decomp: module=arm7 addr=0x022c651c name=OS_SetAlarm
 // flags: -O4,s -noThumb
 //
 // Arms an alarm block: rejects a null or already-armed block, then under the
@@ -23,9 +23,9 @@ extern void FUN_022c6e94(void);
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
 extern long long OS_GetTick(void);
-extern void FUN_022c63f0(Alarm651c *alarm, long long when);
+extern void OSi_InsertAlarm(Alarm651c *alarm, long long when);
 
-void FUN_022c651c(Alarm651c *alarm, long long tick, void (*handler)(void *),
+void OS_SetAlarm(Alarm651c *alarm, long long tick, void (*handler)(void *),
                   void *arg) {
     int state;
 
@@ -38,6 +38,6 @@ void FUN_022c651c(Alarm651c *alarm, long long tick, void (*handler)(void *),
     alarm->f20 = 0;
     alarm->handler = handler;
     alarm->arg = arg;
-    FUN_022c63f0(alarm, tick + OS_GetTick());
+    OSi_InsertAlarm(alarm, tick + OS_GetTick());
     OS_RestoreInterrupts(state);
 }

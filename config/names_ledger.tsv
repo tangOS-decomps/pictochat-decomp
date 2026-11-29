@@ -46,3 +46,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	arm7	0x022c638c	FUN_022c638c	OS_InitAlarm	sdk	Once-only: reserves timer 1, clears the alarm queue head/tail, disables IRQ mask 0x10 (TIMER1); NitroSDK OS_InitAlarm
 2026-11-28	arm7	0x022c625c	FUN_022c625c	OS_GetTick	sdk	Reads TM0CNT_L and the 48-bit overflow counter under interrupts off, adds one for a pending TIMER0 IF bit, returns (high<<16)|low; NitroSDK OS_GetTick
 2026-11-29	arm7	0x022c6300	FUN_022c6300	OSi_SetTimer	sdk	Stops timer 1, installs the alarm timer callback, loads ~(fire - now) clamped to 16 bits, starts it with IRQ and enables TIMER1; NitroSDK os_alarm OSi_SetTimer
+2026-11-29	arm7	0x022c63f0	FUN_022c63f0	OSi_InsertAlarm	sdk	Advances a periodic alarm's fire tick past now, inserts it into the fire-sorted alarm queue at 0x03805200 and re-arms timer 1 when it becomes the head; NitroSDK OSi_InsertAlarm
+2026-11-29	arm7	0x022c651c	FUN_022c651c	OS_SetAlarm	sdk	Rejects a null or busy alarm, clears the period, stores handler/arg and inserts it at now+tick; NitroSDK OS_SetAlarm

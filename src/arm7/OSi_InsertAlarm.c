@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c63f0 name=FUN_022c63f0
+// decomp: module=arm7 addr=0x022c63f0 name=OSi_InsertAlarm
 // flags: -O4,s -noThumb
 
 // Arms one timer node and links it into the global due-ordered list at
@@ -32,7 +32,7 @@ extern void OSi_SetTimer(TNode *n);
 
 extern TList G_03805200;
 
-void FUN_022c63f0(TNode *p, unsigned long long when)
+void OSi_InsertAlarm(TNode *p, unsigned long long when)
 {
     TNode *cur;
     TNode *last;

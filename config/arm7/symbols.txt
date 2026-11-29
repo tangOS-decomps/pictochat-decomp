@@ -100,8 +100,8 @@ name=OS_InitTick module=arm7 addr=0x022c6168 size=0x70
 name=OS_GetTick module=arm7 addr=0x022c625c size=0x98
 name=OSi_SetTimer module=arm7 addr=0x022c6300 size=0x7c
 name=OS_InitAlarm module=arm7 addr=0x022c638c size=0x40
-name=FUN_022c63f0 module=arm7 addr=0x022c63f0 size=0x128
-name=FUN_022c651c module=arm7 addr=0x022c651c size=0x70
+name=OSi_InsertAlarm module=arm7 addr=0x022c63f0 size=0x128
+name=OS_SetAlarm module=arm7 addr=0x022c651c size=0x70
 name=FUN_022c658c module=arm7 addr=0x022c658c size=0x74
 name=FUN_022c6600 module=arm7 addr=0x022c6600 size=0x84
 name=FUN_022c6698 module=arm7 addr=0x022c6698 size=0xe8
