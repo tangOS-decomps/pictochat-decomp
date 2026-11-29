@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void FUN_02329bf0(int unk);
+void Comm_ForceState(int unk);
 int FUN_0232cae8(CommCallback callback);
 void Comm_SetState(int state);
 
@@ -15,7 +15,7 @@ void Comm_BeginRequest(CommCallback callback, BOOL force)
         return;
     }
     if (force) {
-        FUN_02329bf0(2);
+        Comm_ForceState(2);
     } else if (Comm_GetState() >= 12) {
         return;
     }
