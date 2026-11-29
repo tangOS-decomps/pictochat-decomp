@@ -8,7 +8,7 @@
 
 BOOL FUN_023396c0(u32 sw, PMLEDStatus led, BOOL skip, BOOL isSync);
 
-u32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData)
+u32 PMi_SendSleepStart(u16 trigger, u16 keyIntrData)
 {
     u32 data[2];
 
