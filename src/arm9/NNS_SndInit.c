@@ -17,7 +17,7 @@ void NNS_SndInit(void)
     FUN_02339864(&sSndMain.postSleepCallback);
 
     NNSi_SndInitResourceMgr();
-    FUN_0232f06c();
+    NNSi_SndCaptureInit();
     NNSi_SndPlayerInit();
 
     sSndMain.masterPan = -1;

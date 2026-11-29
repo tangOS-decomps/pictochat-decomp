@@ -222,6 +222,54 @@ void FUN_02337848(u32 chBitMask, int volume, int shift);   // SND_SetChannelVolu
 void NNSi_SndStrmForceStop(NNSSndStrm *stream);
 void NNSi_SndStrmShutdown(NNSSndStrm *stream);
 
+// snd capture.c: one capture at a time, either reverb (volume faded here)
+// or an effect that feeds captured blocks to a callback.
+enum {
+    NNS_SND_CAPTURE_TYPE_REVERB = 0,
+    NNS_SND_CAPTURE_TYPE_EFFECT = 1
+};
+
+typedef void (*NNSSndCaptureCallback)(void *bufferL, void *bufferR, u32 len, int format, void *arg);
+
+typedef struct NNSiSndCaptureInfo {
+    BOOL active;                    // 0x00
+    int type;                       // 0x04
+    int format;                     // 0x08
+    void *bufferL;                  // 0x0c
+    void *bufferR;                  // 0x10
+    u32 bufSize;                    // 0x14
+    u32 blockSize;                  // 0x18
+    int blockIndex;                 // 0x1c
+    u32 lockChannel;                // 0x20: channels locked for playback of the capture
+    u32 chBitMask;                  // 0x24
+    u32 capBitMask;                 // 0x28
+    int alarmNo;                    // 0x2c: -1 when no alarm is used
+    int numBlocks;                  // 0x30
+    NNSSndCaptureCallback callback; // 0x34
+    void *callbackArg;              // 0x38
+    NNSSndFader fader;              // 0x3c
+    BOOL stopFlag;                  // 0x4c: stop when the fade ends
+    int volume;                     // 0x50: last volume sent
+} NNSiSndCaptureInfo;
+
+extern NNSiSndCaptureInfo G_023bef1c;
+#define sCaptureInfo G_023bef1c
+
+typedef struct NNSiSndCaptureThreadWork {
+    BOOL active;                    // 0x00
+    int nextSlot;                   // 0x04
+} NNSiSndCaptureThreadWork;
+
+extern NNSiSndCaptureThreadWork G_023beed4;
+#define sCaptureThread G_023beed4
+extern u8 G_023beedc[];             // OSMessageQueue for the effect callbacks
+#define sCaptureMesgQ G_023beedc
+
+void NNSi_SndCaptureStop(void);
+
+int FUN_023312a0(void *mq, void **msg, int flags);  // OS_ReceiveMessage
+void FUN_023378c4(int left, int right, int ch1, int ch3);  // SND_SetOutputSelector
+
 extern NNSiSndMainWork G_023be530;
 #define sSndMain G_023be530
 
@@ -240,12 +288,12 @@ BOOL NNSi_SndAllocCapture(u32 captureBitFlag);
 void NNSi_SndFreeCapture(u32 captureBitFlag);
 int NNSi_SndAllocAlarm(void);
 void NNSi_SndFreeAlarm(int alarmNo);
-void FUN_0232f06c(void);                                    // NNSi_SndCaptureInit
+void NNSi_SndCaptureInit(void);
 void NNSi_SndPlayerInit(void);                                    // NNSi_SndPlayerInit
 void *FUN_02337a28(int flags);                              // SND_RecvCommandReply
 int FUN_02337b54(int flags);                                // SND_FlushCommand
 void NNSi_SndPlayerMain(void);                                    // NNSi_SndPlayerMain
-void FUN_0232f080(void);                                    // NNSi_SndCaptureMain
+void NNSi_SndCaptureMain(void);
 void FUN_0232ff20(void);                                    // NNSi_SndArcStrmMain
 
 void FUN_02337818(u32 chBitFlag, u32 flags);              // SND_LockChannel

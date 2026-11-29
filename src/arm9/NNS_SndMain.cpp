@@ -10,7 +10,7 @@ extern "C" void NNS_SndMain(void)
     while (FUN_02337a28(SND_COMMAND_NOBLOCK) != NULL) {
     }
     NNSi_SndPlayerMain();
-    FUN_0232f080();
+    NNSi_SndCaptureMain();
     FUN_0232ff20();
     FUN_02337b54(SND_COMMAND_NOBLOCK);
 }

@@ -617,8 +617,8 @@ name=FUN_0232ef38 module=unk_autoload_0 addr=0x0232ef38 size=0x3e
 name=FUN_0232ef7c module=unk_autoload_0 addr=0x0232ef7c size=0x4e
 name=NNSi_SndStrmShutdown module=unk_autoload_0 addr=0x0232efcc size=0x1c
 name=FUN_0232efec module=unk_autoload_0 addr=0x0232efec size=0x60
-name=FUN_0232f050 module=unk_autoload_0 addr=0x0232f050 size=0x16
-name=FUN_0232f06c module=unk_autoload_0 addr=0x0232f06c size=0xc
+name=NNS_SndCaptureStopEffect module=unk_autoload_0 addr=0x0232f050 size=0x16
+name=NNSi_SndCaptureInit module=unk_autoload_0 addr=0x0232f06c size=0xc
 name=FUN_0232f080 module=unk_autoload_0 addr=0x0232f080 size=0x4c
 name=FUN_0232f0d0 module=unk_autoload_0 addr=0x0232f0d0 size=0x226
 name=FUN_0232f304 module=unk_autoload_0 addr=0x0232f304 size=0x8c
