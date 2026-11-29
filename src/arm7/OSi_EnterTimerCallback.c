@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c47d4 name=FUN_022c47d4
+// decomp: module=arm7 addr=0x022c47d4 name=OSi_EnterTimerCallback
 // flags: -noThumb
 
 // Fills slot `i` of the 12-byte-stride handler table at 0x03804f24 with
@@ -25,7 +25,7 @@ extern Slot022c47d4 G_03804f24[]; /* handler column */
 extern Slot022c47d4 G_03804f28[]; /* live flag column */
 extern Slot022c47d4 G_03804f2c[]; /* argument column */
 
-void FUN_022c47d4(int i, int handler, int arg)
+void OSi_EnterTimerCallback(int i, int handler, int arg)
 {
     G_03804f24[i].v = handler;
     G_03804f2c[i].v = arg;

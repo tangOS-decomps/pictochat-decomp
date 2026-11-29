@@ -38,3 +38,9 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	arm7	0x022c5dfc	FUN_022c5dfc	OS_SetCurrentHeap	sdk	Swaps heapInfo->currentHeap for arena id under interrupts off and returns the old value; NitroSDK OS_SetCurrentHeap
 2026-11-28	arm7	0x022c5e30	FUN_022c5e30	OS_InitAlloc	sdk	Places an OSHeapInfo at arena start, points heapArray after it, marks every HeapDesc unused (size -1) and returns the new arena start; NitroSDK OS_InitAlloc
 2026-11-28	arm7	0x022c5f78	FUN_022c5f78	OS_InitException	sdk	Keeps the debugger exception hook at 0x02fffd9c only if it points into main RAM, else installs the own handler into HW_EXCP_VECTOR_BUF 0x0380ffdc; called from OS_Init; NitroSDK OS_InitException
+2026-11-28	arm7	0x022c4714	FUN_022c4714	OS_InitIrqTable	sdk	Clears the IRQ thread queue at 0x03804eec and the IRQ check flag at 0x02fffc3c; second call in OS_Init after OS_InitLock; NitroSDK OS_InitIrqTable
+2026-11-28	arm7	0x022c4738	FUN_022c4738	OS_SetIrqFunction	sdk	For each set bit of the IRQ mask stores the handler, into the DMA/timer callback slots for those bits and into the IRQ table otherwise; NitroSDK OS_SetIrqFunction
+2026-11-28	arm7	0x022c47d4	FUN_022c47d4	OSi_EnterTimerCallback	sdk	Fills timer slot i (func, arg), enables IRQ bit 3+i (TIMER0<<i) and marks it live; NitroSDK OSi_EnterTimerCallback
+2026-11-28	arm7	0x022c614c	FUN_022c614c	OSi_SetTimerReserved	sdk	ORs 1<<timer into the reserved-timer mask and returns it; called by OS_InitTick (timer 0) and OS_InitAlarm (timer 1)
+2026-11-28	arm7	0x022c6168	FUN_022c6168	OS_InitTick	sdk	Once-only: reserves timer 0, clears tick count and callback, zeroes TM0CNT_H 0x04000102, sets the timer IRQ handler; NitroSDK OS_InitTick
+2026-11-28	arm7	0x022c638c	FUN_022c638c	OS_InitAlarm	sdk	Once-only: reserves timer 1, clears the alarm queue head/tail, disables IRQ mask 0x10 (TIMER1); NitroSDK OS_InitAlarm

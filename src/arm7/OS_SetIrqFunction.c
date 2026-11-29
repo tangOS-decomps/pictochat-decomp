@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c4738 name=FUN_022c4738
+// decomp: module=arm7 addr=0x022c4738 name=OS_SetIrqFunction
 // flags: -O4,s -noThumb
 
 // Installs `handler` into every slot named by `mask`, walking bits 0..0x18.
@@ -20,7 +20,7 @@ extern Slot022c4738 G_03804ef4[];
 extern Slot022c4738 G_03804f54; /* == G_03804ef4[8] */
 extern void *G_038048e0[];
 
-void FUN_022c4738(unsigned int mask, void *handler)
+void OS_SetIrqFunction(unsigned int mask, void *handler)
 {
     int i;
 

@@ -8,10 +8,10 @@
 extern void FUN_022c59fc(void);
 extern void OS_InitArena(void);
 extern void OS_InitLock(void);
-extern void FUN_022c4714(void);
+extern void OS_InitIrqTable(void);
 extern void OS_InitException(void);
-extern void FUN_022c6168(void);
-extern void FUN_022c638c(void);
+extern void OS_InitTick(void);
+extern void OS_InitAlarm(void);
 extern void OS_InitThread(void);
 extern void FUN_022c6e50(void);
 extern void FUN_022c5a08(void);
@@ -20,10 +20,10 @@ void OS_Init(void) {
     FUN_022c59fc();
     OS_InitArena();
     OS_InitLock();
-    FUN_022c4714();
+    OS_InitIrqTable();
     OS_InitException();
-    FUN_022c6168();
-    FUN_022c638c();
+    OS_InitTick();
+    OS_InitAlarm();
     OS_InitThread();
     FUN_022c6e50();
     FUN_022c5a08();

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c6168 name=FUN_022c6168
+// decomp: module=arm7 addr=0x022c6168 name=OS_InitTick
 // flags: -O4,s -noThumb
 // size: 0x7c - 0x70 of code plus three trailing pool words.
 
@@ -7,8 +7,8 @@
 // the two callback slots, resets REG_SPICNT/REG_SPIDATA and re-enables SPI with
 // 0xc1, installs the 0x037fdc84 handler on IRQ source 8 and unmasks it.
 
-extern int FUN_022c614c(unsigned int bit);
-extern void FUN_022c4738(int mask, void *handler);
+extern int OSi_SetTimerReserved(unsigned int bit);
+extern void OS_SetIrqFunction(int mask, void *handler);
 extern void OS_EnableIrqMask(int mask);
 extern void FUN_037fdc84(void);
 
@@ -22,14 +22,14 @@ typedef struct Spi {
 
 extern Spi G_038051f0;
 
-void FUN_022c6168(void)
+void OS_InitTick(void)
 {
     if (G_038051f0.busy != 0) {
         return;
     }
 
     G_038051f0.busy = 1;
-    FUN_022c614c(0);
+    OSi_SetTimerReserved(0);
 
     G_038051f0.callback = 0;
     G_038051f0.userdata = 0;
@@ -38,7 +38,7 @@ void FUN_022c6168(void)
     *(volatile unsigned short *)0x04000100 = 0;
     *(volatile unsigned short *)0x04000102 = 0xc1;
 
-    FUN_022c4738(8, (void *)FUN_037fdc84);
+    OS_SetIrqFunction(8, (void *)FUN_037fdc84);
     OS_EnableIrqMask(8);
 
     G_038051f0.state = 0;

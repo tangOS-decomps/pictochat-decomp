@@ -47,9 +47,9 @@ name=_s32_div_f module=arm7 addr=0x022c4014 size=0x84
 name=_u32_div_not_0_f module=arm7 addr=0x022c4228 size=0x50
 name=FUN_022c4438 module=arm7 addr=0x022c4438 size=0x2
 name=OSi_IrqCallback module=arm7 addr=0x022c45b8 size=0x78
-name=FUN_022c4714 module=arm7 addr=0x022c4714 size=0x1c
-name=FUN_022c4738 module=arm7 addr=0x022c4738 size=0x90
-name=FUN_022c47d4 module=arm7 addr=0x022c47d4 size=0x40
+name=OS_InitIrqTable module=arm7 addr=0x022c4714 size=0x1c
+name=OS_SetIrqFunction module=arm7 addr=0x022c4738 size=0x90
+name=OSi_EnterTimerCallback module=arm7 addr=0x022c47d4 size=0x40
 name=FUN_022c4820 module=arm7 addr=0x022c4820 size=0x30
 name=FUN_022c4854 module=arm7 addr=0x022c4854 size=0x14
 name=OS_EnableIrqMask module=arm7 addr=0x022c486c size=0x34
@@ -95,11 +95,11 @@ name=OS_FreeToHeap module=arm7 addr=0x022c5d90 size=0x68
 name=OS_SetCurrentHeap module=arm7 addr=0x022c5dfc size=0x30
 name=OS_InitAlloc module=arm7 addr=0x022c5e30 size=0xa4
 name=OS_InitException module=arm7 addr=0x022c5f78 size=0x44
-name=FUN_022c614c module=arm7 addr=0x022c614c size=0x18
-name=FUN_022c6168 module=arm7 addr=0x022c6168 size=0x70
+name=OSi_SetTimerReserved module=arm7 addr=0x022c614c size=0x18
+name=OS_InitTick module=arm7 addr=0x022c6168 size=0x70
 name=FUN_022c625c module=arm7 addr=0x022c625c size=0x98
 name=FUN_022c6300 module=arm7 addr=0x022c6300 size=0x7c
-name=FUN_022c638c module=arm7 addr=0x022c638c size=0x40
+name=OS_InitAlarm module=arm7 addr=0x022c638c size=0x40
 name=FUN_022c63f0 module=arm7 addr=0x022c63f0 size=0x128
 name=FUN_022c651c module=arm7 addr=0x022c651c size=0x70
 name=FUN_022c658c module=arm7 addr=0x022c658c size=0x74
