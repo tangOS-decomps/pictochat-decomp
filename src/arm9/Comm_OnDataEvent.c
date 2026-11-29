@@ -29,11 +29,11 @@ void Comm_OnDataEvent(const CommCallbackArg *arg)
             G_023bd698.unk_1c = 0;
             if (G_023bd698.aid == 0) {
                 FUN_0232a648(0, Comm_GetStatusBuffer() + 0xe0);
-                if (FUN_0232996c() == 8) {
+                if (Comm_GetState() == 8) {
                     FUN_02329bd8(10);
                 }
             } else {
-                if (FUN_0232996c() == 8) {
+                if (Comm_GetState() == 8) {
                     FUN_02329bd8(9);
                 }
                 FUN_0232a7c4();

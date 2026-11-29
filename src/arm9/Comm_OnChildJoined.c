@@ -15,7 +15,7 @@ void Comm_OnChildJoined(const CommParentEventArg *arg)
 {
     G_023bd698.memberCount++;
     G_023bd698.unk_38 = 1;
-    if (FUN_0232996c() == 4) {
+    if (Comm_GetState() == 4) {
         FUN_0232aabc();
         FUN_02329bd8(8);
         G_023bd698.aid = 0;

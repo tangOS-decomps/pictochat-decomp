@@ -4,16 +4,16 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-int FUN_0232996c(void);
+int Comm_GetState(void);
 BOOL FUN_0232b95c(void);
 
 BOOL Comm_CanSend(void)
 {
-    if (FUN_0232996c() == 6 || FUN_0232996c() == 7) {
+    if (Comm_GetState() == 6 || Comm_GetState() == 7) {
         return FUN_0232b95c();
     }
-    if (FUN_0232996c() == 3 || FUN_0232996c() == 4 || FUN_0232996c() == 5 ||
-        FUN_0232996c() == 8 || FUN_0232996c() == 2) {
+    if (Comm_GetState() == 3 || Comm_GetState() == 4 || Comm_GetState() == 5 ||
+        Comm_GetState() == 8 || Comm_GetState() == 2) {
         return TRUE;
     }
     return FALSE;

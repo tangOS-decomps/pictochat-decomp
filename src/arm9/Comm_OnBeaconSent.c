@@ -20,7 +20,7 @@ void Comm_OnBeaconSent(const CommParentEventArg *arg)
         return;
     }
     FUN_0232aabc();
-    if (FUN_0232996c() == 4) {
+    if (Comm_GetState() == 4) {
         u64 elapsedMs = ((OS_GetTick() - *(u64 *)&G_023bd698.tickLo) << 6) / TICKS_PER_64MS;
 
         if (elapsedMs > (s32)G_023bd698.unk_58) {

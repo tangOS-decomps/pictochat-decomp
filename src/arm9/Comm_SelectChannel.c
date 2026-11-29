@@ -16,7 +16,7 @@ void Comm_SelectChannel(int room)
     int bit;
     int channel;
 
-    if (FUN_0232996c() != 0 && FUN_0232996c() != 1) {
+    if (Comm_GetState() != 0 && Comm_GetState() != 1) {
         return;
     }
     mask = WM_GetAllowedChannel();

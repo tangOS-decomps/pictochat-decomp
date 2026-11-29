@@ -8,7 +8,7 @@ void FUN_0232af28(u8 *bssDesc);
 
 void Comm_JoinHost(CommHost *host, u32 unk_48)
 {
-    if (FUN_0232996c() == 1) {
+    if (Comm_GetState() == 1) {
         FUN_02329bd8(5);
         G_023bd698.unk_48 = unk_48;
         FUN_0232af28(host->bssDesc);

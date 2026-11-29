@@ -17,7 +17,7 @@ void FUN_0232a0b8(void);
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c)
 {
     Comm_WaitForReady(0);
-    if (FUN_0232996c() == 1) {
+    if (Comm_GetState() == 1) {
         Comm_SelectChannel(room);
         FUN_02329bd8(3);
         if (unk_1c != 0) {

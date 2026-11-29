@@ -16,7 +16,7 @@ void Comm_BeginRequest(CommCallback callback, BOOL force)
     }
     if (force) {
         FUN_02329bf0(2);
-    } else if (FUN_0232996c() >= 12) {
+    } else if (Comm_GetState() >= 12) {
         return;
     }
     result = FUN_0232cae8(callback);

@@ -13,7 +13,7 @@ void Comm_OnDisconnected(void)
     CommPort_Reset();
     FUN_0232a648(0, NULL);
     if (G_023bd698.leaveRequested == 0) {
-        if (FUN_0232996c() == 6) {
+        if (Comm_GetState() == 6) {
             G_023bd698.unk_14 = 1;
         }
         Comm_BeginRequest(FUN_0232b270, FALSE);

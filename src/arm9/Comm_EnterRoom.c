@@ -29,7 +29,7 @@ BOOL Comm_EnterRoom(int room, CommHost *host)
     G_023bd698.leaveRequested = 0;
     G_023bd698.leaving = 0;
     Comm_WaitForReady(0);
-    if (FUN_0232996c() == 1) {
+    if (Comm_GetState() == 1) {
         G_023bd698.randSeed = OS_GetTick();
         WM_SetPortCallback(12, Comm_OnLinkEvent, 0);
         Comm_SelectChannel(room);

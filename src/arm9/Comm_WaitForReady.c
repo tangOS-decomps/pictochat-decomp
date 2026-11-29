@@ -14,15 +14,15 @@ void Comm_WaitForReady(BOOL stateZeroEndsWait)
 {
     u64 start = OS_GetTick();
 
-    while (FUN_0232996c() != 1 && (!stateZeroEndsWait || FUN_0232996c() != 0)) {
-        if (FUN_0232996c() == 14) {
+    while (Comm_GetState() != 1 && (!stateZeroEndsWait || Comm_GetState() != 0)) {
+        if (Comm_GetState() == 14) {
             return;
         }
-        if (!stateZeroEndsWait && FUN_0232996c() == 0) {
+        if (!stateZeroEndsWait && Comm_GetState() == 0) {
             FUN_02329bd8(14);
             return;
         }
-        if (((OS_GetTick() - start) << 6) / TICKS_PER_64MS > COMM_WAIT_TIMEOUT_MS || FUN_0232996c() >= 12) {
+        if (((OS_GetTick() - start) << 6) / TICKS_PER_64MS > COMM_WAIT_TIMEOUT_MS || Comm_GetState() >= 12) {
             G_023bd5e0.unk_10 = 0;
             FUN_023298c0();
             FUN_02329bd8(2);

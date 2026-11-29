@@ -200,7 +200,7 @@ extern int FUN_02329124(void);
 extern int Comm_CanSend(void);
 extern void TextLayout_SetSpacing(u16 *, int);
 extern void TextLayout_SetLineHeight(void *, int);
-extern int FUN_0232996c(void);
+extern int Comm_GetState(void);
 extern void Font_DrawString(int, void *, struct Coord, struct Coord, int, int, u16 *, int);
 extern int HitBoxTable_FindAt(void *, int, int);
 extern void wcscpy(u16 *, int);
@@ -284,7 +284,7 @@ void ChatScene_Update(void)
             FUN_0233746c(0, app->f38, app->f44);
             view.v[1].y.v = 0x1a;
             view.v[1].x.v = 2;
-            switch (FUN_0232996c()) {
+            switch (Comm_GetState()) {
             case 0xc:
                 wcscpy(line1, StringTable_GetString(0x33));
                 break;

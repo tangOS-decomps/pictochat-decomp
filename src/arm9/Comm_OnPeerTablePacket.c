@@ -13,7 +13,7 @@ void Comm_OnPeerTablePacket(const void *data)
 
     FUN_02337584(data, &header, sizeof(header));
     CommLink_SendPeerTable();
-    if (FUN_0232996c() == 10) {
+    if (Comm_GetState() == 10) {
         FUN_02329bd8(7);
     }
 }

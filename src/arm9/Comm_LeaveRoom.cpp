@@ -23,10 +23,10 @@ void Comm_LeaveRoom(void)
     G_023bd698.unk_14 = 0;
     OS_CancelAlarm(G_023bd728);
     FUN_02329d0c(0);
-    if (FUN_0232996c() == 7) {
+    if (Comm_GetState() == 7) {
         G_023bd698.leaveRequested = 1;
         G_023bd698.unk_2c = 0;
-    } else if (FUN_0232996c() != 0 && FUN_0232996c() != 1) {
+    } else if (Comm_GetState() != 0 && Comm_GetState() != 1) {
         FUN_02329734();
     }
     IRQ::Restore(saved);

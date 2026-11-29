@@ -7,7 +7,7 @@
 #define ROOM_RESULT_REJECTED 13
 #define ROOM_RESULT_FAILED 14
 
-extern int FUN_0232996c(void);
+extern int Comm_GetState(void);
 extern u32 *FUN_023260bc(void);
 extern int TextLayout_SetSpacing(u16 *dest, u32 format);
 extern void Dialog_ShowString(int stringId, int type);
@@ -26,7 +26,7 @@ void RoomSelect_HandleJoinResult(void)
     if (G_0239be54.state == ROOM_SELECT_STATE_FAILED)
         return;
 
-    switch (FUN_0232996c()) {
+    switch (Comm_GetState()) {
     case ROOM_RESULT_FULL:
         G_0239be54.state = ROOM_SELECT_STATE_FULL;
         Dialog_ShowString(0x33, 1);

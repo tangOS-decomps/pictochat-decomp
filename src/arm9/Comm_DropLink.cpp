@@ -19,7 +19,7 @@ void Comm_DropLink(void)
 {
     u32 saved;
 
-    if (FUN_0232996c() == 7) {
+    if (Comm_GetState() == 7) {
         saved = IRQ::Disable();
         G_023bd698.unk_14 = 0;
         OS_CancelAlarm(G_023bd728);
