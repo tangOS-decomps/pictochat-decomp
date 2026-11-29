@@ -25,8 +25,8 @@ typedef struct {
 void FUN_02337584(const void *src, void *dest, u32 size);
 BOOL Comm_AcceptHost(void *bss, const CommGameInfo *info);
 void FUN_0232b410(u8 *entry, int lifetime, const u8 *bssid, u16 tag, u16 linkLevel, void *bss);
-void FUN_02329f90(void);
-/* Thumb veneer at 0x02329f88 that jumps to FUN_02329f90. */
+void CommChannels_EndJoinWait(void);
+/* Thumb veneer at 0x02329f88 that jumps to CommChannels_EndJoinWait. */
 void FUN_02329f88(void *arg);
 void OS_CancelAlarm(void *alarm);
 void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *arg), void *arg);
@@ -46,7 +46,7 @@ void Comm_OnScanResult(CommScanResult *result)
                          result->bssid, info->tag, result->linkLevel, G_023bd60c.scanBuf);
             if (G_023bd60c.unk_1c != 0) {
                 if (info->tag == COMM_TAG_JOIN_NOW) {
-                    FUN_02329f90();
+                    CommChannels_EndJoinWait();
                 } else if (info->tag == COMM_TAG_JOIN_LATER && G_023bd60c.unk_14 == 0) {
                     OS_CancelAlarm(G_023bd60c.joinAlarm);
                     OS_SetAlarm(G_023bd60c.joinAlarm, JOIN_LATER_DELAY, FUN_02329f88, NULL);
