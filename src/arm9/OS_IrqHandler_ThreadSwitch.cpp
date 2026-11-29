@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=itcm addr=0x01ff8058 name=FUN_01ff8058
+// decomp: module=itcm addr=0x01ff8058 name=OS_IrqHandler_ThreadSwitch
 extern "C" {
 
 extern char G_03000060[];       /* OSi_IrqThreadQueue */
@@ -7,7 +7,7 @@ extern char G_023c07e0[];       /* OSThreadInfo */
 void FUN_02338a88(void *context);
 void FUN_02338ac8(void *context);
 
-asm void FUN_01ff8058(void)
+asm void OS_IrqHandler_ThreadSwitch(void)
 {
     ldr     ip, =G_03000060
     mov     r3, #0
