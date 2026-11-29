@@ -55,10 +55,11 @@ file a PR touches.
 
 ## One function per file
 
-`src/arm9/<name>.cpp` or `src/arm7/<name>.cpp`, named after the function's real
-symbol name if known (e.g. `_ZN3IRQ10DisableAllEv.cpp`), otherwise `FUN_<hex_address>.cpp`.
-If a real symbol name collides across modules, disambiguate with
-`<name>_<hex_address>.cpp` (see `tools/sync_ledger.py`).
+`src/arm9/<name>.c` or `src/arm7/<name>.c` (`.cpp` only for real C++, see "File
+extensions" above), named after the function's real symbol name if known (e.g.
+`OS_DisableInterrupts.c`), otherwise `FUN_<hex_address>.c`. If a real symbol name
+collides across modules, disambiguate with `<name>_<hex_address>.c` (see
+`tools/sync_ledger.py`).
 
 Rename with `tools/rename.py OLD NEW` (or `--sheet` for a naming sheet): it
 renames definition, marker, externs, calls, the symbols.txt row and a file named
@@ -67,12 +68,11 @@ re-verifies the touched files. Do not hand-rename across files. Small groups of
 tightly related functions (e.g. a getter/setter pair) in one file are fine;
 whole subsystems in one file are not.
 
-A real C++ member function (the disassembly passes `this` implicitly, the
-way a method call does, rather than as an explicit first argument) doesn't
-need a fake wrapper class to reproduce byte-for-byte - `extern "C" void
-FUN_<addr>(void* self, ...)` with `self` as an explicit first parameter
-lands in the same register (`this`'s implicit slot under the Itanium ABI)
-and compiles identically. Prefer that over inventing a placeholder class.
+A function that takes an object pointer first (it looks like a method: the
+pointer arrives in r0 and every access is an offset from it) is still plain C:
+`void FUN_<addr>(Foo *self, ...)` with the pointer as an explicit first
+parameter lands in the same register a C++ `this` would and compiles
+identically. Do not invent a placeholder class or an `extern "C"` wrapper.
 
 ## Calls into code that runs from a copy
 
@@ -102,7 +102,8 @@ constructor/destructor variants, thunk signatures, and tool usage:
 
 - `python tools/demangle.py <symbol>`: Demangle Itanium C++ names.
 - `python tools/cpp_index.py`: Class-level summary and progress tracking.
-- `python tools/cpp_rename.py`: Safely rename `FUN_ADDR.cpp` files to demangled symbol names.
+- `python tools/cpp_rename.py`: Safely rename `FUN_ADDR` files to demangled symbol names (only for
+  functions the binary really calls by a mangled name).
 - `python tools/verify_mangled.py`: Batch verify C++ functions match byte-for-byte.
 
 ## Import knowledge, write code
@@ -117,7 +118,8 @@ extracted binary. Never paste source from another project.
 1. Pick an unmatched function. `python tools/disasm.py --module <mod> --addr
    0x... --length 0x...` to read it (or open it in Ghidra - see
    `notes/ghidra-setup.md`).
-2. Write C++ for it.
-3. `python tools/match.py --c yourfile.cpp --func name --addr 0x... --size 0x..
+2. Write C for it, including the headers it needs (include/nitro/... for SDK
+   calls) rather than typing prototypes.
+3. `python tools/match.py --c yourfile.c --func name --addr 0x... --size 0x..
    --module <mod>` and iterate until every word matches.
 4. Move the finished file into `src/<cpu>/`.
