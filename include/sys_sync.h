@@ -66,7 +66,11 @@ typedef struct UserInfoFlags {
     u16 autoBoot : 1;
     u16 unk_7 : 2;
     u16 settingsLost : 1;
-    u16 unk_10 : 6;
+    u16 birthdaySet : 1;    // bits 10, 13 and 15 gate the range checks
+    u16 unk_11 : 2;         // on the fields they are named after
+    u16 languageSet : 1;
+    u16 unk_14 : 1;
+    u16 nicknameSet : 1;
 } UserInfoFlags;
 
 typedef struct UserInfo {
@@ -75,12 +79,35 @@ typedef struct UserInfo {
     u8 favoriteColor;       // 0x02
     u8 birthMonth;          // 0x03
     u8 birthDay;            // 0x04
-    u8 unk_05[0x5f];
+    u8 unk_05;
+    u16 nickname[10];       // 0x06
+    u8 nicknameLength;      // 0x1a
+    u8 unk_1b;
+    u16 comment[26];        // 0x1c
+    u8 commentLength;       // 0x50
+    u8 unk_51;
+    u8 alarmHour;           // 0x52
+    u8 alarmMinute;         // 0x53
+    u8 unk_54[0x10];
     UserInfoFlags flags;    // 0x64
     u8 unk_66[0xa];
 } UserInfo;
 
+// One of the two copies kept in NVRAM.
+typedef struct NvramUserInfo {
+    UserInfo info;
+    u16 saveCount;          // 0x70: 0..0x7f, the newer copy is one ahead
+    u16 crc;                // 0x72: CRC16 of info
+    u8 unk_74[0xc];
+} NvramUserInfo;
+
 #define USER_INFO ((UserInfo *)0x02fffc80)
+
+extern u16 G_02369d0c;      // which NVRAM copy is current (0 or 1)
+#define nvramUserInfoIndex G_02369d0c
+
+int Nvram_CheckUserInfoFields(const UserInfo *info);
+int Nvram_SelectUserInfoCopy(NvramUserInfo *copies);
 
 // Card pull-out check: the card's chip ID is re-read and compared with the
 // one recorded at boot (0x027ff800).
@@ -127,7 +154,8 @@ u16 Card_PollRemoved(void);
 void Card_WaitCheckIdle(void);
 void FUN_02336310(int arg);
 void FUN_0233746c(u32 value, void *dst, u32 size);  // 32-byte block fill
-void DC_StoreAll(void);               // write back the whole data cache
+void DC_StoreAll(void);
+void DC_InvalidateRange(void *start, u32 size);
 
 int FUN_02330938(int lockID, OSLockWord *lock, void (*ctrlFunc)(void));    // lock by word
 int FUN_02330998(int lockID, OSLockWord *lock, void (*ctrlFunc)(void));    // unlock by word
