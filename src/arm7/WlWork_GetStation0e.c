@@ -1,7 +1,7 @@
-// decomp: module=arm7 addr=0x022d9e48 name=WlWork_SetStation10
+// decomp: module=arm7 addr=0x022da07c name=WlWork_GetStation0e
 // flags: -O4,s -noThumb
 
-// Stores +0x10 of peer table entry idx.
+// Returns +0xe of peer table entry idx (see WlWork_SetStation0e).
 
 typedef struct WlStation {
     unsigned short state;           /* +0x00 */
@@ -10,7 +10,7 @@ typedef struct WlStation {
     unsigned short f0a;             /* +0x0a */
     unsigned short f0c;             /* +0x0c */
     unsigned short f0e;             /* +0x0e */
-    unsigned short f10;             /* +0x10 */
+    unsigned short rateSet;         /* +0x10 */
     unsigned short f12;             /* +0x12 */
     unsigned short f14;             /* +0x14 */
     unsigned short f16;             /* +0x16 */
@@ -23,7 +23,7 @@ typedef struct WlStationWork {
     WlStation *stations;            /* +0x31c */
 } WlStationWork;
 
-void WlWork_SetStation10(int idx, unsigned short value)
+unsigned short WlWork_GetStation0e(int idx)
 {
-    (*(WlStationWork **)0x0380fff4)->stations[idx].f10 = value;
+    return (*(WlStationWork **)0x0380fff4)->stations[idx].f0e;
 }
