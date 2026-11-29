@@ -77,3 +77,11 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02322518	FUN_02322518	ButtonBar_Activate	coined	sets buttonsActive; Dialog_Update calls it when a dialog closes
 2026-11-29	unk_autoload_0	0x02322524	FUN_02322524	ButtonBar_Deactivate	coined	clears buttonsActive; Dialog_Open calls it
 2026-11-29	unk_autoload_0	0x023213e8	FUN_023213e8	TouchButton_GetPalette	coined	maps TouchButton_GetState to OBJ palette 3 (pressed), 0xF (dragged off), 2 (idle); Dialog_Draw and ButtonBar_Draw pass it as the button frame palette
+2026-11-29	unk_autoload_0	0x023226d4	FUN_023226d4	Input_ReadPad	coined	reads KEYINPUT | the X/Y/lid buffer at 0x02FFFFA8 as pressed bits (^0x2FFF) and drops right while left and down while up are held
+2026-11-29	unk_autoload_0	0x023227a8	FUN_023227a8	String_FormatTwoDigits	coined	writes value/10%10 and value%10 as digit chars from G_0233a01c plus a terminator, returns the end
+2026-11-29	unk_autoload_0	0x023227e0	FUN_023227e0	String_FormatNumber	coined	one digit for values under 10, else String_FormatTwoDigits; returns the end of the u16 string
+2026-11-29	unk_autoload_0	0x02322820	FUN_02322820	Owner_LoadNickname	coined	copies the owner nickname (0x02FFFC86, length at +0x14) into G_0238e1e4 and terminates it
+2026-11-29	unk_autoload_0	0x02322844	FUN_02322844	Owner_LoadComment	coined	copies the owner comment (0x02FFFC9C, length at +0x34) into G_0238e1fa and terminates it
+2026-11-29	unk_autoload_0	0x02322870	FUN_02322870	Owner_GetFavoriteColor	coined	low nibble of 0x02FFFC82 (user settings favourite colour), 1 when out of range
+2026-11-29	unk_autoload_0	0x02322884	FUN_02322884	Math_RatioFx4	coined	returns (u16)((numerator << 4) / denominator), a 4-bit fraction ratio
+2026-11-29	unk_autoload_0	0x02322894	FUN_02322894	Math_RemainingRatioFx4	coined	returns (u16)(((to - from) << 4) / to)
