@@ -8,14 +8,14 @@
 
 #pragma thumb on
 extern "C" {
-extern void *FUN_0233648c(void);
+extern void *G2S_GetBG0ScrPtr(void);
 extern void FUN_023372b0(int, int, int, unsigned int, int);
 extern void FUN_02337424(int, int, unsigned int);
 extern int G_0236a17c[];
 
 void FUN_023369fc(int a, int b, unsigned int n, int d)
 {
-    void *p = FUN_0233648c();
+    void *p = G2S_GetBG0ScrPtr();
     if (G_0236a17c[0] != -1 && n > 0x1c) {
         FUN_023372b0(G_0236a17c[0], a, (int)p + b, n, 1);
         return;
