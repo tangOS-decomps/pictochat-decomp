@@ -99,7 +99,7 @@ name=Dialog_ShowText module=unk_autoload_0 addr=0x02321fbc size=0x12
 name=Dialog_RequestClose module=unk_autoload_0 addr=0x02321fd4 size=0x8
 name=Dialog_IsCloseRequested module=unk_autoload_0 addr=0x02321fe0 size=0x6
 name=Dialog_IsOpen module=unk_autoload_0 addr=0x02321fec size=0x14
-name=FUN_02322004 module=unk_autoload_0 addr=0x02322004 size=0xf8
+name=Dialog_Update module=unk_autoload_0 addr=0x02322004 size=0xf8
 name=FUN_02322104 module=unk_autoload_0 addr=0x02322104 size=0xa0
 name=FUN_023221b0 module=unk_autoload_0 addr=0x023221b0 size=0x18
 name=FUN_023221d4 module=unk_autoload_0 addr=0x023221d4 size=0x60
