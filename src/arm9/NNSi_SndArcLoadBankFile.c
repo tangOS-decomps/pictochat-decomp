@@ -6,7 +6,7 @@ SNDBankData *NNSi_SndArcLoadBankFile(u32 fileId, NNSSndHeapHandle heap, BOOL bSe
     SNDBankData *data = NNS_SndArcGetFileAddress(fileId);
 
     if (data == NULL) {
-        data = NNSi_SndArcLoadFile(fileId, FUN_0232fc14, (u32)(bSetAddr ? NNS_SndArcGetCurrent() : NULL), fileId, heap);
+        data = NNSi_SndArcLoadFile(fileId, NNSi_SndArcBankDisposeCallback, (u32)(bSetAddr ? NNS_SndArcGetCurrent() : NULL), fileId, heap);
         if (bSetAddr && data != NULL)
             NNSi_SndArcSetFileAddress(fileId, data);
     }

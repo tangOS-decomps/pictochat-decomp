@@ -6,7 +6,7 @@ SNDWaveArc *NNSi_SndArcLoadWaveArcFile(u32 fileId, NNSSndHeapHandle heap, BOOL b
     SNDWaveArc *data = NNS_SndArcGetFileAddress(fileId);
 
     if (data == NULL) {
-        data = NNSi_SndArcLoadFile(fileId, FUN_0232fc34, (u32)(bSetAddr ? NNS_SndArcGetCurrent() : NULL), fileId, heap);
+        data = NNSi_SndArcLoadFile(fileId, NNSi_SndArcWaveArcDisposeCallback, (u32)(bSetAddr ? NNS_SndArcGetCurrent() : NULL), fileId, heap);
         if (bSetAddr && data != NULL)
             NNSi_SndArcSetFileAddress(fileId, data);
     }

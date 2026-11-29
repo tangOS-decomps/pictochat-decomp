@@ -200,9 +200,11 @@ SNDWaveArc *FUN_0232fb10(u32 fileId, NNSSndHeapHandle heap, BOOL bSetAddr);  // 
 BOOL NNSi_SndArcLoadSingleWave(SNDWaveArc *waveArc, u32 index, u32 fileId, NNSSndHeapHandle heap);
 BOOL NNSi_SndArcLoadWaves(SNDWaveArc *waveArc, const SNDBankData *bank, int slot, u32 fileId,
                           NNSSndHeapHandle heap);
-void FUN_0232fc14(void *mem, u32 size, u32 data1, u32 data2);
-void FUN_0232fc34(void *mem, u32 size, u32 data1, u32 data2);
-void FUN_0232fc68(void *mem, u32 size, u32 data1, u32 data2);
+void NNSi_SndArcDisposeFileAddress(void *mem, NNSSndArc *arc, u32 fileId);
+void NNSi_SndArcBankDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
+void NNSi_SndArcWaveArcTableDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
+void NNSi_SndArcWaveArcDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
+void NNSi_SndArcSingleWaveDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
 
 #ifdef __cplusplus
 }

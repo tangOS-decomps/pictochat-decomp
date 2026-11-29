@@ -648,11 +648,11 @@ name=FUN_0232fa24 module=unk_autoload_0 addr=0x0232fa24 size=0x62
 name=FUN_0232fa88 module=unk_autoload_0 addr=0x0232fa88 size=0x40
 name=FUN_0232facc module=unk_autoload_0 addr=0x0232facc size=0x40
 name=FUN_0232fb10 module=unk_autoload_0 addr=0x0232fb10 size=0xba
-name=FUN_0232fbd8 module=unk_autoload_0 addr=0x0232fbd8 size=0x3a
-name=FUN_0232fc14 module=unk_autoload_0 addr=0x0232fc14 size=0x1e
-name=FUN_0232fc34 module=unk_autoload_0 addr=0x0232fc34 size=0x1e
-name=FUN_0232fc54 module=unk_autoload_0 addr=0x0232fc54 size=0x14
-name=FUN_0232fc68 module=unk_autoload_0 addr=0x0232fc68 size=0x2a
+name=NNSi_SndArcDisposeFileAddress module=unk_autoload_0 addr=0x0232fbd8 size=0x3a
+name=NNSi_SndArcBankDisposeCallback module=unk_autoload_0 addr=0x0232fc14 size=0x1e
+name=NNSi_SndArcWaveArcDisposeCallback module=unk_autoload_0 addr=0x0232fc34 size=0x1e
+name=NNSi_SndArcWaveArcTableDisposeCallback module=unk_autoload_0 addr=0x0232fc54 size=0x14
+name=NNSi_SndArcSingleWaveDisposeCallback module=unk_autoload_0 addr=0x0232fc68 size=0x2a
 name=FUN_0232fc94 module=unk_autoload_0 addr=0x0232fc94 size=0x8c
 name=FUN_0232fd24 module=unk_autoload_0 addr=0x0232fd24 size=0x6c
 name=FUN_0232fd90 module=unk_autoload_0 addr=0x0232fd90 size=0x5a

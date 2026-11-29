@@ -22,7 +22,7 @@ BOOL NNSi_SndArcLoadSingleWave(SNDWaveArc *waveArc, u32 index, u32 fileId, NNSSn
     if (heap == NULL)
         return FALSE;
 
-    wave = NNS_SndHeapAlloc(heap, size + 32, FUN_0232fc68, (u32)waveArc, index);
+    wave = NNS_SndHeapAlloc(heap, size + 32, NNSi_SndArcSingleWaveDisposeCallback, (u32)waveArc, index);
     if (wave == NULL)
         return FALSE;
 
