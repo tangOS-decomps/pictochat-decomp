@@ -11,3 +11,13 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	unk_autoload_0	0x02320f74	FUN_02320f74	OamBuffer_AddSpriteAtWithPaletteAndPriority	coined	wrapper: OamBuffer_AddSprite with x,y, palette and priority overrides
 2026-11-28	unk_autoload_0	0x02320fa0	FUN_02320fa0	OamBuffer_AddEntry	coined	appends one OamEntry (and optional affine matrix, recording its index in the entry) to an OamBuffer; FALSE when 127 entries or 31 matrices are used
 2026-11-28	unk_autoload_0	0x0232102c	FUN_0232102c	Oam_GetTileCount	coined	maps OAM shape|size bits (attr0 shape, attr1 size<<16) to the 8x8 tile count 1..64, 0 if invalid
+2026-11-28	unk_autoload_0	0x02321198	FUN_02321198	Input_Init	coined	zeroes the 0x28-byte input block at 0x0236d50c and sets touchEnabled
+2026-11-28	unk_autoload_0	0x023211b4	FUN_023211b4	Input_Update	coined	reads KEYINPUT|0x02FFFFA8 into held/trigger/release (opposite d-pad directions cancel), counts holdFrames, then samples the touch panel via FUN_02338d6c/dcc/f74 into touchState/touchX/Y
+2026-11-28	unk_autoload_0	0x023212bc	FUN_023212bc	Input_GetTrigger	coined	mask & input.trigger (keys newly pressed this frame, set by Input_Update)
+2026-11-28	unk_autoload_0	0x023212c8	FUN_023212c8	Input_GetHeld	coined	mask & input.held
+2026-11-28	unk_autoload_0	0x023212d4	FUN_023212d4	Input_GetRelease	coined	mask & input.release
+2026-11-28	unk_autoload_0	0x023212e0	FUN_023212e0	Input_IsTouching	coined	returns input.touching (touch flag of this frame's sample)
+2026-11-28	unk_autoload_0	0x023212ec	FUN_023212ec	Input_GetTouchState	coined	returns input.touchState (none/pressed/held/released, set by Input_Update)
+2026-11-28	unk_autoload_0	0x023212f8	FUN_023212f8	Input_GetTouchX	coined	returns the last touched x
+2026-11-28	unk_autoload_0	0x02321304	FUN_02321304	Input_GetTouchY	coined	returns the last touched y
+2026-11-28	unk_autoload_0	0x02321310	FUN_02321310	Input_EnableTouch	coined	sets input.touchEnabled = TRUE; NitroMain calls it right after loading the touch calibration

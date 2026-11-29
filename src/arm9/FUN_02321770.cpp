@@ -18,7 +18,7 @@
 //     -> MATCHING VERSIONS: 2.0/sp1
 //
 // That match was NOT banked, because the pragma cannot be true here. Eight
-// already-matched functions bracketing this one on both sides - FUN_02321198,
+// already-matched functions bracketing this one on both sides - Input_Init,
 // FUN_023213c4, FUN_02321480, FUN_023215e4 below it and FUN_02321c58,
 // FUN_02321cf8, FUN_02321f9c, FUN_02321fbc above it - all match at the normal
 // settings and ALL EIGHT break under the pragma. Code from one translation unit

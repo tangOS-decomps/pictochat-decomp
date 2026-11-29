@@ -50,7 +50,7 @@ extern void FUN_0233219c(void *);
 extern void FUN_02322c1c(void);
 extern void FUN_02338df8(void *param, u16 rawX1, u16 rawY1, u8 dx1, u8 dy1, u16 rawX2, u16 rawY2, u8 dx2, u8 dy2);
 extern void FUN_02338cbc(void *param);
-extern void FUN_02321310(void);
+extern void Input_EnableTouch(void);
 extern void Oam_FinishFrame(void);
 extern void FUN_023215d0(void);
 extern void FUN_02321770(void);
@@ -125,7 +125,7 @@ void NitroMain(void)
     FUN_02338df8(calibration, points->rawX1, points->rawY1, points->dx1, points->dy1,
                  points->rawX2, points->rawY2, points->dx2, points->dy2);
     FUN_02338cbc(calibration);
-    FUN_02321310();
+    Input_EnableTouch();
 
     for (;;) {
         Oam_FinishFrame();
