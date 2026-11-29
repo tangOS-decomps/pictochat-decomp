@@ -166,3 +166,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02334598	FUN_02334598	strncpy	sdk	
 2026-11-29	unk_autoload_0	0x02332df4	memcpy_bytes	memcpy	sdk	
 2026-11-29	unk_autoload_0	0x02334584	strlen_s8	strlen	sdk	
+2026-11-29	unk_autoload_0	0x02334610	FUN_02334610	wcscpy	sdk	
+2026-11-29	unk_autoload_0	0x02334628	FUN_02334628	wcsncpy	sdk	
