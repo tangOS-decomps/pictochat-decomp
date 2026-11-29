@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c1608 name=FUN_022c1608
+// decomp: module=arm7 addr=0x022c1608 name=WlTask_ReturnRequest
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x88, not the nominal 0x84 - the stated size
 // excludes this function's own trailing literal pool word.
@@ -22,7 +22,7 @@ extern void WlTask_Add(int a, int b);
 extern int OS_SendMessage(int a, void *b, int c);
 extern void BufList_Remove(void *a0, void *a1);
 
-void FUN_022c1608(void *a0, void *a1)
+void WlTask_ReturnRequest(void *a0, void *a1)
 {
     Ctx *ctx = *(Ctx **)0x0380fff4;
 
