@@ -5,7 +5,7 @@
 
 #define CHANNEL_ENTRY_SIZE 16
 
-void FUN_0232b3e4(u8 *entry);
+void CommChannel_Release(u8 *entry);
 void FUN_02331ef0(void *alarm);
 
 void CommChannels_Release(void)
@@ -14,7 +14,7 @@ void CommChannels_Release(void)
 
     if (CommFree_023bd5ec != NULL) {
         for (i = 0; i < G_023bd60c.count; i++) {
-            FUN_0232b3e4(G_023bd60c.entries + i * CHANNEL_ENTRY_SIZE);
+            CommChannel_Release(G_023bd60c.entries + i * CHANNEL_ENTRY_SIZE);
         }
         CommFree_023bd5ec(G_023bd60c.entries);
         CommFree_023bd5ec(G_023bd60c.scanParam);

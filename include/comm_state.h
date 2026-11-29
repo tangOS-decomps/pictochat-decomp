@@ -36,6 +36,19 @@ typedef struct {
     u8 bssDesc[0xc0];   /* 0x20 */
 } CommHost;
 
+/* One channel's table of scanned hosts (16 bytes; CommChannels.entries). */
+typedef struct {
+    u8 id;
+    u8 hostCount;
+    u8 capacity;
+    u8 pad_3;
+    CommHost *hosts;    /* capacity records */
+    u8 *alarms;         /* capacity OSAlarms of 0x2c bytes, one per host */
+    u32 unk_c;
+} CommChannel;
+
+#define COMM_ALARM_SIZE 0x2c
+
 /* Scan request handed to the wireless driver (laid out like WMScanParam). */
 typedef struct {
     void *scanBuf;

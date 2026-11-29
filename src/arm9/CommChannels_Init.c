@@ -5,7 +5,7 @@
 
 #define CHANNEL_ENTRY_SIZE 16
 
-void FUN_0232b380(u8 *entry, int index, int unk);
+void CommChannel_Init(u8 *entry, int index, int unk);
 void FUN_02331dd4(void *alarm);
 
 void CommChannels_Init(int count, int unk)
@@ -24,7 +24,7 @@ void CommChannels_Init(int count, int unk)
     G_023bd60c.scanBuf = CommAlloc_023bd5fc(0xc0, 0x20);
     G_023bd60c.entries = CommAlloc_023bd5fc(G_023bd60c.count * CHANNEL_ENTRY_SIZE, 4);
     for (i = 0; i < G_023bd60c.count; i++) {
-        FUN_0232b380(G_023bd60c.entries + i * CHANNEL_ENTRY_SIZE, i, G_023bd60c.unk_1);
+        CommChannel_Init(G_023bd60c.entries + i * CHANNEL_ENTRY_SIZE, i, G_023bd60c.unk_1);
     }
     FUN_02331dd4(G_023bd60c.joinAlarm);
     FUN_02331dd4(G_023bd60c.alarm_60);

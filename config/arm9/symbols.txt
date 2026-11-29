@@ -411,8 +411,8 @@ name=Comm_OnDataEvent module=unk_autoload_0 addr=0x0232b124 size=0x90
 name=FUN_0232b1c0 module=unk_autoload_0 addr=0x0232b1c0 size=0x1c
 name=Comm_OnDataSharingEnded module=unk_autoload_0 addr=0x0232b1e0 size=0x3c
 name=FUN_0232b220 module=unk_autoload_0 addr=0x0232b220 size=0x3e
-name=FUN_0232b380 module=unk_autoload_0 addr=0x0232b380 size=0x60
-name=FUN_0232b3e4 module=unk_autoload_0 addr=0x0232b3e4 size=0x28
+name=CommChannel_Init module=unk_autoload_0 addr=0x0232b380 size=0x60
+name=CommChannel_Release module=unk_autoload_0 addr=0x0232b3e4 size=0x28
 name=FUN_0232b410 module=unk_autoload_0 addr=0x0232b410 size=0x252
 name=FUN_0232b68c module=unk_autoload_0 addr=0x0232b68c size=0x4
 name=FUN_0232b690 module=unk_autoload_0 addr=0x0232b690 size=0x14
