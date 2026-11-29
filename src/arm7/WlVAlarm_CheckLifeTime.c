@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d3ebc name=FUN_022d3ebc
+// decomp: module=arm7 addr=0x022d3ebc name=WlVAlarm_CheckLifeTime
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x118, not the nominal 0x104 - the stated size
 // excludes this function's own trailing 5-word literal pool.
@@ -13,7 +13,7 @@
 // 0x02318164; if the message could not be allocated or the post failed, a
 // {0x80, 8, 0x16, 0x25} event is raised instead.  Every other path (no
 // deadline armed, or the deadline not yet reached) falls through to the shared
-// FUN_022d40d8.
+// WMSP_PostVAlarmMP.
 //
 // `now | 1` really is an OR into the low word only - mwcc spells the high half
 // as `orr lr, r1, #0`, which is the 64-bit form of the same expression.
@@ -59,9 +59,9 @@ extern int FUN_037c9e90(void *queue, Message *msg, int arg, int flags);
 extern Event *FUN_037d14bc(void);
 extern void FUN_037d1464(Event *ev);
 extern Message *FUN_022ce718(void);
-extern void FUN_022d40d8(void);
+extern void WMSP_PostVAlarmMP(void);
 
-void FUN_022d3ebc(void)
+void WlVAlarm_CheckLifeTime(void)
 {
     Session *s = G_023190dc[0x550 / 4];
 
@@ -101,5 +101,5 @@ void FUN_022d3ebc(void)
         }
     }
 
-    FUN_022d40d8();
+    WMSP_PostVAlarmMP();
 }

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d3be8 name=FUN_022d3be8
+// decomp: module=arm7 addr=0x022d3be8 name=WMSP_SetVAlarm
 // flags: -O4,s -noThumb
 //
 // Re-arms the wireless alarm at 0x03807230 for the current mode (+0xe6):
@@ -31,7 +31,7 @@ extern void FUN_02306f48(void);
 extern void FUN_037cb258(WlAlarm *alarm);
 extern void FUN_037cb0b8(WlAlarm *alarm, int a, int b, void (*handler)(void), int arg);
 
-void FUN_022d3be8(void)
+void WMSP_SetVAlarm(void)
 {
     WlTimerConn *conn = G_023190dc.conn;
     WlAlarm *alarm = &G_03807230;

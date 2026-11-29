@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d3b3c name=FUN_022d3b3c
+// decomp: module=arm7 addr=0x022d3b3c name=WMSP_GetWirelessCounter
 // flags: -O4,s -noThumb
 
 typedef struct Src {
@@ -21,7 +21,7 @@ extern Pkt *FUN_037d14bc(void);
 extern void FUN_037d1464(Pkt *);
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 
-void FUN_022d3b3c(void)
+void WMSP_GetWirelessCounter(void)
 {
     unsigned short stat;
     Src *src;

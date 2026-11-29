@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d40d8 name=FUN_022d40d8
+// decomp: module=arm7 addr=0x022d40d8 name=WMSP_PostVAlarmMP
 // flags: -O4,s -noThumb
 
 // "Start" request for command 0x1c: takes the interrupt lock, bails out if the
@@ -36,7 +36,7 @@ extern int func_037c9e90(void *q, void *pkt, int block);
 extern void *func_037d14bc(void);
 extern void func_037d1464(void *ind);
 
-void FUN_022d40d8(void)
+void WMSP_PostVAlarmMP(void)
 {
     unsigned char *base = G_023180dc;
     Ctx40d8 *ctx = G_023190dc.ctx;

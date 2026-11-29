@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d3c98 name=FUN_022d3c98
+// decomp: module=arm7 addr=0x022d3c98 name=WlVAlarm_SyncToBeacon
 // flags: -O4,s -noThumb
 //
 // Called when the shared stamp at 0x0380fff0 may have changed. On a new stamp
@@ -40,7 +40,7 @@ extern void FUN_037cb0b8(WlAlarm *alarm, int a, int b, void (*handler)(void), in
 #define REG_W_US_LO  (*(volatile unsigned short *)0x048080f8)
 #define REG_W_US_HI  (*(volatile unsigned short *)0x048080fa)
 
-void FUN_022d3c98(void)
+void WlVAlarm_SyncToBeacon(void)
 {
     WlSyncConn *conn = G_023190dc.conn;
     unsigned int stamp = WL_SHARED_STAMP;

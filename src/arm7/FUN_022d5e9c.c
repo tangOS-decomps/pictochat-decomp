@@ -34,12 +34,12 @@ extern void FUN_037cb534(int token);
 extern void FUN_037cb820(void *dst, int fill, int len);
 extern void FUN_037cb774(int a, void *p, int len);
 extern void FUN_037ca02c(void *p);
-extern void FUN_022d3bd4(void);
+extern void WMSP_CancelVAlarm(void);
 extern void FUN_022ce658(void);
 extern void FUN_022ce784(void);
 extern void FUN_022d5870(int mask);
 extern void FUN_022cfcd8(void);
-extern void FUN_022d3bc0(void);
+extern void WMSP_InitVAlarm(void);
 extern void FUN_022d0f8c(int arg);
 
 void FUN_022d5e9c(int flags) {
@@ -58,7 +58,7 @@ void FUN_022d5e9c(int flags) {
     if (*(int *)(w + 0xc) == 1) {
         *(int *)(w + 0xc) = 0;
         torndown = 1;
-        FUN_022d3bd4();
+        WMSP_CancelVAlarm();
         FUN_022ce658();
     }
 
@@ -113,7 +113,7 @@ void FUN_022d5e9c(int flags) {
     FUN_037cb774(1, w + 0x1f8, 0x100);
     FUN_022cfcd8();
     FUN_037ca02c(w + 0x71c);
-    FUN_022d3bc0();
+    WMSP_InitVAlarm();
 
     if ((flags & 2) == 0) {
         FUN_022d0f8c(0xf);

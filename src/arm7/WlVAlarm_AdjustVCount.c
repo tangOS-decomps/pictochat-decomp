@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d3dfc name=FUN_022d3dfc
+// decomp: module=arm7 addr=0x022d3dfc name=WlVAlarm_AdjustVCount
 // flags: -O4,s -noThumb
 //
 // Beacon/VBlank clock skew corrector.  While the scanline counter is inside the
@@ -25,7 +25,7 @@ extern ConnMgr G_023190dc;
 
 extern void func_037cb0b8(void *a, int b, int c, void *d, int e);
 
-void FUN_022d3dfc(void)
+void WlVAlarm_AdjustVCount(void)
 {
     int i;
     int vc = *(volatile unsigned short *)0x04000006;

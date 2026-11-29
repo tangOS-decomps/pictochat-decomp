@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d43b8 name=FUN_022d43b8
+// decomp: module=arm7 addr=0x022d43b8 name=WMSP_InitSendQueue
 // flags: -O4,s -noThumb
 
 // Resets the 32-entry TX descriptor pool: clears the whole 0x400-byte table,
@@ -34,7 +34,7 @@ typedef struct TxPool {
 // with a +0x550 displacement, so the base has to be a real extern object.
 extern TxPool *G_023190dc[];
 
-void FUN_022d43b8(void)
+void WMSP_InitSendQueue(void)
 {
     TxPool *p = G_023190dc[0x154];
     unsigned short i;
