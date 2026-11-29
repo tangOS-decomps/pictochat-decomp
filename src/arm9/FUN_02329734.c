@@ -4,13 +4,13 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-void FUN_023298c0(void);
+void Comm_RequestReset(void);
 
 void FUN_02329734(void)
 {
     G_023bd5e0.unk_8 = TRUE;
     if (Comm_GetState() == 1 || (Comm_GetState() >= 12 && Comm_GetState() != 14)) {
-        FUN_023298c0();
+        Comm_RequestReset();
         return;
     }
     if (Comm_GetState() != 0 && Comm_GetState() != 11 && Comm_GetState() < 12) {

@@ -8,7 +8,7 @@
 
 u64 OS_GetTick(void);
 void FUN_02329bd8(int state);
-void FUN_023298c0(void);
+void Comm_RequestReset(void);
 
 void Comm_WaitForReady(BOOL stateZeroEndsWait)
 {
@@ -24,7 +24,7 @@ void Comm_WaitForReady(BOOL stateZeroEndsWait)
         }
         if (((OS_GetTick() - start) << 6) / TICKS_PER_64MS > COMM_WAIT_TIMEOUT_MS || Comm_GetState() >= 12) {
             G_023bd5e0.unk_10 = 0;
-            FUN_023298c0();
+            Comm_RequestReset();
             FUN_02329bd8(2);
             start = OS_GetTick();
         }

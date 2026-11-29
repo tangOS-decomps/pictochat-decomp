@@ -4,7 +4,7 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-void FUN_023298c0(void);
+void Comm_RequestReset(void);
 void FUN_02329858(void);
 void FUN_0232987c(void);
 
@@ -18,7 +18,7 @@ BOOL Comm_HandleRequest(void)
     } else {
         switch (G_023bd5e0.request) {
         case 1:
-            FUN_023298c0();
+            Comm_RequestReset();
             handled = TRUE;
             break;
         case 2:
