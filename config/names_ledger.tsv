@@ -126,3 +126,7 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0233210c	FUN_0233210c	OS_WaitVBlankIntr	coined	
 2026-11-29	unk_autoload_0	0x02332120	FUN_02332120	OS_GetBootType	coined	
 2026-11-29	unk_autoload_0	0x0233212c	FUN_0233212c	OS_GetBootInfo	coined	
+2026-11-29	unk_autoload_0	0x0233219c	FUN_0233219c	OS_GetOwnerInfo	sdk	
+2026-11-29	unk_autoload_0	0x023321fc	FUN_023321fc	OSi_InitResourceOwners	coined	
+2026-11-29	unk_autoload_0	0x0233221c	FUN_0233221c	OSi_ReleaseResourcesOwnedBy	coined	
+2026-11-29	unk_autoload_0	0x02332274	FUN_02332274	OSi_TerminateAfterExitHook	coined	

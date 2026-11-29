@@ -8,7 +8,7 @@ void OS_SetAlarm(OSAlarm *alarm, OSTick tick, OSAlarmHandler handler, void *arg)
 
     // A missing or already armed alarm is a fatal error.
     if (alarm == NULL || alarm->handler != NULL)
-        FUN_02332274();
+        OSi_TerminateAfterExitHook();
 
     enabled = OS_DisableInterrupts();
 

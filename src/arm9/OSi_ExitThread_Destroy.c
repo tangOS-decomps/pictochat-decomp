@@ -17,5 +17,5 @@ void OSi_ExitThread_Destroy(void)
 
     (void)OS_EnableScheduler();
     OS_RescheduleThread();
-    FUN_02332274();
+    OSi_TerminateAfterExitHook();
 }
