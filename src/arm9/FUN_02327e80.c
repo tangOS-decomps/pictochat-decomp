@@ -178,7 +178,7 @@ extern void DrawCanvas_UpdateOutsideTimer(void *);
 extern void App_ClearVramUploaded(void);
 extern int App_IsVramUploaded(void);
 extern int *FUN_023260bc(void);
-extern int FUN_023260c4(void);
+extern int App_IsScreenActive(void);
 extern void SubTextSlot_DrawAll(void);
 extern struct Entry *FUN_023277ec(int);
 extern int NameTag_GetExtraWidth(int, int);
@@ -315,7 +315,7 @@ void FUN_02327e80(void)
         }
     }
 
-    if (FUN_023260c4() != 0 && G_0239fe68.state == 0 && FUN_02329124() != 0) {
+    if (App_IsScreenActive() != 0 && G_0239fe68.state == 0 && FUN_02329124() != 0) {
         G_0239fe68.state = 8;
     }
 
