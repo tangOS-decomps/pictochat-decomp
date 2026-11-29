@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5a50 name=FUN_022c5a50
+// decomp: module=arm7 addr=0x022c5a50 name=OSi_InitArenaRange
 // flags: -O4,s -noThumb
 //
 // Caches the two per-id region answers into the shared-WRAM tables at
@@ -8,7 +8,7 @@
 extern void *FUN_022c5ab4(int id);
 extern void *FUN_022c5b30(int id);
 
-void FUN_022c5a50(int id)
+void OSi_InitArenaRange(int id)
 {
     ((void **)0x02fffdc4)[id] = FUN_022c5ab4(id);
     ((void **)0x02fffda0)[id] = FUN_022c5b30(id);

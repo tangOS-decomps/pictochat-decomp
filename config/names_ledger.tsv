@@ -24,3 +24,8 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	arm7	0x022c57d8	FUN_022c57d8	OS_ReadMessage	sdk	Same wait as receive but only copies msgArray[firstIndex] out, leaving the queue unchanged; NitroSDK OS_ReadMessage
 2026-11-28	arm7	0x022c5864	FUN_022c5864	OS_LockMutex	sdk	Takes the mutex if free (owner=current, count++, enqueue on thread), bumps count if already owned, else sleeps on mutex queue with thread->mutex set; NitroSDK OS_LockMutex
 2026-11-28	arm7	0x022c5980	FUN_022c5980	OSi_EnqueueTail	sdk	Appends a mutex to the thread's held-mutex list (+0x6c/+0x70) through mutex link fields +0x10/+0x14; called by OS_LockMutex
+2026-11-28	arm7	0x022c58e8	FUN_022c58e8	OS_UnlockMutex	sdk	If the current thread owns the mutex, drops count and at zero dequeues it from the thread, clears owner and wakes waiters; NitroSDK OS_UnlockMutex
+2026-11-28	arm7	0x022c59a4	FUN_022c59a4	OSi_DequeueItem	sdk	Unlinks a mutex from its owner thread's held-mutex list (+0x6c/+0x70); called by OS_UnlockMutex
+2026-11-28	arm7	0x022c59c8	FUN_022c59c8	OS_Init	sdk	Runs the OS init chain: arena, lock, irq table, tick, alarm, thread and others in order; NitroSDK OS_Init
+2026-11-28	arm7	0x022c5a14	FUN_022c5a14	OS_InitArena	sdk	Once-only guard flag, then sets up arenas 1, 7 and 8 (main subpriv, WRAM sub, WRAM subpriv); NitroSDK OS_InitArena
+2026-11-28	arm7	0x022c5a50	FUN_022c5a50	OSi_InitArenaRange	coined	Writes an arena's hi (0x02fffdc4[id]) and lo (0x02fffda0[id]) from the init-hi/init-lo getters; called by OS_InitArena for ids 1, 7, 8

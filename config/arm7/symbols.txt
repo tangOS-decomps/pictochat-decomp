@@ -80,12 +80,12 @@ name=OS_SendMessage module=arm7 addr=0x022c56b0 size=0x8c
 name=OS_ReceiveMessage module=arm7 addr=0x022c573c size=0x9c
 name=OS_ReadMessage module=arm7 addr=0x022c57d8 size=0x74
 name=OS_LockMutex module=arm7 addr=0x022c5864 size=0x80
-name=FUN_022c58e8 module=arm7 addr=0x022c58e8 size=0x5c
+name=OS_UnlockMutex module=arm7 addr=0x022c58e8 size=0x5c
 name=OSi_EnqueueTail module=arm7 addr=0x022c5980 size=0x24
-name=FUN_022c59a4 module=arm7 addr=0x022c59a4 size=0x24
-name=FUN_022c59c8 module=arm7 addr=0x022c59c8 size=0x34
-name=FUN_022c5a14 module=arm7 addr=0x022c5a14 size=0x38
-name=FUN_022c5a50 module=arm7 addr=0x022c5a50 size=0x3c
+name=OSi_DequeueItem module=arm7 addr=0x022c59a4 size=0x24
+name=OS_Init module=arm7 addr=0x022c59c8 size=0x34
+name=OS_InitArena module=arm7 addr=0x022c5a14 size=0x38
+name=OSi_InitArenaRange module=arm7 addr=0x022c5a50 size=0x3c
 name=FUN_022c5ab4 module=arm7 addr=0x022c5ab4 size=0x68
 name=FUN_022c5b30 module=arm7 addr=0x022c5b30 size=0x50
 name=FUN_022c5bb0 module=arm7 addr=0x022c5bb0 size=0x28

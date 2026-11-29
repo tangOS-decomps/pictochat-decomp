@@ -1,9 +1,9 @@
-// decomp: module=arm7 addr=0x022c59a4 name=FUN_022c59a4
+// decomp: module=arm7 addr=0x022c59a4 name=OSi_DequeueItem
 // flags: -O4,s -noThumb
 #include "include/os_thread_arm7.h"
 
 /* Unlinks a mutex from the list of mutexes its owner thread holds. */
-void FUN_022c59a4(OSThread *thread, OSMutex *mutex)
+void OSi_DequeueItem(OSThread *thread, OSMutex *mutex)
 {
     OSMutex *next = mutex->linkNext;
     OSMutex *prev = mutex->linkPrev;
