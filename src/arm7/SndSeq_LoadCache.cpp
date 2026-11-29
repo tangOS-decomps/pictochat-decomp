@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=arm7 addr=0x022c8bf0 name=FUN_022c8bf0
+// decomp: module=arm7 addr=0x022c8bf0 name=SndSeq_LoadCache
 typedef unsigned int u32;
 
 struct ControlBlock {
@@ -11,7 +11,7 @@ struct ControlBlock {
 
 extern "C" ControlBlock G_0380581c;
 
-extern "C" void FUN_022c8bf0(u32* src)
+extern "C" void SndSeq_LoadCache(u32* src)
 {
     u32* aligned = (u32*)((u32)src & ~3);
 

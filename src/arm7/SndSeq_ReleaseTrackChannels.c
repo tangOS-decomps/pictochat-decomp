@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c8d88 name=FUN_022c8d88
+// decomp: module=arm7 addr=0x022c8d88 name=SndSeq_ReleaseTrackChannels
 // flags: -O4,s
 
 // Walks the child list hanging off +0x3c of `obj`, and for every child that is
@@ -7,16 +7,16 @@
 
 #pragma thumb on
 
-extern void FUN_022c8ea8(void *obj, int arg, int flag);
+extern void SndSeq_UpdateTrackChannels(void *obj, int arg, int flag);
 extern int SND_IsExChannelActive(void *node);
 extern void SND_SetExChannelRelease(void *node, unsigned char value);
 extern void SND_ReleaseExChannel(void *node);
 
-void FUN_022c8d88(void *obj, int arg, int value)
+void SndSeq_ReleaseTrackChannels(void *obj, int arg, int value)
 {
     char *node;
 
-    FUN_022c8ea8(obj, arg, 0);
+    SndSeq_UpdateTrackChannels(obj, arg, 0);
     for (node = *(char **)((char *)obj + 0x3c); node != 0;
          node = *(char **)(node + 0x50)) {
         if (SND_IsExChannelActive(node) != 0) {

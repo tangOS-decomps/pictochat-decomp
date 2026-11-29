@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-extern void FUN_022c864c(void *req, int arg);
+extern void SndEx_StartChannel(void *req, int arg);
 
 int SND_StartExChannelPsg(void *req, int user, int arg)
 {
@@ -18,6 +18,6 @@ int SND_StartExChannelPsg(void *req, int user, int arg)
     p[1] = 1;
     *(int *)(p + 0x44) = user;
     *(unsigned short *)(p + 0x3c) = 0x1f46;
-    FUN_022c864c(req, arg);
+    SndEx_StartChannel(req, arg);
     return 1;
 }

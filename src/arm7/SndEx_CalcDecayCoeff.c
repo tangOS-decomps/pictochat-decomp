@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c8600 name=FUN_022c8600
+// decomp: module=arm7 addr=0x022c8600 name=SndEx_CalcDecayCoeff
 // flags: -O4,s
 
 // Maps a 0..0x7f index onto a 16-bit period. The two topmost slots are
@@ -13,7 +13,7 @@
 
 extern int FUN_022c8640(int num, int den);
 
-unsigned short FUN_022c8600(int n)
+unsigned short SndEx_CalcDecayCoeff(int n)
 {
     unsigned short r;
     if (n == 0x7f) {

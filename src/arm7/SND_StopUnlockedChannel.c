@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c83dc name=FUN_022c83dc
+// decomp: module=arm7 addr=0x022c83dc name=SND_StopUnlockedChannel
 // flags: -O4,s
 // THUMB (the nominal size 0x70 is a multiple of 4, but this really is Thumb).
 // NOTE: verify with --size 0x78, not the nominal 0x70 - the stated size
@@ -9,7 +9,7 @@
 // A slot is skipped when its bit is set in the "busy" word G_03805814[1].
 // For each surviving slot: run the pending completion callback (+0x48) with
 // its cookie (+0x4c), release the port through SND_StopChannel, clear the +0x22
-// state byte, unhook the slot via FUN_022c83d0, and finally strip the 0xf8
+// state byte, unhook the slot via SND_FreeExChannel, and finally strip the 0xf8
 // and 0x01 flag bits at +0x03 - the ROM does those two as separate
 // read-modify-writes, so they are two statements here, not one &= ~0xf9.
 
@@ -32,9 +32,9 @@ extern unsigned int G_03805814[];
 // void __call_via_r3(void) currently sitting in src/__call_via_r3.c.
 extern void __call_via_r3(Port *p, int arg, void *cookie, void *callback);
 extern void SND_StopChannel(int slot, int arg);
-extern void FUN_022c83d0(Port *p);
+extern void SND_FreeExChannel(Port *p);
 
-void FUN_022c83dc(unsigned int mask)
+void SND_StopUnlockedChannel(unsigned int mask)
 {
     Port *p;
     int i;
@@ -49,7 +49,7 @@ void FUN_022c83dc(unsigned int mask)
                 }
                 SND_StopChannel(i, 0);
                 p->state = 0;
-                FUN_022c83d0(p);
+                SND_FreeExChannel(p);
                 p->flags &= ~0xf8;
                 p->flags &= ~1;
             }

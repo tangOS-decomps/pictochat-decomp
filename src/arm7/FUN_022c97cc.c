@@ -10,8 +10,8 @@
 
 #pragma thumb on
 
-extern void FUN_022c8d88(void *obj, int arg, int value);
-extern void FUN_022c8dcc(int p);
+extern void SndSeq_ReleaseTrackChannels(void *obj, int arg, int value);
+extern void SndSeq_FreeTrackChannels(int p);
 
 void FUN_022c97cc(unsigned char *p, int arg, int cmd)
 {
@@ -24,12 +24,12 @@ void FUN_022c97cc(unsigned char *p, int arg, int cmd)
         break;
     case 2:
         p[0] |= 4;
-        FUN_022c8d88(p, arg, -1);
+        SndSeq_ReleaseTrackChannels(p, arg, -1);
         break;
     case 3:
         p[0] |= 4;
-        FUN_022c8d88(p, arg, 0x7f);
-        FUN_022c8dcc((int)p);
+        SndSeq_ReleaseTrackChannels(p, arg, 0x7f);
+        SndSeq_FreeTrackChannels((int)p);
         break;
     }
 }

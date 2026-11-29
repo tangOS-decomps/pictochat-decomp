@@ -82,3 +82,19 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022c8290	FUN_022c8290	SND_AllocExChannel	sdk	Picks the lowest-priority (then quietest) unlocked channel from the mask in allocation order, drops its old owner via callback and resets it for the new owner; NitroSDK SND_AllocExChannel
 2026-11-29	arm7	0x022c857c	FUN_022c857c	SND_InitLfoParam	sdk	Zeroes LFO target/depth, sets speed 16, range 1, delay 0; called by SND_AllocExChannel on chp->lfo; NitroSDK SND_InitLfoParam
 2026-11-29	arm7	0x022c4438	FUN_022c4438	__call_via_r3	sdk	Thumb interworking veneer (bx r3) that mwcc emits for calls through a function pointer in r3; SND_AllocExChannel's callback call resolves to it
+2026-11-29	arm7	0x022c83d0	FUN_022c83d0	SND_FreeExChannel	sdk	Clears a channel's owner callback and data (+0x48/+0x4c) when non-null; used by SND_StopUnlockedChannel and SND_LockChannel; NitroSDK SND_FreeExChannel
+2026-11-29	arm7	0x022c83dc	FUN_022c83dc	SND_StopUnlockedChannel	sdk	For each channel in the mask not hard-locked: drop callback, SND_StopChannel, prio 0, free, clear sync/active flags; NitroSDK SND_StopUnlockedChannel
+2026-11-29	arm7	0x022c8454	FUN_022c8454	SND_LockChannel	sdk	Stops the masked channels like SND_StopUnlockedChannel, then ORs the mask into the weak lock (flag bit 0) or hard lock word at 0x03805814; NitroSDK SND_LockChannel
+2026-11-29	arm7	0x022c8600	FUN_022c8600	SndEx_CalcDecayCoeff	coined	Maps 0..127 to the envelope rate: 127 -> 0xffff, 126 -> 0x3c00, <50 -> 2n+1, else 0x1e00/(126-n); used by SND_SetExChannelDecay and SND_SetExChannelRelease (NitroSDK static CalcDecayCoeff)
+2026-11-29	arm7	0x022c864c	FUN_022c864c	SndEx_StartChannel	coined	Sets envelope decay -92544, status 0, length, clears sweep counters, marks start and active flags; tail of the three SND_StartExChannel* calls (NitroSDK static StartExChannel)
+2026-11-29	arm7	0x022c8674	FUN_022c8674	SND_SeqInit	sdk	Clears the active bit and sets the index of the 16 sequence players (stride 0x24) and clears the 32 tracks (stride 0x40); NitroSDK SND_SeqInit
+2026-11-29	arm7	0x022c88bc	FUN_022c88bc	SndSeq_FetchByte	coined	Reads the byte at track->cur through the 16-byte sequence cache, refilling it when cur leaves the window, then advances cur (NitroSDK snd_seq static)
+2026-11-29	arm7	0x022c8bf0	FUN_022c8bf0	SndSeq_LoadCache	coined	Loads the 16-byte aligned window around an address into the sequence cache at 0x0380581c; called by SndSeq_FetchByte
+2026-11-29	arm7	0x022c8c14	FUN_022c8c14	SndSeq_Read24	coined	Reads three bytes little-endian through SndSeq_FetchByte
+2026-11-29	arm7	0x022c8c38	FUN_022c8c38	SndSeq_ReadArg	coined	Reads a command argument by type: byte, u16, variable length, random range (SND_CalcRandom) or a sequence variable (NitroSDK snd_seq static ReadArg)
+2026-11-29	arm7	0x022c8d80	FUN_022c8d80	SndSeq_StartTrack	coined	Sets track base (+0x24) and current pointer base+offset (+0x28) (NitroSDK snd_seq static StartTrack)
+2026-11-29	arm7	0x022c8d88	FUN_022c8d88	SndSeq_ReleaseTrackChannels	coined	Updates the track's channels, then releases every active one (optional release rate, prio 1) (NitroSDK snd_seq static ReleaseTrackChannels)
+2026-11-29	arm7	0x022c8dcc	FUN_022c8dcc	SndSeq_FreeTrackChannels	coined	SND_FreeExChannel on every channel in track->channelList (+0x3c), then empties the list
+2026-11-29	arm7	0x022c8dec	FUN_022c8dec	SndSeq_GetPlayerTrack	coined	Returns &tracks[player->tracks[i]] (0x03805fbc, stride 0x40) or NULL for i>15 or slot 0xff
+2026-11-29	arm7	0x022c8e0c	FUN_022c8e0c	SndSeq_ClosePlayerTrack	coined	Releases and frees a player's track i, clears the track's active bit and marks the slot 0xff
+2026-11-29	arm7	0x022c8ea8	FUN_022c8ea8	SndSeq_UpdateTrackChannels	coined	Combines track and player volume (dB table), fader, pitch bend, pan and LFO params and writes them to every channel of the track, releasing finished ones when asked (NitroSDK snd_seq static)

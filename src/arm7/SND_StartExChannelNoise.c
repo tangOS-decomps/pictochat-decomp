@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-extern void FUN_022c864c(void *req, int arg);
+extern void SndEx_StartChannel(void *req, int arg);
 
 int SND_StartExChannelNoise(void *req, int arg)
 {
@@ -17,6 +17,6 @@ int SND_StartExChannelNoise(void *req, int arg)
     if (op > 0xf) return 0;
     p[1] = 2;
     *(unsigned short *)(p + 0x3c) = 0x1f46;
-    FUN_022c864c(req, arg);
+    SndEx_StartChannel(req, arg);
     return 1;
 }

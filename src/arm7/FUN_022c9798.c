@@ -2,7 +2,7 @@
 // flags: -O4,s
 
 // Claims the first free slot in the 0x20-entry table of 0x40-byte records at
-// G_03805fbc (the same table FUN_022c8dec indexes), marks it in use and
+// G_03805fbc (the same table SndSeq_GetPlayerTrack indexes), marks it in use and
 // returns its index, or -1 when every slot is taken.
 
 #pragma thumb on

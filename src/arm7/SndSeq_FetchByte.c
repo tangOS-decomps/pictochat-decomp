@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c88bc name=FUN_022c88bc
+// decomp: module=arm7 addr=0x022c88bc name=SndSeq_FetchByte
 // flags: -O4,s
 
 // Reads the next byte out of the windowed cache at G_03805828: if the cursor
@@ -26,7 +26,7 @@ extern Window G_0380581c;
 extern u8 G_03805828[];
 extern void func_022c8bf0(u32 pos);
 
-u8 FUN_022c88bc(Reader *r)
+u8 SndSeq_FetchByte(Reader *r)
 {
     u32 pos = r->pos;
     u8 v;

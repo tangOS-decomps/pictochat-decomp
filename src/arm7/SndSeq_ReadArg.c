@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c8c38 name=FUN_022c8c38
+// decomp: module=arm7 addr=0x022c8c38 name=SndSeq_ReadArg
 // flags: -O4,s
 //
 // Pulls one operand out of a byte stream according to a five-way tag:
@@ -19,11 +19,11 @@
 
 typedef struct Stream Stream;
 
-extern unsigned char FUN_022c88bc(Stream *s);
+extern unsigned char SndSeq_FetchByte(Stream *s);
 extern short *FUN_022c9764(void *tbl, int key);
 extern int SND_CalcRandom(void);
 
-int FUN_022c8c38(Stream *s, void *tbl, int tag)
+int SndSeq_ReadArg(Stream *s, void *tbl, int tag)
 {
     int v;
     int lo;
@@ -35,33 +35,33 @@ int FUN_022c8c38(Stream *s, void *tbl, int tag)
 
     switch (tag) {
     case 0:
-        v = FUN_022c88bc(s);
+        v = SndSeq_FetchByte(s);
         break;
 
     case 1:
-        lo = FUN_022c88bc(s);
-        v = (unsigned short)((FUN_022c88bc(s) << 8) | lo);
+        lo = SndSeq_FetchByte(s);
+        v = (unsigned short)((SndSeq_FetchByte(s) << 8) | lo);
         break;
 
     case 2:
         v = 0;
         do {
-            c = FUN_022c88bc(s);
+            c = SndSeq_FetchByte(s);
             v = (v << 7) | (c & 0x7f);
         } while (c & 0x80);
         break;
 
     case 4:
-        p = FUN_022c9764(tbl, FUN_022c88bc(s));
+        p = FUN_022c9764(tbl, SndSeq_FetchByte(s));
         if (p != 0)
             v = *p;
         break;
 
     case 3:
-        lo = FUN_022c88bc(s);
-        a = (short)(unsigned short)((FUN_022c88bc(s) << 8) | lo);
-        lo = FUN_022c88bc(s);
-        b = (unsigned short)((FUN_022c88bc(s) << 8) | lo);
+        lo = SndSeq_FetchByte(s);
+        a = (short)(unsigned short)((SndSeq_FetchByte(s) << 8) | lo);
+        lo = SndSeq_FetchByte(s);
+        b = (unsigned short)((SndSeq_FetchByte(s) << 8) | lo);
         r = SND_CalcRandom();
         r = (((short)b - a + 1) * r) >> 16;
         v = r + a;

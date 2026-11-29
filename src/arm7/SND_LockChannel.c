@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c8454 name=FUN_022c8454
+// decomp: module=arm7 addr=0x022c8454 name=SND_LockChannel
 // flags: -O4,s
 //
 // Tears down every entry selected by `mask` (bit i -> G_0380583c[i], stride
@@ -32,9 +32,9 @@ extern unsigned long G_03805814[];
 
 extern void __call_via_r3(Ent8454 *e, int a, void *b, void *c);
 extern void SND_StopChannel(int index, int a);
-extern void FUN_022c83d0(Ent8454 *e);
+extern void SND_FreeExChannel(Ent8454 *e);
 
-void FUN_022c8454(unsigned long mask, int which)
+void SND_LockChannel(unsigned long mask, int which)
 {
     Ent8454 *e;
     int i;
@@ -51,7 +51,7 @@ void FUN_022c8454(unsigned long mask, int which)
                 }
                 SND_StopChannel(i, 0);
                 e->f22 = 0;
-                FUN_022c83d0(e);
+                SND_FreeExChannel(e);
                 e->flags &= ~0xf8;
                 e->flags &= ~1;
             }

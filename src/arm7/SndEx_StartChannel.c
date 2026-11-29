@@ -1,6 +1,6 @@
-// decomp: module=arm7 addr=0x022c864c name=FUN_022c864c
+// decomp: module=arm7 addr=0x022c864c name=SndEx_StartChannel
 
-void FUN_022c864c(char *state, void *value)
+void SndEx_StartChannel(char *state, void *value)
 {
     *(int *)(state + 0x10) = 0xFFFE9680;
     *(unsigned char *)(state + 2) = 0;

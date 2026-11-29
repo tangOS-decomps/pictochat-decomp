@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c8674 name=FUN_022c8674
+// decomp: module=arm7 addr=0x022c8674 name=SND_SeqInit
 // flags: -O4,s
 
 // Resets both slot tables: clears the "in use" bit of every 0x24-byte entry at
@@ -24,7 +24,7 @@ typedef struct SlotB {
 extern SlotA G_03805d7c[];
 extern SlotB G_03805fbc[];
 
-void FUN_022c8674(void)
+void SND_SeqInit(void)
 {
     int i;
 
