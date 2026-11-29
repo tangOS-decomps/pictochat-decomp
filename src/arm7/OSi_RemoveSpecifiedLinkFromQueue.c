@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c4cfc name=FUN_022c4cfc
+// decomp: module=arm7 addr=0x022c4cfc name=OSi_RemoveSpecifiedLinkFromQueue
 // flags: -O4,s -noThumb
 
 // Unlinks `target` from a doubly-linked list (head/tail pair) by walking the
@@ -16,7 +16,7 @@ typedef struct {
     Node022c4cfc *tail;                    /* +0x04 */
 } List022c4cfc;
 
-Node022c4cfc *FUN_022c4cfc(List022c4cfc *list, Node022c4cfc *target)
+Node022c4cfc *OSi_RemoveSpecifiedLinkFromQueue(List022c4cfc *list, Node022c4cfc *target)
 {
     Node022c4cfc *node = list->head;
 

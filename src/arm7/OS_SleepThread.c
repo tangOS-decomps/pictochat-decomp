@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5274 name=FUN_022c5274
+// decomp: module=arm7 addr=0x022c5274 name=OS_SleepThread
 // flags: -O4,s -noThumb
 typedef struct Sched5274 {
     char pad[0x48];
@@ -19,18 +19,18 @@ typedef struct Sys03804f68 {
 extern Sys03804f68 G_03804f68;
 
 extern int OS_DisableInterrupts(void);
-extern void FUN_022c4c84(void *a, Sched5274 *b);
-extern void FUN_022c4e28(void);
+extern void OSi_InsertLinkToQueue(void *a, Sched5274 *b);
+extern void OSi_RescheduleThread(void);
 extern void OS_RestoreInterrupts(int state);
 
-void FUN_022c5274(void *arg) {
+void OS_SleepThread(void *arg) {
     int state = OS_DisableInterrupts();
     Sched5274 *cur = G_03804f68.f8->cur;
     if (arg != 0) {
         cur->f5c = arg;
-        FUN_022c4c84(arg, cur);
+        OSi_InsertLinkToQueue(arg, cur);
     }
     cur->f48 = 0;
-    FUN_022c4e28();
+    OSi_RescheduleThread();
     OS_RestoreInterrupts(state);
 }

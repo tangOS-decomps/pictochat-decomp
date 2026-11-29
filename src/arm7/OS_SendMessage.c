@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c56b0 name=FUN_022c56b0
+// decomp: module=arm7 addr=0x022c56b0 name=OS_SendMessage
 // flags: -O4,s -noThumb
 
 // Posts one message into a ring-buffer queue under an interrupts-off critical
@@ -18,10 +18,10 @@ typedef struct Queue {
 
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
-extern void FUN_022c5274(void *q);
+extern void OS_SleepThread(void *q);
 extern void OS_WakeupThread(void *sync);
 
-int FUN_022c56b0(Queue *q, void *msg, int flags)
+int OS_SendMessage(Queue *q, void *msg, int flags)
 {
     int state = OS_DisableInterrupts();
     int blocking = flags & 1;
@@ -31,7 +31,7 @@ int FUN_022c56b0(Queue *q, void *msg, int flags)
             OS_RestoreInterrupts(state);
             return 0;
         }
-        FUN_022c5274(q);
+        OS_SleepThread(q);
     }
 
     q->buf[(q->head + q->count) % q->cap] = msg;

@@ -13,3 +13,10 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	arm7	0x022c5628	FUN_022c5628	OS_SaveContext	sdk	Stores cpsr, SVC sp and r0-lr into the context, sets saved r0=1 and returns 0; NitroSDK OS_SaveContext
 2026-11-28	arm7	0x022c565c	FUN_022c565c	OS_LoadContext	sdk	Restores spsr, sp, lr and r0-lr from the context with ldm ^ and returns into it; NitroSDK OS_LoadContext
 2026-11-28	arm7	0x022c55bc	FUN_022c55bc	OS_InitContext	sdk	Seeds an OSContext: pc+4 at +0x40, SVC sp at +0x44, aligned sp at +0x38, cpsr 0x1f/0x3f by Thumb bit, zeroes r0-r12/lr; NitroSDK OS_InitContext
+2026-11-28	arm7	0x022c4b10	FUN_022c4b10	OS_LockCartridge	sdk	Spins OSi_DoTryLockByWord on 0x02ffffe8 (HW_CTRDG_LOCK_BUF mirror) with the cartridge bus hook, waiting 0x400 between tries; NitroSDK OS_LockCartridge
+2026-11-28	arm7	0x022c4c84	FUN_022c4c84	OSi_InsertLinkToQueue	sdk	Inserts a thread into a priority-sorted thread queue via linkPrev/linkNext (+0x60/+0x64), skipping if already present; called by OS_SleepThread
+2026-11-28	arm7	0x022c4cfc	FUN_022c4cfc	OSi_RemoveSpecifiedLinkFromQueue	sdk	Finds and unlinks a given thread from a thread queue by linkPrev/linkNext, returns it
+2026-11-28	arm7	0x022c4d84	FUN_022c4d84	OSi_InsertThreadToList	sdk	Inserts a thread into the global thread list in priority order; used by OS_CreateThread
+2026-11-28	arm7	0x022c4e28	FUN_022c4e28	OSi_RescheduleThread	sdk	Skips when rescheduling is locked or in IRQ mode (sets pending), else picks the next thread, runs the switch hook and saves/loads context; called by OS_SleepThread and OS_WakeupThread
+2026-11-28	arm7	0x022c5274	FUN_022c5274	OS_SleepThread	sdk	Puts the current thread on the given queue, sets state WAITING (0) and reschedules; NitroSDK OS_SleepThread
+2026-11-28	arm7	0x022c56b0	FUN_022c56b0	OS_SendMessage	sdk	Ring-buffer post into an OSMessageQueue; blocks on the send queue if full and flag set, wakes the receive queue; NitroSDK OS_SendMessage

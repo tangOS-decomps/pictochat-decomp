@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c4e28 name=FUN_022c4e28
+// decomp: module=arm7 addr=0x022c4e28 name=OSi_RescheduleThread
 // flags: -O4,s -noThumb
 
 // Scheduler reschedule point. Bails out while the lock word at
@@ -48,7 +48,7 @@ extern Node4e28 *FUN_022c537c(void);
 extern int OS_SaveContext(Node4e28 *node);
 extern void OS_LoadContext(Node4e28 *node);
 
-void FUN_022c4e28(void)
+void OSi_RescheduleThread(void)
 {
     Pend4e28 *pend;
     Node4e28 *next;

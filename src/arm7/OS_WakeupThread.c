@@ -4,7 +4,7 @@
 
 extern unsigned int OS_DisableInterrupts(void);
 extern unsigned int OS_RestoreInterrupts(unsigned int state);
-extern void FUN_022c4e28(void);
+extern void OSi_RescheduleThread(void);
 
 void OS_WakeupThread(OSThreadQueue *queue)
 {
@@ -31,7 +31,7 @@ void OS_WakeupThread(OSThreadQueue *queue)
         }
         queue->tail = 0;
         queue->head = 0;
-        FUN_022c4e28();
+        OSi_RescheduleThread();
     }
     OS_RestoreInterrupts(enable);
 }

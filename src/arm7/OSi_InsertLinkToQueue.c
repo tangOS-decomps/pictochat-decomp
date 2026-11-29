@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c4c84 name=FUN_022c4c84
+// decomp: module=arm7 addr=0x022c4c84 name=OSi_InsertLinkToQueue
 // flags: -O4,s -noThumb
 
 // Priority-ordered insert into a doubly linked queue: walks from the head while
@@ -19,7 +19,7 @@ typedef struct Queue {
     Entry *tail;
 } Queue;
 
-void FUN_022c4c84(Queue *q, Entry *e)
+void OSi_InsertLinkToQueue(Queue *q, Entry *e)
 {
     Entry *p;
     Entry *link;

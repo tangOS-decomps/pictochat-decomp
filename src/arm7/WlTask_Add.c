@@ -32,7 +32,7 @@ typedef struct PendBlock {
 
 extern int OS_DisableIrqMask(unsigned int mask);
 extern void OS_EnableIrqMask(int token);
-extern int FUN_022c56b0(void *q, void *msg, int flags);
+extern int OS_SendMessage(void *q, void *msg, int flags);
 
 #define G_0380fff4 (*(PendBlock **)0x0380fff4)
 
@@ -64,6 +64,6 @@ void WlTask_Add(int cls, int id)
     OS_EnableIrqMask(token);
 
     if (cls != 3 && b->f12 == 3) {
-        FUN_022c56b0(G_0380fff4->queue, 0, 0);
+        OS_SendMessage(G_0380fff4->queue, 0, 0);
     }
 }

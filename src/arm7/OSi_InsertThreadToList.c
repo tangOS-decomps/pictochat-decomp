@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c4d84 name=FUN_022c4d84
+// decomp: module=arm7 addr=0x022c4d84 name=OSi_InsertThreadToList
 // flags: -O4,s -noThumb
 
 // Inserts `item` into the singly linked list hanging off +0x24 of the
@@ -19,7 +19,7 @@ typedef struct Sched {
 
 extern Sched G_03804f68;
 
-void FUN_022c4d84(Node *item)
+void OSi_InsertThreadToList(Node *item)
 {
     Node *cur;
     Node *prev = 0;
