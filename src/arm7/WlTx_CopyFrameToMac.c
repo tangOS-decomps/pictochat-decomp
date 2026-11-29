@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022de130 name=FUN_022de130
+// decomp: module=arm7 addr=0x022de130 name=WlTx_CopyFrameToMac
 // flags: -O4,s -noThumb
 //
 // Copies a TX frame into its MAC RAM buffer. A protected frame (frame control
@@ -41,7 +41,7 @@ extern void FUN_022d8cfc(WlTxBuf *dst, void *header, void *body, unsigned int le
 extern void FUN_022d8c98(WlTxBuf *dst, void *header, unsigned int length);
 extern void FUN_022d8cb8(WlTxBuf *dst, void *header, void *body, unsigned int length);
 
-void FUN_022de130(WlTxBuf *dst, WlTxFrame *frame)
+void WlTx_CopyFrameToMac(WlTxBuf *dst, WlTxFrame *frame)
 {
     if (frame->frameCtrl & 0x4000) {
         unsigned short *pad;
