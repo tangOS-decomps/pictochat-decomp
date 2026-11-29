@@ -13,7 +13,7 @@
 #define COMM_RESULT_NO_ENTRY    12
 
 BOOL Comm_HandleRequest(void);
-void FUN_02329734(void);
+void Comm_ScheduleReset(void);
 void FUN_02329bd8(int state);
 void FUN_0232acb4(const CommConnectArg *arg);
 void Comm_OnConnected(const CommConnectArg *arg);
@@ -28,7 +28,7 @@ void Comm_OnChildEvent(const CommConnectArg *arg)
         return;
     }
     if (arg->result == 0 && arg->state == COMM_EVENT_DISCONNECTED && G_023bd698.leaveRequested != 0) {
-        FUN_02329734();
+        Comm_ScheduleReset();
         return;
     }
     if (arg->result == 0) {

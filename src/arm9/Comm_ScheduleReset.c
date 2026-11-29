@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x02329734 name=FUN_02329734
+// decomp: module=unk_autoload_0 addr=0x02329734 name=Comm_ScheduleReset
 #include "include/comm_state.h"
 
 #pragma thumb on
@@ -6,7 +6,7 @@
 
 void Comm_RequestReset(void);
 
-void FUN_02329734(void)
+void Comm_ScheduleReset(void)
 {
     G_023bd5e0.unk_8 = TRUE;
     if (Comm_GetState() == 1 || (Comm_GetState() >= 12 && Comm_GetState() != 14)) {

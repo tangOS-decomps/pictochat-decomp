@@ -14,7 +14,7 @@ extern "C" {
 int Comm_GetState(void);
 void OS_CancelAlarm(void *alarm);
 void FUN_02329d0c(int unk);
-void FUN_02329734(void);
+void Comm_ScheduleReset(void);
 void Comm_WaitForReady(int unk);
 
 void Comm_LeaveRoom(void)
@@ -28,7 +28,7 @@ void Comm_LeaveRoom(void)
         G_023bd698.leaveRequested = 1;
         G_023bd698.unk_2c = 0;
     } else if (Comm_GetState() != 0 && Comm_GetState() != 1) {
-        FUN_02329734();
+        Comm_ScheduleReset();
     }
     IRQ::Restore(saved);
     Comm_WaitForReady(0);
