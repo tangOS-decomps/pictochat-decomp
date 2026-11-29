@@ -180,3 +180,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02334980	FUN_02334980	__rounddec	sdk	
 2026-11-29	unk_autoload_0	0x02335db0	FUN_02335db0	_ull_mod	sdk	
 2026-11-29	unk_autoload_0	0x023349a4	FUN_023349a4	__ull2dec	sdk	
+2026-11-29	unk_autoload_0	0x02334b20	FUN_02334b20	__str2dec	sdk	

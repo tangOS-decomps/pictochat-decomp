@@ -4,7 +4,7 @@
 // MSL's decimal form of a floating-point value, used by printf and the
 // string-to-number conversions.
 
-#define SIGDIGLEN 36
+#define SIGDIGLEN 32
 
 typedef struct decimal {
     char sign;
