@@ -160,7 +160,7 @@ extern void Keyboard_SelectPage(int);
 extern void Keyboard_NextPage(void);
 extern int Keyboard_GetPage(void);
 extern void FUN_02323840(void);
-extern int FUN_02323c84(void);
+extern int Keyboard_GetEnteredKey(void);
 extern int FUN_02323d14(void);
 extern void Keyboard_GetTouchedKeyCorners(void *);
 extern void FUN_02323f74(void);
@@ -522,7 +522,7 @@ void FUN_02327e80(void)
         if (G_0239fe68.state != 2) {
             FUN_02323840();
         }
-        DrawCanvas_HandleKey(app, FUN_02323c84());
+        DrawCanvas_HandleKey(app, Keyboard_GetEnteredKey());
         break;
     case 5:
         id = HitBoxTable_FindAt(G_0233b4d8, Input_GetTouchX(), Input_GetTouchY());
