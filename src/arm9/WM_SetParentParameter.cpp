@@ -22,9 +22,9 @@ int WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam *pparam)
 
     WmCheckParentParameter(pparam);
     FUN_0232c3bc(WM_APIID_SET_P_PARAM, callback);
-    _ZN4CP1514FlushDataCacheEjj((void *)pparam, sizeof(WMParentParam));
+    DC_StoreRange((void *)pparam, sizeof(WMParentParam));
     if (pparam->userGameInfoLength != 0)
-        _ZN4CP1514FlushDataCacheEjj(pparam->userGameInfo, pparam->userGameInfoLength);
+        DC_StoreRange(pparam->userGameInfo, pparam->userGameInfoLength);
     result = FUN_0232c408(WM_APIID_SET_P_PARAM, 1, pparam);
     if (result != WM_ERRCODE_SUCCESS)
         return result;

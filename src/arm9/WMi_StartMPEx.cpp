@@ -13,18 +13,18 @@ extern "C" int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufS
     result = FUN_0232c520(2, WM_STATE_PARENT, WM_STATE_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
-    _ZN4CP1519InvalidateDataCacheEjj(&status->aid, 2);
-    _ZN4CP1519InvalidateDataCacheEjj(&status->unk_0c6, 2);
+    DC_InvalidateRange(&status->aid, 2);
+    DC_InvalidateRange(&status->unk_0c6, 2);
     if (status->aid != 0 && status->unk_0c6 != 1)
         return WM_ERRCODE_ILLEGAL_STATE;
-    _ZN4CP1519InvalidateDataCacheEjj(&status->mp_flag, 4);
+    DC_InvalidateRange(&status->mp_flag, 4);
     if (status->mp_flag == 1)
         return WM_ERRCODE_ILLEGAL_STATE;
     if (recvBufSize & 0x3f)
         return WM_ERRCODE_INVALID_PARAM;
     if (sendBufSize & 0x1f)
         return WM_ERRCODE_INVALID_PARAM;
-    _ZN4CP1519InvalidateDataCacheEjj(&status->mp_ignoreSizePrecheckMode, 2);
+    DC_InvalidateRange(&status->mp_ignoreSizePrecheckMode, 2);
     if (status->mp_ignoreSizePrecheckMode == 0) {
         if (recvBufSize < WM_GetMPReceiveBufferSize())
             return WM_ERRCODE_INVALID_PARAM;

@@ -28,10 +28,10 @@ int WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg)
         cb_Port.aid = 0;
         FUN_02332188(cb_Port.macAddress);
     }
-    e = _ZN3IRQ7DisableEv();
+    e = OS_DisableInterrupts();
     result = FUN_0232c4dc();
     if (result != WM_ERRCODE_SUCCESS) {
-        _ZN3IRQ7RestoreEj(e);
+        OS_RestoreInterrupts(e);
         return result;
     }
     p = FUN_0232c4d0();
@@ -42,7 +42,7 @@ int WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg)
         cb_Port.myAid = FUN_0232c838();
         callback(&cb_Port);
     }
-    _ZN3IRQ7RestoreEj(e);
+    OS_RestoreInterrupts(e);
     return WM_ERRCODE_SUCCESS;
 }
 }

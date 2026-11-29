@@ -6,17 +6,17 @@
 
 #pragma thumb on
 extern "C" {
-extern int FUN_02332080(void);
+extern int OS_DisableInterrupts(void);
 extern void FUN_02331bfc(int);
-extern void FUN_02332094(int);
+extern void OS_RestoreInterrupts(int);
 extern unsigned short G_023c0af0[];
 void FUN_02331dac(void)
 {
-    int v = FUN_02332080();
+    int v = OS_DisableInterrupts();
     if (G_023c0af0[0] != 0) {
         FUN_02331bfc(1);
         G_023c0af0[0] = 0;
     }
-    FUN_02332094(v);
+    OS_RestoreInterrupts(v);
 }
 }

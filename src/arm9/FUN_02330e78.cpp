@@ -5,12 +5,12 @@
 
 #pragma thumb on
 extern "C" {
-extern void FUN_02332080(void);
+extern void OS_DisableInterrupts(void);
 extern void FUN_02330e90(int, int);
 extern int G_023c07c4[];
 void FUN_02330e78(void)
 {
-    FUN_02332080();
+    OS_DisableInterrupts();
     FUN_02330e90(G_023c07c4[8], 0);
 }
 }

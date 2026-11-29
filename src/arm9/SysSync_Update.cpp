@@ -25,7 +25,7 @@ extern "C" int SysSync_Update(void)
         if (shared->flags & 0x1000) {
             SysSync_SetFlags(0x400);
             FUN_0233746c(0, (void *)0x02000000, 0x300000);
-            _ZN4CP1514FlushDataCacheEv();
+            DC_StoreAll();
             SysSync_SendCommand(8);
             shared->state = 8;
         }

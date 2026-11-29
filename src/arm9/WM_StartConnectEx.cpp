@@ -15,7 +15,7 @@ extern "C" int WM_StartConnectEx(WMCallbackFunc callback, const WMBssDesc *pInfo
     if (pInfo == NULL)
         return WM_ERRCODE_INVALID_PARAM;
 
-    _ZN4CP1514FlushDataCacheEjj((void *)pInfo, pInfo->length * 2);
+    DC_StoreRange((void *)pInfo, pInfo->length * 2);
     {
         WMArm9Buf *p = FUN_0232c4d0();
         p->myAid = 0;

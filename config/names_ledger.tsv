@@ -1,0 +1,12 @@
+date	module	addr	old_name	new_name	kind	evidence
+2026-11-28	unk_autoload_0	0x0233206c	_ZN3IRQ6EnableEv	OS_EnableInterrupts	coined	cpsr I bit cleared, returns old I bit
+2026-11-28	unk_autoload_0	0x023314cc	_ZN4CP1519InvalidateDataCacheEjj	DC_InvalidateRange	coined	mcr c7,c6,1 per 32-byte line over [start,start+size)
+2026-11-28	unk_autoload_0	0x023314e8	_ZN4CP1514FlushDataCacheEjj	DC_StoreRange	coined	mcr c7,c10,1 (clean) per line over the range
+2026-11-28	unk_autoload_0	0x0233146c	_ZN4CP1514FlushDataCacheEv	DC_StoreAll	coined	mcr c7,c10,2 (clean by set/way) over all 4 segments x 32 lines
+2026-11-28	unk_autoload_0	0x02332080	_ZN3IRQ7DisableEv	OS_DisableInterrupts	coined	sets cpsr I bit, returns old I bit
+2026-11-28	unk_autoload_0	0x02332094	_ZN3IRQ7RestoreEj	OS_RestoreInterrupts	coined	writes the given I bit back into cpsr, returns old I bit
+2026-11-28	unk_autoload_0	0x023320ac	_ZN3IRQ10DisableAllEv	OS_DisableInterrupts_IrqAndFiq	coined	sets cpsr I and F bits, returns old bits
+2026-11-28	unk_autoload_0	0x023320c0	_ZN3IRQ10RestoreAllEj	OS_RestoreInterrupts_IrqAndFiq	coined	writes I and F bits back into cpsr
+2026-11-28	unk_autoload_0	0x02332080	FUN_02332080	OS_DisableInterrupts	coined-callers	
+2026-11-28	unk_autoload_0	0x02332094	FUN_02332094	OS_RestoreInterrupts	coined-callers	
+2026-11-28	unk_autoload_0	0x023314e8	FUN_023314e8	DC_StoreRange	coined-callers	

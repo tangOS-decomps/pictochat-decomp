@@ -4,7 +4,8 @@
 #include "include/wm_work.h"
 
 // Beacon game info is staged here so the ARM7 can read it after the call returns.
-extern "C" u16 wmGameInfoBuf[];
+extern "C" u16 G_023be360[];
+#define wmGameInfoBuf G_023be360
 
 extern "C" int WM_SetGameInfo(WMCallbackFunc callback, const u16 *userGameInfo, u16 userGameInfoSize,
                             u32 ggid, u16 tgid, u8 attr)
@@ -20,7 +21,7 @@ extern "C" int WM_SetGameInfo(WMCallbackFunc callback, const u16 *userGameInfo, 
         return WM_ERRCODE_INVALID_PARAM;
 
     FUN_02337424(userGameInfo, wmGameInfoBuf, userGameInfoSize);
-    _ZN4CP1514FlushDataCacheEjj(wmGameInfoBuf, userGameInfoSize);
+    DC_StoreRange(wmGameInfoBuf, userGameInfoSize);
     FUN_0232c3bc(WM_APIID_SET_GAMEINFO, callback);
     result = FUN_0232c408(WM_APIID_SET_GAMEINFO, 5, wmGameInfoBuf, userGameInfoSize, ggid, tgid, attr);
     if (result != WM_ERRCODE_SUCCESS)

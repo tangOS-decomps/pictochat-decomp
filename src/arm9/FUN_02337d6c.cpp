@@ -3,14 +3,14 @@
 
 #pragma thumb on
 extern "C" {
-extern int FUN_02332080(int);
+extern int OS_DisableInterrupts(int);
 extern void FUN_02337e88(int);
-extern void FUN_02332094(int);
+extern void OS_RestoreInterrupts(int);
 
 void FUN_02337d6c(int a, int b)
 {
-    int v = FUN_02332080(a);
+    int v = OS_DisableInterrupts(a);
     FUN_02337e88(b);
-    FUN_02332094(v);
+    OS_RestoreInterrupts(v);
 }
 }

@@ -1,5 +1,5 @@
-// decomp: module=unk_autoload_0 addr=0x0233146c name=_ZN4CP1514FlushDataCacheEv
-extern "C" asm void _ZN4CP1514FlushDataCacheEv(void){
+// decomp: module=unk_autoload_0 addr=0x0233146c name=DC_StoreAll
+extern "C" asm void DC_StoreAll(void){
     mov r1, #0
 outer:
     mov r0, #0

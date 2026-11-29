@@ -55,7 +55,8 @@ typedef struct SysSyncLocal {
     void *unk_14;           // 0x14
 } SysSyncLocal;
 
-extern SysSyncLocal sysSyncLocal;
+extern SysSyncLocal G_023be3e0;
+#define sysSyncLocal G_023be3e0
 
 // Copy of the NVRAM user settings the system leaves at 0x02fffc80.
 typedef struct UserInfoFlags {
@@ -90,7 +91,8 @@ typedef struct CardCheck {
     u16 removed;
 } CardCheck;
 
-extern CardCheck cardCheck;
+extern CardCheck G_023be3f8;
+#define cardCheck G_023be3f8
 
 #define REG_CARD_CTRL (*(vu32 *)0x040001a4)
 #define REG_CARD_DATA (*(vu32 *)0x04100010)
@@ -115,7 +117,8 @@ typedef struct SysSyncCallbacks {
     void (*onHandOff)(void);
 } SysSyncCallbacks;
 
-extern SysSyncCallbacks *sysSyncCallbacks;
+extern SysSyncCallbacks *G_02369d08;
+#define sysSyncCallbacks G_02369d08
 
 void FUN_0232d36c(void);
 void SysSync_SendCommand(u32 command);
@@ -124,7 +127,7 @@ u16 Card_PollRemoved(void);
 void Card_WaitCheckIdle(void);
 void FUN_02336310(int arg);
 void FUN_0233746c(u32 value, void *dst, u32 size);  // 32-byte block fill
-void _ZN4CP1514FlushDataCacheEv(void);               // write back the whole data cache
+void DC_StoreAll(void);               // write back the whole data cache
 
 int FUN_02330938(int lockID, OSLockWord *lock, void (*ctrlFunc)(void));    // lock by word
 int FUN_02330998(int lockID, OSLockWord *lock, void (*ctrlFunc)(void));    // unlock by word
