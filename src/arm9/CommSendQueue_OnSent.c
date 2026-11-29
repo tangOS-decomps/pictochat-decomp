@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232c1e0 name=FUN_0232c1e0
+// decomp: module=unk_autoload_0 addr=0x0232c1e0 name=CommSendQueue_OnSent
 #include "include/comm_state.h"
 
 #pragma thumb on
@@ -14,7 +14,7 @@ typedef struct CommSendDoneArg {
 void Comm_SetState(int state);
 void CommSendQueue_Pump(void);
 
-void FUN_0232c1e0(CommSendDoneArg *arg)
+void CommSendQueue_OnSent(CommSendDoneArg *arg)
 {
     if (arg->result == 0) {
         G_023bd874 = FALSE;
