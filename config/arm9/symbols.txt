@@ -737,7 +737,7 @@ name=FUN_02331374 module=unk_autoload_0 addr=0x02331374 size=0x50
 name=FUN_023313c8 module=unk_autoload_0 addr=0x023313c8 size=0x34
 name=FUN_02331400 module=unk_autoload_0 addr=0x02331400 size=0x2c
 name=FUN_0233142c module=unk_autoload_0 addr=0x0233142c size=0x20
-name=FUN_0233144c module=unk_autoload_0 addr=0x0233144c size=0x20
+name=OSi_DequeueItem module=unk_autoload_0 addr=0x0233144c size=0x20
 name=DC_StoreAll module=unk_autoload_0 addr=0x0233146c size=0x2c
 name=FUN_02331498 module=unk_autoload_0 addr=0x02331498 size=0x34
 name=DC_InvalidateRange module=unk_autoload_0 addr=0x023314cc size=0x1c

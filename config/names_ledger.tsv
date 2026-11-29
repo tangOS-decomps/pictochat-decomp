@@ -97,3 +97,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02331218	FUN_02331218	OS_IsRunOnDebugger	coined	
 2026-11-29	unk_autoload_0	0x02331230	FUN_02331230	OS_InitMessageQueue	coined	
 2026-11-29	unk_autoload_0	0x02331368	FUN_02331368	OS_InitMutex	coined	
+2026-11-29	unk_autoload_0	0x0233144c	FUN_0233144c	OSi_DequeueItem	coined	

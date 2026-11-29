@@ -118,13 +118,21 @@ enum {
 #define OSi_STACK_CHECKNUM_BOTTOM 0xfddb597d
 #define OSi_STACK_CHECKNUM_TOP 0x7bf9dd5b
 
+// Other files reach OSi_ThreadInfo through its own (global) symbol rather
+// than through the os_thread.c block.
+extern OSThreadInfo G_023c07e0;
+
+static inline OSThread *OS_GetCurrentThread(void)
+{
+    return G_023c07e0.current;
+}
+
 u32 ARMProcessorMode(void);     // OS_GetProcMode
 int OS_SaveContext(OSContext *context);
 void OS_LoadContext(OSContext *context);
 void OS_InitContext(OSContext *context, void (*newpc)(void *), void *newsp);
 u32 OS_DisableScheduler(void);
 u32 OS_EnableScheduler(void);
-void FUN_02331400(OSThread *thread);    // OSi_UnlockAllMutex
 void FUN_02332274(void);        // OS_Terminate
 
 u32 OS_DisableInterrupts(void);
@@ -146,6 +154,12 @@ void OS_WakeupThread(OSThreadQueue *queue);
 void OS_WakeupThreadDirect(OSThread *thread);
 void OS_RescheduleThread(void);
 void OS_InitThread(void);
+void OS_InitMutex(OSMutex *mutex);
+void OS_LockMutex(OSMutex *mutex);
+void OS_UnlockMutex(OSMutex *mutex);
+void OSi_UnlockAllMutex(OSThread *thread);
+void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
+void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
 OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback);
 void FUN_02331080(void *arg);   // OSi_IdleThreadProc (no symbols.txt row)

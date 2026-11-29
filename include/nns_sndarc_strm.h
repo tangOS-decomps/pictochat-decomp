@@ -65,8 +65,8 @@ extern NNSiSndArcStrmPeer G_023bf050;
 extern u8 G_023c0738[];                 // OSMutex guarding the stream players
 extern NNSFndList G_023c0750;           // pending command list
 
-void FUN_02331374(void *mutex);         // OS_LockMutex
-void FUN_023313c8(void *mutex);         // OS_UnlockMutex
+void OS_LockMutex(void *mutex);
+void OS_UnlockMutex(void *mutex);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);
 void NNS_SndStrmFreeChannel(NNSSndStrm *strm);

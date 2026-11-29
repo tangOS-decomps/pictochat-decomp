@@ -3,9 +3,9 @@
 
 void NNSi_SndArcStrmStopPlayer(NNSSndArcStrmPlayer *player)
 {
-    FUN_02331374(G_023c0738);
+    OS_LockMutex(G_023c0738);
     if (G_023bf050.work != NULL)
-        FUN_02331374(G_023bf050.work + STRM_PEER_MUTEX_OFFSET);
+        OS_LockMutex(G_023bf050.work + STRM_PEER_MUTEX_OFFSET);
 
     if (player->playFlag)
         NNS_SndStrmStop(&player->strm);
@@ -14,7 +14,7 @@ void NNSi_SndArcStrmStopPlayer(NNSSndArcStrmPlayer *player)
 
     NNSi_SndArcStrmReleasePlayer(player);
 
-    FUN_023313c8(G_023c0738);
+    OS_UnlockMutex(G_023c0738);
     if (G_023bf050.work != NULL)
-        FUN_023313c8(G_023bf050.work + STRM_PEER_MUTEX_OFFSET);
+        OS_UnlockMutex(G_023bf050.work + STRM_PEER_MUTEX_OFFSET);
 }

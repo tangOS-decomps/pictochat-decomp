@@ -6,7 +6,7 @@ void OSi_ExitThread_Destroy(void)
     OSThread *currentThread = *OSi_CurrentThreadPtr;
 
     (void)OS_DisableScheduler();
-    FUN_02331400(currentThread);
+    OSi_UnlockAllMutex(currentThread);
 
     if (currentThread->queue)
         (void)OSi_RemoveSpecifiedLinkFromQueue(currentThread->queue, currentThread);

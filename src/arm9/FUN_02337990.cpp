@@ -3,9 +3,9 @@
 
 #pragma thumb on
 extern "C" {
-extern void FUN_023313c8(int*);
+extern void OS_UnlockMutex(int*);
 extern int G_023c1934;
 void FUN_02337990(void) {
-    FUN_023313c8(&G_023c1934);
+    OS_UnlockMutex(&G_023c1934);
 }
 }
