@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232b220 name=FUN_0232b220
+// decomp: module=unk_autoload_0 addr=0x0232b220 name=CommLink_GetMacRank
 #include "include/game_common.h"
 
 #pragma thumb on
@@ -20,7 +20,7 @@ typedef struct {
 extern CommLinkAid G_023bd698;
 extern volatile CommMacAddr G_023bd7b4[COMM_PEER_COUNT];
 
-int FUN_0232b220(void)
+int CommLink_GetMacRank(void)
 {
     int i;
     u32 mine;
