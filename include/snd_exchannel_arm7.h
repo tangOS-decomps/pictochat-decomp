@@ -2,12 +2,16 @@
 #ifndef SND_EXCHANNEL_ARM7_H
 #define SND_EXCHANNEL_ARM7_H
 
-typedef struct SNDLfo {
+typedef struct SNDLfoParam {
     unsigned char target;
     unsigned char speed;
     unsigned char depth;
     unsigned char range;
     unsigned short delay;
+} SNDLfoParam;
+
+typedef struct SNDLfo {
+    SNDLfoParam param;
     unsigned short delayCounter;
     unsigned short counter;
 } SNDLfo;
@@ -61,6 +65,33 @@ typedef struct SNDExChannel {
     void *callbackData;                 /* +0x4c */
     struct SNDExChannel *nextLink;      /* +0x50 */
 } SNDExChannel;
+
+/* Sequence track and player, only the fields this code has needed so far. */
+typedef struct SNDTrack {
+    unsigned char flags;                /* +0x00 */
+    unsigned char panRange;             /* +0x01 */
+    unsigned char unk02[2];
+    unsigned char volume;               /* +0x04 */
+    unsigned char volume2;              /* +0x05 */
+    signed char pitchBend;              /* +0x06 */
+    unsigned char bendRange;            /* +0x07 */
+    signed char pan;                    /* +0x08 */
+    signed char extPan;                 /* +0x09 */
+    short extFader;                     /* +0x0a */
+    short extPitch;                     /* +0x0c */
+    unsigned char unk0e[0x0a];
+    SNDLfoParam mod;                    /* +0x18 */
+    unsigned char unk1e[0x1e];
+    SNDExChannel *channelList;          /* +0x3c */
+} SNDTrack;
+
+typedef struct SNDPlayer {
+    unsigned char unk00[5];
+    unsigned char volume;               /* +0x05 */
+    short extFader;                     /* +0x06 */
+} SNDPlayer;
+
+#define SND_ENV_RELEASE                 3
 
 #define SND_CHANNEL_NUM                 16
 #define SND_EX_CHANNEL_CALLBACK_DROP    0
