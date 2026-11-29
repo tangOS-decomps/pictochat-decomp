@@ -164,10 +164,10 @@ name=Keyboard_FindKeyAt module=unk_autoload_0 addr=0x0232310c size=0xde
 name=FUN_023231f4 module=unk_autoload_0 addr=0x023231f4 size=0xee
 name=FUN_023232e8 module=unk_autoload_0 addr=0x023232e8 size=0x166
 name=Keyboard_SetCallback module=unk_autoload_0 addr=0x02323458 size=0x8
-name=FUN_02323464 module=unk_autoload_0 addr=0x02323464 size=0x4a
+name=Keyboard_BuildScreenMap module=unk_autoload_0 addr=0x02323464 size=0x4a
 name=FUN_023234b4 module=unk_autoload_0 addr=0x023234b4 size=0x6
 name=FUN_023234c0 module=unk_autoload_0 addr=0x023234c0 size=0xa
-name=FUN_023234d0 module=unk_autoload_0 addr=0x023234d0 size=0x40
+name=Keyboard_BuildCharacters module=unk_autoload_0 addr=0x023234d0 size=0x40
 name=FUN_02323510 module=unk_autoload_0 addr=0x02323510 size=0x16e
 name=FUN_023236cc module=unk_autoload_0 addr=0x023236cc size=0x8c
 name=Keyboard_SelectPage module=unk_autoload_0 addr=0x02323798 size=0x42
