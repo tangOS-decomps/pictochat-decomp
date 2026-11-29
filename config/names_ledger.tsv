@@ -83,3 +83,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0233098c	FUN_0233098c	OS_UnlockByWord	coined	
 2026-11-29	unk_autoload_0	0x02330998	FUN_02330998	OS_UnLockByWord	coined	
 2026-11-29	unk_autoload_0	0x0233088c	FUN_0233088c	OS_InitLock	coined	
+2026-11-29	unk_autoload_0	0x02330afc	FUN_02330afc	OSi_GetUnusedThreadId	coined	
+2026-11-29	unk_autoload_0	0x02330b68	FUN_02330b68	OSi_RemoveLinkFromQueue	coined	
+2026-11-29	unk_autoload_0	0x02330bcc	FUN_02330bcc	OSi_RemoveMutexLinkFromQueue	coined	

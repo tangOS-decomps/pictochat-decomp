@@ -40,8 +40,8 @@ extern OSIrqFunction G_03000000[];
 #define OS_IRQ_CHECK_FLAG (*(volatile OSIrqMask *)(HW_DTCM + 0x3ff8))
 
 typedef struct OSThreadQueue {
-    void *head;
-    void *tail;
+    struct OSThread *head;
+    struct OSThread *tail;
 } OSThreadQueue;
 
 // Threads sleeping in OS_WaitIrq until an IRQ wakes them (DTCM).
