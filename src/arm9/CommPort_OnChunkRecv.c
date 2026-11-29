@@ -23,7 +23,7 @@ void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callb
 void FUN_0232bf8c(void *arg);
 BOOL FUN_0232b794(CommRing *ring, const void *src, u32 size);
 void Comm_DropLink(void);
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 void FUN_0232be80(int unk);
 
 void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
@@ -49,7 +49,7 @@ void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
         }
         if (!FUN_0232b794(&G_023bd854, arg->data, arg->length)) {
             Comm_DropLink();
-            FUN_02329bd8(12);
+            Comm_SetState(12);
         }
         return;
     }

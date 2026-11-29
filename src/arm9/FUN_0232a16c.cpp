@@ -2,7 +2,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232a16c name=FUN_0232a16c
 
 // Registers Comm_OnScanEnd as a callback through WM_EndScan and reports a fault
-// via FUN_02329bd8(0xc) if registration does not return 2. Registration is only
+// via Comm_SetState(0xc) if registration does not return 2. Registration is only
 // attempted when FUN_02329c00 reports zero.
 //
 // The pool word is the Thumb address of the immediately following function, so
@@ -12,11 +12,11 @@
 extern "C" {
 extern int FUN_02329c00(void);
 extern int WM_EndScan(void (*)(void));
-extern void FUN_02329bd8(int);
+extern void Comm_SetState(int);
 extern void Comm_OnScanEnd(void);
 void FUN_0232a16c(void)
 {
     if (FUN_02329c00() == 0 && WM_EndScan(Comm_OnScanEnd) != 2)
-        FUN_02329bd8(0xc);
+        Comm_SetState(0xc);
 }
 }

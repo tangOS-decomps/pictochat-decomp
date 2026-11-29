@@ -7,7 +7,7 @@
 
 void Comm_WaitForReady(int unk);
 void Comm_SelectChannel(int room);
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 void FUN_0232b6b0(u8 *entry);
 void CommChannel_ArmHostAlarms(u8 *entry, int timeout);
 void FUN_02329d0c(int unk);
@@ -19,7 +19,7 @@ BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c)
     Comm_WaitForReady(0);
     if (Comm_GetState() == 1) {
         Comm_SelectChannel(room);
-        FUN_02329bd8(3);
+        Comm_SetState(3);
         if (unk_1c != 0) {
             FUN_0232b6b0(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE);
         } else {

@@ -3,12 +3,12 @@
 
 #pragma thumb on
 
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 void FUN_0232b0d0(void);
 
 void Comm_OnConnected(const CommConnectArg *arg)
 {
-    FUN_02329bd8(8);
+    Comm_SetState(8);
     G_023bd698.aid = arg->aid;
     FUN_0232b0d0();
 }

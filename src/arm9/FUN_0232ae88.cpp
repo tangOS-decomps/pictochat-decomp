@@ -7,10 +7,10 @@
 #pragma thumb on
 extern "C" {
 extern int WM_EndParent(void (*)(void));
-extern void FUN_02329bd8(int);
+extern void Comm_SetState(int);
 extern void Comm_OnLinkClosed(void);
 void FUN_0232ae88(void)
 {
-    if (WM_EndParent(Comm_OnLinkClosed) != 2) FUN_02329bd8(0xc);
+    if (WM_EndParent(Comm_OnLinkClosed) != 2) Comm_SetState(0xc);
 }
 }

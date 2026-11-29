@@ -7,12 +7,12 @@
 #pragma thumb on
 extern "C" {
 extern int WM_End(void (*)(void));
-extern void FUN_02329bd8(int);
+extern void Comm_SetState(int);
 extern void FUN_02329af4(void);
 int Comm_EndWM(void)
 {
     if (WM_End(FUN_02329af4) != 2) {
-        FUN_02329bd8(0xc);
+        Comm_SetState(0xc);
         return 0;
     }
     return 1;

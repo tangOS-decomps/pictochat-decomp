@@ -6,7 +6,7 @@
 
 void Comm_RequestEnd(void);
 void Comm_Release(void);
-void FUN_02329bd8(int unk);
+void Comm_SetState(int unk);
 
 void Comm_ScheduleEnd(void)
 {
@@ -17,7 +17,7 @@ void Comm_ScheduleEnd(void)
     }
     if (Comm_GetState() == 11) {
         Comm_Release();
-        FUN_02329bd8(0);
+        Comm_SetState(0);
         return;
     }
     if (Comm_GetState() != 0 && Comm_GetState() < 12) {

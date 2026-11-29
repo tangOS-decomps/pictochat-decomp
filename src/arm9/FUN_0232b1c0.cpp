@@ -7,11 +7,11 @@
 extern "C" {
 extern int FUN_02329c00(void);
 extern int WM_EndMP(void (*)(void));
-extern void FUN_02329bd8(int);
+extern void Comm_SetState(int);
 extern void Comm_OnDataSharingEnded(void);
 void FUN_0232b1c0(void)
 {
     if (FUN_02329c00() == 0 && WM_EndMP(Comm_OnDataSharingEnded) != 2)
-        FUN_02329bd8(0xc);
+        Comm_SetState(0xc);
 }
 }

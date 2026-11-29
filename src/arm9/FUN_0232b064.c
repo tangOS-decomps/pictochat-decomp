@@ -1,7 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232b064 name=FUN_0232b064
 extern int FUN_02329c00(void);
 extern int WM_SetGameInfo(void (*)(void), int, unsigned short, int, unsigned short, int);
-extern void FUN_02329bd8(int);
+extern void Comm_SetState(int);
 extern void Comm_OnGameInfoSet(void);
 extern int G_023bd698[];
 
@@ -15,6 +15,6 @@ void FUN_0232b064(void)
                      ((unsigned short *)G_023bd698)[4],
                      1) != 2)
     {
-        FUN_02329bd8(0xC);
+        Comm_SetState(0xC);
     }
 }

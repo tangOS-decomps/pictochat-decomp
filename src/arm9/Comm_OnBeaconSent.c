@@ -8,7 +8,7 @@
 
 void FUN_0232aabc(void);
 u64 OS_GetTick(void);
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
 void Comm_OnLinkClosed(void *arg);
 void Comm_SetGameInfo(u16 tag, u8 unk_5);
@@ -24,7 +24,7 @@ void Comm_OnBeaconSent(const CommParentEventArg *arg)
         u64 elapsedMs = ((OS_GetTick() - *(u64 *)&G_023bd698.tickLo) << 6) / TICKS_PER_64MS;
 
         if (elapsedMs > (s32)G_023bd698.unk_58) {
-            FUN_02329bd8(2);
+            Comm_SetState(2);
             Comm_BeginRequest((CommCallback)Comm_OnLinkClosed, FALSE);
         }
     }

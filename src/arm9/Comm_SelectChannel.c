@@ -5,7 +5,7 @@
 
 #define CHANNEL_BITS 16
 
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 u16 WM_GetAllowedChannel(void);
 void FUN_02329d24(u16 channel);
 void FUN_0232a4fc(u16 channel);
@@ -39,6 +39,6 @@ void Comm_SelectChannel(int room)
         FUN_02329d24(channel);
         FUN_0232a4fc(channel);
     } else {
-        FUN_02329bd8(14);
+        Comm_SetState(14);
     }
 }

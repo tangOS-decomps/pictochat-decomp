@@ -14,7 +14,7 @@
 
 BOOL Comm_HandleRequest(void);
 void Comm_ScheduleReset(void);
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 void FUN_0232acb4(const CommConnectArg *arg);
 void Comm_OnConnected(const CommConnectArg *arg);
 void FUN_0232acd4(const CommConnectArg *arg);
@@ -46,18 +46,18 @@ void Comm_OnChildEvent(const CommConnectArg *arg)
             Comm_OnDisconnected(arg);
             break;
         default:
-            FUN_02329bd8(12);
+            Comm_SetState(12);
             break;
         }
     } else if (arg->result == COMM_RESULT_FAILED) {
         if (G_023bd698.unk_48 != 0) {
             Comm_BeginRequest(FUN_0232b320, FALSE);
         } else {
-            FUN_02329bd8(1);
+            Comm_SetState(1);
         }
     } else if (arg->result == COMM_RESULT_NO_ENTRY) {
-        FUN_02329bd8(13);
+        Comm_SetState(13);
     } else {
-        FUN_02329bd8(12);
+        Comm_SetState(12);
     }
 }

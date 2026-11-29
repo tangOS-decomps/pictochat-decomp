@@ -1,6 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02329a5c name=Comm_InitializeWM
 extern int WM_Initialize(void *, void (*)(void), unsigned short);
-extern void FUN_02329bd8(int);
+extern void Comm_SetState(int);
 extern void FUN_02329a8c(void);
 
 typedef struct {
@@ -20,7 +20,7 @@ int Comm_InitializeWM(void)
     } while (result == 4);
 
     if (result != 2) {
-        FUN_02329bd8(0);
+        Comm_SetState(0);
         return 0;
     }
     return 1;

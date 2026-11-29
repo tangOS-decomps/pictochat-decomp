@@ -4,7 +4,7 @@
 #pragma thumb on
 
 BOOL Comm_HandleRequest(void);
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 void FUN_0232ae88(void);
 void FUN_0232b00c(int unk);
 
@@ -22,6 +22,6 @@ void Comm_OnDataSharingEnded(const CommCallbackArg *arg)
             }
         }
     } else {
-        FUN_02329bd8(12);
+        Comm_SetState(12);
     }
 }

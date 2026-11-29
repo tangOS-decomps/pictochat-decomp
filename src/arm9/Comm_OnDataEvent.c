@@ -10,7 +10,7 @@
 #define COMM_EVENT_MPACK_IND   13
 
 BOOL Comm_HandleRequest(void);
-void FUN_02329bd8(int state);
+void Comm_SetState(int state);
 u8 *Comm_GetStatusBuffer(void);
 void FUN_0232a648(u16 aid, const u8 *macAddress);
 void FUN_0232a7c4(void);
@@ -30,11 +30,11 @@ void Comm_OnDataEvent(const CommCallbackArg *arg)
             if (G_023bd698.aid == 0) {
                 FUN_0232a648(0, Comm_GetStatusBuffer() + 0xe0);
                 if (Comm_GetState() == 8) {
-                    FUN_02329bd8(10);
+                    Comm_SetState(10);
                 }
             } else {
                 if (Comm_GetState() == 8) {
-                    FUN_02329bd8(9);
+                    Comm_SetState(9);
                 }
                 FUN_0232a7c4();
             }
@@ -52,6 +52,6 @@ void Comm_OnDataEvent(const CommCallbackArg *arg)
             break;
         }
     } else if (arg->result != 9 && arg->result != 13 && arg->result != 15) {
-        FUN_02329bd8(12);
+        Comm_SetState(12);
     }
 }
