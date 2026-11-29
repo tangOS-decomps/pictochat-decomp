@@ -175,11 +175,11 @@ name=Keyboard_NextPage module=unk_autoload_0 addr=0x023237e4 size=0x44
 name=Keyboard_GetPage module=unk_autoload_0 addr=0x02323834 size=0x6
 name=FUN_02323840 module=unk_autoload_0 addr=0x02323840 size=0x426
 name=FUN_02323c84 module=unk_autoload_0 addr=0x02323c84 size=0x6
-name=FUN_02323c90 module=unk_autoload_0 addr=0x02323c90 size=0x70
+name=Keyboard_GetKeyChar module=unk_autoload_0 addr=0x02323c90 size=0x70
 name=FUN_02323d14 module=unk_autoload_0 addr=0x02323d14 size=0x10
-name=FUN_02323d28 module=unk_autoload_0 addr=0x02323d28 size=0x10
-name=FUN_02323d3c module=unk_autoload_0 addr=0x02323d3c size=0x6
-name=FUN_02323d44 module=unk_autoload_0 addr=0x02323d44 size=0x96
+name=Keyboard_GetObjCharData module=unk_autoload_0 addr=0x02323d28 size=0x10
+name=Keyboard_GetObjCharDataSize module=unk_autoload_0 addr=0x02323d3c size=0x6
+name=Keyboard_GetTouchedKeyCorners module=unk_autoload_0 addr=0x02323d44 size=0x96
 name=FUN_02323de0 module=unk_autoload_0 addr=0x02323de0 size=0x76
 name=FUN_02323e60 module=unk_autoload_0 addr=0x02323e60 size=0x46
 name=FUN_02323eb0 module=unk_autoload_0 addr=0x02323eb0 size=0x46
