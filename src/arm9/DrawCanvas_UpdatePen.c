@@ -30,13 +30,13 @@ void DrawCanvas_UpdatePen(DrawCanvas *canvas)
     if (Input_IsTouching()) {
         if (Input_GetTouchState() == TOUCH_STATE_PRESSED && DrawCanvas_IsInDrawArea(Input_GetTouchX(), Input_GetTouchY())) {
             canvas->pen.down = TRUE;
-            FUN_023278ac(canvas->pen.tool == PEN_TOOL_PEN ? PEN_SOUND_PEN : PEN_SOUND_ERASER);
+            PenSound_Start(canvas->pen.tool == PEN_TOOL_PEN ? PEN_SOUND_PEN : PEN_SOUND_ERASER);
             DrawCanvas_PlotBrush(canvas, Input_GetTouchX(), Input_GetTouchY());
         } else if (canvas->pen.down) {
             if (DrawCanvas_IsInDrawArea(Input_GetTouchX(), Input_GetTouchY())) {
-                FUN_023278f0(Math_Distance(canvas->lastX, canvas->lastY, Input_GetTouchX(), Input_GetTouchY()));
+                PenSound_Update(Math_Distance(canvas->lastX, canvas->lastY, Input_GetTouchX(), Input_GetTouchY()));
             } else {
-                FUN_023278f0(Math_Distance(0, 0, 0, 0));
+                PenSound_Update(Math_Distance(0, 0, 0, 0));
             }
 
             y1 = Input_GetTouchY();
@@ -92,6 +92,6 @@ void DrawCanvas_UpdatePen(DrawCanvas *canvas)
         canvas->wasTouching = Input_IsTouching();
     } else if (canvas->wasTouching) {
         canvas->pen.down = FALSE;
-        FUN_023278e0();
+        PenSound_Stop();
     }
 }

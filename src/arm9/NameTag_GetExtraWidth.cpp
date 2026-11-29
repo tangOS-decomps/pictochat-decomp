@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x023279a4 name=FUN_023279a4
+// decomp: module=unk_autoload_0 addr=0x023279a4 name=NameTag_GetExtraWidth
 
 // Scales `b` by however far `a` exceeds 0x32, halved; zero at or below 0x32.
 //
@@ -8,7 +8,7 @@
 
 #pragma thumb on
 extern "C" {
-int FUN_023279a4(int a, int b)
+int NameTag_GetExtraWidth(int a, int b)
 {
     if (a <= 0x32) return 0;
     return (b * (a - 0x32)) / 2;

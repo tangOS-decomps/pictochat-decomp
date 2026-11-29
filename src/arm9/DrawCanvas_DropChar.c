@@ -18,7 +18,7 @@ void FUN_02320978(int sound);
 static inline BOOL IsInTextArea(int x, int y)
 {
     if (x >= DRAW_AREA_LEFT && x < TEXT_AREA_RIGHT && y >= DRAW_AREA_TOP && y < TEXT_AREA_BOTTOM) {
-        if (y < DRAW_AREA_TOP + NAME_TAG_HEIGHT && x < FUN_02327990() + DRAW_AREA_LEFT) {
+        if (y < DRAW_AREA_TOP + NAME_TAG_HEIGHT && x < NameTag_GetWidth() + DRAW_AREA_LEFT) {
             return FALSE;
         }
         return TRUE;

@@ -8,7 +8,7 @@ BOOL DrawCanvas_IsInDrawArea(int x, int y)
 {
     if (x >= DRAW_AREA_LEFT && x < DRAW_AREA_RIGHT && y >= DRAW_AREA_TOP && y < DRAW_AREA_BOTTOM) {
         /* the sender's name tag covers the top-left corner */
-        if (y < DRAW_AREA_TOP + NAME_TAG_HEIGHT && x < FUN_02327990() + DRAW_AREA_LEFT) {
+        if (y < DRAW_AREA_TOP + NAME_TAG_HEIGHT && x < NameTag_GetWidth() + DRAW_AREA_LEFT) {
             return FALSE;
         }
         return TRUE;
