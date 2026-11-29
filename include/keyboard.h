@@ -2,6 +2,7 @@
 #define KEYBOARD_H
 
 #include "include/game_common.h"
+#include "include/repeat_timer.h"
 
 typedef enum {
     KEYBOARD_PAGE_0,
@@ -31,14 +32,6 @@ typedef struct {
     u16 unk_c;
     u16 count;
 } KeyLayout;
-
-/* Hold-to-repeat timer: fires at firstDelay, then every (repeatAt - firstDelay) frames. */
-typedef struct {
-    u16 count;
-    u16 firstDelay;
-    u16 repeatAt;
-    u16 fired;
-} RepeatTimer;
 
 typedef struct {
     u32 unk_0;
@@ -85,7 +78,6 @@ extern "C" {
 #endif
 const KeyRect *Keyboard_FindKeyAt(KeyboardPanel *panel, int x, int y);
 void Keyboard_LoadPage(s32 page);
-void FUN_0232518c(RepeatTimer *timer, int firstDelay, int period);
 void FUN_023231f4(KeyboardPanel *panel);
 void FUN_023232e8(KeyboardPanel *panel);
 void FUN_023240f4(KeyboardPanel *panel);
