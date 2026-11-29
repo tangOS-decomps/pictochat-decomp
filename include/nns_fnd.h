@@ -74,6 +74,22 @@ typedef struct NNSiFndExpHeapHead {
     u16 feature;                        // 0x12: bit 0 = alloc mode
 } NNSiFndExpHeapHead;
 
+// Frame heap: allocations grow from both ends; states saved with a tag can be
+// restored to free everything allocated since.
+typedef struct NNSiFndFrmHeapState NNSiFndFrmHeapState;
+struct NNSiFndFrmHeapState {
+    u32 tagName;                        // 0x00
+    void *headAllocator;                // 0x04
+    void *tailAllocator;                // 0x08
+    NNSiFndFrmHeapState *pPrevState;    // 0x0c
+};
+
+typedef struct NNSiFndFrmHeapHead {
+    void *headAllocator;                // 0x00: next free byte from the front
+    void *tailAllocator;                // 0x04: end of free space at the back
+    NNSiFndFrmHeapState *pState;        // 0x08: most recently saved state
+} NNSiFndFrmHeapHead;
+
 typedef struct NNSiMemRegion {
     void *start;
     void *end;
@@ -88,6 +104,7 @@ typedef struct NNSiMemRegion {
 #define NNS_FND_EXPHEAP_ALLOC_DIR_FRONT 0
 #define NNS_FND_EXPHEAP_ALLOC_DIR_REAR 1
 
+#define NNSI_FRMHEAP_SIGNATURE 0x46524D48   // 'FRMH'
 #define NNSI_EXPHEAP_SIGNATURE 0x45585048   // 'EXPH'
 #define NNSI_EXPHEAP_FREE_SIGNATURE 0x4652  // 'FR'
 #define NNSI_EXPHEAP_USED_SIGNATURE 0x5544  // 'UD'
@@ -149,6 +166,16 @@ static inline int ComparePtr(const void *a, const void *b)
 static inline NNSiFndExpHeapHead *GetExpHeapHeadPtrFromHeapHead(NNSiFndHeapHead *heap)
 {
     return (NNSiFndExpHeapHead *)AddU32ToPtr(heap, sizeof(NNSiFndHeapHead));
+}
+
+static inline NNSiFndFrmHeapHead *GetFrmHeapHeadPtrFromHeapHead(NNSiFndHeapHead *heap)
+{
+    return (NNSiFndFrmHeapHead *)AddU32ToPtr(heap, sizeof(NNSiFndHeapHead));
+}
+
+static inline NNSiFndHeapHead *GetHeapHeadPtrFromFrmHeapHead(NNSiFndFrmHeapHead *frmHeap)
+{
+    return (NNSiFndHeapHead *)SubU32ToPtr(frmHeap, sizeof(NNSiFndHeapHead));
 }
 
 static inline void *GetMemPtrForMBlock(NNSiFndExpHeapMBlockHead *block)

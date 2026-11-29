@@ -568,7 +568,7 @@ name=NNS_FndFreeToExpHeap module=unk_autoload_0 addr=0x0232e5e8 size=0x2a
 name=FUN_0232e614 module=unk_autoload_0 addr=0x0232e614 size=0x26
 name=FUN_0232e640 module=unk_autoload_0 addr=0x0232e640 size=0x3e
 name=FUN_0232e680 module=unk_autoload_0 addr=0x0232e680 size=0x3c
-name=FUN_0232e6bc module=unk_autoload_0 addr=0x0232e6bc size=0xe
+name=NNSi_FndFrmFreeHead module=unk_autoload_0 addr=0x0232e6bc size=0xe
 name=FUN_0232e6cc module=unk_autoload_0 addr=0x0232e6cc size=0x1a
 name=FUN_0232e6e8 module=unk_autoload_0 addr=0x0232e6e8 size=0x20
 name=FUN_0232e710 module=unk_autoload_0 addr=0x0232e710 size=0x22

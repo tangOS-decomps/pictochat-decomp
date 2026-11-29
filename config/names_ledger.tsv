@@ -30,3 +30,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232e27c	FUN_0232e27c	NNSi_FndRemoveMBlock	sdk	NitroSystem fnd expheap.c static RemoveMBlock: unlinks a block (prev +8, next +0xc) from a head/tail block list, returns prev.
 2026-11-29	unk_autoload_0	0x0232e298	FUN_0232e298	NNSi_FndInsertMBlock	sdk	NitroSystem fnd expheap.c static InsertMBlock: links a block after prev (or at the head), returns it.
 2026-11-29	unk_autoload_0	0x0232e5e8	FUN_0232e5e8	NNS_FndFreeToExpHeap	sdk	NitroSystem fnd expheap.c: header = memBlock-0x10, GetRegionOfMBlock, remove from the used list (+0x2c), NNSi_FndRecycleRegion.
+2026-11-29	unk_autoload_0	0x0232e6bc	FUN_0232e6bc	NNSi_FndFrmFreeHead	sdk	NitroSystem fnd frameheap.c static FreeHead: headAllocator (+0x24) = heapStart, saved state pointer (+0x2c) = NULL.
