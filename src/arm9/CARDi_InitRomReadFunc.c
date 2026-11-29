@@ -11,10 +11,10 @@ typedef struct CARDiRomStatics {
 
 extern CARDiRomStatics G_023c10c4;
 
-int FUN_02332598(void *userdata, void *buffer, u32 offset, u32 length);    // CPU read via the page cache
+int CARDi_ReadRomWithCPU(void *userdata, void *buffer, u32 offset, u32 length);
 
 // Card ROM reads start out done by the CPU.
 void CARDi_InitRomReadFunc(void)
 {
-    G_023c10c4.readFunc = FUN_02332598;
+    G_023c10c4.readFunc = CARDi_ReadRomWithCPU;
 }
