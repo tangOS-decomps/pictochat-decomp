@@ -252,7 +252,7 @@ name=ChatLog_NextIndex module=unk_autoload_0 addr=0x02326764 size=0xe
 name=ChatLog_PrevIndex module=unk_autoload_0 addr=0x02326774 size=0xc
 name=ChatLog_IndexToPosition module=unk_autoload_0 addr=0x02326780 size=0x16
 name=FUN_0232679c module=unk_autoload_0 addr=0x0232679c size=0x3f0
-name=FUN_02326bac module=unk_autoload_0 addr=0x02326bac size=0x7a
+name=ChatLog_OverlayScrolledImage module=unk_autoload_0 addr=0x02326bac size=0x7a
 name=FUN_02326c2c module=unk_autoload_0 addr=0x02326c2c size=0x64
 name=FUN_02326c9c module=unk_autoload_0 addr=0x02326c9c size=0x502
 name=FUN_023271c0 module=unk_autoload_0 addr=0x023271c0 size=0x104

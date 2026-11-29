@@ -169,3 +169,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02326764	FUN_02326764	ChatLog_NextIndex	coined	index+1 wrapped at 0x400; FUN_02326bac steps image slots with it
 2026-11-29	unk_autoload_0	0x02326774	FUN_02326774	ChatLog_PrevIndex	coined	index-1 wrapped below 0 to 0x3ff; FUN_02326bac uses it to step back from the scroll entry
 2026-11-29	unk_autoload_0	0x02326780	FUN_02326780	ChatLog_IndexToPosition	coined	Returns count - ((head - index) mod 0x400), the entry's position counted from the oldest
+2026-11-29	unk_autoload_0	0x02326bac	FUN_02326bac	ChatLog_OverlayScrolledImage	coined	Takes the log entry at scroll>>3 (one back when scroll&3 is 0); if it has an image and kind != 0x10, overlays its bands*2 0x400-byte slots from the image ring onto dest with DrawCanvas_OverlayPixels and returns TRUE

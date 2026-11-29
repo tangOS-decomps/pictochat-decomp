@@ -3,7 +3,7 @@
 
 #pragma thumb on
 extern "C" {
-extern int FUN_02326bac(int);
+extern int ChatLog_OverlayScrolledImage(int);
 extern void Sound_PlaySeq(int);
-void FUN_02327c54(int* a) { if (FUN_02326bac(a[4]) != 0) { Sound_PlaySeq(5); } else { Sound_PlaySeq(15); } }
+void FUN_02327c54(int* a) { if (ChatLog_OverlayScrolledImage(a[4]) != 0) { Sound_PlaySeq(5); } else { Sound_PlaySeq(15); } }
 }
