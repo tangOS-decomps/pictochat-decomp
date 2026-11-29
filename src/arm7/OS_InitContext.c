@@ -1,10 +1,10 @@
-// decomp: module=arm7 addr=0x022c55bc name=FUN_022c55bc
+// decomp: module=arm7 addr=0x022c55bc name=OS_InitContext
 // flags: -noThumb
-// HAND-ASM PRIMITIVE: NitroSDK OS_InitContext is an asm routine. It seeds a
+// HAND-ASM PRIMITIVE: The SDK context initialiser is an asm routine. It seeds a
 // fresh OSContext: pc+4, the SVC stack top, an 8-byte aligned sp below the
 // 0x40-byte SVC stack, Thumb or ARM system mode from bit 0 of the entry, and
 // zeroes r0-r12 and lr.
-asm void FUN_022c55bc(void *context, unsigned long newpc, unsigned long newsp)
+asm void OS_InitContext(void *context, unsigned long newpc, unsigned long newsp)
 {
         add     r1, r1, #4
         str     r1, [r0, #0x40]
