@@ -1,21 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232a0e4 name=Comm_OnScanEvent
-#include "include/comm_state.h"
+#include "include/comm_scan.h"
 
 #define OS_MilliSecondsToTicks(ms) (((u64)(ms) * 33514) / 64)
-
-/* Laid out like WMStartScanCallback. */
-typedef struct {
-    u16 command;
-    u16 result;
-    u16 unk_4;
-    u16 unk_6;
-    u16 state;
-} CommScanArg;
-
-enum {
-    COMM_SCAN_STATE_START = 4,
-    COMM_SCAN_STATE_FOUND = 5
-};
 
 BOOL Comm_HandleRequest(void);
 void Comm_SetState(int state);
