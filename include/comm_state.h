@@ -251,9 +251,10 @@ typedef struct {
 /* Control message on the data port (passed to the port 13/14 handlers). */
 typedef struct {
     u16 kind;           /* COMM_PORT_MSG_* */
-    u16 pad_2;
+    u16 length;         /* 0x02: sizeof(CommPortMsg) */
     u8 sender;          /* 0x04: aid */
-    u8 pad_5[3];
+    u8 pad_5;
+    u16 target;         /* 0x06: aid, 0xffff for all */
     u32 size;           /* 0x08 */
     u8 unk_c;
     u8 pad_d[3];

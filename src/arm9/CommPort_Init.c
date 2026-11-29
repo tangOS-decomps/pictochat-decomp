@@ -9,7 +9,7 @@
 void CommRing_Init(CommRing *ring, u32 itemSize, u16 count);
 void FUN_0232c8c0(int port, void (*callback)(void), int unk);
 void CommPort_OnControlRecv(void);
-void FUN_0232bccc(void);
+void CommPort_OnDataRecv(void);
 
 void CommPort_Init(u32 size)
 {
@@ -29,5 +29,5 @@ void CommPort_Init(u32 size)
     CommRing_Init(&G_023bd864, 0x14, PORT_RING_COUNT);
     CommRing_Init(&G_023bd854, G_023bd814.packetSize, PORT_RING_COUNT);
     FUN_0232c8c0(13, CommPort_OnControlRecv, 0);
-    FUN_0232c8c0(14, FUN_0232bccc, 0);
+    FUN_0232c8c0(14, CommPort_OnDataRecv, 0);
 }

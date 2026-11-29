@@ -1,0 +1,36 @@
+// decomp: module=unk_autoload_0 addr=0x0232bcfc name=CommPort_AnnounceSend
+#include "include/comm_state.h"
+
+#pragma thumb on
+
+u16 FUN_0232a4e8(void);
+u32 CommLink_NextRandom(void);
+void FUN_02337584(const void *src, void *dest, u32 size);
+void FUN_0232c100(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
+void FUN_0232bf8c(void *arg);
+BOOL FUN_0232b794(CommRing *ring, const void *src, u32 size);
+void Comm_DropLink(void);
+void FUN_02329bd8(int state);
+void FUN_0232bd8c(void);
+
+void CommPort_AnnounceSend(void)
+{
+    CommPortMsg msg;
+
+    msg.kind = COMM_PORT_MSG_DATA;
+    msg.length = sizeof(msg);
+    msg.sender = FUN_0232a4e8();
+    msg.target = 0xffff;
+    msg.size = G_023bd814.sendSize;
+    msg.serial = CommLink_NextRandom();
+    G_023bd814.unk_4 = msg.serial;
+    if (FUN_0232a4e8() != 0) {
+        FUN_02337584(&msg, G_023bd814.buf_34, sizeof(msg));
+        FUN_0232c100(13, G_023bd814.buf_34, sizeof(msg), 1, FUN_0232bf8c);
+    } else if (!FUN_0232b794(&G_023bd864, &msg, sizeof(msg))) {
+        Comm_DropLink();
+        FUN_02329bd8(12);
+    } else if (G_023bd814.unk_38 == 0) {
+        FUN_0232bd8c();
+    }
+}

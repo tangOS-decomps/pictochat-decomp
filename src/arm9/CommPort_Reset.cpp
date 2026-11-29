@@ -14,7 +14,7 @@ extern "C" {
 void FUN_0232b854(CommRing *ring);
 void FUN_0232c8c0(int port, void (*callback)(void), int unk);
 void CommPort_OnControlRecv(void);
-void FUN_0232bccc(void);
+void CommPort_OnDataRecv(void);
 
 void CommPort_Reset(void)
 {
@@ -30,7 +30,7 @@ void CommPort_Reset(void)
     FUN_0232b854(&G_023bd864);
     IRQ::Restore(saved);
     FUN_0232c8c0(13, CommPort_OnControlRecv, 0);
-    FUN_0232c8c0(14, FUN_0232bccc, 0);
+    FUN_0232c8c0(14, CommPort_OnDataRecv, 0);
 }
 
 }
