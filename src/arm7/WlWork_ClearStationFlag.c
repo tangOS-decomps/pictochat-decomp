@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d9dc4 name=FUN_022d9dc4
+// decomp: module=arm7 addr=0x022d9dc4 name=WlWork_ClearStationFlag
 // flags: -O4,s -noThumb
 
 // Clears bit `bit` of the flag word at +0x530 of the ARM7 state block, but only
@@ -6,7 +6,7 @@
 
 extern int WlWork_GetStationState(unsigned int bit);
 
-void FUN_022d9dc4(unsigned int bit)
+void WlWork_ClearStationFlag(unsigned int bit)
 {
     unsigned short *p;
 

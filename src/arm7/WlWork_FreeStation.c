@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d9f7c name=FUN_022d9f7c
+// decomp: module=arm7 addr=0x022d9f7c name=WlWork_FreeStation
 // flags: -O4,s -noThumb
 // size: 0x80 - the stated 0x7c excludes the trailing pool word (0x0380fff4).
 //
@@ -21,18 +21,18 @@ typedef struct {
 } State;
 
 extern State *G_0380fff4;
-extern void FUN_022da1e4(int idx);
-extern int FUN_022da0e8(int idx);
+extern void WlHw_ClearStationBit(int idx);
+extern int WlWork_GetStationAid(int idx);
 extern void WlHw_SetIdle(void);
 
-void FUN_022d9f7c(int idx)
+void WlWork_FreeStation(int idx)
 {
     State *s = G_0380fff4;
     int bit;
 
-    FUN_022da1e4(idx);
+    WlHw_ClearStationBit(idx);
 
-    bit = FUN_022da0e8(idx);
+    bit = WlWork_GetStationAid(idx);
     if (bit != 0) {
         G_0380fff4->f31c[idx].f02 = 0;
         s->f53a &= ~(1 << bit);

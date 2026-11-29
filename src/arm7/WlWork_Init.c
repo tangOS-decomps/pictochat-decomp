@@ -56,7 +56,7 @@ extern int WlWork_CheckConfigCrc(void *p);
 extern void WlWork_ResetSlotLists(void);
 extern void FUN_022da700(void);
 extern void FUN_022dc0cc(void);
-extern void FUN_022da490(void);
+extern void WlWork_InitStationTable(void);
 extern void FUN_022d8984(void);
 extern void WlWork_LoadRfInfo(void);
 extern void FUN_022d923c(void);
@@ -105,7 +105,7 @@ unsigned short WlWork_Init(Config *cfg)
     WlWork_ResetSlotLists();
     FUN_022da700();
     FUN_022dc0cc();
-    FUN_022da490();
+    WlWork_InitStationTable();
     FUN_022d8984();
 
     if (WlWork_CheckConfigCrc(&probe) != 0) {

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d991c name=FUN_022d991c
+// decomp: module=arm7 addr=0x022d991c name=WlWork_FindStation
 // flags: -O4,s -noThumb
 
 // Looks up the peer slot whose address block matches `mac`, skipping slot 0 and
@@ -17,7 +17,7 @@ extern unsigned char *G_0380fff4;
 
 extern int WlMem_IsSameMac(const unsigned char *a, const unsigned short *b);
 
-int FUN_022d991c(unsigned short *mac)
+int WlWork_FindStation(unsigned short *mac)
 {
     Peer *p;
     unsigned int i;

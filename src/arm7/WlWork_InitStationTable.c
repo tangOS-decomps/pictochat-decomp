@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022da490 name=FUN_022da490
+// decomp: module=arm7 addr=0x022da490 name=WlWork_InitStationTable
 // flags: -O4,s -noThumb
 
 // Wipes the peer table hanging off +0x31c (count entries of 0x1c bytes) plus
@@ -21,7 +21,7 @@ extern void func_037cb774(int value, void *dst, int size);
 extern void FUN_022da5b4(int port, void *fn);
 extern void FUN_022d9c60(int port, int state);
 
-void FUN_022da490(void)
+void WlWork_InitStationTable(void)
 {
     Peer *tbl;
     unsigned short count;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d99c4 name=FUN_022d99c4
+// decomp: module=arm7 addr=0x022d99c4 name=WlWork_AllocStation
 // flags: -O4,s -noThumb
 // size: 0x140 - the nominal 0x13c excludes the trailing pool word (0x0380fff4).
 
@@ -38,7 +38,7 @@ typedef struct Tbl {
 extern int WlMem_IsSameMac(const unsigned char *a, const unsigned char *b);
 extern void FUN_022da5b4(unsigned int slot, const unsigned char *mac);
 
-int FUN_022d99c4(const unsigned char *mac)
+int WlWork_AllocStation(const unsigned char *mac)
 {
     Tbl *tbl;
     Entry *e;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d9b60 name=FUN_022d9b60
+// decomp: module=arm7 addr=0x022d9b60 name=WlWork_AddStationRef
 // flags: -O4,s -noThumb
 // size: 0x90 - 0x8c of code plus the trailing pool word for 0x0380fff4.
 
@@ -10,7 +10,7 @@
 
 extern int FUN_037c9084(int lock);
 extern void FUN_037c904c(int token);
-extern void FUN_022da128(int id);
+extern void WlHw_SetStationBit(int id);
 
 typedef struct Entry {
     char pad[0x16];
@@ -19,7 +19,7 @@ typedef struct Entry {
     unsigned short def;  /* +0x1a */
 } Entry;                 /* 0x1c bytes */
 
-void FUN_022d9b60(unsigned short *req)
+void WlWork_AddStationRef(unsigned short *req)
 {
     int token;
     int id;
@@ -30,7 +30,7 @@ void FUN_022d9b60(unsigned short *req)
     token = FUN_037c9084(0x01000000);
 
     if (*(unsigned short *)(*(int *)0x0380fff4 + 0x350) == 1 && e->uses == 0) {
-        FUN_022da128(id);
+        WlHw_SetStationBit(id);
     }
     e->uses++;
     FUN_037c904c(token);

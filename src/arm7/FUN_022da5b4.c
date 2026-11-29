@@ -9,13 +9,13 @@
 //
 // Signature notes (declared to reproduce THIS call site's codegen):
 //  - FUN_037cb774 is called (0, slot, 0x1a) - fill value first, then dst/len.
-//  - FUN_022d9d68 / FUN_022d9c60 take the slot index as `unsigned short`,
+//  - WlWork_SetTxPendingBit / FUN_022d9c60 take the slot index as `unsigned short`,
 //    which is what produces the lsl #16 / lsr #16 zero-extend pairs.
 // NOTE: verify with --size 0xe4, not funcs.json's 0xdc - the stated size
 // excludes this function's own trailing pool words.
 
 extern void FUN_037cb774(int fill, void *dst, int len);
-extern void FUN_022d9d68(unsigned short slot, unsigned int val);
+extern void WlWork_SetTxPendingBit(unsigned short slot, unsigned int val);
 extern void WlMem_CopyMac(unsigned short *dst, unsigned short *src);
 extern void FUN_022d9c60(unsigned short slot, int reason);
 
@@ -57,7 +57,7 @@ void FUN_022da5b4(int idx, unsigned short *desc)
     FUN_037cb774(0, s, 0x1a);
 
     G_0380fff4->f534 &= ~(1 << idx);
-    FUN_022d9d68(idx, 0);
+    WlWork_SetTxPendingBit(idx, 0);
 
     G_0380fff4->f530 |= 1 << idx;
     WlMem_CopyMac(s->desc, desc);
