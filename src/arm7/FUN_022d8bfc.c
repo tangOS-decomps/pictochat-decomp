@@ -3,7 +3,7 @@
 // NOTE: verify with --size 0x20, not the batch's 0x18 - the ROM's own 2
 // trailing literal-pool words (conn-struct pointer, tail-call target) sit
 // right after `bx ip` and are part of the function's true byte range
-// (same excluded-pool-word issue as OSi_SetTimerReserved/FUN_022d865c). The
+// (same excluded-pool-word issue as OSi_SetTimerReserved/WlHw_WriteRf). The
 // 0x0380fff4 pointer indirection matches the sibling FUN_022d84e0.
 
 extern void *FUN_037fe090(void *);

@@ -27,7 +27,7 @@ typedef struct WlWork {
 
 extern const unsigned short G_02316418[16];
 extern void FUN_022e2e4c(int offset, int length, void *dst);
-extern void FUN_022d865c(unsigned int value);
+extern void WlHw_WriteRf(unsigned int value);
 
 void WlHw_InitFromFirmware(void)
 {
@@ -57,13 +57,13 @@ void WlHw_InitFromFirmware(void)
             data = 0;
             FUN_022e2e4c(offset, 1, &data);
             data |= (i << 8) + 0x50000;
-            FUN_022d865c(data);
+            WlHw_WriteRf(data);
         }
     } else {
         data = 0;
         while (count != 0) {
             FUN_022e2e4c(offset, bytes, &data);
-            FUN_022d865c(data);
+            WlHw_WriteRf(data);
             count--;
             offset += bytes;
             if (rf->rfType == 2 && (data >> 18) == 9) {

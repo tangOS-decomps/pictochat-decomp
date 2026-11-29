@@ -178,3 +178,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d86ec	FUN_022d86ec	WlWork_LoadFwBytes40	coined	clears 16 bytes at work+0x5f8 and reads firmware bytes 0x40..0x43 into its first four halfwords via FUN_022e2e4c
 2026-11-29	arm7	0x022d87fc	FUN_022d87fc	WlHw_InitFromFirmware	coined	writes 16 W registers from firmware 0x44.. via the offset table G_02316418, sets W_RF_CNT from the RF bit count, then sends the RF init entries from firmware 0xce through FUN_022d865c (RF write)
 2026-11-29	arm7	0x022d86ec	WlWork_LoadFwBytes40	WlWork_LoadRfInfo	coined	reads firmware 0x40..0x43 (RF type, bits per entry, entry count) into work+0x5f8, which WlHw_InitFromFirmware consumes
+2026-11-29	arm7	0x022d865c	FUN_022d865c	WlHw_WriteRf	coined	writes the 32-bit value to W_RF_DATA2/W_RF_DATA1 (0x17e/0x17c) and waits on FUN_037fb780; WlHw_InitFromFirmware sends RF init entries through it
+2026-11-29	arm7	0x022d862c	FUN_022d862c	WlHw_WriteBb	coined	writes data to W_BB_WRITE (0x15a) then 0x5000|index to W_BB_CNT (0x158), returns -1 if the busy wait fails

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d865c name=FUN_022d865c
+// decomp: module=arm7 addr=0x022d865c name=WlHw_WriteRf
 // flags: -noThumb
 // NOTE: verify with --size 0x20, not the batch's 0x18 - the ROM's own 2
 // trailing literal-pool words (reg pointer, tail-call target) sit right
@@ -7,7 +7,7 @@
 
 extern void FUN_037fb780(void);
 
-void FUN_022d865c(unsigned int value)
+void WlHw_WriteRf(unsigned int value)
 {
     *(volatile unsigned short *)0x0480817E = (unsigned short)value;
     *(volatile unsigned short *)0x0480817C = (unsigned short)(value >> 16);

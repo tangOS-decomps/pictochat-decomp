@@ -356,8 +356,8 @@ name=FUN_022d84e0 module=arm7 addr=0x022d84e0 size=0x1c
 name=FUN_022d8500 module=arm7 addr=0x022d8500 size=0xb0
 name=FUN_022d85b4 module=arm7 addr=0x022d85b4 size=0x48
 name=FUN_022d8600 module=arm7 addr=0x022d8600 size=0x24
-name=FUN_022d862c module=arm7 addr=0x022d862c size=0x2c
-name=FUN_022d865c module=arm7 addr=0x022d865c size=0x18
+name=WlHw_WriteBb module=arm7 addr=0x022d862c size=0x2c
+name=WlHw_WriteRf module=arm7 addr=0x022d865c size=0x18
 name=FUN_022d867c module=arm7 addr=0x022d867c size=0x70
 name=WlWork_LoadRfInfo module=arm7 addr=0x022d86ec size=0x6c
 name=FUN_022d875c module=arm7 addr=0x022d875c size=0x34

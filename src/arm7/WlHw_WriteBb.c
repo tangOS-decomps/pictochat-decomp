@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d862c name=FUN_022d862c
+// decomp: module=arm7 addr=0x022d862c name=WlHw_WriteBb
 // flags: -O4,s -noThumb
 // Writes a WiFi command/data register pair. The halfword at 0x0480815a is
 // stored first, so that address is the pool constant and the command register
@@ -8,7 +8,7 @@
 // with an unsigned result it emits the mvnne #0 / moveq #0 pair the ROM has.
 extern unsigned int func_037c849c(void);
 
-unsigned int FUN_022d862c(unsigned short cmd, unsigned short data) {
+unsigned int WlHw_WriteBb(unsigned short cmd, unsigned short data) {
     *(volatile unsigned short *)0x0480815a = data;
     *(volatile unsigned short *)0x04808158 = cmd | 0x5000;
     if (func_037c849c() != 0) {
