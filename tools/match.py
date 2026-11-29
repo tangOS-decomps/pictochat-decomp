@@ -205,7 +205,13 @@ def extract_func(obj: bytes, func: str):
     code = sec.data()[start:start + size]
     relocs = set()
     reloc_info = []
-    rel = elf.get_section_by_name(".rel" + sec.name) or elf.get_section_by_name(".rela" + sec.name)
+    # mwccarm emits one '.text' section per function, so look the relocation
+    # section up by the index it applies to (sh_info), not by name: a name lookup
+    # returns the FIRST '.rela.text' and wildcards the wrong slots for every
+    # other function in a multi-function file.
+    shndx = sym["st_shndx"]
+    rel = next((s for s in elf.iter_sections()
+                if s["sh_type"] in ("SHT_REL", "SHT_RELA") and s["sh_info"] == shndx), None)
     if rel is not None:
         rsymtab = elf.get_section(rel["sh_link"])
         for r in rel.iter_relocations():
