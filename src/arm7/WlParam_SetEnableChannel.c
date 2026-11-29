@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6f2c name=FUN_022d6f2c
+// decomp: module=arm7 addr=0x022d6f2c name=WlParam_SetEnableChannel
 // flags: -O4,s -noThumb
 //
 // Records a requested channel mask. Rejects a mask with no bit in 0x7ffe with
@@ -14,7 +14,7 @@ typedef struct Ctx300 {
 
 extern char *G_0380fff4;
 
-int FUN_022d6f2c(int mask)
+int WlParam_SetEnableChannel(int mask)
 {
     Ctx300 *c;
 

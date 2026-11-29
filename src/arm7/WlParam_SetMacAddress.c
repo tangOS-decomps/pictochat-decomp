@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6e98 name=FUN_022d6e98
+// decomp: module=arm7 addr=0x022d6e98 name=WlParam_SetMacAddress
 // flags: -O4,s -noThumb
 
 // Queues one descriptor: rejects it with code 5 if bit 0 of its flags word is
@@ -8,7 +8,7 @@
 
 extern void WlMem_CopyMac(void *list, unsigned short *desc);
 
-int FUN_022d6e98(unsigned short *desc)
+int WlParam_SetMacAddress(unsigned short *desc)
 {
     if (*desc & 1) return 5;
 

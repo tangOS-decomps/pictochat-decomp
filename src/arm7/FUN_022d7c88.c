@@ -10,7 +10,7 @@
 // ROM keeps base+0x31c live in a register alongside base+0x300, which spelling
 // them as base-relative constants does not reproduce.
 
-extern void FUN_022d71ec(unsigned short a, int b);
+extern void WlParam_SetActiveZone(unsigned short a, int b);
 
 int FUN_022d7c88(unsigned short enable)
 {
@@ -23,7 +23,7 @@ int FUN_022d7c88(unsigned short enable)
         *(unsigned short *)0x04808006 |= 0x40;
     } else {
         *(unsigned short *)0x04808006 &= ~0x40;
-        FUN_022d71ec(p[16], 0);
+        WlParam_SetActiveZone(p[16], 0);
     }
     return 0;
 }

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6dd8 name=FUN_022d6dd8
+// decomp: module=arm7 addr=0x022d6dd8 name=BufList_Clear
 // flags: -O4,s -noThumb
 
 // Walks the chain hanging off +0 (terminated by -1, not NULL) and hands every
@@ -19,7 +19,7 @@ typedef struct Owner {
 
 extern void func_037c5998(Owner *owner, Link *link);
 
-void FUN_022d6dd8(Owner *owner)
+void BufList_Clear(Owner *owner)
 {
     Link *link = owner->head;
     if (owner->f8 != 0) {

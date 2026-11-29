@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d7144 name=FUN_022d7144
+// decomp: module=arm7 addr=0x022d7144 name=WlParam_SetBeaconType
 // flags: -noThumb
 
 // Sets bit 0 of the mode word at +0x33a of the ARM7 state block from `v`,
@@ -8,7 +8,7 @@
 // Same condition, but the ROM emits cmp #1 / movhi / bxhi where the other
 // spelling gives cmp #2 / movhs / bxhs.
 
-int FUN_022d7144(unsigned int v)
+int WlParam_SetBeaconType(unsigned int v)
 {
     unsigned short *p;
     if (v > 1) return 5;

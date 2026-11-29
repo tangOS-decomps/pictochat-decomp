@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d72cc name=FUN_022d72cc
+// decomp: module=arm7 addr=0x022d72cc name=WlParam_SetPreambleType
 // flags: -O4,s -noThumb
 // size: 0xa8 - 0xa0 of code plus the two trailing pool words (0x0380fff4 and
 // the 0x048080bc register address).
@@ -29,7 +29,7 @@ typedef struct Blk {
     unsigned short flags; /* +0x7c (state block +0x3c0) */
 } Blk;
 
-int FUN_022d72cc(unsigned short v)
+int WlParam_SetPreambleType(unsigned short v)
 {
     Blk *b;
     Mode *m;

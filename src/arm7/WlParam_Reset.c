@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6e18 name=FUN_022d6e18
+// decomp: module=arm7 addr=0x022d6e18 name=WlParam_Reset
 // flags: -O4,s -noThumb
 // size: 0x80 - the nominal 0x7c excludes the trailing pool word (0x0380fff4).
 
@@ -18,7 +18,7 @@
 // r1 = destination, r2 = byte count.
 extern void FUN_037cb774(int value, void *dst, unsigned int len);
 
-void FUN_022d6e18(int desc, int count)
+void WlParam_Reset(int desc, int count)
 {
     int saved;
     unsigned short n;

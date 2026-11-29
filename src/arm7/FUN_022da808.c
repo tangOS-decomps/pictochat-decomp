@@ -46,8 +46,8 @@ extern State *G_0380fff4;
 
 extern unsigned char WlMem_ReadByte(const void *p);
 extern int FUN_022d84e0(int ch);
-extern void FUN_022d75a8(void *key);
-extern void FUN_022d760c(int count, void *list);
+extern void WlParam_SetBssid(void *key);
+extern void WlParam_SetSsid(int count, void *list);
 extern void FUN_037c5628(int a, int b);
 
 int FUN_022da808(Req *req, Ctl *ctl)
@@ -106,8 +106,8 @@ int FUN_022da808(Req *req, Ctl *ctl)
         }
     }
 
-    FUN_022d75a8(req->f10);
-    FUN_022d760c(req->f16, req->f18);
+    WlParam_SetBssid(req->f10);
+    WlParam_SetSsid(req->f16, req->f18);
 
     job->f18 = req;
     job->f1c = ctl;

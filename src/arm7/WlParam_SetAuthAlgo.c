@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d7374 name=FUN_022d7374
+// decomp: module=arm7 addr=0x022d7374 name=WlParam_SetAuthAlgo
 // flags: -O4,s -noThumb
 // size: 0x24 - the stated 0x20 excludes the trailing pool word (0x0380fff4).
 
@@ -7,7 +7,7 @@
 // argument itself - `movhi r0, #5` only fires on the reject path, so on the
 // accept path r0 still holds the parameter when the strh executes.
 
-int FUN_022d7374(unsigned int sel)
+int WlParam_SetAuthAlgo(unsigned int sel)
 {
     if (sel > 1) {
         return 5;

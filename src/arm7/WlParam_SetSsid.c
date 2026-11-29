@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d760c name=FUN_022d760c
+// decomp: module=arm7 addr=0x022d760c name=WlParam_SetSsid
 // flags: -O4,s -noThumb
 // size: 0x110 - 0x10c of code plus the trailing pool word for 0x0380fff4.
 
@@ -23,7 +23,7 @@ typedef struct Blk {
     unsigned short off;    /* +0x92 */
 } Blk;
 
-int FUN_022d760c(unsigned int len, unsigned char *src)
+int WlParam_SetSsid(unsigned int len, unsigned char *src)
 {
     Blk *b;
     unsigned int i;

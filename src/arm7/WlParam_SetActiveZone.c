@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d71ec name=FUN_022d71ec
+// decomp: module=arm7 addr=0x022d71ec name=WlParam_SetActiveZone
 // flags: -O4,s -noThumb
 // size: 0xb0 - the stated 0xa8 excludes the two trailing pool words
 // (0x0380fff4 and 0x04808134).
@@ -25,7 +25,7 @@ typedef struct {
 extern State *G_0380fff4;
 extern void WlMem_WriteByte(void *p, int b);
 
-int FUN_022d71ec(unsigned short v, int flag)
+int WlParam_SetActiveZone(unsigned short v, int flag)
 {
     State *s;
     unsigned char *p;

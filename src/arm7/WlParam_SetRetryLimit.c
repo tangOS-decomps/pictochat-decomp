@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6ef8 name=FUN_022d6ef8
+// decomp: module=arm7 addr=0x022d6ef8 name=WlParam_SetRetryLimit
 // flags: -O4,s -noThumb
 
 // Publishes an 8-bit level both into the shadow halfword at +0x32a of the ARM7
@@ -9,7 +9,7 @@
 // stores share one implicit u16 conversion, which mwcc CSEs into a materialised
 // `lsl #16 / lsr #16` pair the ROM does not have.
 
-int FUN_022d6ef8(unsigned short level)
+int WlParam_SetRetryLimit(unsigned short level)
 {
     if (level > 0xff) return 5;
     *(unsigned short *)(*(char **)0x0380fff4 + 0x32a) = level;

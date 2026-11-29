@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6a1c name=FUN_022d6a1c
+// decomp: module=arm7 addr=0x022d6a1c name=WlWork_Init
 // flags: -O4,s -noThumb
 
 // Whole-subsystem bring-up: publishes the caller's 0x694-byte context block as
@@ -47,10 +47,10 @@ extern unsigned int FUN_037c8a00(unsigned int a, unsigned int b);
 extern void FUN_037c9818(void *a, void *b, int c, int d, int e, int f);
 extern void FUN_037c9b30(void *a);
 
-extern void FUN_022d6ca8(void *p);
+extern void WlWork_InitBufLists(void *p);
 extern void FUN_022e2f20(void);
 extern void FUN_022e2e4c(int index, int n, unsigned char *dst);
-extern void FUN_022d6e18(int a, unsigned int b);
+extern void WlParam_Reset(int a, unsigned int b);
 extern int WlWork_CheckConfigCrc(void *p);
 
 extern void WlWork_ResetSlotLists(void);
@@ -72,7 +72,7 @@ extern void FUN_022d98d8(void);
 
 #define G_0380fff4 (*(Ctx **)0x0380fff4)
 
-unsigned short FUN_022d6a1c(Config *cfg)
+unsigned short WlWork_Init(Config *cfg)
 {
     Ctx *ctx = cfg->ctx;
     int probe;
@@ -87,7 +87,7 @@ unsigned short FUN_022d6a1c(Config *cfg)
         G_0380fff4->f310 = (unsigned int)-1;
     }
 
-    FUN_022d6ca8(cfg->f20);
+    WlWork_InitBufLists(cfg->f20);
     FUN_022e2f20();
 
     *(volatile unsigned short *)0x04000304 |= 2;
@@ -100,7 +100,7 @@ unsigned short FUN_022d6a1c(Config *cfg)
     G_0380fff4->f308 = cfg->f10;
     G_0380fff4->f304 = cfg->f14;
 
-    FUN_022d6e18(cfg->f2c, FUN_037c8a00(cfg->f30, 0x1c));
+    WlParam_Reset(cfg->f2c, FUN_037c8a00(cfg->f30, 0x1c));
 
     WlWork_ResetSlotLists();
     FUN_022da700();

@@ -1,7 +1,7 @@
-// decomp: module=arm7 addr=0x022d7444 name=FUN_022d7444
+// decomp: module=arm7 addr=0x022d7444 name=WlParam_SetDiversity
 // flags: -O4,s -noThumb
 //
-// Flag setter in the FUN_022d7518 family for the bit word at work+0x33a:
+// Flag setter in the WlParam_SetBeaconSendRecvInd family for the bit word at work+0x33a:
 // select 0 copies value into bit 5, select 1 (only allowed in mode 1) clears
 // it; bit 4 records select, and W register 0x290 gets bit5 ^ bit3.
 
@@ -22,7 +22,7 @@ typedef struct WlWork {
 #define WL_WORK (*(WlWork **)0x0380fff4)
 #define REG_W_0290 (*(volatile unsigned short *)0x04808290)
 
-int FUN_022d7444(unsigned int select, unsigned int value)
+int WlParam_SetDiversity(unsigned int select, unsigned int value)
 {
     if (select > 1 || value > 1) {
         return 5;

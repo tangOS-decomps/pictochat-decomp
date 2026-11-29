@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d75a8 name=FUN_022d75a8
+// decomp: module=arm7 addr=0x022d75a8 name=WlParam_SetBssid
 // flags: -O4,s -noThumb
 
 // Publishes a WEP/key descriptor to both the ARM7 state block copy (+0x3a8)
@@ -8,7 +8,7 @@
 
 extern void WlMem_CopyMac(void *dst, void *src);
 
-int FUN_022d75a8(unsigned short *key)
+int WlParam_SetBssid(unsigned short *key)
 {
     WlMem_CopyMac((void *)(*(int *)0x0380fff4 + 0x3a8), key);
     WlMem_CopyMac((void *)0x04808020, key);

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6fec name=FUN_022d6fec
+// decomp: module=arm7 addr=0x022d6fec name=WlParam_SetRate
 // flags: -O4,s -noThumb
 
 // Stores the requested mode (0..2) into the halfword at +0x330 of the ARM7
@@ -11,7 +11,7 @@ typedef struct Blk6fec {
     unsigned short f30;
 } Blk6fec;
 
-int FUN_022d6fec(unsigned int mode)
+int WlParam_SetRate(unsigned int mode)
 {
     Blk6fec *b;
 

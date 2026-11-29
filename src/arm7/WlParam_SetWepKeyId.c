@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d70c0 name=FUN_022d70c0
+// decomp: module=arm7 addr=0x022d70c0 name=WlParam_SetWepKeyId
 // flags: -O4,s -noThumb
 //
 // Stores a 0..3 mode selector into the halfword at +0x336 of the global
@@ -11,7 +11,7 @@ typedef struct Ctx70c0 {
 
 extern Ctx70c0 *G_0380fff4;
 
-int FUN_022d70c0(unsigned int mode)
+int WlParam_SetWepKeyId(unsigned int mode)
 {
     if (mode > 3) {
         return 5;

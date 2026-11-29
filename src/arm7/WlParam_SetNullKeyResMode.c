@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d7558 name=FUN_022d7558
+// decomp: module=arm7 addr=0x022d7558 name=WlParam_SetNullKeyResMode
 // flags: -O4,s -noThumb
 // Sets a 1-bit flag (bit 7 of the halfword at +0x33a of the global WiFi
 // context) and, when enabling, copies a WiFi register.
@@ -18,7 +18,7 @@ typedef struct Ctx7558 {
 
 extern Ctx7558 *G_0380fff4;
 
-unsigned int FUN_022d7558(unsigned int mode) {
+unsigned int WlParam_SetNullKeyResMode(unsigned int mode) {
     Ctx7558 *c;
     if (mode > 1) {
         return 5;

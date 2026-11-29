@@ -58,10 +58,10 @@ extern void func_037c62c0(int n);
 extern void func_037c5628(int a, int b);
 extern int FUN_022d84e0(unsigned short v);
 extern int WlWork_CheckConfigCrc(int n);
-extern void FUN_022d72cc(int on);
-extern void FUN_022d75a8(unsigned short *p);
-extern void FUN_022d760c(unsigned short n, unsigned char *p);
-extern void FUN_022d771c(unsigned short n);
+extern void WlParam_SetPreambleType(int on);
+extern void WlParam_SetBssid(unsigned short *p);
+extern void WlParam_SetSsid(unsigned short n, unsigned char *p);
+extern void WlParam_SetBeaconPeriod(unsigned short n);
 extern void FUN_022d793c(unsigned short n, int flag);
 extern void FUN_022d7bc8(unsigned short *p);
 
@@ -112,13 +112,13 @@ int FUN_022da948(Cfg *cfg, Req *req)
         return 0xe;
 
     if (cfg->f40 & 0x20)
-        FUN_022d72cc(1);
+        WlParam_SetPreambleType(1);
     else
-        FUN_022d72cc(0);
+        WlParam_SetPreambleType(0);
 
-    FUN_022d75a8(&cfg->f18);
-    FUN_022d760c(cfg->f1e, cfg->f20);
-    FUN_022d771c(cfg->f46);
+    WlParam_SetBssid(&cfg->f18);
+    WlParam_SetSsid(cfg->f1e, cfg->f20);
+    WlParam_SetBeaconPeriod(cfg->f46);
     FUN_022d793c(cfg->f4a, 0);
     FUN_022d7bc8(&cfg->f42);
 

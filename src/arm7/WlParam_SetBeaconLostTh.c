@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d71b4 name=FUN_022d71b4
+// decomp: module=arm7 addr=0x022d71b4 name=WlParam_SetBeaconLostTh
 // flags: -O4,s -noThumb
 
 // Range-checks a byte-sized setting and parks it at +0x3c2 of the ARM7 state
@@ -13,7 +13,7 @@ typedef struct Arm7State {
     unsigned short aux;     // +0x3c4
 } Arm7State;
 
-int FUN_022d71b4(unsigned int v)
+int WlParam_SetBeaconLostTh(unsigned int v)
 {
     if (v > 0xff) return 5;
 

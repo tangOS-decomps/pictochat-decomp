@@ -1,8 +1,8 @@
-// decomp: module=arm7 addr=0x022d73dc name=FUN_022d73dc
+// decomp: module=arm7 addr=0x022d73dc name=WlParam_SetMainAntenna
 // flags: -noThumb
 
 // Sets bit 3 of the mode word at +0x33a of the ARM7 state block - the
-// FUN_022d7144/FUN_022d717c shape - then republishes bit3 ^ bit5 of the
+// WlParam_SetBeaconType/WlParam_SetResBcSsid shape - then republishes bit3 ^ bit5 of the
 // updated word to the hardware register at 0x04808290.
 //
 // Spelled with 1-bit fields rather than hand shifts: the ROM extracts each bit
@@ -19,7 +19,7 @@ typedef struct Mode {
     unsigned short rest : 10;
 } Mode;
 
-int FUN_022d73dc(unsigned int v)
+int WlParam_SetMainAntenna(unsigned int v)
 {
     Mode *m;
 

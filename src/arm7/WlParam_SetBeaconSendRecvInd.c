@@ -1,8 +1,8 @@
-// decomp: module=arm7 addr=0x022d7518 name=FUN_022d7518
+// decomp: module=arm7 addr=0x022d7518 name=WlParam_SetBeaconSendRecvInd
 // flags: -noThumb
 
 // Sets bit 6 of the mode word at +0x33a of the ARM7 state block, rejecting
-// anything above 1 with code 5 - the FUN_022d7144 / FUN_022d717c shape.
+// anything above 1 with code 5 - the WlParam_SetBeaconType / WlParam_SetResBcSsid shape.
 //
 // Unlike those two, the bit here has to be written as a real 1-bit BITFIELD,
 // not as a hand-rolled mask/shift on the halfword. The ROM converts the
@@ -23,7 +23,7 @@ typedef struct {
     unsigned short b7 : 1;
 } State022d7518;
 
-int FUN_022d7518(unsigned int v)
+int WlParam_SetBeaconSendRecvInd(unsigned int v)
 {
     State022d7518 *s;
     if (v > 1) return 5;

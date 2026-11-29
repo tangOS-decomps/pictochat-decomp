@@ -1,7 +1,7 @@
-// decomp: module=arm7 addr=0x022d7020 name=FUN_022d7020
+// decomp: module=arm7 addr=0x022d7020 name=WlParam_SetWepMode
 // flags: -O4,s -noThumb
 //
-// Sibling of FUN_022d70c0: stores a 0..3 selector, this time into the halfword
+// Sibling of WlParam_SetWepKeyId: stores a 0..3 selector, this time into the halfword
 // at +0x334 of the ARM7 state block, and mirrors it into the channel block at
 // +0x344 (bit 4 of f7c, bit 14 of f8a) plus the wifi register at 0x04808006
 // (field at bits 3..5, where selector 0 is encoded as 1).
@@ -25,7 +25,7 @@ typedef struct Out7020 {
     unsigned short f2e;
 } Out7020;
 
-int FUN_022d7020(unsigned int mode)
+int WlParam_SetWepMode(unsigned int mode)
 {
     Chan7020 *c = (Chan7020 *)(*(char **)0x0380fff4 + 0x344);
     Blk7020 *b;
