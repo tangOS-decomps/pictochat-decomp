@@ -3,17 +3,13 @@
 
 // Scheduler reschedule point. Bails out while the lock word at
 // G_03804f68+0x04 is held; if a "defer" flag is set at G_03804f68+0x1e, or we
-// are running in IRQ mode (ARMProcessorMode() == 0x12), it just latches the
+// are running in IRQ mode (OS_GetProcMode() == 0x12), it just latches the
 // pending-switch halfword at G_03804f84 and leaves. Otherwise it picks the
 // next runnable node (FUN_022c537c), and if that differs from the current one
 // and the current node is either already in state 2 or successfully saved by
 // OS_SaveContext, runs the two switch hooks (G_03804f68.hook / G_03804f84.hook,
 // both called with (current, next)), publishes `next` at G_03804f68+0x20 and
 // resumes it via OS_LoadContext.
-//
-// FUN_022c6d98 is the ARMProcessorMode() accessor landed as
-// src/arm7/ARMProcessorMode_022c6d98.cpp; the reloc slot is wildcarded so the
-// spelling here is local.
 //
 // NOTE: verify with --size 0xd4, not 0xcc - the stated bound excludes this
 // function's own two trailing pool words.
@@ -43,7 +39,7 @@ typedef struct Pend4e28 {
 extern Sched4e28 G_03804f68;
 extern Pend4e28 G_03804f84;
 
-extern int FUN_022c6d98(void);
+extern int OS_GetProcMode(void);
 extern Node4e28 *FUN_022c537c(void);
 extern int OS_SaveContext(Node4e28 *node);
 extern void OS_LoadContext(Node4e28 *node);
@@ -60,7 +56,7 @@ void OSi_RescheduleThread(void)
     }
 
     pend = &G_03804f84;
-    if (G_03804f68.defer != 0 || FUN_022c6d98() == 0x12) {
+    if (G_03804f68.defer != 0 || OS_GetProcMode() == 0x12) {
         pend->pending = 1;
         return;
     }

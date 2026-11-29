@@ -119,7 +119,7 @@ name=OS_DisableInterrupts module=arm7 addr=0x022c6d40 size=0x14
 name=OS_RestoreInterrupts module=arm7 addr=0x022c6d54 size=0x18
 name=OS_DisableInterrupts_IrqAndFiq module=arm7 addr=0x022c6d6c size=0x14
 name=OS_RestoreInterrupts_IrqAndFiq module=arm7 addr=0x022c6d80 size=0x18
-name=ARMProcessorMode module=arm7 addr=0x022c6d98 size=0xc
+name=OS_GetProcMode module=arm7 addr=0x022c6d98 size=0xc
 name=OS_InitReset module=arm7 addr=0x022c6e50 size=0x30
 name=OS_Terminate module=arm7 addr=0x022c6e94 size=0x38
 name=MultiStore_Int module=arm7 addr=0x022c6fc8 size=0x14

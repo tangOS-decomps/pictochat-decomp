@@ -63,3 +63,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022c6ce8	FUN_022c6ce8	OSi_UpdateVFrame	coined	Bumps the frame counter when VCOUNT wrapped below the last seen line, records the line and returns the frame count; used by OS_SetVAlarm
 2026-11-29	arm7	0x022c6e50	FUN_022c6e50	OS_InitReset	sdk	Once-only: registers the OS PXI receive callback on FIFO tag 0xc; NitroSDK OS_InitReset
 2026-11-29	arm7	0x022c6e94	FUN_022c6e94	OS_Terminate	sdk	Once runs a shutdown hook, then disables interrupts and halts forever; called when OS_SetAlarm gets a bad alarm; NitroSDK OS_Terminate
+2026-11-29	arm7	0x022c6d98	ARMProcessorMode	OS_GetProcMode	sdk	Returns cpsr & 0x1f; OSi_RescheduleThread compares it with 0x12 (IRQ mode); NitroSDK OS_GetProcMode
