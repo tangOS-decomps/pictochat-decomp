@@ -189,3 +189,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022e00ec	FUN_022e00ec	WlIe_WriteRates	coined	writes element id 1 with one rate byte per bit of work+0x3a6 from G_023165FC, 0x80 on bits of work+0x3a4; returns bytes written
 2026-11-29	arm7	0x022e2d50	FUN_022e2d50	WlWork_CheckConfigCrc	coined	range-checks the length at config+2 (0xa4..0x1d6), CRC-16s that many bytes through FUN_022d8e04 and compares with config+0; returns 2/1/0
 2026-11-29	arm7	0x022de130	FUN_022de130	WlTx_CopyFrameToMac	coined	copies frame header+body into the MAC TX buffer via FUN_022d8cfc/8c98/8cb8; for frame control bit 14 adds W_RANDOM-based IV and key id (work+0x336 << 14)
+2026-11-29	arm7	0x022de318	FUN_022de318	WlTx_CompleteList0	coined	updates TX counters at work+0x53c..0x554 from the frame, unlinks node (frame-0x10) from list 0 at work+0x194, clears work+0x42c, then FUN_022ddf10(0) if more frames are queued

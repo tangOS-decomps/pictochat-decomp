@@ -425,7 +425,7 @@ name=FUN_022dded8 module=arm7 addr=0x022dded8 size=0x38
 name=FUN_022ddf10 module=arm7 addr=0x022ddf10 size=0x214
 name=WlTx_CopyFrameToMac module=arm7 addr=0x022de130 size=0x154
 name=FUN_022de298 module=arm7 addr=0x022de298 size=0x7c
-name=FUN_022de318 module=arm7 addr=0x022de318 size=0x178
+name=WlTx_CompleteList0 module=arm7 addr=0x022de318 size=0x178
 name=FUN_022de494 module=arm7 addr=0x022de494 size=0x4c8
 name=FUN_022deb1c module=arm7 addr=0x022deb1c size=0x6c
 name=FUN_022deb90 module=arm7 addr=0x022deb90 size=0x4c

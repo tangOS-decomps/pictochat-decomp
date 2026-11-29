@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022de318 name=FUN_022de318
+// decomp: module=arm7 addr=0x022de318 name=WlTx_CompleteList0
 // flags: -O4,s -noThumb
 //
 // TX-complete handler for list 0: counts the frame (ok/error, group/unicast by
@@ -77,7 +77,7 @@ extern void FUN_022ddf10(int arg);
 extern int FUN_022da108(unsigned int value);
 extern void FUN_022d7cf0(int arg);
 
-void FUN_022de318(WlTxFrame *frame, int startNext)
+void WlTx_CompleteList0(WlTxFrame *frame, int startNext)
 {
     WlWork *work = WL_WORK;
     WlTxList *list = &work->txList[0];
