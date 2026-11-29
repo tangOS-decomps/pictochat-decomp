@@ -111,3 +111,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02331828	FUN_02331828	OS_DisableWriteBufferForProtectionRegion	coined	
 2026-11-29	unk_autoload_0	0x02331a3c	FUN_02331a3c	OS_EnableUserExceptionHandlerOnDebugger	coined	
 2026-11-29	unk_autoload_0	0x02331a58	FUN_02331a58	OS_SetUserExceptionHandler	coined	
+2026-11-29	unk_autoload_0	0x02331ad8	FUN_02331ad8	OSi_GetAndDisplayContext	coined	

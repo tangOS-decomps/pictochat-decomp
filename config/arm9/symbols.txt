@@ -766,7 +766,7 @@ name=FUN_023318d4 module=unk_autoload_0 addr=0x023318d4 size=0x28
 name=FUN_023318fc module=unk_autoload_0 addr=0x023318fc size=0x32
 name=OS_EnableUserExceptionHandlerOnDebugger module=unk_autoload_0 addr=0x02331a3c size=0x10
 name=OS_SetUserExceptionHandler module=unk_autoload_0 addr=0x02331a58 size=0x8
-name=FUN_02331ad8 module=unk_autoload_0 addr=0x02331ad8 size=0x14
+name=OSi_GetAndDisplayContext module=unk_autoload_0 addr=0x02331ad8 size=0x14
 name=FUN_02331aec module=unk_autoload_0 addr=0x02331aec size=0x7c
 name=FUN_02331b6c module=unk_autoload_0 addr=0x02331b6c size=0x64
 name=FUN_02331be8 module=unk_autoload_0 addr=0x02331be8 size=0x10
