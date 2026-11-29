@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void FUN_02329bcc(void);
+void Comm_ClearBusy(void);
 void FUN_02329bd8(int state);
 int Comm_EndWM(void);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
@@ -13,7 +13,7 @@ void Comm_BeginRequest(CommCallback callback, BOOL force);
 void Comm_OnBeginRequest(const CommCallbackArg *arg)
 {
     G_023bd5e0.request = 0;
-    FUN_02329bcc();
+    Comm_ClearBusy();
     if (arg->result == 0) {
         G_023bd5e0.retryCount = 0;
         FUN_02329bd8(1);

@@ -6,7 +6,7 @@
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
 
-void FUN_02329bcc(void);
+void Comm_ClearBusy(void);
 BOOL Comm_HandleRequest(void);
 void FUN_02329bd8(int state);
 u8 FUN_02329dac(void);
@@ -18,7 +18,7 @@ void Comm_OnLinkClosed(const CommCallbackArg *arg)
     int room;
 
     if (arg->command == 1) {
-        FUN_02329bcc();
+        Comm_ClearBusy();
     }
     if (Comm_HandleRequest()) {
         return;
