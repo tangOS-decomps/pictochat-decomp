@@ -237,7 +237,7 @@ name=DrawCanvas_AbsDiff module=unk_autoload_0 addr=0x02325c7c size=0xc
 name=Math_Distance module=unk_autoload_0 addr=0x02325c88 size=0x24
 name=DrawCanvas_GetLastChar module=unk_autoload_0 addr=0x02325cb4 size=0x24
 name=DrawCanvas_UpdateOutsideTimer module=unk_autoload_0 addr=0x02325ce0 size=0x44
-name=FUN_02325d28 module=unk_autoload_0 addr=0x02325d28 size=0x24
+name=ChatScene_TickClock module=unk_autoload_0 addr=0x02325d28 size=0x24
 name=FUN_023260a4 module=unk_autoload_0 addr=0x023260a4 size=0x8
 name=FUN_023260b0 module=unk_autoload_0 addr=0x023260b0 size=0x6
 name=FUN_023260bc module=unk_autoload_0 addr=0x023260bc size=0x4
