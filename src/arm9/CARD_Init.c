@@ -12,7 +12,7 @@ void CARDi_ResetLockOwner(void);
 void CARDi_TaskThread(void *arg);
 void FUN_02332394(void);
 void CARDi_InitRomReadFunc(void);
-void FUN_02332670(void);
+void CARD_InitPulledOutCallback(void);
 
 // One-time setup of the CARD library: request state, lock owner, the worker
 // thread and the PXI handlers.
@@ -52,5 +52,5 @@ void CARD_Init(void)
     CARDi_InitRomReadFunc();
     if (OS_GetBootType() == OS_BOOTTYPE_ROM)
         CARD_Enable(TRUE);
-    FUN_02332670();
+    CARD_InitPulledOutCallback();
 }
