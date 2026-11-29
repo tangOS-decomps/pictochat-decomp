@@ -139,3 +139,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d073c	FUN_022d073c	WlReq_SetParam0216	coined	Parameter-set request code 0x0216 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
 2026-11-29	arm7	0x022d0798	FUN_022d0798	WlReq_SetParam0242	coined	Parameter-set request code 0x0242 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
 2026-11-29	arm7	0x022d07f4	FUN_022d07f4	WlReq_SetGameInfo	coined	Request code 0x245: game-info length and the game info itself; FUN_022d5d10 sends the WlBeacon_SetGameInfo output through it
+2026-11-29	arm7	0x022d0974	FUN_022d0974	WlReq_Code0309	coined	Request code 0x309 with four halfword params, confirm length 1, sent via WlReq_Send; meaning of 0x309 waits on the firmware request table
+2026-11-29	arm7	0x022d0a2c	FUN_022d0a2c	WlCmd_Init	coined	Command 0 handler: records the shared-state and connection pointers from the message in the manager (+0x54c/+0x550), runs the init chain, replies {0,1,status,code} on failure or sets state 2 and replies {0,0}

@@ -1,10 +1,10 @@
-// decomp: module=arm7 addr=0x022d0974 name=FUN_022d0974
+// decomp: module=arm7 addr=0x022d0974 name=WlReq_Code0309
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
 extern void WlReq_Send(WlRequest *req);
 
-WlConfirm *FUN_022d0974(WlRequest *req, unsigned short a, unsigned short b, unsigned short c,
+WlConfirm *WlReq_Code0309(WlRequest *req, unsigned short a, unsigned short b, unsigned short c,
                         unsigned short d)
 {
     WlConfirm *cfm;

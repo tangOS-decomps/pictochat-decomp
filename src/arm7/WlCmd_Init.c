@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d0a2c name=FUN_022d0a2c
+// decomp: module=arm7 addr=0x022d0a2c name=WlCmd_Init
 // flags: -O4,s -noThumb
 
 typedef struct WlShared {
@@ -28,7 +28,7 @@ extern int FUN_022d6158(unsigned short *code, unsigned short *status);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *reply);
 
-void FUN_022d0a2c(WlInitMsg *msg)
+void WlCmd_Init(WlInitMsg *msg)
 {
     WlShared *shared = msg->shared;
     unsigned short status;
