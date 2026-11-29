@@ -51,7 +51,7 @@ extern void FUN_02322c1c(void);
 extern void FUN_02338df8(void *param, u16 rawX1, u16 rawY1, u8 dx1, u8 dy1, u16 rawX2, u16 rawY2, u8 dx2, u8 dy2);
 extern void FUN_02338cbc(void *param);
 extern void FUN_02321310(void);
-extern void FUN_02320b9c(void);
+extern void Oam_FinishFrame(void);
 extern void FUN_023215d0(void);
 extern void FUN_02321770(void);
 extern void FUN_023215e4(void);
@@ -128,7 +128,7 @@ void NitroMain(void)
     FUN_02321310();
 
     for (;;) {
-        FUN_02320b9c();
+        Oam_FinishFrame();
         FUN_023215d0();
         FUN_02321770();
         FUN_023215e4();
