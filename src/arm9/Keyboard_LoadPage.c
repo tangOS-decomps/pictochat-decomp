@@ -14,7 +14,7 @@ void Keyboard_LoadPage(s32 page)
     keyboard->panel.unk_22 = 0;
     keyboard->panel.unk_26 = 0;
     keyboard->panel.unk_24 = 0;
-    FUN_0232518c(&G_0238ef0c.panel.repeat, 40, 5);
+    RepeatTimer_Init(&G_0238ef0c.panel.repeat, 40, 5);
 
     /* keyChars skips the count word at the start of each table. */
     switch (page) {

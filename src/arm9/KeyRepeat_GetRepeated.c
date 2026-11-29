@@ -6,5 +6,5 @@
 
 u16 KeyRepeat_GetRepeated(void)
 {
-    return FUN_023251cc(&KeyRepeatTimer_0239c108) ? Input_GetHeld(G_0239c108.heldKeys) : 0;
+    return RepeatTimer_IsDue(&KeyRepeatTimer_0239c108) ? Input_GetHeld(G_0239c108.heldKeys) : 0;
 }

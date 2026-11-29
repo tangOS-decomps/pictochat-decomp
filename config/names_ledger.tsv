@@ -130,3 +130,10 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x023251e8	FUN_023251e8	KeyRepeat_Init	coined	resets the key repeat timer at 0x0239c108 to the default 40/45 frames, stores the button mask at +8 and clears the held keys at +0xa
 2026-11-29	unk_autoload_0	0x02325204	FUN_02325204	KeyRepeat_Update	coined	latches newly pressed mask buttons (Input_GetTrigger) as the held keys, steps the repeat timer while they stay held (Input_GetHeld) and resets it on release
 2026-11-29	unk_autoload_0	0x02325250	FUN_02325250	KeyRepeat_GetRepeated	coined	returns the held keys still down (Input_GetHeld) on the frames the repeat timer is due, else 0
+2026-11-29	unk_autoload_0	0x0232517c	Palette_InitBounds	RepeatTimer_InitDefault	coined	clears count and fired and sets the default repeat (first at 40 frames, then at 45); KeyRepeat_Init calls it. The old Palette name did not fit the body
+2026-11-29	unk_autoload_0	0x0232518c	FUN_0232518c	RepeatTimer_Init	coined	clears count and fired and sets firstDelay and repeatAt = firstDelay + period; Keyboard_LoadPage calls it with (40, 5)
+2026-11-29	unk_autoload_0	0x0232519c	Palette_StepAnimation	RepeatTimer_Step	coined	count++, sets fired when count hits firstDelay or repeatAt, wraps count past repeatAt back to firstDelay + 1; KeyRepeat_Update calls it while keys are held
+2026-11-29	unk_autoload_0	0x023251c4	Palette_ResetState	RepeatTimer_Reset	coined	clears count and fired
+2026-11-29	unk_autoload_0	0x023251cc	FUN_023251cc	RepeatTimer_IsDue	coined	TRUE on the frames count equals firstDelay or repeatAt; KeyRepeat_GetRepeated reports keys only then
+2026-11-29	unk_autoload_0	0x023251e4	Palette_GetActiveColor	RepeatTimer_HasFired	coined	returns the fired flag (+6) that RepeatTimer_Step sets
+2026-11-29	unk_autoload_0	0x02325278	FUN_02325278	Input_GetPressedOrRepeated	coined	returns the buttons newly pressed this frame (Input_GetTrigger 0x2fff) or, if none, the auto-repeated ones from KeyRepeat_GetRepeated; FUN_02323840 tests its bits for keyboard buttons

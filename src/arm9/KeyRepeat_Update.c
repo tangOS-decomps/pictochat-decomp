@@ -11,7 +11,7 @@ void KeyRepeat_Update(void)
         return;
     }
     if (Input_GetHeld(G_0239c108.heldKeys)) {
-        Palette_StepAnimation(&KeyRepeatTimer_0239c108);
+        RepeatTimer_Step(&KeyRepeatTimer_0239c108);
         return;
     }
     G_0239c108.timer.count = 0;

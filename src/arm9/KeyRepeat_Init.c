@@ -5,7 +5,7 @@
 
 void KeyRepeat_Init(u16 mask)
 {
-    Palette_InitBounds(&KeyRepeatTimer_0239c108);
+    RepeatTimer_InitDefault(&KeyRepeatTimer_0239c108);
     G_0239c108.mask = mask;
     G_0239c108.heldKeys = 0;
 }

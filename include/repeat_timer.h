@@ -26,19 +26,19 @@ extern RepeatTimer KeyRepeatTimer_0239c108;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Palette_InitBounds(RepeatTimer *timer);
-void FUN_0232518c(RepeatTimer *timer, int firstDelay, int period);
-void Palette_StepAnimation(RepeatTimer *timer);
-void Palette_ResetState(RepeatTimer *timer);
-BOOL FUN_023251cc(const RepeatTimer *timer);
-u16 Palette_GetActiveColor(const RepeatTimer *timer);
+void RepeatTimer_InitDefault(RepeatTimer *timer);
+void RepeatTimer_Init(RepeatTimer *timer, int firstDelay, int period);
+void RepeatTimer_Step(RepeatTimer *timer);
+void RepeatTimer_Reset(RepeatTimer *timer);
+BOOL RepeatTimer_IsDue(const RepeatTimer *timer);
+u16 RepeatTimer_HasFired(const RepeatTimer *timer);
 int Input_GetTrigger(int mask);
 int Input_GetHeld(int mask);
 
 void KeyRepeat_Init(u16 mask);
 void KeyRepeat_Update(void);
 u16 KeyRepeat_GetRepeated(void);
-u16 FUN_02325278(void);
+u16 Input_GetPressedOrRepeated(void);
 #ifdef __cplusplus
 }
 #endif
