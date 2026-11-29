@@ -23,10 +23,10 @@ typedef struct OSConsoleStatics {
 extern OSConsoleStatics G_02369e00;
 #define OSi_ConsoleTypeCache G_02369e00.consoleTypeCache
 
-// Device type bits, indexed by what FUN_02332120 reports.
+// Device type bits, indexed by what OS_GetBootType reports.
 extern u32 G_0233a140[];
 
-u32 FUN_02332120(void);
+u32 OS_GetBootType(void);
 
 u32 OS_GetConsoleType(void);
 u32 OSi_DetectDeviceType(void);

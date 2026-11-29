@@ -1,6 +1,6 @@
 //cpp
 extern "C" {
-// decomp: module=unk_autoload_0 addr=0x023320f0 name=FUN_023320f0
+// decomp: module=unk_autoload_0 addr=0x023320f0 name=OS_SpinWaitCpuCycles
 // HAND-ASM PRIMITIVE: register-only busy-wait spin loop (cycle-count delay,
 // likely a NitroSDK/TwlSDK-style OS_SpinWait) - no separate C shape to lose.
 // A plain-C do-while translation of this either optimizes away entirely
@@ -10,7 +10,7 @@ extern "C" {
 // at all. The tight loop directly reuses SUBS's own carry flag for the
 // branch rather than a separate CMP - a hand-timed cycle-count loop, not
 // something this compiler's do-while lowering produces from source.
-asm void FUN_023320f0(unsigned int count) {
+asm void OS_SpinWaitCpuCycles(unsigned int count) {
 Loop:
     subs r0, r0, #4
     bhs Loop

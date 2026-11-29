@@ -120,3 +120,9 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02335da4	FUN_02335da4	_ll_udiv	coined	
 2026-11-29	unk_autoload_0	0x02335dec	FUN_02335dec	_ull_mul	coined	
 2026-11-29	unk_autoload_0	0x02331ff8	FUN_02331ff8	OS_SetAlarmTag	coined	
+2026-11-29	unk_autoload_0	0x023320d8	FUN_023320d8	OS_GetCpsrIrq	coined	
+2026-11-29	unk_autoload_0	0x023320f0	FUN_023320f0	OS_SpinWaitCpuCycles	coined	
+2026-11-29	unk_autoload_0	0x023320fc	FUN_023320fc	OS_SpinWaitSysCycles	coined	
+2026-11-29	unk_autoload_0	0x0233210c	FUN_0233210c	OS_WaitVBlankIntr	coined	
+2026-11-29	unk_autoload_0	0x02332120	FUN_02332120	OS_GetBootType	coined	
+2026-11-29	unk_autoload_0	0x0233212c	FUN_0233212c	OS_GetBootInfo	coined	
