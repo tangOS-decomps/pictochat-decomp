@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02327c9c name=FUN_02327c9c
+// decomp: module=unk_autoload_0 addr=0x02327c9c name=ChatLog_CursorUp
 // Move the chat log cursor one message older; a bump sound when the up button is held at the top.
 
 #pragma thumb on
@@ -11,7 +11,7 @@ extern int Input_GetTouchX(void);
 extern int Input_GetTouchY(void);
 extern int HitBoxTable_FindAt(int *, int, int);
 extern int G_0233b4d8[];
-void FUN_02327c9c(void)
+void ChatLog_CursorUp(void)
 {
     if (ChatLog_StepCursor(-8, 0) != 0) { Sound_PlaySeq(0xc); return; }
     if (Input_GetTouchState() == 1) {

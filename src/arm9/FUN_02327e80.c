@@ -185,7 +185,7 @@ extern int NameTag_GetExtraWidth(int, int);
 extern void DrawCanvas_Send(void *);
 extern void DrawCanvas_CopyFromLog(void *);
 extern void DrawCanvas_ClearWithSound(void *);
-extern void FUN_02327c9c(void);
+extern void ChatLog_CursorUp(void);
 extern void FUN_02327ce0(void);
 extern void FUN_02327d24(void);
 extern void FUN_02327d68(void);
@@ -373,7 +373,7 @@ void FUN_02327e80(void)
                 Sound_PlaySeq(0x13);
                 break;
             case 3:
-                FUN_02327c9c();
+                ChatLog_CursorUp();
                 break;
             case 4:
                 FUN_02327d24();
@@ -391,7 +391,7 @@ void FUN_02327e80(void)
         } else if (RepeatTimer_IsDue(G_0239fe80) != 0 && sel == G_0239fe68.sel) {
             switch (sel) {
             case 3:
-                FUN_02327c9c();
+                ChatLog_CursorUp();
                 break;
             case 4:
                 FUN_02327d24();
@@ -498,7 +498,7 @@ void FUN_02327e80(void)
                 if (keys & 0x200) {
                     FUN_02327d24();
                 } else if (keys & 0x100) {
-                    FUN_02327c9c();
+                    ChatLog_CursorUp();
                 }
             }
         } else if (keys & 8) {
