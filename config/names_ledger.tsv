@@ -1,0 +1,2 @@
+date	module	addr	old_name	new_name	kind	evidence
+2026-11-28	arm7	0x022c45b8	FUN_022c45b8	OSi_IrqCallback	sdk	clears OSi_IrqCallbackInfo[index].func, calls it with its arg, sets the IRQ check flag at 0x0380fff8 and disables the IRQ unless .enable (NitroSDK os_irqHandler)

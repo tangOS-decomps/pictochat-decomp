@@ -46,7 +46,7 @@ name=_ll_mul module=arm7 addr=0x022c3fc4 size=0x20
 name=_s32_div_f module=arm7 addr=0x022c4014 size=0x84
 name=_u32_div_not_0_f module=arm7 addr=0x022c4228 size=0x50
 name=FUN_022c4438 module=arm7 addr=0x022c4438 size=0x2
-name=FUN_022c45b8 module=arm7 addr=0x022c45b8 size=0x78
+name=OSi_IrqCallback module=arm7 addr=0x022c45b8 size=0x78
 name=FUN_022c4714 module=arm7 addr=0x022c4714 size=0x1c
 name=FUN_022c4738 module=arm7 addr=0x022c4738 size=0x90
 name=FUN_022c47d4 module=arm7 addr=0x022c47d4 size=0x40
