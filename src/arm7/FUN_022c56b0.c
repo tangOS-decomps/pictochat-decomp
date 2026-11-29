@@ -19,7 +19,7 @@ typedef struct Queue {
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
 extern void FUN_022c5274(void *q);
-extern void FUN_022c52c8(void *sync);
+extern void OS_WakeupThread(void *sync);
 
 int FUN_022c56b0(Queue *q, void *msg, int flags)
 {
@@ -36,7 +36,7 @@ int FUN_022c56b0(Queue *q, void *msg, int flags)
 
     q->buf[(q->head + q->count) % q->cap] = msg;
     q->count++;
-    FUN_022c52c8(q->sync);
+    OS_WakeupThread(q->sync);
     OS_RestoreInterrupts(state);
     return 1;
 }

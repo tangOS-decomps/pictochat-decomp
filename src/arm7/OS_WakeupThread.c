@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c52c8 name=FUN_022c52c8
+// decomp: module=arm7 addr=0x022c52c8 name=OS_WakeupThread
 // flags: -O4,s -noThumb
 #include "include/os_thread_arm7.h"
 
@@ -6,7 +6,7 @@ extern unsigned int OS_DisableInterrupts(void);
 extern unsigned int OS_RestoreInterrupts(unsigned int state);
 extern void FUN_022c4e28(void);
 
-void FUN_022c52c8(OSThreadQueue *queue)
+void OS_WakeupThread(OSThreadQueue *queue)
 {
     unsigned int enable = OS_DisableInterrupts();
 

@@ -23,7 +23,7 @@ extern Sched G_03804f84;
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
 extern void FUN_022c59a4(Thread *t, Mutex *m);
-extern void FUN_022c52c8(Mutex *m);
+extern void OS_WakeupThread(Mutex *m);
 
 void FUN_022c58e8(Mutex *m)
 {
@@ -34,7 +34,7 @@ void FUN_022c58e8(Mutex *m)
         if (--m->count == 0) {
             FUN_022c59a4(cur, m);
             m->owner = 0;
-            FUN_022c52c8(m);
+            OS_WakeupThread(m);
         }
     }
 
