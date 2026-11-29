@@ -98,3 +98,13 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022c8dec	FUN_022c8dec	SndSeq_GetPlayerTrack	coined	Returns &tracks[player->tracks[i]] (0x03805fbc, stride 0x40) or NULL for i>15 or slot 0xff
 2026-11-29	arm7	0x022c8e0c	FUN_022c8e0c	SndSeq_ClosePlayerTrack	coined	Releases and frees a player's track i, clears the track's active bit and marks the slot 0xff
 2026-11-29	arm7	0x022c8ea8	FUN_022c8ea8	SndSeq_UpdateTrackChannels	coined	Combines track and player volume (dB table), fader, pitch bend, pan and LFO params and writes them to every channel of the track, releasing finished ones when asked (NitroSDK snd_seq static)
+2026-11-29	arm7	0x022c9828	FUN_022c9828	SND_ReadInstData	sdk	Looks up program prgNo in a bank: type in the low byte of instOffset, then copies the plain param, the drum-set entry for key, or the key-split entry; NitroSDK SND_ReadInstData
+2026-11-29	arm7	0x022c7bc4	FUN_022c7bc4	SNDi_LockMutex	sdk	Empty on this ARM7 build; brackets bank and wave-archive reads in SND_ReadInstData and SND_GetWaveDataAddress; NitroSDK SNDi_LockMutex
+2026-11-29	arm7	0x022c7bc8	FUN_022c7bc8	SNDi_UnlockMutex	sdk	Empty on this ARM7 build; pairs with SNDi_LockMutex; NitroSDK SNDi_UnlockMutex
+2026-11-29	arm7	0x022c9918	FUN_022c9918	SND_GetWaveDataAddress	sdk	Returns waveArc->waveOffset[index] (+0x3c), turning offsets below 0x02000000 into base-relative pointers, under the sound lock; NitroSDK SND_GetWaveDataAddress
+2026-11-29	arm7	0x022c9948	FUN_022c9948	SND_NoteOn	sdk	Starts a PCM/PSG/noise channel for the instrument type, then applies its attack, decay, sustain and release; NitroSDK SND_NoteOn
+2026-11-29	arm7	0x022c9764	FUN_022c9764	SndSeq_GetVariablePtr	coined	Returns &shared->player[p].localVar[i] for i<16 or &shared->globalVar[i-16] (shared work at 0x03805838), NULL when no shared work (NitroSDK snd_seq static)
+2026-11-29	arm7	0x022c9798	FUN_022c9798	SndSeq_AllocateTrack	coined	Claims the first of 32 tracks (0x03805fbc, stride 0x40) whose active bit is clear and returns its index, else -1
+2026-11-29	arm7	0x022c97cc	FUN_022c97cc	SndSeq_SetTrackMute	coined	Mute modes: 0 clears the mute bit, 1 sets it, 2 also releases channels, 3 releases fast and frees them
+2026-11-29	arm7	0x022c9a24	FUN_022c9a24	SND_SetPlayerLocalVariable	sdk	Writes player a's local variable b in the shared work (0x03805838 + a*0x24 + 0x20 + b*2); NitroSDK SNDi_SetPlayerLocalVariable
+2026-11-29	arm7	0x022c9c18	FUN_022c9c18	SND_CommandInit	sdk	Inits the sound command message queue (8 entries), registers the PXI sound FIFO callback (tag 7) and clears the shared-work pointer; NitroSDK SND_CommandInit

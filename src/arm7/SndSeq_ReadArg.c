@@ -20,7 +20,7 @@
 typedef struct Stream Stream;
 
 extern unsigned char SndSeq_FetchByte(Stream *s);
-extern short *FUN_022c9764(void *tbl, int key);
+extern short *SndSeq_GetVariablePtr(void *tbl, int key);
 extern int SND_CalcRandom(void);
 
 int SndSeq_ReadArg(Stream *s, void *tbl, int tag)
@@ -52,7 +52,7 @@ int SndSeq_ReadArg(Stream *s, void *tbl, int tag)
         break;
 
     case 4:
-        p = FUN_022c9764(tbl, SndSeq_FetchByte(s));
+        p = SndSeq_GetVariablePtr(tbl, SndSeq_FetchByte(s));
         if (p != 0)
             v = *p;
         break;

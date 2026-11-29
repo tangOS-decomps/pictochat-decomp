@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c9798 name=FUN_022c9798
+// decomp: module=arm7 addr=0x022c9798 name=SndSeq_AllocateTrack
 // flags: -O4,s
 
 // Claims the first free slot in the 0x20-entry table of 0x40-byte records at
@@ -14,7 +14,7 @@ typedef struct Slot {
 
 extern Slot G_03805fbc[];
 
-int FUN_022c9798(void)
+int SndSeq_AllocateTrack(void)
 {
     int i;
 

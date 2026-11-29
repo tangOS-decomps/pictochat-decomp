@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c9764 name=FUN_022c9764
+// decomp: module=arm7 addr=0x022c9764 name=SndSeq_GetVariablePtr
 
 // Returns the address of a per-slot record in the table at G_03805838: indices
 // below 0x10 land in the per-entry block chosen by the byte at +1 of `p`,
@@ -6,7 +6,7 @@
 
 #pragma thumb on
 extern int G_03805838;
-int FUN_022c9764(int p, int i)
+int SndSeq_GetVariablePtr(int p, int i)
 {
     int base = G_03805838;
     if (base == 0) return 0;

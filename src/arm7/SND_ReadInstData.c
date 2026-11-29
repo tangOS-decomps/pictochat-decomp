@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c9828 name=FUN_022c9828
+// decomp: module=arm7 addr=0x022c9828 name=SND_ReadInstData
 // flags: -O4,s
 #pragma thumb on
 
@@ -46,10 +46,10 @@ enum {
     SND_INST_KEY_SPLIT = 17
 };
 
-extern void FUN_022c7bc4(void);
-extern void FUN_022c7bc8(void);
+extern void SNDi_LockMutex(void);
+extern void SNDi_UnlockMutex(void);
 
-int FUN_022c9828(const SNDBankData *bank, int prgNo, int key, SNDInstData *inst)
+int SND_ReadInstData(const SNDBankData *bank, int prgNo, int key, SNDInstData *inst)
 {
     unsigned int off;
 
@@ -57,9 +57,9 @@ int FUN_022c9828(const SNDBankData *bank, int prgNo, int key, SNDInstData *inst)
         return 0;
     }
 
-    FUN_022c7bc4();
+    SNDi_LockMutex();
     if (prgNo >= bank->instCount) {
-        FUN_022c7bc8();
+        SNDi_UnlockMutex();
         return 0;
     }
 
@@ -82,7 +82,7 @@ int FUN_022c9828(const SNDBankData *bank, int prgNo, int key, SNDInstData *inst)
         int min = drumSet->min;
 
         if (key < min || key > max) {
-            FUN_022c7bc8();
+            SNDi_UnlockMutex();
             return 0;
         }
         *inst = drumSet->instOffset[key - min];
@@ -96,7 +96,7 @@ int FUN_022c9828(const SNDBankData *bank, int prgNo, int key, SNDInstData *inst)
         while (key > keySplit->key[index]) {
             index++;
             if (index >= 8) {
-                FUN_022c7bc8();
+                SNDi_UnlockMutex();
                 return 0;
             }
         }
@@ -106,10 +106,10 @@ int FUN_022c9828(const SNDBankData *bank, int prgNo, int key, SNDInstData *inst)
 
     case SND_INST_INVALID:
     default:
-        FUN_022c7bc8();
+        SNDi_UnlockMutex();
         return 0;
     }
 
-    FUN_022c7bc8();
+    SNDi_UnlockMutex();
     return 1;
 }

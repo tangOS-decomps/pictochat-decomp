@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c97cc name=FUN_022c97cc
+// decomp: module=arm7 addr=0x022c97cc name=SndSeq_SetTrackMute
 // flags: -O4,s
 
 // Four-way visibility/teardown command on the widget `p`: clear the "shown"
@@ -13,7 +13,7 @@
 extern void SndSeq_ReleaseTrackChannels(void *obj, int arg, int value);
 extern void SndSeq_FreeTrackChannels(int p);
 
-void FUN_022c97cc(unsigned char *p, int arg, int cmd)
+void SndSeq_SetTrackMute(unsigned char *p, int arg, int cmd)
 {
     switch (cmd) {
     case 0:

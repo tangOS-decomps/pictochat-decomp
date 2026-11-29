@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c9948 name=FUN_022c9948
+// decomp: module=arm7 addr=0x022c9948 name=SND_NoteOn
 // flags: -O4,s
 //
 // Builds a transfer descriptor from a request block: the request's kind picks
@@ -47,7 +47,7 @@ typedef struct Desc9948 {
     unsigned char fa;
 } Desc9948;
 
-extern unsigned int FUN_022c9918(Node9948 *node, unsigned int index);
+extern unsigned int SND_GetWaveDataAddress(Node9948 *node, unsigned int index);
 extern int SND_StartExChannelPcm(Desc9948 *desc, unsigned int handle, unsigned int body,
                         int flags);
 extern int SND_StartExChannelPsg(Desc9948 *desc, unsigned int index, int flags);
@@ -57,7 +57,7 @@ extern void SND_SetExChannelDecay(Desc9948 *desc, unsigned char v);
 extern void SND_SetExChannelSustain(Desc9948 *desc, unsigned char v);
 extern void SND_SetExChannelRelease(Desc9948 *desc, unsigned char v);
 
-int FUN_022c9948(Desc9948 *desc, int a1, int a2, int a3, Tbl9948 *tbl,
+int SND_NoteOn(Desc9948 *desc, int a1, int a2, int a3, Tbl9948 *tbl,
                  Info9948 *info) {
     unsigned int handle;
     unsigned int index;
@@ -86,7 +86,7 @@ int FUN_022c9948(Desc9948 *desc, int a1, int a2, int a3, Tbl9948 *tbl,
             } else if (index >= node->count) {
                 handle = 0;
             } else {
-                handle = FUN_022c9918(node, index);
+                handle = SND_GetWaveDataAddress(node, index);
             }
         } else {
             handle = ((unsigned int)info->f4 << 16) | info->f2;
