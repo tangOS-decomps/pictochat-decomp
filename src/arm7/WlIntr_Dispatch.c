@@ -5,7 +5,7 @@
 // any pending bit set, invoking the handler for each cause in a fixed priority
 // order, then sets bit 24 of the ARM7 status word at 0x0380fff8 on the way out.
 
-extern void FUN_022c2ac4(void);
+extern void WlIntr_TxStart(void);
 extern void FUN_022c2bd0(void);
 extern void WlIntr_PreBeacon(void);
 extern void FUN_022c1ce4(void);
@@ -29,7 +29,7 @@ void WlIntr_Dispatch(void)
             break;
         }
         if (pend & 0x0080) {
-            FUN_022c2ac4();
+            WlIntr_TxStart();
         }
         if (pend & 0x0040) {
             FUN_022c2bd0();
