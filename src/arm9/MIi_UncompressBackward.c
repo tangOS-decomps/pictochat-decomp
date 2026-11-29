@@ -1,8 +1,7 @@
-// decomp: module=main addr=0x02000d50 name=FUN_02000d50
-// HAND-ASM PRIMITIVE: backwards in-place LZ decompressor used by crt0.
-// Its pre-decrement stream walk and CP15 cache-maintenance epilogue are an
-// SDK/runtime assembly primitive, rather than a compiler-generated C body.
-asm void FUN_02000d50(void)
+// decomp: module=main addr=0x02000d50 name=MIi_UncompressBackward
+// Backward in-place LZ77 decompressor that crt0 runs over the compressed static module,
+// flushing the unpacked range from the data cache when done.
+asm void MIi_UncompressBackward(void)
 {
     cmp     r0, #0
     beq     done
