@@ -15,7 +15,7 @@ u8 *Comm_GetStatusBuffer(void);
 void FUN_0232a648(u16 aid, const u8 *macAddress);
 void FUN_0232a7c4(void);
 BOOL CommLink_CheckLeaving(void);
-BOOL FUN_0232c0dc(void);
+BOOL CommSendQueue_IsIdle(void);
 void CommLink_SendKeepAlive(void);
 
 void Comm_OnDataEvent(const CommCallbackArg *arg)
@@ -41,7 +41,7 @@ void Comm_OnDataEvent(const CommCallbackArg *arg)
             break;
         case COMM_EVENT_MPEND_IND:
             CommLink_CheckLeaving();
-            if (FUN_0232c0dc()) {
+            if (CommSendQueue_IsIdle()) {
                 CommLink_SendKeepAlive();
             }
             break;
