@@ -170,3 +170,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d32d0	FUN_022d32d0	WMSP_SetDCFData	sdk	Handler for WM API id 0x12 (SET_DCF_DATA): stores destination, data and size, builds a tx frame (rate 0x14 or 0xa by mode) and sends it with WlReq_MaData, replies {0x12, 0|1, 0x100, result}
 2026-11-29	arm7	0x022d37d4	FUN_022d37d4	WMSP_SetLifeTime	sdk	Handler for WM API id 0x1d (SET_LIFETIME): sends parameter request 0x211 with table/CAM/frame lifetimes, converts the MP lifetime (100 ms units, 0xffff = off) to ticks and restamps the 16 last-receive ticks, replies {0x1d, 0}
 2026-11-29	arm7	0x022d061c	WlReq_SetParam0211	WlReq_SetLifeTime	coined	Request code 0x211 with table number, CAM lifetime and frame lifetime; WMSP_SetLifeTime is its caller
+2026-11-29	arm7	0x022d677c	FUN_022d677c	WMSP_SetBeaconPeriod	sdk	replies with WM API id 0x24 after sending param 0x242 with msg+4 as the period
+2026-11-29	arm7	0x022d0798	WlReq_SetParam0242	WlReq_SetBeaconPeriod	coined	builds param-set request 0x242; WMSP_SetBeaconPeriod (WM id 0x24) sends its period through it

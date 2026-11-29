@@ -1,11 +1,11 @@
-// decomp: module=arm7 addr=0x022d0798 name=WlReq_SetParam0242
+// decomp: module=arm7 addr=0x022d0798 name=WlReq_SetBeaconPeriod
 // flags: -noThumb
 
 // FUN_022cfda4 command builder with opcode 0x242 and a single argument.
 
 extern void WlReq_Send(void *blk);
 
-unsigned short *WlReq_SetParam0242(unsigned short *p, unsigned short a)
+unsigned short *WlReq_SetBeaconPeriod(unsigned short *p, unsigned short a)
 {
     unsigned short *q;
 

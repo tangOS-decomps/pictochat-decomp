@@ -220,7 +220,7 @@ name=WlReq_SetLifeTime module=arm7 addr=0x022d061c size=0x64
 name=WlReq_SetParam0212 module=arm7 addr=0x022d0684 size=0x58
 name=WlReq_SetParam0215 module=arm7 addr=0x022d06e0 size=0x58
 name=WlReq_SetParam0216 module=arm7 addr=0x022d073c size=0x58
-name=WlReq_SetParam0242 module=arm7 addr=0x022d0798 size=0x58
+name=WlReq_SetBeaconPeriod module=arm7 addr=0x022d0798 size=0x58
 name=WlReq_SetGameInfo module=arm7 addr=0x022d07f4 size=0x80
 name=FUN_022d0878 module=arm7 addr=0x022d0878 size=0x10
 name=FUN_022d0890 module=arm7 addr=0x022d0890 size=0x10
@@ -298,7 +298,7 @@ name=FUN_022d6158 module=arm7 addr=0x022d6158 size=0x1e8
 name=WMSP_PowerOff module=arm7 addr=0x022d6368 size=0xa8
 name=FUN_022d6414 module=arm7 addr=0x022d6414 size=0x5c
 name=FUN_022d6470 module=arm7 addr=0x022d6470 size=0x2f8
-name=FUN_022d677c module=arm7 addr=0x022d677c size=0x74
+name=WMSP_SetBeaconPeriod module=arm7 addr=0x022d677c size=0x74
 name=WMSP_StopTestRxMode module=arm7 addr=0x022d69ac size=0x24
 name=FUN_022d69d0 module=arm7 addr=0x022d69d0 size=0x48
 name=FUN_022d6a1c module=arm7 addr=0x022d6a1c size=0x1c0
