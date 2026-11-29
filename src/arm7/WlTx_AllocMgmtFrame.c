@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022dfe18 name=FUN_022dfe18
+// decomp: module=arm7 addr=0x022dfe18 name=WlTx_AllocMgmtFrame
 // flags: -O4,s -noThumb
 
 // Allocates and primes a management frame of `len` payload bytes out of the
@@ -9,12 +9,12 @@
 extern int FUN_022df690(int id, unsigned short len, int extra);
 extern void *FUN_037c58fc(void *heap, int size);
 extern void WlWork_RaiseError(int code);
-extern void FUN_022dffc4(void *body, int id);
+extern void WlTx_InitFrameHeader(void *body, int id);
 extern void WlMem_WriteByte(unsigned char *p, unsigned char v);
 
 extern char *G_0380fff4;
 
-void *FUN_022dfe18(int id, unsigned short len, int extra)
+void *WlTx_AllocMgmtFrame(int id, unsigned short len, int extra)
 {
     unsigned char *blk;
 
@@ -29,7 +29,7 @@ void *FUN_022dfe18(int id, unsigned short len, int extra)
         return blk;
     }
     *(unsigned short *)(blk + 0xc) = 0xffff;
-    FUN_022dffc4(blk + 0x10, id);
+    WlTx_InitFrameHeader(blk + 0x10, id);
     if (len != 0) {
         WlMem_WriteByte(blk + 0x42, 0x10);
         WlMem_WriteByte(blk + 0x43, (unsigned char)len);

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022dffc4 name=FUN_022dffc4
+// decomp: module=arm7 addr=0x022dffc4 name=WlTx_InitFrameHeader
 // flags: -O4,s -noThumb
 //
 // Zeroes the 0x2c-byte record at `p`, stamps its +0x10 halfword with the
@@ -12,7 +12,7 @@ extern void WlMem_CopyMacTriple(void *dst, void *arg, void *a, void *b);
 
 extern char *G_0380fff4;
 
-void FUN_022dffc4(void *p, void *arg)
+void WlTx_InitFrameHeader(void *p, void *arg)
 {
     char *base;
 

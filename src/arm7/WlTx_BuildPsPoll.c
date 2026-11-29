@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022dff6c name=FUN_022dff6c
+// decomp: module=arm7 addr=0x022dff6c name=WlTx_BuildPsPoll
 // flags: -O4,s -noThumb
 
 // Fills in the scratch frame hanging off +0x45c of the object at G_0380fff4:
@@ -22,7 +22,7 @@
 extern void WlMem_CopyMacPair(unsigned short *dst, unsigned short *srcA,
                          unsigned short *srcB);
 
-void FUN_022dff6c(int arg)
+void WlTx_BuildPsPoll(int arg)
 {
     unsigned short *f = *(unsigned short **)(WM_BASE + 0x45c);
 

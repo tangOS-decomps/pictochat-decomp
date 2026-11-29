@@ -49,7 +49,7 @@ extern void FUN_037c9b30(void *a);
 
 extern void WlWork_InitBufLists(void *p);
 extern void FUN_022e2f20(void);
-extern void FUN_022e2e4c(int index, int n, unsigned char *dst);
+extern void WlWork_ReadFirmwareData(int index, int n, unsigned char *dst);
 extern void WlParam_Reset(int a, unsigned int b);
 extern int WlWork_CheckConfigCrc(void *p);
 
@@ -94,8 +94,8 @@ unsigned short WlWork_Init(Config *cfg)
     *(volatile unsigned short *)0x04000206 = 0x30;
 
     G_0380fff4->f68c = 3;
-    FUN_022e2e4c(0x3c, 2, G_0380fff4->f692);
-    FUN_022e2e4c(0x3e, 2, G_0380fff4->f690);
+    WlWork_ReadFirmwareData(0x3c, 2, G_0380fff4->f692);
+    WlWork_ReadFirmwareData(0x3e, 2, G_0380fff4->f690);
 
     G_0380fff4->f308 = cfg->f10;
     G_0380fff4->f304 = cfg->f14;

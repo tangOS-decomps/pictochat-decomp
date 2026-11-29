@@ -2,7 +2,7 @@
 // flags: -O4,s -noThumb
 //
 // Per-frame step for channel 1 of the block at 0x0380fff4. In state 0x30 it
-// asks FUN_022dfe18 for a transfer descriptor: on failure the channel's slot is
+// asks WlTx_AllocMgmtFrame for a transfer descriptor: on failure the channel's slot is
 // marked 8, the channel drops to state 0x35 and the SDK notifier is poked; on
 // success the descriptor is filled in from the channel's block and handed on,
 // and the channel advances to state 0x31. State 0x35 runs the three shutdown
@@ -46,7 +46,7 @@ typedef struct Root {
 
 extern char G_0230e8f4[];
 
-extern Desc *FUN_022dfe18(void *buf, int a, int b);
+extern Desc *WlTx_AllocMgmtFrame(void *buf, int a, int b);
 extern void FUN_022df098(Desc *d);
 extern void WlWork_SetAlarm(unsigned short id, char *tag);
 extern void WlTx_ResetQueue(int chan);
@@ -64,7 +64,7 @@ void WlMlme_StepAuth(void)
 
     switch (st) {
     case 0x30:
-        d = FUN_022dfe18(c->blk->f10, 0, 0);
+        d = WlTx_AllocMgmtFrame(c->blk->f10, 0, 0);
         if (d == 0) {
             c->slot->f04 = 8;
             c->state = 0x35;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022deb1c name=FUN_022deb1c
+// decomp: module=arm7 addr=0x022deb1c name=WlTx_ResetHw
 // flags: -O4,s -noThumb
 //
 // Under the IRQ lock: unless work flag bit 7 is set, calls WlHw_StopUnlessBusy(0);
@@ -32,7 +32,7 @@ extern int FUN_037c9084(int mask);
 extern void FUN_037c904c(int saved);
 extern void WlHw_StopUnlessBusy(int value);
 
-void FUN_022deb1c(void)
+void WlTx_ResetHw(void)
 {
     WlTxState *tx = &WL_WORK->tx;
     int saved = FUN_037c9084(0x1000000);

@@ -7,14 +7,14 @@
 #define REG_W_0BC    (*(volatile unsigned short *)0x048080bc)
 #define REG_W_CONFIG_140 (*(volatile unsigned short *)0x04808140)
 
-extern void FUN_022e2e4c(int offset, int length, void *dst);
+extern void WlWork_ReadFirmwareData(int offset, int length, void *dst);
 extern int WlParam_GetRateCost(void);
 
 void WlHw_LoadConfig140(void)
 {
     unsigned int value = 0xe2e2;
 
-    FUN_022e2e4c(0x58, 2, &value);
+    WlWork_ReadFirmwareData(0x58, 2, &value);
     value += 0x202;
     if (WlParam_GetRateCost() == 0x14) {
         value -= 0x6161;

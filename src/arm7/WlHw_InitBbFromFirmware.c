@@ -11,7 +11,7 @@
 // narrowing), so the extern is declared with int parameters here - a u16
 // parameter makes mwcc insert the lsl/lsr pair the ROM does not have.
 
-extern void FUN_022e2e4c(int index, int n, unsigned char *dst);
+extern void WlWork_ReadFirmwareData(int index, int n, unsigned char *dst);
 extern unsigned int WlHw_WriteBb(int cmd, int data);
 
 void WlHw_InitBbFromFirmware(void)
@@ -24,7 +24,7 @@ void WlHw_InitBbFromFirmware(void)
     buf = 0;
     reg = 0x64;
     for (i = 0; i < 0x69; i++) {
-        FUN_022e2e4c(reg, 1, (unsigned char *)&buf);
+        WlWork_ReadFirmwareData(reg, 1, (unsigned char *)&buf);
         WlHw_WriteBb(i, buf);
         reg++;
     }

@@ -32,7 +32,7 @@ extern int WlTx_CancelAid(int slot);
 extern int WlWork_FindStation(const u16 *flags);
 extern int WlWork_GetStationState(int peer);
 extern void FUN_022d9c60(u16 peer, int reason);
-extern void FUN_022deb1c(void);
+extern void WlTx_ResetHw(void);
 
 void FUN_022dee74(const u16 *flags)
 {
@@ -58,7 +58,7 @@ void FUN_022dee74(const u16 *flags)
         if (*(u16 *)(*(unsigned char **)0x0380fff4 + 0x32e) == 1) {
             if (WlWork_GetStationState(peer) == 0x40) {
                 FUN_022d9c60((u16)peer, 0x20);
-                FUN_022deb1c();
+                WlTx_ResetHw();
             }
         }
     }

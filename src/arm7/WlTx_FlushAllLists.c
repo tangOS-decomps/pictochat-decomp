@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022def24 name=FUN_022def24
+// decomp: module=arm7 addr=0x022def24 name=WlTx_FlushAllLists
 // flags: -O4,s -noThumb
 
 // Reprograms the three channel slots (WlTx_FlushList) from the mode half-word at
@@ -21,7 +21,7 @@ extern void FUN_037c5998(void *dst, void *payload);
 
 extern int G_0380fff4;
 
-void FUN_022def24(void)
+void WlTx_FlushAllLists(void)
 {
     char *ctx = (char *)G_0380fff4;
     Chan *ch = (Chan *)(ctx + 0x42c);

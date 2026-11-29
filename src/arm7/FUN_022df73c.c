@@ -12,7 +12,7 @@ extern void *G_0380fff4;
 
 extern void *FUN_037c58fc(void *heap, int size);
 extern void WlWork_RaiseError(int code);
-extern void FUN_022dffc4(void *body, int dest);
+extern void WlTx_InitFrameHeader(void *body, int dest);
 extern int WlIe_WriteSsid(void *dst);
 extern int WlIe_WriteRates(void *dst);
 
@@ -30,7 +30,7 @@ void *FUN_022df73c(int dest) {
     }
 
     *(unsigned short *)(p + 0xc) = 0xffff;
-    FUN_022dffc4(p + 0x10, dest);
+    WlTx_InitFrameHeader(p + 0x10, dest);
     *(unsigned short *)(p + 0x3c) = *(unsigned short *)(chan + 0x7c);
     *(unsigned short *)(p + 0x3e) = *(unsigned short *)(chan + 0x70);
     n = WlIe_WriteSsid(p + 0x40);

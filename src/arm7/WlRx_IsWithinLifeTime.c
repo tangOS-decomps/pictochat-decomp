@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022de298 name=FUN_022de298
+// decomp: module=arm7 addr=0x022de298 name=WlRx_IsWithinLifeTime
 // flags: -O4,s -noThumb
 //
 // Decides whether a received frame is still inside the lifetime window: the
@@ -24,7 +24,7 @@ typedef struct Ctx298 {
     unsigned int fa8;
 } Ctx298;
 
-int FUN_022de298(Pkt298 *p)
+int WlRx_IsWithinLifeTime(Pkt298 *p)
 {
     Ctx298 *c = (Ctx298 *)(*(char **)0x0380fff4 + 0x344);
     unsigned short v;

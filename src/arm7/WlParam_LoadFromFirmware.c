@@ -10,7 +10,7 @@
 // seeding the random/backoff state from three reads of 0x04808044 and marking
 // the state block as configured.
 
-extern void FUN_022e2e4c(int record, int len, void *out);
+extern void WlWork_ReadFirmwareData(int record, int len, void *out);
 extern void WlParam_SetMacAddress(void *addr);
 extern void WlParam_SetRetryLimit(int v);
 extern void WlParam_SetEnableChannel(unsigned short channels);
@@ -44,8 +44,8 @@ void WlParam_LoadFromFirmware(void)
     unsigned short hi;
     unsigned short rest;
 
-    FUN_022e2e4c(0x36, 6, addr);
-    FUN_022e2e4c(0x3c, 2, &channels);
+    WlWork_ReadFirmwareData(0x36, 6, addr);
+    WlWork_ReadFirmwareData(0x3c, 2, &channels);
 
     WlParam_SetMacAddress(addr);
     WlParam_SetRetryLimit(7);
