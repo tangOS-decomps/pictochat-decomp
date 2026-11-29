@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x023245a0 name=FUN_023245a0
+// decomp: module=unk_autoload_0 addr=0x023245a0 name=ChatScreen_Update
 #include "include/game_common.h"
 
 #pragma optimize_for_size on
@@ -20,7 +20,7 @@ extern void FUN_02326488(const u16 *text, int unk);
 extern void Comm_ResetPeers(int unk);
 extern void Sound_PlaySeq(int seq);
 
-BOOL FUN_023245a0(void)
+BOOL ChatScreen_Update(void)
 {
     u16 text[128];
 
