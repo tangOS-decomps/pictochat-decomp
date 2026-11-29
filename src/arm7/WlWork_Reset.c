@@ -10,7 +10,7 @@ extern Ctx69d0 *G_0380fff4;
 
 extern void FUN_022d8bfc(void);
 extern void WlHw_StopRf(void);
-extern void FUN_022d875c(void);
+extern void WlHw_InitRegisters(void);
 extern void WlWork_ClearBufLists(void);
 extern void WlWork_ResetSlotLists(void);
 extern void WlParam_Reset(int a, unsigned short b);
@@ -23,7 +23,7 @@ void WlWork_Reset(void) {
     Ctx69d0 *c;
     FUN_022d8bfc();
     WlHw_StopRf();
-    FUN_022d875c();
+    WlHw_InitRegisters();
     WlWork_ClearBufLists();
     WlWork_ResetSlotLists();
     c = G_0380fff4;

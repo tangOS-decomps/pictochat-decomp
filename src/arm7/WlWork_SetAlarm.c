@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d8b1c name=FUN_022d8b1c
+// decomp: module=arm7 addr=0x022d8b1c name=WlWork_SetAlarm
 // flags: -noThumb
 
 // Restarts the shared alarm: cancels whatever was pending and re-arms it for
@@ -23,7 +23,7 @@ extern void FUN_037cacfc(Alarm *alarm, unsigned long long tick, void *handler, v
 
 #pragma opt_propagation off
 
-void FUN_022d8b1c(unsigned int ms, void *handler) {
+void WlWork_SetAlarm(unsigned int ms, void *handler) {
     unsigned int mul;
     FUN_037cade0(&(*(State **)0x0380fff4)->alarm);
     mul = TICKS_PER_MSEC_NUM;

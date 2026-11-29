@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d875c name=FUN_022d875c
+// decomp: module=arm7 addr=0x022d875c name=WlHw_InitRegisters
 // flags: -noThumb
 
 // Replays a 25-entry (offset, value) register script from G_02316488 into the
@@ -15,7 +15,7 @@ typedef struct {
 
 extern const RegWrite G_02316488[];
 
-void FUN_022d875c(void)
+void WlHw_InitRegisters(void)
 {
     unsigned int i;
     for (i = 0; i < 0x19; i++) {

@@ -48,7 +48,7 @@ extern char G_0230e8f4[];
 
 extern Desc *FUN_022dfe18(void *buf, int a, int b);
 extern void FUN_022df098(Desc *d);
-extern void FUN_022d8b1c(unsigned short id, char *tag);
+extern void WlWork_SetAlarm(unsigned short id, char *tag);
 extern void WlTx_ResetQueue(int chan);
 extern void FUN_022dec8c(int chan);
 extern void WlTx_FlushList(int chan, int flag);
@@ -75,7 +75,7 @@ void FUN_022db560(void)
             d->f30 = 0;
             c->state = 0x31;
             FUN_022df098(d);
-            FUN_022d8b1c(c->blk->f18, G_0230e8f4);
+            WlWork_SetAlarm(c->blk->f18, G_0230e8f4);
         }
         break;
 

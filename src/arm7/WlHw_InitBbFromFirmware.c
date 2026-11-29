@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d8794 name=FUN_022d8794
+// decomp: module=arm7 addr=0x022d8794 name=WlHw_InitBbFromFirmware
 // flags: -O4,s -noThumb
 // size: 0x68 - includes the trailing pool word.
 
@@ -14,7 +14,7 @@
 extern void FUN_022e2e4c(int index, int n, unsigned char *dst);
 extern unsigned int WlHw_WriteBb(int cmd, int data);
 
-void FUN_022d8794(void)
+void WlHw_InitBbFromFirmware(void)
 {
     int buf;
     unsigned int i;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d85b4 name=FUN_022d85b4
+// decomp: module=arm7 addr=0x022d85b4 name=WlParam_GetRateCost
 // flags: -O4,s -noThumb
 //
 // Reads the mode halfword at +0x330 of the object hanging off the global at
@@ -20,7 +20,7 @@ typedef struct Ctx {
 
 extern Ctx *G_0380fff4;
 
-int FUN_022d85b4(void)
+int WlParam_GetRateCost(void)
 {
     switch (G_0380fff4->mode) {
     case 0:

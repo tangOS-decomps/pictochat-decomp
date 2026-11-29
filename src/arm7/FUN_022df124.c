@@ -7,7 +7,7 @@
 // at +0x400 of the ARM7 state block. Bumps the slot's retry counter; if the
 // slot isn't idle (state != 0) it just clears its child record's +4 field
 // and leaves. If idle, it marks the slot busy (state = 1), zeroes the
-// child's +0/+4 fields, stashes a fresh handle from FUN_022d85b4 into the
+// child's +0/+4 fields, stashes a fresh handle from WlParam_GetRateCost into the
 // child's +8 field, then packs the child pointer's low bits into a
 // hardware "buffer ready" register at 0x048080a8.
 
@@ -26,7 +26,7 @@ typedef struct Entry {
     ChildEntry *child;        /* +0x08 */
 } Entry;
 
-extern unsigned short FUN_022d85b4(void);
+extern unsigned short WlParam_GetRateCost(void);
 
 void FUN_022df124(void)
 {
@@ -43,7 +43,7 @@ void FUN_022df124(void)
         ctx->state = 1;
         ctx->child->f0 = 0;
         ctx->child->f4 = 0;
-        ctx->child->f8 = FUN_022d85b4();
+        ctx->child->f8 = WlParam_GetRateCost();
         {
             unsigned short v = (unsigned short)(((unsigned int)ctx->child & 0x3fff) >> 1);
             *(volatile unsigned short *)0x048080a8 = v | 0x8000;

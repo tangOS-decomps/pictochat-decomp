@@ -7,7 +7,7 @@
 // count is below 0x20, 0xe when the busy probe reports non-zero, 5 for each
 // field-range failure, and 0x80 once everything is programmed.
 //
-// FUN_022d84e0 is called with the 0x4a halfword still live in r0, so it is
+// WlParam_IsChannelEnabled is called with the 0x4a halfword still live in r0, so it is
 // declared as taking it (inferred from register liveness at the bl, not
 // verified against another call site).
 
@@ -56,7 +56,7 @@ typedef struct Root {
 
 extern void func_037c62c0(int n);
 extern void func_037c5628(int a, int b);
-extern int FUN_022d84e0(unsigned short v);
+extern int WlParam_IsChannelEnabled(unsigned short v);
 extern int WlWork_CheckConfigCrc(int n);
 extern void WlParam_SetPreambleType(int on);
 extern void WlParam_SetBssid(unsigned short *p);
@@ -96,7 +96,7 @@ int FUN_022da948(Cfg *cfg, Req *req)
         return 5;
     if (cfg->f4a & 0xfff0)
         return 5;
-    if (FUN_022d84e0(cfg->f4a) == 0)
+    if (WlParam_IsChannelEnabled(cfg->f4a) == 0)
         return 5;
     if (cfg->f42 & -0x1000)
         return 5;

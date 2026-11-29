@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d8500 name=FUN_022d8500
+// decomp: module=arm7 addr=0x022d8500 name=WlIe_ParseRates
 // flags: -O4,s -noThumb
 
 // Folds a HID-style key report into the two 16-bit bitmasks at *out.  Byte +1
@@ -14,7 +14,7 @@ extern unsigned int WlMem_ReadByte(unsigned char *addr);
 
 extern unsigned short G_023164ec[];
 
-void FUN_022d8500(unsigned char *report, unsigned short *out)
+void WlIe_ParseRates(unsigned char *report, unsigned short *out)
 {
     unsigned char *items;
     unsigned int i;

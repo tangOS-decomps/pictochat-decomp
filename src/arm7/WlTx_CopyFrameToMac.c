@@ -37,9 +37,9 @@ typedef struct WlWork {
 #define REG_W_RANDOM (*(volatile unsigned short *)0x04808044)
 
 extern void WlWork_UpdateCounters(void);
-extern void FUN_022d8cfc(WlTxBuf *dst, void *header, void *body, unsigned int length);
-extern void FUN_022d8c98(WlTxBuf *dst, void *header, unsigned int length);
-extern void FUN_022d8cb8(WlTxBuf *dst, void *header, void *body, unsigned int length);
+extern void WlRx_CopyWepFrame(WlTxBuf *dst, void *header, void *body, unsigned int length);
+extern void WlMem_Copy16(WlTxBuf *dst, void *header, unsigned int length);
+extern void WlRx_CopyFrame(WlTxBuf *dst, void *header, void *body, unsigned int length);
 
 void WlTx_CopyFrameToMac(WlTxBuf *dst, WlTxFrame *frame)
 {
@@ -50,9 +50,9 @@ void WlTx_CopyFrameToMac(WlTxBuf *dst, WlTxFrame *frame)
             WlWork_UpdateCounters();
         }
         if (frame->unk_0c == 0xffff) {
-            FUN_022d8cfc(dst, frame->header, &frame->body, frame->bodyLength);
+            WlRx_CopyWepFrame(dst, frame->header, &frame->body, frame->bodyLength);
         } else {
-            FUN_022d8cfc(dst, frame->header, frame->body, frame->bodyLength);
+            WlRx_CopyWepFrame(dst, frame->header, frame->body, frame->bodyLength);
         }
         dst->wepIv = REG_W_RANDOM + (REG_W_RANDOM << 8);
         dst->wepKey = (REG_W_RANDOM & 0xff) | (WL_WORK->wepKeyId << 14);
@@ -63,9 +63,9 @@ void WlTx_CopyFrameToMac(WlTxBuf *dst, WlTxFrame *frame)
         }
     } else {
         if (frame->unk_0c == 0xffff) {
-            FUN_022d8c98(dst, frame->header, frame->bodyLength + 0x24);
+            WlMem_Copy16(dst, frame->header, frame->bodyLength + 0x24);
         } else {
-            FUN_022d8cb8(dst, frame->header, frame->body, frame->bodyLength);
+            WlRx_CopyFrame(dst, frame->header, frame->body, frame->bodyLength);
         }
     }
     if (WL_WORK->debugFlags & 4) {

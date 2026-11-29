@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d8cb8 name=FUN_022d8cb8
+// decomp: module=arm7 addr=0x022d8cb8 name=WlRx_CopyFrame
 // flags: -O4,s -noThumb
 
 // Splits a packed 0x24-byte header + trailing payload out of `src`: the header
@@ -7,7 +7,7 @@
 
 extern void FUN_037cb78c(void *dst, const void *src, int n);
 
-void FUN_022d8cb8(const unsigned char *src, void *hdr, void *body, int len)
+void WlRx_CopyFrame(const unsigned char *src, void *hdr, void *body, int len)
 {
     FUN_037cb78c(hdr, src, 0x24);
     if (len != 0) {

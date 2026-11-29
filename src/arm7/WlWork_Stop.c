@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d914c name=FUN_022d914c
+// decomp: module=arm7 addr=0x022d914c name=WlWork_Stop
 // flags: -O4,s -noThumb
 
 // Shutdown path for the ARM7 state block at *(0x0380fff4): sets the "stopping"
@@ -28,7 +28,7 @@ extern void WlHw_StopRf(void);
 extern unsigned int FUN_037c56e0(int chan);
 extern void FUN_037c5628(int chan, int what);
 
-void FUN_022d914c(void)
+void WlWork_Stop(void)
 {
     (*(St **)0x0380fff4)->flags |= 0x8000;
 

@@ -61,11 +61,11 @@ extern void FUN_022d8984(void);
 extern void WlWork_LoadRfInfo(void);
 extern void FUN_022d923c(void);
 extern void WlHw_Shutdown(void);
-extern void FUN_022d875c(void);
+extern void WlHw_InitRegisters(void);
 extern void WlHw_InitFromFirmware(void);
 extern void FUN_022d93e0(void);
 extern void FUN_022d956c(void);
-extern void FUN_022d8794(void);
+extern void WlHw_InitBbFromFirmware(void);
 extern void WlParam_LoadFromFirmware(void);
 extern void WlHw_StopRf(void);
 extern void FUN_022d98d8(void);
@@ -114,11 +114,11 @@ unsigned short WlWork_Init(Config *cfg)
         WlWork_LoadRfInfo();
         FUN_022d923c();
         WlHw_Shutdown();
-        FUN_022d875c();
+        WlHw_InitRegisters();
         WlHw_InitFromFirmware();
         FUN_022d93e0();
         FUN_022d956c();
-        FUN_022d8794();
+        WlHw_InitBbFromFirmware();
         WlParam_LoadFromFirmware();
         WlHw_StopRf();
     }

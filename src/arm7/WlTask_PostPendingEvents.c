@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d90cc name=FUN_022d90cc
+// decomp: module=arm7 addr=0x022d90cc name=WlTask_PostPendingEvents
 // flags: -O4,s -noThumb
 
 // If the pending-bits halfword at +0x3f4 of the ARM7 state block is non-zero,
@@ -33,7 +33,7 @@ typedef struct Msg90cc {
     unsigned short bits;
 } Msg90cc;
 
-void FUN_022d90cc(void)
+void WlTask_PostPendingEvents(void)
 {
     Blk90cc *b = G_0380fff4;
     Sub90cc *s = &b->sub;

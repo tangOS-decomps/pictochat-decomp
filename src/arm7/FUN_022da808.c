@@ -45,7 +45,7 @@ typedef struct {
 extern State *G_0380fff4;
 
 extern unsigned char WlMem_ReadByte(const void *p);
-extern int FUN_022d84e0(int ch);
+extern int WlParam_IsChannelEnabled(int ch);
 extern void WlParam_SetBssid(void *key);
 extern void WlParam_SetSsid(int count, void *list);
 extern void FUN_037c5628(int a, int b);
@@ -101,7 +101,7 @@ int FUN_022da808(Req *req, Ctl *ctl)
         if (b == 0) {
             break;
         }
-        if (FUN_022d84e0(b) == 0) {
+        if (WlParam_IsChannelEnabled(b) == 0) {
             return 5;
         }
     }

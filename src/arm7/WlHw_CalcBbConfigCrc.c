@@ -1,10 +1,10 @@
-// decomp: module=arm7 addr=0x022d867c name=FUN_022d867c
+// decomp: module=arm7 addr=0x022d867c name=WlHw_CalcBbConfigCrc
 // flags: -O4,s -noThumb
 
 extern void FUN_022e2e4c(int index, int count, void *buf);
 extern int WlMem_UpdateCrc16(unsigned int byte, int acc);
 
-int FUN_022d867c(void)
+int WlHw_CalcBbConfigCrc(void)
 {
     unsigned int buf;
     int n;
