@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022ce538 name=FUN_022ce538
+// decomp: module=arm7 addr=0x022ce538 name=WlRssi_Push
 // flags: -noThumb
 // NONMATCHING: 3 base-pointer registers live simultaneously -> spills to push/pop{r3,lr} the target doesn't need; tried 3 phrasings (div=999). Logic verified correct vs ROM; not
 // byte-matchable from C at mwccarm dsi/1.3 (see notes/matching-style.md).
@@ -29,7 +29,7 @@ extern ConnMgr2 G_023190dc;
 extern u8 G_02319630[];
 extern u16 G_02ffff98;
 
-void FUN_022ce538(u32 v) {
+void WlRssi_Push(u32 v) {
     G_02319630[G_023190dc.f574] = (u8)v;
     G_023190dc.f574 = (G_023190dc.f574 + 1) & 0x1f;
     u32 r = v ^ (u32)(G_02ffff98 << 1);

@@ -177,10 +177,10 @@ name=FUN_022ce25c module=arm7 addr=0x022ce25c size=0x60
 name=FUN_022ce2c4 module=arm7 addr=0x022ce2c4 size=0x5c
 name=WlBeacon_SetGameInfo module=arm7 addr=0x022ce324 size=0xc4
 name=WlMlme_SendJoinReq module=arm7 addr=0x022ce3e8 size=0x148
-name=FUN_022ce538 module=arm7 addr=0x022ce538 size=0x38
-name=FUN_022ce57c module=arm7 addr=0x022ce57c size=0x30
-name=FUN_022ce5b4 module=arm7 addr=0x022ce5b4 size=0x34
-name=FUN_022ce5f0 module=arm7 addr=0x022ce5f0 size=0x64
+name=WlRssi_Push module=arm7 addr=0x022ce538 size=0x38
+name=WlRssi_Fill module=arm7 addr=0x022ce57c size=0x30
+name=WlRssi_GetAverage module=arm7 addr=0x022ce5b4 size=0x34
+name=WlRssi_ToLinkLevel module=arm7 addr=0x022ce5f0 size=0x64
 name=FUN_022ce658 module=arm7 addr=0x022ce658 size=0x54
 name=FUN_022ce6b8 module=arm7 addr=0x022ce6b8 size=0x54
 name=FUN_022ce718 module=arm7 addr=0x022ce718 size=0x68

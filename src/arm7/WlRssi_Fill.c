@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022ce57c name=FUN_022ce57c
+// decomp: module=arm7 addr=0x022ce57c name=WlRssi_Fill
 // flags: -O4,s -noThumb
 
 // Fills the 32-entry log ring buffer with a single value and rewinds its write
@@ -17,7 +17,7 @@ typedef struct ConnMgr2 {
 extern u8 G_023180dc[];
 extern ConnMgr2 G_023190dc;
 
-void FUN_022ce57c(u8 v)
+void WlRssi_Fill(u8 v)
 {
     int i;
     for (i = 0; i < 0x20; i++) {

@@ -12,7 +12,7 @@
 // and the later +0x1000+0x54c dereference; every phrasing tried (raw
 // integer-cast pointer arithmetic, a local `char *base`, a `volatile` local
 // to force materialization, referencing the already-declared
-// G_023180dc[] extern from FUN_022ce5b4.c) either constant-folds the first
+// G_023180dc[] extern from WlRssi_GetAverage.c) either constant-folds the first
 // use into its own fresh pool load or (for the volatile attempt) spills to
 // a stack slot the target doesn't have. Same CSE-steering floor as
 // FUN_022ce658 (div counted via size mismatch: candidate compiles 8 bytes

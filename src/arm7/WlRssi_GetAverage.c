@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022ce5b4 name=FUN_022ce5b4
+// decomp: module=arm7 addr=0x022ce5b4 name=WlRssi_GetAverage
 // flags: -noThumb
 // 2.0/* strength-reduces this loop's index into a pointer induction variable
 // (`add rP,rP,#1` walking the array); the ROM re-derives `base + i` each
@@ -11,7 +11,7 @@
 extern unsigned char G_023180dc[];
 extern int func_023018a0(unsigned int avg);
 
-int FUN_022ce5b4(void) {
+int WlRssi_GetAverage(void) {
     int i;
     unsigned int sum = 0;
     for (i = 0; i < 0x20; i++) {

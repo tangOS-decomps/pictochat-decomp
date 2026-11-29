@@ -23,7 +23,7 @@ extern void *FUN_022cfdf8(void *p, int a, int b, int c);
 extern void *FUN_022cfe58(void *a, int b, void *c, int d, void *e, int f, void *g, unsigned short h);
 extern void FUN_022d1dbc(int code, int val, int zero);
 extern int FUN_022d1878(int a);
-extern int FUN_022ce5f0(void);
+extern int WlRssi_ToLinkLevel(void);
 extern void FUN_022d188c(int a);
 
 typedef struct ConnMgrD1518 {
@@ -161,7 +161,7 @@ void FUN_022d1518(void *arg0)
 
     {
         int t = FUN_022d1878(*(unsigned short *)((char *)r4 + 0xc) & 0xff);
-        *(unsigned short *)((char *)r6 + 0x12) = FUN_022ce5f0();
+        *(unsigned short *)((char *)r6 + 0x12) = WlRssi_ToLinkLevel();
         FUN_022d188c(t);
     }
 

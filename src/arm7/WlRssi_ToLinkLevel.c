@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022ce5f0 name=FUN_022ce5f0
+// decomp: module=arm7 addr=0x022ce5f0 name=WlRssi_ToLinkLevel
 // flags: -O4,s -noThumb
 
 // Buckets a raw index into one of four bands.  The band widths depend on the
@@ -11,7 +11,7 @@
 
 extern unsigned char *G_023190dc[];
 
-unsigned int FUN_022ce5f0(unsigned int n)
+unsigned int WlRssi_ToLinkLevel(unsigned int n)
 {
     if (G_023190dc[0x153][0x53] == 8) {
         if (n < 0x16) {

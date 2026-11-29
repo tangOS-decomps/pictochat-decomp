@@ -110,3 +110,7 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022c9c18	FUN_022c9c18	SND_CommandInit	sdk	Inits the sound command message queue (8 entries), registers the PXI sound FIFO callback (tag 7) and clears the shared-work pointer; NitroSDK SND_CommandInit
 2026-11-29	arm7	0x022ce324	FUN_022ce324	WlBeacon_SetGameInfo	coined	Copies ggid/tgid, packs entry/multiboot/KS flags into the attribute byte, sets magic 1 ver 1, caps child size at 8 for multiboot and copies the user game info; WMParentParam -> WMGameInfo layout; caller FUN_022d5d10 builds the beacon from it
 2026-11-29	arm7	0x022ce3e8	FUN_022ce3e8	WlMlme_SendJoinReq	coined	Fills an MLME request with the current parent's BSSID, SSID (or zeroes), mode and rate fields, sends it through FUN_022d0440 and on a non-zero status posts a reply (command, 0x200, status); FUN_022d1518 calls it for command 0xa
+2026-11-29	arm7	0x022ce538	FUN_022ce538	WlRssi_Push	coined	Stores an RSSI byte into the 32-entry ring at 0x02319630 (index at +0x574, wraps at 0x20) and stirs it into the random seed halfword at 0x02ffff98
+2026-11-29	arm7	0x022ce57c	FUN_022ce57c	WlRssi_Fill	coined	Sets all 32 entries of the RSSI ring to one value and resets the ring index
+2026-11-29	arm7	0x022ce5b4	FUN_022ce5b4	WlRssi_GetAverage	coined	Averages the 32 RSSI ring entries and passes the mean through the WRAM converter FUN_023018a0
+2026-11-29	arm7	0x022ce5f0	FUN_022ce5f0	WlRssi_ToLinkLevel	coined	Maps an RSSI to link level 0..3 with thresholds 8/14/20, or 22/28/34 when the mode byte is 8
