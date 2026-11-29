@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d81e8 name=FUN_022d81e8
+// decomp: module=arm7 addr=0x022d81e8 name=WlWork_UpdateCounters
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x1f8, not the nominal 0x1f0 - the stated size
 // excludes this function's own trailing 2-word literal pool.
@@ -55,7 +55,7 @@ typedef struct Stats {          /* ARM7 state block + 0x548 */
     int w5ec;
 } Stats;
 
-void FUN_022d81e8(void)
+void WlWork_UpdateCounters(void)
 {
     Stats *s = (Stats *)(*(unsigned char **)0x0380fff4 + 0x548);
     int v;

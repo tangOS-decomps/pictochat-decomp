@@ -1,10 +1,10 @@
-// decomp: module=arm7 addr=0x022d7ed0 name=FUN_022d7ed0
+// decomp: module=arm7 addr=0x022d7ed0 name=WlHw_SetIdle
 // flags: -noThumb
 
 // Flags the state block as idle; if no transfer is still outstanding it also
 // clears the enable bit of the wifi block at 0x04808038 and zeroes 0x04808048.
 
-void FUN_022d7ed0(void)
+void WlHw_SetIdle(void)
 {
     unsigned char *state;
     volatile unsigned short *reg;

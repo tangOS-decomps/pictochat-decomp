@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d7c88 name=FUN_022d7c88
+// decomp: module=arm7 addr=0x022d7c88 name=WlParam_SetPowerMgtMode
 // flags: -O4,s -noThumb
 
 // Records the requested power-save flag at +0x352 and mirrors it into bit 6 of
@@ -12,7 +12,7 @@
 
 extern void WlParam_SetActiveZone(unsigned short a, int b);
 
-int FUN_022d7c88(unsigned short enable)
+int WlParam_SetPowerMgtMode(unsigned short enable)
 {
     int base = *(int *)0x0380fff4;
     unsigned short *p = (unsigned short *)(base + 0x31c);

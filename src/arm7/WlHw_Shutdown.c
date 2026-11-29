@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d7db8 name=FUN_022d7db8
+// decomp: module=arm7 addr=0x022d7db8 name=WlHw_Shutdown
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xb4, not the nominal 0x98 - the stated size
 // excludes this function's own trailing 7-word literal pool.
@@ -19,7 +19,7 @@ extern void FUN_037c849c(void);                    // ARM<->Thumb veneer target
 extern void WlHw_WriteBb(int what, int value);
 extern void WlHw_InitFromFirmware(void);
 
-void FUN_022d7db8(void)
+void WlHw_Shutdown(void)
 {
     u16 phase;
 

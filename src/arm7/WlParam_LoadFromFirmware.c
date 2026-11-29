@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d77ec name=FUN_022d77ec
+// decomp: module=arm7 addr=0x022d77ec name=WlParam_LoadFromFirmware
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x150, not the nominal 0x134 - the stated size
 // excludes this function's own trailing 7-word literal pool.
@@ -27,16 +27,16 @@ extern void WlParam_SetActiveZone(int a, int b);
 extern void WlParam_SetSsidMask(void *p);
 extern void WlParam_SetPreambleType(int v);
 extern void WlParam_SetAuthAlgo(int v);
-extern void FUN_022d7bc8(void *p);
+extern void WlParam_SetRateSet(void *p);
 extern void WlParam_SetCcaModeEdTh(int a, int b);
-extern void FUN_022d7e6c(int v);
+extern void WlParam_SetLifeTime(int v);
 extern void WlParam_SetDiversity(int a, int b);
 extern void WlParam_SetMainAntenna(int v);
 extern void WlParam_SetBeaconSendRecvInd(int v);
 extern void WlParam_SetNullKeyResMode(int v);
 extern void FUN_022d8d88(int seed, int extra);
 
-void FUN_022d77ec(void)
+void WlParam_LoadFromFirmware(void)
 {
     unsigned short channels;
     unsigned char addr[6];
@@ -63,9 +63,9 @@ void FUN_022d77ec(void)
     WlParam_SetSsidMask((void *)0x023163d8);
     WlParam_SetPreambleType(1);
     WlParam_SetAuthAlgo(0);
-    FUN_022d7bc8((void *)0x023163d4);
+    WlParam_SetRateSet((void *)0x023163d4);
     WlParam_SetCcaModeEdTh(0, 0x1f);
-    FUN_022d7e6c(5);
+    WlParam_SetLifeTime(5);
     WlParam_SetDiversity(0, 0);
     WlParam_SetMainAntenna(0);
     WlParam_SetBeaconSendRecvInd(0);

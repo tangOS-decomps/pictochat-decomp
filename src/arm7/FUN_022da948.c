@@ -63,7 +63,7 @@ extern void WlParam_SetBssid(unsigned short *p);
 extern void WlParam_SetSsid(unsigned short n, unsigned char *p);
 extern void WlParam_SetBeaconPeriod(unsigned short n);
 extern void FUN_022d793c(unsigned short n, int flag);
-extern void FUN_022d7bc8(unsigned short *p);
+extern void WlParam_SetRateSet(unsigned short *p);
 
 int FUN_022da948(Cfg *cfg, Req *req)
 {
@@ -120,7 +120,7 @@ int FUN_022da948(Cfg *cfg, Req *req)
     WlParam_SetSsid(cfg->f1e, cfg->f20);
     WlParam_SetBeaconPeriod(cfg->f46);
     FUN_022d793c(cfg->f4a, 0);
-    FUN_022d7bc8(&cfg->f42);
+    WlParam_SetRateSet(&cfg->f42);
 
     c->cfg = cfg;
     c->req = req;

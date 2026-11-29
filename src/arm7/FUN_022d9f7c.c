@@ -23,7 +23,7 @@ typedef struct {
 extern State *G_0380fff4;
 extern void FUN_022da1e4(int idx);
 extern int FUN_022da0e8(int idx);
-extern void FUN_022d7ed0(void);
+extern void WlHw_SetIdle(void);
 
 void FUN_022d9f7c(int idx)
 {
@@ -38,7 +38,7 @@ void FUN_022d9f7c(int idx)
         s->f53a &= ~(1 << bit);
         s->f538--;
         if (s->f538 == 0) {
-            FUN_022d7ed0();
+            WlHw_SetIdle();
         }
     }
 }

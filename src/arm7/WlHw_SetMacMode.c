@@ -15,7 +15,7 @@ typedef struct WlWork {
 } WlWork;
 
 #define WL_WORK (*(WlWork **)0x0380fff4)
-extern void FUN_022d7c88(unsigned short value);
+extern void WlParam_SetPowerMgtMode(unsigned short value);
 
 #define REG_W_MODE_WEP (*(volatile unsigned short *)0x04808006)
 
@@ -27,7 +27,7 @@ int WlHw_SetMacMode(unsigned short mode)
     WL_WORK->mode = mode;
     WL_WORK->modeCopy = mode;
     REG_W_MODE_WEP = (REG_W_MODE_WEP & 0xfff8) | mode;
-    FUN_022d7c88(WL_WORK->unk_352);
+    WlParam_SetPowerMgtMode(WL_WORK->unk_352);
     WL_WORK->flags |= 8;
     return 0;
 }

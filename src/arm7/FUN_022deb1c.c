@@ -1,7 +1,7 @@
 // decomp: module=arm7 addr=0x022deb1c name=FUN_022deb1c
 // flags: -O4,s -noThumb
 //
-// Under the IRQ lock: unless work flag bit 7 is set, calls FUN_022d80f8(0);
+// Under the IRQ lock: unless work flag bit 7 is set, calls WlHw_StopUnlessBusy(0);
 // then writes 0xc0 to W register 0xb4 and clears two counters in the TX state.
 
 typedef struct WlTxState {
@@ -30,7 +30,7 @@ typedef struct WlWork {
 
 extern int FUN_037c9084(int mask);
 extern void FUN_037c904c(int saved);
-extern void FUN_022d80f8(int value);
+extern void WlHw_StopUnlessBusy(int value);
 
 void FUN_022deb1c(void)
 {
@@ -38,7 +38,7 @@ void FUN_022deb1c(void)
     int saved = FUN_037c9084(0x1000000);
 
     if (!WL_WORK->b7) {
-        FUN_022d80f8(0);
+        WlHw_StopUnlessBusy(0);
     }
     REG_W_TXREQ_RESET = 0xc0;
     tx->unk_50 = 0;

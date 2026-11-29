@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d7e6c name=FUN_022d7e6c
+// decomp: module=arm7 addr=0x022d7e6c name=WlParam_SetLifeTime
 // flags: -O4,s -noThumb
 
 // Sets the requested rate: 0xffff means "unlimited" and is stored verbatim,
@@ -28,7 +28,7 @@ typedef struct State {
 
 extern unsigned int FUN_037c8a00(unsigned int, unsigned int);
 
-int FUN_022d7e6c(int v) {
+int WlParam_SetLifeTime(int v) {
     State *s = *(State **)0x0380fff4;
     Rate *rate = &s->rate;
     Req *req = &s->req;

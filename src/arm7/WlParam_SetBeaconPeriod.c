@@ -8,7 +8,7 @@
 // Single-exit spelling is required: the ROM branches the reject path to the
 // shared pop/bx epilogue instead of emitting its own.
 
-extern void FUN_022d7e6c(unsigned short mode);
+extern void WlParam_SetLifeTime(unsigned short mode);
 
 int WlParam_SetBeaconPeriod(unsigned short v)
 {
@@ -19,7 +19,7 @@ int WlParam_SetBeaconPeriod(unsigned short v)
     } else {
         *(unsigned short *)(*(int *)0x0380fff4 + 0x3b2) = v;
         *(unsigned short *)0x0480808c = v;
-        FUN_022d7e6c(*(unsigned short *)(*(int *)0x0380fff4 + 0x338));
+        WlParam_SetLifeTime(*(unsigned short *)(*(int *)0x0380fff4 + 0x338));
         r = 0;
     }
     return r;

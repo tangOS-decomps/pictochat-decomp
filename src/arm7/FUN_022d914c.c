@@ -24,7 +24,7 @@ typedef struct St {
 
 extern void FUN_037c6220(void);
 extern void FUN_022dbb30(void);
-extern void FUN_022d7d30(void);
+extern void WlHw_StopRf(void);
 extern unsigned int FUN_037c56e0(int chan);
 extern void FUN_037c5628(int chan, int what);
 
@@ -39,7 +39,7 @@ void FUN_022d914c(void)
             (*(St **)0x0380fff4)->sub->state = 6;
             FUN_022dbb30();
         }
-        FUN_022d7d30();
+        WlHw_StopRf();
     }
 
     while (FUN_037c56e0(3) != 0xffff) {

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d7bc8 name=FUN_022d7bc8
+// decomp: module=arm7 addr=0x022d7bc8 name=WlParam_SetRateSet
 // flags: -noThumb
 
 // Copies the two halfwords of `a` into the pair at +0x3a4 of the ARM7 state
@@ -6,7 +6,7 @@
 
 extern void WlHw_LoadConfig140(void);
 
-int FUN_022d7bc8(unsigned short *a)
+int WlParam_SetRateSet(unsigned short *a)
 {
     int s = *(int *)0x0380fff4;
     unsigned short *q;

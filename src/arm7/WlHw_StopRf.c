@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d7d30 name=FUN_022d7d30
+// decomp: module=arm7 addr=0x022d7d30 name=WlHw_StopRf
 // flags: -O4,s -noThumb
 
 // Shuts a capture/camera block down: optionally issues the 0xc008 command when
@@ -11,7 +11,7 @@ extern void FUN_037c849c(void);
 
 extern int G_0380fff4;
 
-void FUN_022d7d30(void)
+void WlHw_StopRf(void)
 {
     unsigned char *base = (unsigned char *)G_0380fff4 + 0x500;
 

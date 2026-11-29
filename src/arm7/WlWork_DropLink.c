@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d8078 name=FUN_022d8078
+// decomp: module=arm7 addr=0x022d8078 name=WlWork_DropLink
 // flags: -O4,s -noThumb
 // Shuts the wireless block down: clears the busy flag, stops the hardware,
 // masks the WiFi power register and frees the pending transfer handle.
@@ -6,7 +6,7 @@ extern void FUN_037c8430(void);
 extern void WlTx_CancelAid(int handle);
 extern void FUN_022d9c60(int handle, int reason);
 
-void FUN_022d8078(void)
+void WlWork_DropLink(void)
 {
     unsigned char *p = *(unsigned char **)0x0380fff4 + 0x344;
 

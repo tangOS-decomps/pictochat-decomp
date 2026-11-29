@@ -60,14 +60,14 @@ extern void FUN_022da490(void);
 extern void FUN_022d8984(void);
 extern void WlWork_LoadRfInfo(void);
 extern void FUN_022d923c(void);
-extern void FUN_022d7db8(void);
+extern void WlHw_Shutdown(void);
 extern void FUN_022d875c(void);
 extern void WlHw_InitFromFirmware(void);
 extern void FUN_022d93e0(void);
 extern void FUN_022d956c(void);
 extern void FUN_022d8794(void);
-extern void FUN_022d77ec(void);
-extern void FUN_022d7d30(void);
+extern void WlParam_LoadFromFirmware(void);
+extern void WlHw_StopRf(void);
 extern void FUN_022d98d8(void);
 
 #define G_0380fff4 (*(Ctx **)0x0380fff4)
@@ -113,14 +113,14 @@ unsigned short WlWork_Init(Config *cfg)
     } else {
         WlWork_LoadRfInfo();
         FUN_022d923c();
-        FUN_022d7db8();
+        WlHw_Shutdown();
         FUN_022d875c();
         WlHw_InitFromFirmware();
         FUN_022d93e0();
         FUN_022d956c();
         FUN_022d8794();
-        FUN_022d77ec();
-        FUN_022d7d30();
+        WlParam_LoadFromFirmware();
+        WlHw_StopRf();
     }
 
     FUN_037c9818(G_0380fff4->f18, (void *)0x037f8820, 0, cfg->f04, cfg->f08,

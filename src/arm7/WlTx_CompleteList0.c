@@ -75,7 +75,7 @@ extern int FUN_022da03c(unsigned int aid);
 extern void FUN_022d9dc4(unsigned int aid);
 extern void FUN_022ddf10(int arg);
 extern int FUN_022da108(unsigned int value);
-extern void FUN_022d7cf0(int arg);
+extern void WlHw_SetPowerState(int arg);
 
 void WlTx_CompleteList0(WlTxFrame *frame, int startNext)
 {
@@ -117,7 +117,7 @@ void WlTx_CompleteList0(WlTxFrame *frame, int startNext)
             FUN_022ddf10(0);
         } else if ((bss->mode == 2 || bss->mode == 3) && bss->state == 0x40 && bss->unk_0e != 0 &&
                    !FUN_022da108(bss->unk_88) && bss->unk_8e == 0) {
-            FUN_022d7cf0(1);
+            WlHw_SetPowerState(1);
         }
     }
 }
