@@ -106,12 +106,12 @@ int memcmp(unsigned char *p0, unsigned char *p1, unsigned int n) {
 
 }
 
-// --- memcpy_bytes.cpp ---
+// --- memcpy.cpp ---
 //cpp
 extern "C" {
-// decomp: module=unk_autoload_0 addr=0x02332df4 name=memcpy_bytes
-// A memcpy-style byte copy (dst, src, n) that returns the original dst
-// pointer, like libc memcpy - hence a separate walking pointer `d` (not
+// decomp: module=unk_autoload_0 addr=0x02332df4 name=memcpy
+// MSL's byte-at-a-time copy (dst, src, n). It returns the original dst
+// pointer, as the C standard requires - hence a separate walking pointer `d` (not
 // mutating `dst` itself) so r0 is left untouched by the loop and still
 // holds the caller's original pointer at return. The Thumb1 LDRSB
 // register+register-only addressing (no immediate-offset form) is why the
@@ -119,7 +119,7 @@ extern "C" {
 // the incrementing src pointer - that's just how a plain `*src++` compiles
 // here for a signed-char source, not anything the source needs to spell
 // out.
-void *memcpy_bytes(char *dst, char *src, unsigned int n) {
+void *memcpy(char *dst, char *src, unsigned int n) {
     char *d = dst;
     if (n != 0) {
         do {
@@ -131,11 +131,11 @@ void *memcpy_bytes(char *dst, char *src, unsigned int n) {
 
 }
 
-// --- strlen_s8.cpp ---
+// --- strlen.cpp ---
 //cpp
 extern "C" {
-// decomp: module=unk_autoload_0 addr=0x02334584 name=strlen_s8
-int strlen_s8(const signed char *p) {
+// decomp: module=unk_autoload_0 addr=0x02334584 name=strlen
+int strlen(const signed char *p) {
     int len = -1;
     int c;
     int zero = 0;
@@ -163,11 +163,11 @@ int wcslen(const unsigned short *p) {
 
 }
 
-// --- SafeStoreByte.cpp ---
+// --- __wctomb_noconv.cpp ---
 //cpp
 extern "C" {
-// decomp: module=unk_autoload_0 addr=0x02332d84 name=SafeStoreByte
-int SafeStoreByte(char *ptr, char val) {
+// decomp: module=unk_autoload_0 addr=0x02332d84 name=__wctomb_noconv
+int __wctomb_noconv(char *ptr, char val) {
     if (ptr == 0) {
         return 0;
     }

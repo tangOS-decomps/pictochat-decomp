@@ -502,3 +502,189 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232bb9c	FUN_0232bb9c	CommPort_OnChunkRecv	coined	CommPort_OnDataRecv calls it on a port-receive indication: copies the 12-byte chunk header and its payload into buf_30 at the header offset; the host (aid 0) dedups by offset and relays the chunk to all (port 14, first one) or queues it in ring G_023bd854; a child on the last chunk hands peer/buf_30/size to onReceive and resets peer and offset
 2026-11-29	unk_autoload_0	0x0232bd8c	FUN_0232bd8c	CommPort_HostNextAnnounce	coined	host side: under IRQ disable takes the next CommPortMsg from ring G_023bd864 when the port is idle (unk_38), marks it ACK and broadcasts it on port 13; a child sender still in the status connected mask becomes the current peer, a gone one is dropped and the next is tried; our own (sender 0) moves sending 1 to 2 and calls FUN_0232becc; called by CommPort_AnnounceSend and CommPort_OnHostData
 2026-11-29	unk_autoload_0	0x02328e74	FUN_02328e74	Comm_ResetPeers	coined	clears flag G_023a0f0c, optionally Comm_LeaveRoom, zeroes and flushes the 16-entry CommPeer table, then FUN_02329524
+2026-11-28	unk_autoload_0	0x0233206c	_ZN3IRQ6EnableEv	OS_EnableInterrupts	coined	cpsr I bit cleared, returns old I bit
+2026-11-28	unk_autoload_0	0x023314cc	_ZN4CP1519InvalidateDataCacheEjj	DC_InvalidateRange	coined	mcr c7,c6,1 per 32-byte line over [start,start+size)
+2026-11-28	unk_autoload_0	0x023314e8	_ZN4CP1514FlushDataCacheEjj	DC_StoreRange	coined	mcr c7,c10,1 (clean) per line over the range
+2026-11-28	unk_autoload_0	0x0233146c	_ZN4CP1514FlushDataCacheEv	DC_StoreAll	coined	mcr c7,c10,2 (clean by set/way) over all 4 segments x 32 lines
+2026-11-28	unk_autoload_0	0x02332080	_ZN3IRQ7DisableEv	OS_DisableInterrupts	coined	sets cpsr I bit, returns old I bit
+2026-11-28	unk_autoload_0	0x02332094	_ZN3IRQ7RestoreEj	OS_RestoreInterrupts	coined	writes the given I bit back into cpsr, returns old I bit
+2026-11-28	unk_autoload_0	0x023320ac	_ZN3IRQ10DisableAllEv	OS_DisableInterrupts_IrqAndFiq	coined	sets cpsr I and F bits, returns old bits
+2026-11-28	unk_autoload_0	0x023320c0	_ZN3IRQ10RestoreAllEj	OS_RestoreInterrupts_IrqAndFiq	coined	writes I and F bits back into cpsr
+2026-11-28	unk_autoload_0	0x02332080	FUN_02332080	OS_DisableInterrupts	coined-callers	
+2026-11-28	unk_autoload_0	0x02332094	FUN_02332094	OS_RestoreInterrupts	coined-callers	
+2026-11-28	unk_autoload_0	0x023314e8	FUN_023314e8	DC_StoreRange	coined-callers	
+2026-11-29	unk_autoload_0	0x0232dc4c	FUN_0232dc4c	FontCanvas_DrawPixel	coined	Calls the raw 4bpp tile pixel write FUN_0232dbd0 unless canvas->locked (+8) is set; the glyph drawer FUN_0232dc8c calls it per set bit.
+2026-11-29	unk_autoload_0	0x0232dc5c	FUN_0232dc5c	Font_DrawChar	coined	Maps a character code to a glyph index (FUN_0232db60) and draws that glyph with FUN_0232dc8c at x,y in a colour; the string drawer FUN_0232dd40 does the same per character.
+2026-11-29	unk_autoload_0	0x0232dd18	FUN_0232dd18	Font_GetJustifyOffset	coined	Top 2 bits of the align word pick 0, half or all of a line width; FUN_0232dd40 adds it for the widest line and subtracts it for each line to centre or right-justify.
+2026-11-29	unk_autoload_0	0x0232de60	FUN_0232de60	Font_GetCharAdvance	coined	High byte of the glyph's widths entry; the line measurer FUN_0232de74 and FUN_0232dd40 add it plus letter spacing to step x.
+2026-11-29	unk_autoload_0	0x0232def4	FUN_0232def4	Font_GetTextHeight	coined	Starts at the font's 5-bit line height and adds height+line spacing per newline in the string; FUN_0232dd40 anchors the block vertically with it.
+2026-11-29	unk_autoload_0	0x0232df14	FUN_0232df14	Font_GetCharLeft	coined	Low byte of the glyph's widths entry, same table as Font_GetCharAdvance; FUN_0232dd40 subtracts the same byte from x before drawing (left bearing).
+2026-11-29	unk_autoload_0	0x0232df40	FUN_0232df40	Font_GetStartX	coined	Signed 12-bit position minus 0, half or all of a size by the 2-bit anchor; FUN_0232dd40 passes the horizontal align word and the widest line width.
+2026-11-29	unk_autoload_0	0x0232df74	FUN_0232df74	Font_GetStartY	coined	Same body as Font_GetStartX; FUN_0232dd40 passes the vertical align word and the text height from Font_GetTextHeight.
+2026-11-29	unk_autoload_0	0x0232e084	FUN_0232e084	NNS_FndInitList	sdk	NitroSystem fnd list.c: clears head/tail/count and stores the link offset at +0xa; the list functions after it all reach the link through that offset.
+2026-11-29	unk_autoload_0	0x0232e090	FUN_0232e090	NNSi_FndSetFirstListObject	sdk	NitroSystem fnd list.c static SetFirstObject: nulls the object's link, makes it head and tail, count+1; called by NNS_FndAppend/PrependListObject on an empty list.
+2026-11-29	unk_autoload_0	0x0232e13c	FUN_0232e13c	NNS_FndRemoveListObject	sdk	NitroSystem fnd list.c: unlinks an object through the per-list link offset, fixing head/tail, count-1.
+2026-11-29	unk_autoload_0	0x0232e178	FUN_0232e178	NNS_FndGetNextListObject	sdk	NitroSystem fnd list.c: head when object is NULL, else the link's nextObject; FindContainHeap walks heaps with it.
+2026-11-29	unk_autoload_0	0x0232e188	FUN_0232e188	NNS_FndGetPrevListObject	sdk	NitroSystem fnd list.c: tail when object is NULL, else the link's prevObject.
+2026-11-29	unk_autoload_0	0x0232e1d8	FUN_0232e1d8	NNSi_FndFindListContainHeap	sdk	NitroSystem fnd heapcommon.c static FindListContainHeap: child list of the heap holding the block (NNSi_FndFindContainHeap from the root list G_023be524), else the root list.
+2026-11-29	unk_autoload_0	0x0232e000	FUN_0232e000	HitBoxTable_GetCount	coined	Returns the u16 count at +6 of the box table that HitBoxTable_FindAt loops over.
+2026-11-29	unk_autoload_0	0x0232e250	FUN_0232e250	NNSi_FndFinalizeHeap	sdk	NitroSystem fnd heapcommon.c: removes the heap from the list NNSi_FndFindListContainHeap finds for it.
+2026-11-29	unk_autoload_0	0x0232e260	FUN_0232e260	NNSi_FndGetRegionOfMBlock	sdk	NitroSystem fnd expheap.c static GetRegionOfMBlock: start = block minus its 7-bit alignment padding (attribute bits 8-14), end = block header + 0x10 + blockSize.
+2026-11-29	unk_autoload_0	0x0232e27c	FUN_0232e27c	NNSi_FndRemoveMBlock	sdk	NitroSystem fnd expheap.c static RemoveMBlock: unlinks a block (prev +8, next +0xc) from a head/tail block list, returns prev.
+2026-11-29	unk_autoload_0	0x0232e298	FUN_0232e298	NNSi_FndInsertMBlock	sdk	NitroSystem fnd expheap.c static InsertMBlock: links a block after prev (or at the head), returns it.
+2026-11-29	unk_autoload_0	0x0232e5e8	FUN_0232e5e8	NNS_FndFreeToExpHeap	sdk	NitroSystem fnd expheap.c: header = memBlock-0x10, GetRegionOfMBlock, remove from the used list (+0x2c), NNSi_FndRecycleRegion.
+2026-11-29	unk_autoload_0	0x0232e6bc	FUN_0232e6bc	NNSi_FndFrmFreeHead	sdk	NitroSystem fnd frameheap.c static FreeHead: headAllocator (+0x24) = heapStart, saved state pointer (+0x2c) = NULL.
+2026-11-29	unk_autoload_0	0x0232e7b0	FUN_0232e7b0	NNS_SndMain	sdk	NitroSystem snd main.c: drains SND_RecvCommandReply (02337a28) until empty, runs the player (0232eaa8), capture (0232f080) and stream (0232ff20) frame updates, then SND_FlushCommand (02337b54); called once per frame from 02320938 next to NNS_SndInit.
+2026-11-29	unk_autoload_0	0x0232e84c	FUN_0232e84c	NNSi_SndAllocCapture	coined	snd resource.c: claims capture bits in word +0 of G_023be560, failing if any is taken; NNS_SndCaptureStart (0232f0d0) calls it beside the alarm and channel locks and releases with NNSi_SndFreeCapture on failure.
+2026-11-29	unk_autoload_0	0x0232e868	FUN_0232e868	NNSi_SndFreeCapture	coined	snd resource.c: clears capture bits in word +0 of G_023be560; the release half of NNSi_SndAllocCapture (callers 0232f0d0, 0232f304).
+2026-11-29	unk_autoload_0	0x0232e8a4	FUN_0232e8a4	NNSi_SndFreeAlarm	coined	snd resource.c: clears alarm bit n in word +4 of G_023be560, the bit NNSi_SndAllocAlarm (0232e878) hands out.
+2026-11-29	unk_autoload_0	0x0232e8b8	FUN_0232e8b8	NNSi_SndInitResourceMgr	sdk	snd resource.c: zeroes the capture, alarm and channel-lock words; NNS_SndInit calls it.
+2026-11-29	unk_autoload_0	0x0232e8c8	FUN_0232e8c8	NNS_SndPlayerSetPlayableSeqCount	sdk	NitroSystem snd player.c: stores a u16 count into player n of the 0x24-byte player table (G_023be9dc base); the sound-archive setup at 0232fd90 calls it per player with the next call.
+2026-11-29	unk_autoload_0	0x0232e8dc	FUN_0232e8dc	NNS_SndPlayerSetAllocatableChannel	sdk	NitroSystem snd player.c: stores a channel bitmask into player n (+4 from the count) of the same table.
+2026-11-29	unk_autoload_0	0x0232eed8	FUN_0232eed8	NNS_SndStrmFreeChannel	sdk	NitroSystem snd strm.c: if the stream holds channels (+0x4c) unlocks them with NNS_SndUnlockChannel and clears the mask and channel count (+0x50); called from 023300ec.
+2026-11-29	unk_autoload_0	0x0232ed94	FUN_0232ed94	NNSi_SndForceStopSeq	sdk	NitroSystem snd player.c static ForceStopSeq: if fading out (+0x2c == 2) drops the SND player volume to -723 (min), SND_StopSeq on the SND player number (+0x3c), then NNSi_SndShutdownPlayer.
+2026-11-29	unk_autoload_0	0x0232ec6c	NNS_SndPlayerStopSeq	NNSi_SndStopSeq	sdk	NitroSystem snd player.c static StopSeq(seqPlayer, fadeFrame); the public NNS_SndPlayerStopSeq (0232e94c) passes handle->player to it.
+2026-11-29	unk_autoload_0	0x0232e94c	FUN_0232e94c	NNS_SndPlayerStopSeq	sdk	NitroSystem snd player.c: passes handle->player and the fade frames to NNSi_SndStopSeq.
+2026-11-29	unk_autoload_0	0x0232e980	FUN_0232e980	NNS_SndHandleInit	sdk	NitroSystem snd player.c: handle->player = NULL.
+2026-11-29	unk_autoload_0	0x0232e988	FUN_0232e988	NNS_SndHandleReleaseSeq	sdk	NitroSystem snd player.c: unbinds handle and sequence player in both directions without stopping it.
+2026-11-29	unk_autoload_0	0x0232e998	FUN_0232e998	NNS_SndPlayerCountPlayingSeqByPlayerNo	sdk	NitroSystem snd player.c: numObjects of the player number's sequence list (G_023be9c4 + n*0x24 + 8).
+2026-11-29	unk_autoload_0	0x0232e9a8	FUN_0232e9a8	NNS_SndPlayerSetVolume	sdk	NitroSystem snd player.c: stores the volume byte (+0x40) of the handle's sequence player.
+2026-11-29	unk_autoload_0	0x0232e9d8	FUN_0232e9d8	NNS_SndPlayerSetTempoRatio	sdk	NitroSystem snd player.c: forwards to SND 02337720 with the SND player number (+0x3c) of a valid handle.
+2026-11-29	unk_autoload_0	0x0232e9ec	FUN_0232e9ec	NNS_SndPlayerSetTrackPitch	sdk	NitroSystem snd player.c: forwards track mask and value to SND 02337730 for a valid handle.
+2026-11-29	unk_autoload_0	0x0232ea00	FUN_0232ea00	NNS_SndPlayerSetTrackPan	sdk	NitroSystem snd player.c: forwards track mask and value to SND 02337740 for a valid handle.
+2026-11-29	unk_autoload_0	0x0232ef28	FUN_0232ef28	NNS_SndStrmStop	sdk	NitroSystem snd strm.c: force-stops the stream (NNSi_SndStrmForceStop) if it is active (bit 0 of +0x2c).
+2026-11-29	unk_autoload_0	0x0232efcc	FUN_0232efcc	NNSi_SndStrmShutdown	sdk	snd strm.c static ShutdownStream: frees the stream's alarm (+0x48), removes it from the stream list G_023bee48 and clears its active bit.
+2026-11-29	unk_autoload_0	0x0232f050	FUN_0232f050	NNS_SndCaptureStopEffect	sdk	NitroSystem snd capture.c: stops the capture (NNSi_SndCaptureStop) only if one is active and it is the effect type (1); NNS_SndCaptureStartEffect-like 0232efec calls it first.
+2026-11-29	unk_autoload_0	0x0232f06c	FUN_0232f06c	NNSi_SndCaptureInit	sdk	NitroSystem snd capture.c: clears the capture-thread and capture active flags; NNS_SndInit calls it.
+2026-11-29	unk_autoload_0	0x02335e0c	FUN_02335e0c	_s32_div_f	coined	MSL ARM runtime signed divide: sign fix-up of both operands, then a computed jump into an unrolled shift-subtract chain; the compiler emits blx _s32_div_f for int division (NNSi_SndCaptureStart).
+2026-11-29	unk_autoload_0	0x02336018	FUN_02336018	_u32_div_f	coined	MSL ARM runtime unsigned divide entry: returns at once on a zero divisor, then falls into the shift-subtract body at 0x02336020; the compiler emits blx _u32_div_f for u32 division (NNSi_SndCaptureStart).
+2026-11-29	unk_autoload_0	0x0232f53c	FUN_0232f53c	NNS_SndArcSetCurrent	sdk	sndarc.c: stores the given archive as the current one (G_023bf010) and returns the previous one; NNS_SndArcInitOnMemory writes the same global.
+2026-11-29	unk_autoload_0	0x0232f54c	FUN_0232f54c	NNS_SndArcGetCurrent	sdk	sndarc.c: returns the current archive pointer G_023bf010.
+2026-11-29	unk_autoload_0	0x0232f688	FUN_0232f688	NNS_SndArcGetFileSize	sdk	sndarc.c: bounds-checked read of FAT entry fileId's size field (fat->files[i].size) of the current archive; 0 when out of range.
+2026-11-29	unk_autoload_0	0x0232f74c	FUN_0232f74c	NNS_SndArcGetFileAddress	sdk	sndarc.c: bounds-checked read of FAT entry fileId's in-memory address (files[i].mem), the field NNS_SndArcInitOnMemory fills; NULL when out of range.
+2026-11-29	unk_autoload_0	0x0232f76c	FUN_0232f76c	NNSi_SndArcSetFileAddress	sdk	sndarc.c: stores a loaded file's address into FAT entry fileId's mem field.
+2026-11-29	unk_autoload_0	0x0232f7cc	FUN_0232f7cc	NNS_SndHeapDestroy	sdk	snd heap.c: clears the sound heap (runs every dispose callback) and then destroys the frame heap under it; NNSi_SndPlayerHeapDisposeCallback calls it on a player heap's handle.
+2026-11-29	unk_autoload_0	0x0232f890	FUN_0232f890	NNSi_SndHeapInitSection	sdk	snd heap.c static InitHeapSection: initialises a section's block list with the link at offset 0; called by NNSi_SndHeapNewSection.
+2026-11-29	unk_autoload_0	0x0232f8e8	FUN_0232f8e8	NNSi_SndHeapFlushCommand	coined	snd heap.c: takes the current SND command tag, flushes the command queue blocking and waits for the ARM7 to process up to that tag; NNS_SndHeapClear calls it after any dispose callback ran.
+2026-11-29	unk_autoload_0	0x0232fbd8	FUN_0232fbd8	NNSi_SndArcDisposeFileAddress	coined	sndarc_loader.c: when a loaded file's heap block is freed and the block recorded an archive, makes that archive current with interrupts off and clears the FAT entry's address if it still points at the block; shared by every loader dispose callback.
+2026-11-29	unk_autoload_0	0x0232fc14	FUN_0232fc14	NNSi_SndArcBankDisposeCallback	sdk	sndarc_loader.c: dispose callback NNSi_SndArcLoadBankFile registers: clears the FAT address, invalidates the bank data range for the ARM7 and calls SND_DestroyBank.
+2026-11-29	unk_autoload_0	0x0232fc34	FUN_0232fc34	NNSi_SndArcWaveArcDisposeCallback	sdk	sndarc_loader.c: dispose callback NNSi_SndArcLoadWaveArcFile registers: clears the FAT address, invalidates the wave data range and calls SND_DestroyWaveArc.
+2026-11-29	unk_autoload_0	0x0232fc54	FUN_0232fc54	NNSi_SndArcWaveArcTableDisposeCallback	sdk	sndarc_loader.c: dispose callback of a single-load wave archive table (0x0232fb10): clears the FAT address and calls SND_DestroyWaveArc.
+2026-11-29	unk_autoload_0	0x0232fc68	FUN_0232fc68	NNSi_SndArcSingleWaveDisposeCallback	sdk	sndarc_loader.c: dispose callback NNSi_SndArcLoadSingleWave registers: clears the wave's address in its archive if it still points here, then invalidates the wave data range.
+2026-11-29	unk_autoload_0	0x0232e9d8	NNS_SndPlayerSetTempoRatio	NNS_SndPlayerSetChannelPriority	coined	sndarc_player StartSeq passes the sequence info channelPrio byte to it; it forwards to SND_SetPlayerChannelPriority (0x02337720, 1-byte player param at offset 4). Replaces the earlier NNS_SndPlayerSetTempoRatio guess.
+2026-11-29	unk_autoload_0	0x0232ec2c	NNSi_SndStartSeqPlayer	NNSi_SndPlayerStartSeq	coined	NitroSystem player.c NNSi_SndPlayerStartSeq(seqPlayer, seqBase, seqOffset, bank): forwards the three data args untouched to SND_PrepareSeq (0x023376e0), sets allocatable channels, inits the player, records the command tag, marks it started; the sndarc start path (0x0232feac) calls it with the sequence data and bank.
+2026-11-29	unk_autoload_0	0x02330558	Wireless_GetActivePeerSlot	NNS_SndSeqArcGetSeqInfo	sdk	NitroSystem seqarc: bounds-checked lookup of entry index in a sequence archive (count at 0x1c, 0xc-byte entries at 0x20), NULL when the entry's offset is -1 (empty slot); the sndarc start-sequence calls (0x0232fdec, 0x0232fe40) read bankNo/volume/prio/playerNo from the result. Nothing wireless about it.
+2026-11-29	unk_autoload_0	0x02330584	Wireless_ResetState	NNSi_SndFaderInit	sdk	NitroSystem snd fader: zeroes origin, target, counter and frame of an NNSSndFader; called by NNSi_SndInitPlayer and capture start on their faders.
+2026-11-29	unk_autoload_0	0x023305c8	Wireless_IncrementSequenceNumber	NNSi_SndFaderUpdate	sdk	NitroSystem snd fader: advances counter toward frame by one; called every frame by NNSi_SndPlayerMain and NNSi_SndCaptureMain.
+2026-11-29	unk_autoload_0	0x023305d8	Wireless_IsSequenceComplete	NNSi_SndFaderIsFinished	sdk	NitroSystem snd fader: TRUE once counter has reached frame; the player and capture main loops use it to end fades.
+2026-11-29	unk_autoload_0	0x023301a0	FUN_023301a0	SndEffect_Stop	coined	Stops the capture-effect: turns surround decay back off when the type-1 effect is on, then NNS_SndCaptureStopEffect; the stop half of SndEffect_Start.
+2026-11-29	unk_autoload_0	0x02330718	FUN_02330718	OS_InitIrqTable	coined	
+2026-11-29	unk_autoload_0	0x02330a54	FUN_02330a54	OS_UnlockCard	coined	
+2026-11-29	unk_autoload_0	0x02330a68	FUN_02330a68	OS_TryLockCard	coined	
+2026-11-29	unk_autoload_0	0x02330aa0	FUN_02330aa0	OS_ReadOwnerOfLockWord	coined	
+2026-11-29	unk_autoload_0	0x02330938	FUN_02330938	OS_LockByWord	coined	
+2026-11-29	unk_autoload_0	0x0233098c	FUN_0233098c	OS_UnlockByWord	coined	
+2026-11-29	unk_autoload_0	0x02330998	FUN_02330998	OS_UnLockByWord	coined	
+2026-11-29	unk_autoload_0	0x0233088c	FUN_0233088c	OS_InitLock	coined	
+2026-11-29	unk_autoload_0	0x02330afc	FUN_02330afc	OSi_GetUnusedThreadId	coined	
+2026-11-29	unk_autoload_0	0x02330b68	FUN_02330b68	OSi_RemoveLinkFromQueue	coined	
+2026-11-29	unk_autoload_0	0x02330bcc	FUN_02330bcc	OSi_RemoveMutexLinkFromQueue	coined	
+2026-11-29	unk_autoload_0	0x02330e78	FUN_02330e78	OS_ExitThread	coined	
+2026-11-29	unk_autoload_0	0x02330fb4	FUN_02330fb4	OS_WakeupThreadDirect	coined	
+2026-11-29	unk_autoload_0	0x02330fe8	FUN_02330fe8	OS_RescheduleThread	coined	
+2026-11-29	unk_autoload_0	0x02331064	FUN_02331064	OS_SetSwitchThreadCallback	coined	
+2026-11-29	unk_autoload_0	0x0233108c	FUN_0233108c	OS_DisableScheduler	coined	
+2026-11-29	unk_autoload_0	0x023310b0	FUN_023310b0	OS_EnableScheduler	coined	
+2026-11-29	unk_autoload_0	0x023310d4	FUN_023310d4	OS_SetThreadDestructor	coined	
+2026-11-29	unk_autoload_0	0x02331194	FUN_02331194	OS_LoadContext	coined	
+2026-11-29	unk_autoload_0	0x02331218	FUN_02331218	OS_IsRunOnDebugger	coined	
+2026-11-29	unk_autoload_0	0x02331230	FUN_02331230	OS_InitMessageQueue	coined	
+2026-11-29	unk_autoload_0	0x02331368	FUN_02331368	OS_InitMutex	coined	
+2026-11-29	unk_autoload_0	0x0233144c	FUN_0233144c	OSi_DequeueItem	coined	
+2026-11-29	unk_autoload_0	0x02331648	FUN_02331648	OS_InitArenaEx	coined	
+2026-11-29	unk_autoload_0	0x0233178c	FUN_0233178c	OS_SetArenaHi	coined	
+2026-11-29	unk_autoload_0	0x02331798	FUN_02331798	OS_SetArenaLo	coined	
+2026-11-29	unk_autoload_0	0x02331554	FUN_02331554	OS_Init	coined	
+2026-11-29	unk_autoload_0	0x023317c4	FUN_023317c4	OS_EnableICacheForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x023317d4	FUN_023317d4	OS_DisableICacheForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x023317e4	FUN_023317e4	OS_EnableDCacheForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x023317f4	FUN_023317f4	OS_DisableDCacheForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x02331804	FUN_02331804	OS_SetDPermissionsForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x02331818	FUN_02331818	OS_EnableWriteBufferForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x02331828	FUN_02331828	OS_DisableWriteBufferForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x02331a3c	FUN_02331a3c	OS_EnableUserExceptionHandlerOnDebugger	coined	
+2026-11-29	unk_autoload_0	0x02331a58	FUN_02331a58	OS_SetUserExceptionHandler	coined	
+2026-11-29	unk_autoload_0	0x02331ad8	FUN_02331ad8	OSi_GetAndDisplayContext	coined	
+2026-11-29	unk_autoload_0	0x02331be8	FUN_02331be8	OSi_SetTimerReserved	coined	
+2026-11-29	unk_autoload_0	0x02331bfc	FUN_02331bfc	OSi_UnsetTimerReserved	coined	
+2026-11-29	unk_autoload_0	0x02331c5c	FUN_02331c5c	OS_IsTickAvailable	coined	
+2026-11-29	unk_autoload_0	0x02331dac	FUN_02331dac	OS_EndAlarm	coined	
+2026-11-29	unk_autoload_0	0x02331dd4	FUN_02331dd4	OS_CreateAlarm	coined	
+2026-11-29	unk_autoload_0	0x02335da4	FUN_02335da4	_ll_udiv	coined	
+2026-11-29	unk_autoload_0	0x02335dec	FUN_02335dec	_ull_mul	coined	
+2026-11-29	unk_autoload_0	0x02331ff8	FUN_02331ff8	OS_SetAlarmTag	coined	
+2026-11-29	unk_autoload_0	0x023320d8	FUN_023320d8	OS_GetCpsrIrq	coined	
+2026-11-29	unk_autoload_0	0x023320f0	FUN_023320f0	OS_SpinWaitCpuCycles	coined	
+2026-11-29	unk_autoload_0	0x023320fc	FUN_023320fc	OS_SpinWaitSysCycles	coined	
+2026-11-29	unk_autoload_0	0x0233210c	FUN_0233210c	OS_WaitVBlankIntr	coined	
+2026-11-29	unk_autoload_0	0x02332120	FUN_02332120	OS_GetBootType	coined	
+2026-11-29	unk_autoload_0	0x0233212c	FUN_0233212c	OS_GetBootInfo	coined	
+2026-11-29	unk_autoload_0	0x0233219c	FUN_0233219c	OS_GetOwnerInfo	sdk	
+2026-11-29	unk_autoload_0	0x023321fc	FUN_023321fc	OSi_InitResourceOwners	coined	
+2026-11-29	unk_autoload_0	0x0233221c	FUN_0233221c	OSi_ReleaseResourcesOwnedBy	coined	
+2026-11-29	unk_autoload_0	0x02332274	FUN_02332274	OSi_TerminateAfterExitHook	coined	
+2026-11-29	unk_autoload_0	0x02332188	FUN_02332188	OS_GetMacAddress	sdk	
+2026-11-29	unk_autoload_0	0x023321f4	FUN_023321f4	MATH_CountLeadingZerosFunc	sdk	
+2026-11-29	unk_autoload_0	0x02332290	FUN_02332290	OS_Terminate	sdk	
+2026-11-29	unk_autoload_0	0x0233237c	FUN_0233237c	CARDi_ResetLockOwner	coined	
+2026-11-29	unk_autoload_0	0x02332370	FUN_02332370	CARD_Enable	sdk	
+2026-11-29	unk_autoload_0	0x02332408	FUN_02332408	CARDi_ExecuteOldTypeTask	sdk	
+2026-11-29	unk_autoload_0	0x02332494	FUN_02332494	CARDi_EndTask	sdk	
+2026-11-29	unk_autoload_0	0x023324f8	FUN_023324f8	CARDi_SetRomOp	sdk	
+2026-11-29	unk_autoload_0	0x0233256c	FUN_0233256c	CARDi_StartReadPage	coined	
+2026-11-29	unk_autoload_0	0x02332660	FUN_02332660	CARDi_InitRomReadFunc	coined	
+2026-11-29	unk_autoload_0	0x023326f0	FUN_023326f0	CARD_TerminateForPulledOut	sdk	
+2026-11-29	unk_autoload_0	0x0233273c	FUN_0233273c	CARDi_SendPxiWord	coined	
+2026-11-29	unk_autoload_0	0x0233276c	FUN_0233276c	CTRDGi_IsInsertedAtBoot	coined	
+2026-11-29	unk_autoload_0	0x02332788	FUN_02332788	CTRDGi_InitCommon	sdk	
+2026-11-29	unk_autoload_0	0x023327b0	FUN_023327b0	CTRDG_IsPulledOut	sdk	
+2026-11-29	unk_autoload_0	0x023327dc	FUN_023327dc	CTRDG_IsExisting	sdk	
+2026-11-29	unk_autoload_0	0x023328e0	FUN_023328e0	CTRDGi_LockByProcessor	sdk	
+2026-11-29	unk_autoload_0	0x02332884	FUN_02332884	CTRDGi_ChangeLatestAccessCycle	sdk	
+2026-11-29	unk_autoload_0	0x023328b8	FUN_023328b8	CTRDGi_RestoreAccessCycle	sdk	
+2026-11-29	unk_autoload_0	0x0233291c	FUN_0233291c	CTRDGi_UnlockByProcessor	sdk	
+2026-11-29	unk_autoload_0	0x02331528	_ZN4CP1516DrainWriteBufferEv	DC_WaitWriteBufferEmpty	sdk	
+2026-11-29	unk_autoload_0	0x023317a4	_ZN4CP159EnableMPUEv	OS_EnableProtectionUnit	sdk	
+2026-11-29	unk_autoload_0	0x023317b4	_ZN4CP1510DisableMPUEv	OS_DisableProtectionUnit	sdk	
+2026-11-29	unk_autoload_0	0x0233229c	_ZN4CP1516WaitForInterruptEv	OS_Halt	sdk	
+2026-11-29	unk_autoload_0	0x02332934	FUN_02332934	CTRDGi_SendtoPxi	sdk	
+2026-11-29	unk_autoload_0	0x02332964	FUN_02332964	CTRDG_Enable	sdk	
+2026-11-29	unk_autoload_0	0x02332be8	FUN_02332be8	CTRDG_TerminateForPulledOut	sdk	
+2026-11-29	unk_autoload_0	0x02332c04	FUN_02332c04	CTRDGi_InitTaskThread	sdk	
+2026-11-29	unk_autoload_0	0x02332c74	FUN_02332c74	CTRDGi_TaskThread	sdk	
+2026-11-29	unk_autoload_0	0x02332c68	InvokeSystemCallback	CTRDGi_InitTaskInfo	sdk	
+2026-11-29	unk_autoload_0	0x02332d84	SafeStoreByte	__wctomb_noconv	sdk	
+2026-11-29	unk_autoload_0	0x02332d94	FUN_02332d94	wctomb	sdk	
+2026-11-29	unk_autoload_0	0x02332da4	FUN_02332da4	wcstombs	sdk	
+2026-11-29	unk_autoload_0	0x02334598	FUN_02334598	strncpy	sdk	
+2026-11-29	unk_autoload_0	0x02332df4	memcpy_bytes	memcpy	sdk	
+2026-11-29	unk_autoload_0	0x02334584	strlen_s8	strlen	sdk	
+2026-11-29	unk_autoload_0	0x02334610	FUN_02334610	wcscpy	sdk	
+2026-11-29	unk_autoload_0	0x02334628	FUN_02334628	wcsncpy	sdk	
+2026-11-29	unk_autoload_0	0x0233465c	FUN_0233465c	wcscat	sdk	
+2026-11-29	unk_autoload_0	0x02334680	FUN_02334680	wcsncmp	sdk	
+2026-11-29	unk_autoload_0	0x023346a8	FUN_023346a8	wcschr	sdk	
+2026-11-29	unk_autoload_0	0x023346cc	FUN_023346cc	copysign	sdk	
+2026-11-29	unk_autoload_0	0x023346ec	FUN_023346ec	fabs	sdk	
+2026-11-29	unk_autoload_0	0x0233538c	FUN_0233538c	_dmul	sdk	
+2026-11-29	unk_autoload_0	0x02334704	FUN_02334704	frexp	sdk	
+2026-11-29	unk_autoload_0	0x023348fc	FUN_023348fc	__must_round	sdk	
+2026-11-29	unk_autoload_0	0x02334948	FUN_02334948	__dorounddecup	sdk	
+2026-11-29	unk_autoload_0	0x02334980	FUN_02334980	__rounddec	sdk	
+2026-11-29	unk_autoload_0	0x02335db0	FUN_02335db0	_ull_mod	sdk	
+2026-11-29	unk_autoload_0	0x023349a4	FUN_023349a4	__ull2dec	sdk	
+2026-11-29	unk_autoload_0	0x02334b20	FUN_02334b20	__str2dec	sdk	
+2026-11-29	unk_autoload_0	0x02334a18	FUN_02334a18	__timesdec	sdk	
+2026-11-29	unk_autoload_0	0x02334eb4	FUN_02334eb4	__num2dec	sdk	
+2026-11-29	unk_autoload_0	0x02334f88	FUN_02334f88	__signbitd	sdk	
+2026-11-29	unk_autoload_0	0x02334f98	FUN_02334f98	__fpclassifyd	sdk	

@@ -1,0 +1,35 @@
+// decomp: module=unk_autoload_0 addr=0x0232fc94 name=NNSi_SndArcLoadSingleWave
+#include "include/nns_sndarc.h"
+
+BOOL NNSi_SndArcLoadSingleWave(SNDWaveArc *waveArc, u32 index, u32 fileId, NNSSndHeapHandle heap)
+{
+    u32 waveCount;
+    const SNDWaveArc *shifted;
+    u32 offset;
+    u32 size;
+    void *wave;
+
+    if (FUN_023381cc(waveArc, index) != NULL)
+        return TRUE;
+
+    waveCount = FUN_023381a8(waveArc);
+    // The file offsets sit waveCount words past waveOffset (see the wave
+    // archive table loader), so read them through a view shifted that far.
+    shifted = (const SNDWaveArc *)((const u32 *)waveArc + (waveArc->waveCount + index));
+    offset = shifted->waveOffset[0];
+    size = (index < waveCount - 1 ? shifted->waveOffset[1] : waveArc->fileHeader.fileSize) - offset;
+
+    if (heap == NULL)
+        return FALSE;
+
+    wave = NNS_SndHeapAlloc(heap, size + 32, NNSi_SndArcSingleWaveDisposeCallback, (u32)waveArc, index);
+    if (wave == NULL)
+        return FALSE;
+
+    if (NNSi_SndArcReadFile(fileId, wave, size, offset) != size)
+        return FALSE;
+
+    FUN_023314e8(wave, size);
+    FUN_023381ac(waveArc, index, wave);
+    return TRUE;
+}

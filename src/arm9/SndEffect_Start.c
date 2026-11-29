@@ -1,0 +1,9 @@
+// decomp: module=unk_autoload_0 addr=0x0233016c name=SndEffect_Start
+#include "include/snd_effect.h"
+
+BOOL SndEffect_Start(void *buffer, u32 bufSize, int type)
+{
+    SndEffect_SetType(type);
+    return NNS_SndCaptureStartEffect(buffer, bufSize, NNS_SND_CAPTURE_FORMAT_PCM16, 32000, 2,
+                                     FUN_02330248, &sSndEffect);
+}
