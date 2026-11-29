@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c111c name=FUN_022c111c
+// decomp: module=arm7 addr=0x022c111c name=BufList_Alloc
 // flags: -O4,s -noThumb
 // size: 0x9c - the nominal 0x94 excludes the two trailing pool words
 // (0x0380fff4 and the 0xbf1d tag).
@@ -11,7 +11,7 @@
 // default arm branches straight to the null test with r4 never written.
 //
 // On success the block is stamped with the 0xbf1d signature at +0xa, its +0x8
-// word is cleared, and FUN_022c12a4 links it to `owner`.
+// word is cleared, and BufList_Link links it to `owner`.
 
 typedef struct Ctx {
     unsigned char pad[0x17c];
@@ -27,9 +27,9 @@ typedef struct Blk {
 } Blk;
 
 extern Blk *FUN_022c5c80(void *heap, void *heapEnd, unsigned int size);
-extern void FUN_022c12a4(int owner, Blk *blk, int flags);
+extern void BufList_Link(int owner, Blk *blk, int flags);
 
-Blk *FUN_022c111c(int owner, unsigned int size)
+Blk *BufList_Alloc(int owner, unsigned int size)
 {
     Ctx *c = *(Ctx **)0x0380fff4;
     Blk *blk;
@@ -53,6 +53,6 @@ Blk *FUN_022c111c(int owner, unsigned int size)
 
     blk->tag = 0xbf1d;
     blk->state = 0;
-    FUN_022c12a4(owner, blk, 0);
+    BufList_Link(owner, blk, 0);
     return blk;
 }
