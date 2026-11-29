@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232a994 name=FUN_0232a994
+// decomp: module=unk_autoload_0 addr=0x0232a994 name=CommLink_OnRejoinAlarm
 #include "include/comm_state.h"
 
 #pragma thumb on
@@ -17,7 +17,7 @@ void CommLink_ClearPeerTable(void);
 CommOwnStatus *Comm_GetStatusBuffer(void);
 void FUN_0232a648(u16 aid, const u8 *macAddress);
 
-void FUN_0232a994(void *arg)
+void CommLink_OnRejoinAlarm(void *arg)
 {
     G_023bd698.unk_14 = 0;
     CommChannels_SetHostFilter(NULL);
