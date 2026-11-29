@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c0264 name=FUN_022c0264
+// decomp: module=arm7 addr=0x022c0264 name=Boot_RunRegionCallbacks
 // flags: -O4,s
 
 // Walks the three 16-byte channel records that follow the 0xc-byte header of
@@ -23,7 +23,7 @@ typedef struct ChanSet {
 
 extern void FUN_022c029c(int begin, int end, void *ctx);
 
-void FUN_022c0264(ChanSet *set, unsigned int flag)
+void Boot_RunRegionCallbacks(ChanSet *set, unsigned int flag)
 {
     int i;
 
