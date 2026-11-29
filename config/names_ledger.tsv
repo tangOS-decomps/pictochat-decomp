@@ -45,3 +45,8 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02321cf8	FUN_02321cf8	StringTable_SetLanguage	coined	stores the language index in G_0238dbf4; TextCanvas_Init passes the user-settings language
 2026-11-29	unk_autoload_0	0x02321d04	FUN_02321d04	StringTable_GetString	coined	returns the decoded UTF-16 string for an id in the current language (G_0238dbf4) via 02321d20; TextSprite_Init uses it when a string id is given
 2026-11-29	unk_autoload_0	0x02321d14	FUN_02321d14	StringTable_GetMessageId	coined	returns the u16 message entry id for a string id from G_0233ad2c; the 02321634 wrapper passes it as TextSprite_Init's message id
+2026-11-29	unk_autoload_0	0x02321634	FUN_02321634	TextSprite_CreateFromString	coined	TextSprite_Init with allocate=TRUE for a string id, message id from StringTable_GetMessageId
+2026-11-29	unk_autoload_0	0x02321664	FUN_02321664	TextSprite_Create	coined	TextSprite_Init with allocate=TRUE for message entry id, no string id
+2026-11-29	unk_autoload_0	0x02321684	FUN_02321684	TextSprite_SetString	coined	redraws an existing sprite (allocate=FALSE, its own canvas) with a string id
+2026-11-29	unk_autoload_0	0x023216b4	FUN_023216b4	TextSprite_SetMessage	coined	redraws an existing sprite (allocate=FALSE) with message entry id
+2026-11-29	unk_autoload_0	0x023216e0	FUN_023216e0	TextSprite_SetText	coined	redraws an existing sprite with its own message entry but an override UTF-16 string

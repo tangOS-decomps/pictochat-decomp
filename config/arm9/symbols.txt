@@ -69,11 +69,11 @@ name=BgScreenBuffer_Get module=unk_autoload_0 addr=0x023215c8 size=0x4
 name=TextCanvas_GetMain module=unk_autoload_0 addr=0x023215d0 size=0xc
 name=TextCanvas_GetSub module=unk_autoload_0 addr=0x023215e4 size=0xe
 name=TextCanvas_Init module=unk_autoload_0 addr=0x02321600 size=0x2e
-name=FUN_02321634 module=unk_autoload_0 addr=0x02321634 size=0x30
-name=FUN_02321664 module=unk_autoload_0 addr=0x02321664 size=0x1c
-name=FUN_02321684 module=unk_autoload_0 addr=0x02321684 size=0x30
-name=FUN_023216b4 module=unk_autoload_0 addr=0x023216b4 size=0x26
-name=FUN_023216e0 module=unk_autoload_0 addr=0x023216e0 size=0x24
+name=TextSprite_CreateFromString module=unk_autoload_0 addr=0x02321634 size=0x30
+name=TextSprite_Create module=unk_autoload_0 addr=0x02321664 size=0x1c
+name=TextSprite_SetString module=unk_autoload_0 addr=0x02321684 size=0x30
+name=TextSprite_SetMessage module=unk_autoload_0 addr=0x023216b4 size=0x26
+name=TextSprite_SetText module=unk_autoload_0 addr=0x023216e0 size=0x24
 name=TextSprite_LoadCharacters module=unk_autoload_0 addr=0x02321708 size=0x66
 name=TextCanvas_LoadPendingSprites module=unk_autoload_0 addr=0x02321770 size=0x26
 name=Oam_GetObjDimensions module=unk_autoload_0 addr=0x02321798 size=0xb6

@@ -4,7 +4,7 @@
 
 extern const u16 G_0233ad2c[];
 
-u16 StringTable_GetMessageId(int stringId)
+int StringTable_GetMessageId(int stringId)
 {
     return G_0233ad2c[stringId];
 }
