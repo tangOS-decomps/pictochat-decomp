@@ -13,7 +13,7 @@ typedef struct SNDSeqTrackPos {
 } SNDSeqTrackPos;
 
 extern SNDSeqTrackPos *SndSeq_GetPlayerTrack(SNDSeqPlayer *player, int trackNo);
-extern void FUN_022c8e48(SNDSeqPlayer *player);
+extern void SndSeq_StopPlayer(SNDSeqPlayer *player);
 
 void SND_InvalidateSeq(const void *start, const void *end)
 {
@@ -28,7 +28,7 @@ void SND_InvalidateSeq(const void *start, const void *end)
             if (track == 0)
                 continue;
             if (start <= (const void *)track->cur && (const void *)track->cur <= end) {
-                FUN_022c8e48(&G_03805d7c[i]);
+                SndSeq_StopPlayer(&G_03805d7c[i]);
                 break;
             }
         }

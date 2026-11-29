@@ -21,7 +21,7 @@ extern void FUN_037ff65c(void *arg);   /* SNDi_AlarmCallback (WRAM) */
 
 extern void SND_ExChannelInit(void);
 extern void SND_SeqInit(void);
-extern void FUN_022c9ab8(void);
+extern void SND_AlarmInit(void);
 extern void SND_Enable(void);
 extern void SND_SetOutputSelector(int left, int right, int channel1, int channel3);
 extern void SND_SetMasterVolume(int volume);
@@ -29,7 +29,7 @@ extern void SND_UpdateExChannel(void);
 extern void FUN_022c9c48(void);
 extern void FUN_022c86b4(int doPeriodicProc);
 extern void FUN_022c7e7c(int doPeriodicProc);
-extern void FUN_022c9a54(void);
+extern void SND_UpdateSharedWork(void);
 extern unsigned short SND_CalcRandom(void);
 
 void SNDi_ThreadProc(void *arg)
@@ -38,7 +38,7 @@ void SNDi_ThreadProc(void *arg)
     FUN_022c728c(G_03805344);
     SND_ExChannelInit();
     SND_SeqInit();
-    FUN_022c9ab8();
+    SND_AlarmInit();
     SND_Enable();
     SND_SetOutputSelector(0, 0, 0, 0);
     SND_SetMasterVolume(0x7f);
@@ -60,7 +60,7 @@ void SNDi_ThreadProc(void *arg)
         FUN_022c9c48();
         FUN_022c86b4(doPeriodicProc);
         FUN_022c7e7c(doPeriodicProc);
-        FUN_022c9a54();
+        SND_UpdateSharedWork();
         (void)SND_CalcRandom();
     }
 }

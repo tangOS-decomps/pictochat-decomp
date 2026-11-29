@@ -5,14 +5,14 @@
 
 #include "include/snd_seq_player_arm7.h"
 
-extern void FUN_022c8e48(SNDSeqPlayer *player);
+extern void SndSeq_StopPlayer(SNDSeqPlayer *player);
 
 void SND_StopSeq(int playerNo)
 {
     SNDSeqPlayer *player = &G_03805d7c[playerNo];
 
     if (player->activeFlag) {
-        FUN_022c8e48(player);
+        SndSeq_StopPlayer(player);
         if (G_03805838 != 0)
             G_03805838->playerStatus &= ~(1 << playerNo);
     }

@@ -19,7 +19,7 @@ extern void SndSeq_FreeTrackChannels(void *track);
 extern void SND_StopIntervalTimer(void);
 extern void SND_StartIntervalTimer(void);
 extern int FUN_022c8f84(SNDSeqPlayer *player, int doPeriodicProc);
-extern void FUN_022c8e48(SNDSeqPlayer *player);
+extern void SndSeq_StopPlayer(SNDSeqPlayer *player);
 
 void SND_SkipSeq(int playerNo, unsigned int tick)
 {
@@ -37,7 +37,7 @@ void SND_SkipSeq(int playerNo, unsigned int tick)
     SND_StopIntervalTimer();
     for (count = 0; count < tick; count++) {
         if (FUN_022c8f84(player, 0)) {
-            FUN_022c8e48(player);
+            SndSeq_StopPlayer(player);
             break;
         }
     }
