@@ -36,6 +36,46 @@ typedef struct SNDWaveArc {
     u32 waveOffset[];
 } SNDWaveArc;
 
+enum {
+    SND_INST_INVALID = 0,
+    SND_INST_PCM = 1,
+    SND_INST_PSG = 2,
+    SND_INST_NOISE = 3,
+    SND_INST_DIRECTPCM = 4,
+    SND_INST_NULL = 5,
+    SND_INST_DRUM_SET = 16,
+    SND_INST_KEY_SPLIT = 17
+};
+
+#define SND_INST_MAX_KEYSPLIT 8
+
+typedef struct SNDInstParam {
+    u16 wave[2];
+    u8 original_key;
+    u8 attack;
+    u8 decay;
+    u8 sustain;
+    u8 release;
+    u8 pan;
+} SNDInstParam;
+
+typedef struct SNDInstData {
+    u8 type;
+    u8 padding_;
+    SNDInstParam param;
+} SNDInstData;
+
+typedef struct SNDDrumSet {
+    u8 min;
+    u8 max;
+    SNDInstData instOffset[1];
+} SNDDrumSet;
+
+typedef struct SNDKeySplit {
+    u8 key[SND_INST_MAX_KEYSPLIT];
+    SNDInstData instOffset[1];
+} SNDKeySplit;
+
 typedef struct SNDInstPos {
     u32 prgNo;
     u32 index;
