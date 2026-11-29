@@ -1,7 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02331554 name=FUN_02331554
 extern void FUN_023381f8(void);
 extern void FUN_02331598(void);
-extern void FUN_0233088c(void);
+extern void OS_InitLock(void);
 extern void FUN_02331648(void);
 extern void OS_InitIrqTable(void);
 extern void FUN_0233083c(void);
@@ -19,7 +19,7 @@ extern void FUN_02331534(void);
 void FUN_02331554(void) {
     FUN_023381f8();
     FUN_02331598();
-    FUN_0233088c();
+    OS_InitLock();
     FUN_02331648();
     OS_InitIrqTable();
     FUN_0233083c();

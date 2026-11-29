@@ -5,6 +5,7 @@
 // CPUs can see (0x02fff860), plus the ARM9's cached copy of it.
 
 #include "include/nds/types.h"
+#include "include/os_spinlock.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,12 +16,6 @@ extern "C" {
 #endif
 
 #define REG_IME (*(vu16 *)0x04000208)
-
-typedef struct OSLockWord {
-    vu32 lockFlag;
-    vu16 ownerID;
-    vu16 extension;
-} OSLockWord;
 
 #define SYSSYNC_LOCK_ID 0x6e
 
@@ -157,8 +152,6 @@ void FUN_0233746c(u32 value, void *dst, u32 size);  // 32-byte block fill
 void DC_StoreAll(void);
 void DC_InvalidateRange(void *start, u32 size);
 
-int FUN_02330938(int lockID, OSLockWord *lock, void (*ctrlFunc)(void));    // lock by word
-int FUN_02330998(int lockID, OSLockWord *lock, void (*ctrlFunc)(void));    // unlock by word
 
 #ifdef __cplusplus
 }

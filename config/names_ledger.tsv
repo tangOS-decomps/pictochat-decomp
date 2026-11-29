@@ -76,3 +76,10 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x023305d8	Wireless_IsSequenceComplete	NNSi_SndFaderIsFinished	sdk	NitroSystem snd fader: TRUE once counter has reached frame; the player and capture main loops use it to end fades.
 2026-11-29	unk_autoload_0	0x023301a0	FUN_023301a0	SndEffect_Stop	coined	Stops the capture-effect: turns surround decay back off when the type-1 effect is on, then NNS_SndCaptureStopEffect; the stop half of SndEffect_Start.
 2026-11-29	unk_autoload_0	0x02330718	FUN_02330718	OS_InitIrqTable	coined	
+2026-11-29	unk_autoload_0	0x02330a54	FUN_02330a54	OS_UnlockCard	coined	
+2026-11-29	unk_autoload_0	0x02330a68	FUN_02330a68	OS_TryLockCard	coined	
+2026-11-29	unk_autoload_0	0x02330aa0	FUN_02330aa0	OS_ReadOwnerOfLockWord	coined	
+2026-11-29	unk_autoload_0	0x02330938	FUN_02330938	OS_LockByWord	coined	
+2026-11-29	unk_autoload_0	0x0233098c	FUN_0233098c	OS_UnlockByWord	coined	
+2026-11-29	unk_autoload_0	0x02330998	FUN_02330998	OS_UnLockByWord	coined	
+2026-11-29	unk_autoload_0	0x0233088c	FUN_0233088c	OS_InitLock	coined	

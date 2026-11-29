@@ -8,9 +8,9 @@ extern "C" void SysSync_SetFlags(u32 mask)
     SysSyncFlags *sync = SYSSYNC_FLAGS;
     u16 ime = REG_IME;
     REG_IME = 0;
-    FUN_02330938(SYSSYNC_LOCK_ID, &sync->lock, NULL);
+    OS_LockByWord(SYSSYNC_LOCK_ID, &sync->lock, NULL);
     sync->flags |= mask;
-    FUN_02330998(SYSSYNC_LOCK_ID, &sync->lock, NULL);
+    OS_UnLockByWord(SYSSYNC_LOCK_ID, &sync->lock, NULL);
     (void)REG_IME;
     REG_IME = ime;
 }
