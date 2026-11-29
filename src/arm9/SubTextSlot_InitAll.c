@@ -1,10 +1,10 @@
-// decomp: module=unk_autoload_0 addr=0x023274b4 name=FUN_023274b4
+// decomp: module=unk_autoload_0 addr=0x023274b4 name=SubTextSlot_InitAll
 #include "include/name_tag_cache.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
 
-void FUN_023274b4(void)
+void SubTextSlot_InitAll(void)
 {
     int i;
 

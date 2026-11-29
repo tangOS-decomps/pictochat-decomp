@@ -56,7 +56,7 @@ extern int Owner_LoadNickname(void);
 extern void TextSprite_SetText(void *, int);
 extern void TextSprite_CreateFromString(void *, void *, void *, int);
 extern int StringTable_GetString(int);
-extern void FUN_023274b4(void);
+extern void SubTextSlot_InitAll(void);
 extern void SubScreen_ResetBgOffsets(void);
 extern void DrawCanvas_Clear(void *);
 extern void Dialog_Reset(void);
@@ -89,7 +89,7 @@ void FUN_023279bc(void)
     TextSprite_SetText(G_023a064c, StringTable_GetString(0x1b));
     TextSprite_CreateFromString(TextCanvas_GetSub(), G_023a068c, G_0233b904, 3);
     TextSprite_Create(TextCanvas_GetSub(), G_023a06cc, G_0233b904, 5);
-    FUN_023274b4();
+    SubTextSlot_InitAll();
     SubScreen_ResetBgOffsets();
     DrawCanvas_Clear(G_023a0098);
     Dialog_Reset();
