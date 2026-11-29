@@ -47,7 +47,7 @@ extern void FUN_02321c70(void);
 extern void Sound_Init(void);
 extern void FUN_023202b0(int mode);
 extern void OS_GetOwnerInfo(void *);
-extern void FUN_02322c1c(void);
+extern void Boot_EmptyHookLate(void);
 extern void FUN_02338df8(void *param, u16 rawX1, u16 rawY1, u8 dx1, u8 dy1, u16 rawX2, u16 rawY2, u8 dx2, u8 dy2);
 extern void FUN_02338cbc(void *param);
 extern void Input_EnableTouch(void);
@@ -119,7 +119,7 @@ void NitroMain(void)
     nextMode = 2;
     pending = 1;
     OS_GetOwnerInfo(G_0236a1d4);
-    FUN_02322c1c();
+    Boot_EmptyHookLate();
 
     points = USER_TOUCH_CALIBRATION;
     FUN_02338df8(calibration, points->rawX1, points->rawY1, points->dx1, points->dy1,
