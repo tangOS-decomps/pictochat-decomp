@@ -23,6 +23,7 @@ typedef struct WlConfirm {
 #define WL_REQ_MLME_POWERMGT    0x0001
 #define WL_REQ_MLME_SCAN        0x0002
 #define WL_REQ_MLME_JOIN        0x0003
+#define WL_REQ_MLME_AUTH        0x0004
 #define WL_REQ_PARAM_SET_ALL    0x0200
 
 #endif
