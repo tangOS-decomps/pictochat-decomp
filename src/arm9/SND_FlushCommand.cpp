@@ -13,9 +13,7 @@ extern "C" {
 #define SND_COMMAND_IMMEDIATE 2
 #define PXI_FIFO_TAG_SOUND    7
 
-void DC_FlushRange(const void *start, u32 size);
 int FUN_0233831c(int tag, u32 data, BOOL err);
-void FUN_02337dc0(void);
 
 BOOL SND_FlushCommand(u32 flags)
 {
@@ -74,7 +72,7 @@ BOOL SND_FlushCommand(u32 flags)
     OS_RestoreInterrupts(enabled);
 
     if (flags & SND_COMMAND_IMMEDIATE) {
-        FUN_02337dc0();
+        SNDi_RequestCommandProc();
     }
     return TRUE;
 }

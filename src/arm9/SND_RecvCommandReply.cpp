@@ -3,8 +3,6 @@
 #pragma thumb on
 #include "include/snd_command.h"
 
-extern "C" u32 FUN_02337eec(void);
-extern "C" void OS_SpinWaitSysCycles(u32 cycles);
 
 extern "C" const SNDCommand *SND_RecvCommandReply(u32 flags)
 {
@@ -13,13 +11,13 @@ extern "C" const SNDCommand *SND_RecvCommandReply(u32 flags)
     SNDCommand *commandListEnd;
 
     if (flags & SND_COMMAND_BLOCK) {
-        while (G_023c1960.finishedTag == FUN_02337eec()) {
+        while (G_023c1960.finishedTag == SNDi_GetFinishedCommandTag()) {
             OS_RestoreInterrupts(enabled);
             OS_SpinWaitSysCycles(50);
             enabled = OS_DisableInterrupts();
         }
     } else {
-        if (G_023c1960.finishedTag == FUN_02337eec()) {
+        if (G_023c1960.finishedTag == SNDi_GetFinishedCommandTag()) {
             OS_RestoreInterrupts(enabled);
             return NULL;
         }

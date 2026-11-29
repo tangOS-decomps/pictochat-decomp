@@ -1,13 +1,13 @@
 //cpp
 // NONMATCHING: PR validator reports 20 differing words at its authoritative merge target (div=20). Logic retained as a draft; not byte-exact there.
 // Counts as decompiled, not matched.
-// decomp: module=unk_autoload_0 addr=0x02337ccc name=FUN_02337ccc
+// decomp: module=unk_autoload_0 addr=0x02337ccc name=SND_IsFinishedCommandTag
 #pragma thumb on
 
 extern "C" {
 extern unsigned char G_0233aa54[];
 
-unsigned short FUN_02337ccc(int v)
+unsigned short SND_IsFinishedCommandTag(int v)
 {
     int kind;
     unsigned char c;

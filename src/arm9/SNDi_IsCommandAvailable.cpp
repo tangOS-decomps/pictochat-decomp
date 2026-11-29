@@ -1,6 +1,6 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02337e08 name=FUN_02337e08
-// verify: python tools/match.py --c src/arm9/FUN_02337e08.cpp --func FUN_02337e08 --addr 0x02337e08 --size 0x30 --module unk_autoload_0 --version 2.0/sp1
+// decomp: module=unk_autoload_0 addr=0x02337e08 name=SNDi_IsCommandAvailable
+// verify: python tools/match.py --c src/arm9/SNDi_IsCommandAvailable.cpp --func SNDi_IsCommandAvailable --addr 0x02337e08 --size 0x30 --module unk_autoload_0 --version 2.0/sp1
 
 // Probes the 0x04fff200 mailbox under the OS_DisableInterrupts/94 lock pair: writes
 // 0x10 and reports whether anything reads back (always 1 when OS_IsRunOnDebugger
@@ -11,7 +11,7 @@ extern "C" {
 extern int OS_IsRunOnDebugger(void);
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int);
-int FUN_02337e08(void)
+int SNDi_IsCommandAvailable(void)
 {
     int s;
     int v;
