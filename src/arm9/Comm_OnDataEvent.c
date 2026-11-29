@@ -16,7 +16,7 @@ void FUN_0232a648(u16 aid, const u8 *macAddress);
 void FUN_0232a7c4(void);
 BOOL CommLink_CheckLeaving(void);
 BOOL FUN_0232c0dc(void);
-void FUN_0232a8b8(void);
+void CommLink_SendKeepAlive(void);
 
 void Comm_OnDataEvent(const CommCallbackArg *arg)
 {
@@ -42,7 +42,7 @@ void Comm_OnDataEvent(const CommCallbackArg *arg)
         case COMM_EVENT_MPEND_IND:
             CommLink_CheckLeaving();
             if (FUN_0232c0dc()) {
-                FUN_0232a8b8();
+                CommLink_SendKeepAlive();
             }
             break;
         case COMM_EVENT_MP_IND:

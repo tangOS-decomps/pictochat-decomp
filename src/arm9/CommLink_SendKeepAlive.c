@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232a8b8 name=FUN_0232a8b8
+// decomp: module=unk_autoload_0 addr=0x0232a8b8 name=CommLink_SendKeepAlive
 #include "include/comm_state.h"
 
 #pragma thumb on
@@ -10,7 +10,7 @@ void FUN_02337584(const void *src, void *dest, u32 size);
 void CommSendQueue_Add(int unk, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
 void FUN_0232a928(void *arg);
 
-void FUN_0232a8b8(void)
+void CommLink_SendKeepAlive(void)
 {
     CommPacketHeader header;
 
