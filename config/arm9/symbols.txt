@@ -229,7 +229,7 @@ name=DrawCanvas_ResetText module=unk_autoload_0 addr=0x02325910 size=0x48
 name=DrawCanvas_NewLine module=unk_autoload_0 addr=0x02325960 size=0x26
 name=DrawCanvas_TypeChar module=unk_autoload_0 addr=0x0232598c size=0xba
 name=DrawCanvas_HandleKey module=unk_autoload_0 addr=0x02325a54 size=0xa0
-name=FUN_02325b00 module=unk_autoload_0 addr=0x02325b00 size=0x74
+name=DrawCanvas_DropChar module=unk_autoload_0 addr=0x02325b00 size=0x74
 name=FUN_02325b74 module=unk_autoload_0 addr=0x02325b74 size=0xb8
 name=DrawCanvas_IsBlank module=unk_autoload_0 addr=0x02325c2c size=0x1e
 name=DrawCanvas_IsInDrawArea module=unk_autoload_0 addr=0x02325c4c size=0x2e
