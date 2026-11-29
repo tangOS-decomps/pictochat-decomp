@@ -21,7 +21,10 @@ Symbol name -> address, in this order:
   6. a C++ name whose Class::Method matches exactly one marker (CW vs Itanium)
 Local data (string literals, statics) is checked by content: the ROM bytes at the
 pool word's address must equal the object's data bytes. Anything else is
-UNRESOLVED and reported, never silently passed.
+UNRESOLVED and reported, never silently passed. A placeholder that resolves by its
+address although that address now has a real name is flagged STALE NAME (right
+target, but a link by name would fail: rulebook 10.1.20); it does not change the
+verdict.
 
 Verdict per function: TARGETS-OK, WRONG-TARGET, UNRESOLVED (some slot could not be
 checked, none wrong), or NOMATCH (no symbol byte-matched; targets not checked).
@@ -154,6 +157,7 @@ class Index:
         self.link = {"arm9": {}, "arm7": {}}
         self.key = {"arm9": {}, "arm7": {}}
         self.marker_at = {}  # (module, addr) -> name
+        self.real_at = {"arm9": {}, "arm7": {}}  # addr -> non-placeholder names
         for p in sorted((REPO / "src").rglob("*")):
             if p.suffix not in (".c", ".cpp"):
                 continue
@@ -171,6 +175,13 @@ class Index:
                     m = SYM_LINE_RE.match(line.strip())
                     if m:
                         self.symtxt[cpu].setdefault(m.group(1), set()).add(int(m.group(3), 16))
+        import symnames
+        for cpu in ("arm9", "arm7"):
+            for table in (self.marker[cpu], self.symtxt[cpu]):
+                for n, addrs in table.items():
+                    if not symnames.is_placeholder(n):
+                        for a in addrs:
+                            self.real_at[cpu].setdefault(a, set()).add(n)
         if LINKMAP.is_file():
             try:
                 for cpu, d in json.loads(LINKMAP.read_text()).items():
@@ -375,6 +386,11 @@ def check_function(elf, fsym, module, addr, index, local_addr=None):
             continue
         want = {(a + A) & 0xFFFFFFFF if rtype in (R_ARM_ABS32, R_ARM_REL32) else a for a in s}
         slot.update(want=min(want), how=how)
+        if how == "addr-suffix" and len(s) == 1:
+            real = index.real_at[cpu].get(next(iter(s)))
+            if real and r["sym"] not in real:
+                # rulebook 10.1.20: right address, but the link goes by name
+                slot["stale"] = sorted(real)[0]
         if rtype in (R_ARM_ABS32, R_ARM_REL32):
             ok = any(found in (w, w | 1) for w in want)
         else:
@@ -457,13 +473,14 @@ def fmt_slot(s):
         return f"{base}: expected 0x{s['want']:08x} ({s.get('how')}), ROM has 0x{s['got']:08x}"
     if s["verdict"] == "UNRESOLVED":
         return f"{base}: {s.get('why')}"
-    return f"{base} -> 0x{s['got']:08x} ({s.get('how')})"
+    stale = f"; STALE NAME, now called {s['stale']}" if s.get("stale") else ""
+    return f"{base} -> 0x{s['got']:08x} ({s.get('how')}){stale}"
 
 
 def summary_line(row):
     """One short phrase for gate output, e.g. 'relocs TARGETS-OK (5 slots)'."""
     n = len(row["slots"])
-    bad = [s for s in row["slots"] if s["verdict"] != "OK"]
+    bad = [s for s in row["slots"] if s["verdict"] != "OK" or s.get("stale")]
     msg = f"relocs {row['verdict']} ({n} slot{'s' if n != 1 else ''})"
     if bad:
         msg += ": " + "; ".join(fmt_slot(s) for s in bad[:4]) + (" ..." if len(bad) > 4 else "")
@@ -505,7 +522,7 @@ def main():
             print(f"{row['verdict']:13s} {row['file']} {row['module']} {a} {row['name']}"
                   + (f" [links as {row['link']}]" if row.get("link") and row["link"] != row["name"] else ""))
             for s in row["slots"]:
-                if args.verbose or s["verdict"] != "OK":
+                if args.verbose or s["verdict"] != "OK" or s.get("stale"):
                     print(f"      {s['verdict']:12s} {fmt_slot(s)}")
             if row.get("detail") and row["verdict"] != "TARGETS-OK":
                 print(f"      {row['detail']}")
@@ -515,8 +532,10 @@ def main():
     for r in rows:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
     nslots = sum(len(r["slots"]) for r in rows)
+    nstale = sum(1 for r in rows for s in r["slots"] if s.get("stale"))
     print(f"\n{len(files)} file(s), {len(rows)} function(s), {nslots} reloc slot(s): "
-          + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+          + ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))
+          + (f"; {nstale} slot(s) use a stale placeholder name (right address, renamed since)" if nstale else ""))
     if args.json:
         pathlib.Path(args.json).write_text(json.dumps(rows, indent=1))
     if args.fail and counts.get("WRONG-TARGET"):
