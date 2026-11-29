@@ -5,6 +5,7 @@
 // to the ARM7, the lock bookkeeping, and the worker thread that runs requests.
 
 #include "include/nds/types.h"
+#include "include/os_thread.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -12,10 +13,23 @@ extern "C" {
 
 #define OS_LOCK_ID_ERROR (-3)
 
+typedef int BOOL;
+#define TRUE 1
+#define FALSE 0
+
+#define CARD_STAT_TASK 0x0008   // CARDiCommon.flag: a task is waiting for the worker thread
+
+typedef struct CARDiCommandArg {
+    u32 result;
+} CARDiCommandArg;
+
+struct CARDiCommon;
+typedef void (*CARDiTaskFunc)(struct CARDiCommon *cmn);
+
 typedef struct CARDiCommon {
-    void *cmd;              // 0x00 command block shared with the ARM7 (G_023c0b40)
-    u32 initialized;        // 0x04
-    u32 unk_08;
+    CARDiCommandArg *cmd;   // 0x00 command block shared with the ARM7 (G_023c0b40)
+    u32 flag;               // 0x04 CARD_STAT_* bits; bit 3 = a task is queued
+    u32 priority;           // 0x08 worker thread priority
     s32 unk_0c;
     s32 unk_10;
     s32 lockOwner;          // 0x14
@@ -23,6 +37,9 @@ typedef struct CARDiCommon {
     u32 unk_1c;
     u32 unk_20;
     u32 unk_24;
+    OSThread thread;        // 0x28 worker thread
+    u8 threadStack[0x400];  // 0xe8
+    CARDiTaskFunc task;     // 0x4e8
 } CARDiCommon;
 
 extern CARDiCommon G_023c0ba0;
@@ -30,6 +47,8 @@ extern CARDiCommon G_023c0ba0;
 extern u32 G_023c0b34;      // set by CARD_Enable
 
 void CARD_Enable(u32 enable);
+void FUN_02332494(CARDiCommon *cmn);    // ends the current task
+BOOL CARDi_ExecuteOldTypeTask(CARDiTaskFunc task, BOOL async);
 
 #ifdef __cplusplus
 }

@@ -811,7 +811,7 @@ name=CARD_Enable module=unk_autoload_0 addr=0x02332370 size=0x6
 name=CARDi_ResetLockOwner module=unk_autoload_0 addr=0x0233237c size=0x14
 name=FUN_02332394 module=unk_autoload_0 addr=0x02332394 size=0x22
 name=FUN_023323c4 module=unk_autoload_0 addr=0x023323c4 size=0x3a
-name=FUN_02332408 module=unk_autoload_0 addr=0x02332408 size=0x4c
+name=CARDi_ExecuteOldTypeTask module=unk_autoload_0 addr=0x02332408 size=0x4c
 name=FUN_02332494 module=unk_autoload_0 addr=0x02332494 size=0x32
 name=FUN_023324f8 module=unk_autoload_0 addr=0x023324f8 size=0x68
 name=FUN_0233256c module=unk_autoload_0 addr=0x0233256c size=0x1e
