@@ -146,7 +146,7 @@ static inline s16 SND_CalcDecibelSquare(int scale)
     return G_0233a354[scale];
 }
 
-void FUN_023376e0(int playerNo);                             // SND_ (prepare seq)
+void FUN_023376e0(int playerNo, const void *seqBase, u32 seqOffset, const void *bank);  // SND_PrepareSeq
 void FUN_02337750(int playerNo, u32 trackBitMask, u32 chBitMask);  // SND_SetTrackAllocatableChannel
 u32 FUN_02337cac(void);                                      // SND_GetCurrentCommandTag
 void FUN_02337710(int playerNo, int volume);                 // SND_SetPlayerVolume

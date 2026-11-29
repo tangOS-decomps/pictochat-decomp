@@ -1,11 +1,12 @@
-// decomp: module=unk_autoload_0 addr=0x0232ec2c name=NNSi_SndStartSeqPlayer
+// decomp: module=unk_autoload_0 addr=0x0232ec2c name=NNSi_SndPlayerStartSeq
 #include "include/nns_snd.h"
 
-void NNSi_SndStartSeqPlayer(NNSSndSeqPlayer *seqPlayer)
+void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seqPlayer, const void *seqBase, u32 seqOffset,
+                            const void *bank)
 {
     NNSiSndPlayer *player = seqPlayer->player;
 
-    FUN_023376e0(seqPlayer->playerNo);
+    FUN_023376e0(seqPlayer->playerNo, seqBase, seqOffset, bank);
     if (player->allocChBitFlag != 0)
         FUN_02337750(seqPlayer->playerNo, 0xffff, player->allocChBitFlag);
 

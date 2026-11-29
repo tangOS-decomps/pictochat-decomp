@@ -599,7 +599,7 @@ name=FUN_0232ea14 module=unk_autoload_0 addr=0x0232ea14 size=0x1a
 name=FUN_0232ea30 module=unk_autoload_0 addr=0x0232ea30 size=0x66
 name=FUN_0232eaa8 module=unk_autoload_0 addr=0x0232eaa8 size=0x108
 name=FUN_0232ebc0 module=unk_autoload_0 addr=0x0232ebc0 size=0x60
-name=FUN_0232ec2c module=unk_autoload_0 addr=0x0232ec2c size=0x3a
+name=NNSi_SndPlayerStartSeq module=unk_autoload_0 addr=0x0232ec2c size=0x3a
 name=NNSi_SndStopSeq module=unk_autoload_0 addr=0x0232ec6c size=0x36
 name=FUN_0232eca4 module=unk_autoload_0 addr=0x0232eca4 size=0x36
 name=FUN_0232ece0 module=unk_autoload_0 addr=0x0232ece0 size=0x40
