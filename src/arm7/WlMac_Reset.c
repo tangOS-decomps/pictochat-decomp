@@ -20,7 +20,7 @@ typedef struct Ctx {
     unsigned short fa4;     /* +0x3e8 */
 } Ctx;
 
-extern void FUN_022c6600(void *q);
+extern void OS_CancelAlarm(void *q);
 extern void WlMac_SetState(unsigned int mode);
 extern void func_00ddaa18(void);
 extern void func_00dda744(void);
@@ -31,8 +31,8 @@ void WlMac_Reset(void)
     unsigned char *base = *(unsigned char **)0x0380fff4;
     Ctx *ctx = (Ctx *)(base + 0x344);
 
-    FUN_022c6600(base + 0x608);
-    FUN_022c6600(*(unsigned char **)0x0380fff4 + 0x634);
+    OS_CancelAlarm(base + 0x608);
+    OS_CancelAlarm(*(unsigned char **)0x0380fff4 + 0x634);
     WlMac_SetState(0x20);
 
     ctx->fa4 = 0;

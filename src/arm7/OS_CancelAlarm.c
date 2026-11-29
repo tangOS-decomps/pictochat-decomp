@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c6600 name=FUN_022c6600
+// decomp: module=arm7 addr=0x022c6600 name=OS_CancelAlarm
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x88, not the nominal 0x84 - the stated size
 // excludes this function's own trailing 1-word literal pool.
@@ -35,7 +35,7 @@ extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
 extern void OSi_SetTimer(Item *item);
 
-void FUN_022c6600(Item *item)
+void OS_CancelAlarm(Item *item)
 {
     Queue *q = (Queue *)0x03805200;
     int state = OS_DisableInterrupts();

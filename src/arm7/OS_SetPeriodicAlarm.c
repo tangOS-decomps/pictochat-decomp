@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c658c name=FUN_022c658c
+// decomp: module=arm7 addr=0x022c658c name=OS_SetPeriodicAlarm
 // flags: -O4,s -noThumb
 
 typedef unsigned long long OSTick;
@@ -19,7 +19,7 @@ extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
 extern void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);
 
-void FUN_022c658c(OSAlarm *alarm, OSTick start, OSTick period, void (*handler)(void *), void *arg)
+void OS_SetPeriodicAlarm(OSAlarm *alarm, OSTick start, OSTick period, void (*handler)(void *), void *arg)
 {
     int enabled;
 

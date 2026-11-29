@@ -6,7 +6,7 @@
 // Sets the ARM7 "media mode" state stored at +0x34c of the ARM7 state
 // block, running the necessary enter/leave hooks. A no-op if the requested
 // mode already matches the current one. Leaving mode 0x40 tears it down via
-// FUN_022c6600; entering mode 0 starts a driver via FUN_00dd3550; entering
+// OS_CancelAlarm; entering mode 0 starts a driver via FUN_00dd3550; entering
 // mode 0x10 clears a hardware register and (re)inits via WlMac_Reset;
 // entering mode 0x40 optionally flushes a pending write (state +0x350 == 2)
 // then logs a fixed-size event via FUN_00dd4218.
@@ -18,7 +18,7 @@ typedef struct Ctx {
     unsigned short flag;       /* +0x350 */
 } Ctx;
 
-extern void FUN_022c6600(void *p);
+extern void OS_CancelAlarm(void *p);
 extern void WlMac_Reset(void);
 extern void FUN_00dd3550(void);
 extern void FUN_00dd35d8(void);
@@ -32,7 +32,7 @@ void WlMac_SetState(unsigned int mode)
 
     if (ctx->mode != mode) {
         if (ctx->mode == 0x40) {
-            FUN_022c6600(base + 0x634);
+            OS_CancelAlarm(base + 0x634);
         }
         switch (mode) {
         case 0:
