@@ -280,3 +280,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232c838	FUN_0232c838	WM_GetAID	coined	returns wm9buf->myAid (0x150) under IRQ disable, 0 when WM not set up; NitroSDK WM_GetAID
 2026-11-29	unk_autoload_0	0x0232c85c	FUN_0232c85c	WM_GetConnectedAIDs	coined	returns wm9buf->connectedAidBitmap (0x14c) as u16 under IRQ disable; NitroSDK WM_GetConnectedAIDs
 2026-11-29	unk_autoload_0	0x02322530	FUN_02322530	System_InitState	coined	clears SystemState flags and frameCount (G_0238e1dc, read by System_GetState), then sets flags 0x200 and 0x400; called once from NitroMain startup
+2026-11-29	unk_autoload_0	0x02320a64	FUN_02320a64	NicknameLabel_Create	coined	creates three main-screen text sprites from message table 0233ba78 (strings 0x6a, 0x58, 0x59), sets the first to the owner nickname (Owner_LoadNickname), resets its two counters and sets them to 10/1 when mode is 2

@@ -22,7 +22,7 @@ name=FUN_023209ec module=unk_autoload_0 addr=0x023209ec size=0xa
 name=FUN_02320a00 module=unk_autoload_0 addr=0x02320a00 size=0x8
 name=FUN_02320a0c module=unk_autoload_0 addr=0x02320a0c size=0x10
 name=FUN_02320a20 module=unk_autoload_0 addr=0x02320a20 size=0x3e
-name=FUN_02320a64 module=unk_autoload_0 addr=0x02320a64 size=0x52
+name=NicknameLabel_Create module=unk_autoload_0 addr=0x02320a64 size=0x52
 name=FUN_02320ac8 module=unk_autoload_0 addr=0x02320ac8 size=0x2c
 name=FUN_02320afc module=unk_autoload_0 addr=0x02320afc size=0x78
 name=FUN_02320b80 module=unk_autoload_0 addr=0x02320b80 size=0x12
