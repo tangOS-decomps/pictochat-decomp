@@ -93,9 +93,9 @@ struct NNSSndSeqPlayer {
     NNSFndLink prioLink;            // 0x14: in the priority list or the free list
     NNSSndFader fader;              // 0x1c
     u8 status;                      // 0x2c
-    u8 pauseFlag;                   // 0x2d
-    u8 unk_2e;
-    u8 startFlag;                   // 0x2f
+    u8 activeFlag;                  // 0x2d: the ARM7 has picked the sequence up
+    u8 pauseFlag;                   // 0x2e
+    u8 startFlag;                   // 0x2f: prepared, start it next frame
     u32 commandTag;                 // 0x30: SND command tag when started
     u16 unk_34;
     u16 unk_36;
@@ -103,9 +103,9 @@ struct NNSSndSeqPlayer {
     u16 unk_3a;
     u8 playerNo;                    // 0x3c: SND sequence player number
     u8 prio;                        // 0x3d
-    u16 unk_3e;
+    s16 outVolume;                  // 0x3e: last volume sent to the ARM7
     u8 volume;                      // 0x40
-    u8 unk_41;
+    u8 extVolume;                   // 0x41
     u8 unk_42[2];
 };
 
@@ -121,6 +121,19 @@ extern NNSSndSeqPlayer G_023be584[NNS_SND_SEQ_PLAYER_NUM];
 // Fader helpers (their file still carries placeholder Wireless_ names).
 void Wireless_ResetState(NNSSndFader *fader);                // NNSi_SndFaderInit
 void FUN_02330590(NNSSndFader *fader, int target, int frames);  // NNSi_SndFaderSet
+
+int FUN_023305a8(const NNSSndFader *fader);                  // NNSi_SndFaderGet
+void Wireless_IncrementSequenceNumber(NNSSndFader *fader);   // NNSi_SndFaderUpdate
+BOOL Wireless_IsSequenceComplete(const NNSSndFader *fader);  // NNSi_SndFaderIsFinished
+u32 FUN_02337eb4(void);                                      // SND_GetPlayerStatus
+BOOL FUN_02337ccc(u32 commandTag);                           // SND_IsFinishedCommandTag
+void FUN_023376fc(int playerNo);                             // SND_StartPreparedSeq
+extern const s16 G_0233a354[];                               // SND decibel table, 0..127 -> 1/10 dB
+
+static inline s16 SND_CalcDecibelSquare(int scale)
+{
+    return G_0233a354[scale];
+}
 
 void FUN_023376e0(int playerNo);                             // SND_ (prepare seq)
 void FUN_02337750(int playerNo, u32 trackBitMask, u32 chBitMask);  // SND_SetTrackAllocatableChannel
@@ -145,6 +158,8 @@ static inline BOOL NNS_SndHandleIsValid(const NNSSndHandle *handle)
 }
 
 void NNSi_SndStopSeq(NNSSndSeqPlayer *seqPlayer, int fadeFrame);
+void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
+NNSSndSeqPlayer *NNSi_SndAllocSeqPlayer(int prio);
 void NNSi_SndPlayerHeapDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
 void FUN_02337720(int playerNo, int ratio);                          // SND_SetPlayerTempoRatio
 void FUN_02337730(int playerNo, u32 trackBitMask, int pitch);        // SND_SetTrackPitch
@@ -203,7 +218,7 @@ void FUN_0232f06c(void);                                    // NNSi_SndCaptureIn
 void NNSi_SndPlayerInit(void);                                    // NNSi_SndPlayerInit
 void *FUN_02337a28(int flags);                              // SND_RecvCommandReply
 int FUN_02337b54(int flags);                                // SND_FlushCommand
-void FUN_0232eaa8(void);                                    // NNSi_SndPlayerMain
+void NNSi_SndPlayerMain(void);                                    // NNSi_SndPlayerMain
 void FUN_0232f080(void);                                    // NNSi_SndCaptureMain
 void FUN_0232ff20(void);                                    // NNSi_SndArcStrmMain
 

@@ -3,13 +3,13 @@
 
 void NNSi_SndInitPlayer(NNSSndSeqPlayer *seqPlayer)
 {
-    seqPlayer->unk_2e = 0;
     seqPlayer->pauseFlag = 0;
+    seqPlayer->activeFlag = 0;
     seqPlayer->startFlag = 0;
     seqPlayer->unk_34 = 0;
-    seqPlayer->unk_3e = 0;
+    seqPlayer->outVolume = 0;
     seqPlayer->volume = 127;
-    seqPlayer->unk_41 = 127;
+    seqPlayer->extVolume = 127;
     Wireless_ResetState(&seqPlayer->fader);
     FUN_02330590(&seqPlayer->fader, 127 << 8, 1);
 }
