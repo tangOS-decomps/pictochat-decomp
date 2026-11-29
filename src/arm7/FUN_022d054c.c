@@ -5,7 +5,7 @@
 // header halfwords, writes type/count at +0x0c/+0x0e, copies a 0x20-byte
 // payload into the body, then opens the next element (type = the header's own
 // type, length 1) at the window that starts p->count halfwords into the frame.
-// FUN_022ce1d8 posts the frame; the new element's address is returned.
+// WlReq_Send posts the frame; the new element's address is returned.
 // NOTE: verify with --size 0x74, not 0x70 - the stated bound excludes this
 // function's own trailing pool word (0x20d is not an ARM immediate).
 
@@ -17,7 +17,7 @@ typedef struct Frame054c {
 } Frame054c;
 
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
-extern void FUN_022ce1d8(Frame054c *f);
+extern void WlReq_Send(Frame054c *f);
 
 unsigned short *FUN_022d054c(Frame054c *p, const void *src)
 {
@@ -38,6 +38,6 @@ unsigned short *FUN_022d054c(Frame054c *p, const void *src)
     q = (Frame054c *)((unsigned short *)p + n);
     q->body[0] = p->type;
     q->body[1] = 1;
-    FUN_022ce1d8(p);
+    WlReq_Send(p);
     return q->body;
 }

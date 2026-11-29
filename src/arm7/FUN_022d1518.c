@@ -6,7 +6,7 @@
 // Validates an incoming request against the channel state machine at
 // 0x023190DC+0x550, builds an error response (opcode 0xa) and sends it via
 // func_037d1464 on any rejection, otherwise walks a chain of parse/verify
-// helpers (FUN_022d0960/WlMlme_SendJoinReq/FUN_022d08ec/FUN_022cfdf8/FUN_022cfe58)
+// helpers (FUN_022d0960/WlParam_SendSetAll/FUN_022d08ec/WlReq_MlmePowerMgt/WlReq_MlmeScan)
 // and finally assembles a success response into a freshly allocated buffer
 // and sends it.
 
@@ -17,10 +17,10 @@ extern void func_037cb774(int value, void *dst, int len);
 extern void func_037cb820(void *dst, int value, int len);
 extern void func_037cb78c(void *a, void *b, int len);
 extern void *FUN_022d0960(void *p);
-extern int WlMlme_SendJoinReq(int a, void *p);
+extern int WlParam_SendSetAll(int a, void *p);
 extern void *FUN_022d08ec(void *p);
-extern void *FUN_022cfdf8(void *p, int a, int b, int c);
-extern void *FUN_022cfe58(void *a, int b, void *c, int d, void *e, int f, void *g, unsigned short h);
+extern void *WlReq_MlmePowerMgt(void *p, int a, int b, int c);
+extern void *WlReq_MlmeScan(void *a, int b, void *c, int d, void *e, int f, void *g, unsigned short h);
 extern void FUN_022d1dbc(int code, int val, int zero);
 extern int FUN_022d1878(int a);
 extern int WlRssi_ToLinkLevel(void);
@@ -101,7 +101,7 @@ void FUN_022d1518(void *arg0)
         }
 
         if (*(unsigned short *)((char *)m + 6) == 0x10) {
-            if (!WlMlme_SendJoinReq(0xa, r4))
+            if (!WlParam_SendSetAll(0xa, r4))
                 return;
 
             {
@@ -116,7 +116,7 @@ void FUN_022d1518(void *arg0)
             *(unsigned short *)ch = 3;
 
             {
-                void *m3 = FUN_022cfdf8(r4, 1, 0, 1);
+                void *m3 = WlReq_MlmePowerMgt(r4, 1, 0, 1);
                 unsigned short e3 = *(unsigned short *)((char *)m3 + 4);
                 if (e3 != 0) {
                     FUN_022d1dbc(1, e3, 0);
@@ -134,7 +134,7 @@ void FUN_022d1518(void *arg0)
     sp[0x06] = (unsigned char)f2;
     func_037cb820(sp + 0x07, 0, 0xf);
 
-    r4 = FUN_022cfe58(r4, 0x11e, sp + 0x00, 0, sp + 0x16, 1, sp + 0x06, f8);
+    r4 = WlReq_MlmeScan(r4, 0x11e, sp + 0x00, 0, sp + 0x16, 1, sp + 0x06, f8);
 
     if (*(unsigned short *)((char *)r4 + 4) != 0) {
         FUN_022d1dbc(2, *(unsigned short *)((char *)r4 + 4), 0);

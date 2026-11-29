@@ -114,3 +114,9 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022ce57c	FUN_022ce57c	WlRssi_Fill	coined	Sets all 32 entries of the RSSI ring to one value and resets the ring index
 2026-11-29	arm7	0x022ce5b4	FUN_022ce5b4	WlRssi_GetAverage	coined	Averages the 32 RSSI ring entries and passes the mean through the WRAM converter FUN_023018a0
 2026-11-29	arm7	0x022ce5f0	FUN_022ce5f0	WlRssi_ToLinkLevel	coined	Maps an RSSI to link level 0..3 with thresholds 8/14/20, or 22/28/34 when the mode byte is 8
+2026-11-29	arm7	0x022cfdf8	FUN_022cfdf8	WlReq_MlmePowerMgt	coined	Builds request code 1 with 3 params (power mode, wake-up, receive DTIMs), confirm length 1, sends it via WlReq_Send; matches the 802.11 MLME-POWERMGT.request parameter list
+2026-11-29	arm7	0x022cfe58	FUN_022cfe58	WlReq_MlmeScan	coined	Builds request code 2 with 31 params (BSSID, SSID length + 32-byte SSID, scan type, channel list, max channel time), confirm sized from the buffer, sends it; MLME-SCAN.request layout
+2026-11-29	arm7	0x022cff10	FUN_022cff10	WlReq_MlmeJoin	coined	Builds request code 3 with timeout and a 0x44-byte BSS description, confirm length 5, sends it; MLME-JOIN.request layout
+2026-11-29	arm7	0x022d0440	FUN_022d0440	WlReq_ParamSetAll	coined	Builds request code 0x200 with 0x48 params and sends it; the PARAM-SET-ALL request filled by WlParam_SendSetAll
+2026-11-29	arm7	0x022ce1d8	FUN_022ce1d8	WlReq_Send	coined	Queues a request to the firmware task (0x023180dc), waits for its confirm (0x02318134), and on result 0xe reports a fatal error indication; every WlReq_* builder ends with it
+2026-11-29	arm7	0x022ce3e8	WlMlme_SendJoinReq	WlParam_SendSetAll	coined	Copies the current parent's MAC, SSID, mode and rates into a PARAM-SET-ALL request (WlReq_ParamSetAll) and posts an error reply on a non-zero result

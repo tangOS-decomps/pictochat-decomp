@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022cfe58 name=FUN_022cfe58
+// decomp: module=arm7 addr=0x022cfe58 name=WlReq_MlmeScan
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
@@ -13,9 +13,9 @@ typedef struct WlScanParam {
 } WlScanParam;
 
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
-extern void FUN_022ce1d8(WlRequest *req);
+extern void WlReq_Send(WlRequest *req);
 
-WlConfirm *FUN_022cfe58(WlRequest *req, unsigned int bufSize, const void *bssid,
+WlConfirm *WlReq_MlmeScan(WlRequest *req, unsigned int bufSize, const void *bssid,
                         unsigned short ssidLength, const void *ssid, unsigned short scanType,
                         const void *channelList, unsigned short maxChannelTime)
 {
@@ -41,6 +41,6 @@ WlConfirm *FUN_022cfe58(WlRequest *req, unsigned int bufSize, const void *bssid,
     cfm = WL_REQ_CONFIRM(req);
     cfm->code = req->code;
     cfm->length = (unsigned short)((bufSize >> 1) - 0x2c);
-    FUN_022ce1d8(req);
+    WlReq_Send(req);
     return cfm;
 }

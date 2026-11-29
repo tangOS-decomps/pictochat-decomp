@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022ce3e8 name=WlMlme_SendJoinReq
+// decomp: module=arm7 addr=0x022ce3e8 name=WlParam_SendSetAll
 // flags: -O4,s -noThumb
 
 typedef unsigned short u16;
@@ -59,11 +59,11 @@ extern WlManager G_023190dc;
 
 extern void FUN_037cb8b4(const void *src, void *dst, unsigned int size);
 extern void FUN_037cb774(u16 data, void *dst, unsigned int size);
-extern u16 *FUN_022d0440(WlJoinReq *req);
+extern u16 *WlReq_ParamSetAll(WlJoinReq *req);
 extern WlReply *FUN_037d14bc(void);
 extern void FUN_037d1464(WlReply *reply);
 
-int WlMlme_SendJoinReq(int command, WlJoinReq *req)
+int WlParam_SendSetAll(int command, WlJoinReq *req)
 {
     WlConn *conn = G_023190dc.conn;
     u16 *result;
@@ -98,7 +98,7 @@ int WlMlme_SendJoinReq(int command, WlJoinReq *req)
     }
     req->unk9c = conn->unk1ee;
 
-    result = FUN_022d0440(req);
+    result = WlReq_ParamSetAll(req);
     status = result[2];
     if (status == 0) {
         return 1;

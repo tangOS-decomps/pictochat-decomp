@@ -3,7 +3,7 @@
 
 // Same frame-opening shape as FUN_022d03e8, but the type comes from the caller
 // and the body starts empty (count = 0), so the first element lands at the
-// start of the body with `arg` as its length. FUN_022ce1d8 posts the frame and
+// start of the body with `arg` as its length. WlReq_Send posts the frame and
 // the element address is returned.
 //
 // p->type is reloaded rather than reused because the store narrowed an int to
@@ -19,7 +19,7 @@ typedef struct Frame {
     unsigned short body[1]; /* +0x10 */
 } Frame;
 
-extern void FUN_022ce1d8(Frame *f);
+extern void WlReq_Send(Frame *f);
 
 unsigned short *FUN_022d09e4(Frame *p, int type, unsigned short arg)
 {
@@ -39,6 +39,6 @@ unsigned short *FUN_022d09e4(Frame *p, int type, unsigned short arg)
     q = (Frame *)((unsigned short *)p + n);
     q->body[0] = p->type;
     q->body[1] = arg;
-    FUN_022ce1d8(p);
+    WlReq_Send(p);
     return q->body;
 }

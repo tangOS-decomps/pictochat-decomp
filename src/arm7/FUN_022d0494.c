@@ -5,7 +5,7 @@
 // halfwords, writes the type/count pair at +0xc/+0xe, drops `arg` into the
 // first body slot and opens the next element (type = the header's own type,
 // length 1) at the window that starts p->count halfwords into the frame.
-// FUN_022ce1d8 posts the frame; the new element's address is returned.
+// WlReq_Send posts the frame; the new element's address is returned.
 // See FUN_022d03e8 for why the element is addressed by sliding the header type
 // forward instead of indexing body[].
 // NOTE: verify with --size 0x5c, not funcs.json's 0x58 - the boundary excludes
@@ -18,7 +18,7 @@ typedef struct Frame {
     unsigned short body[1]; /* +0x10 */
 } Frame;
 
-extern void FUN_022ce1d8(Frame *f);
+extern void WlReq_Send(Frame *f);
 
 unsigned short *FUN_022d0494(Frame *p, unsigned short arg)
 {
@@ -39,6 +39,6 @@ unsigned short *FUN_022d0494(Frame *p, unsigned short arg)
     q = (Frame *)((unsigned short *)p + n);
     q->body[0] = p->type;
     q->body[1] = 1;
-    FUN_022ce1d8(p);
+    WlReq_Send(p);
     return q->body;
 }

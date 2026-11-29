@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022ce1d8 name=FUN_022ce1d8
+// decomp: module=arm7 addr=0x022ce1d8 name=WlReq_Send
 // flags: -O4,s -noThumb
 
 typedef struct Rec {
@@ -18,7 +18,7 @@ extern void FUN_037d1464(void);
 extern void FUN_022ce250(void);
 extern void FUN_037cb674(void);
 
-Rec *FUN_022ce1d8(int a)
+Rec *WlReq_Send(int a)
 {
     Rec *p;
 

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022cff10 name=FUN_022cff10
+// decomp: module=arm7 addr=0x022cff10 name=WlReq_MlmeJoin
 // flags: -noThumb
 
 // Builds a fixed-format header (type=3, len=0x22, next=<param>), clears the
@@ -15,9 +15,9 @@ typedef struct {
 } Hdr022cff10;
 
 extern void FUN_037cb78c(int value, void *dest, unsigned int size);
-extern void FUN_022ce1d8(void *conn);
+extern void WlReq_Send(void *conn);
 
-void *FUN_022cff10(Hdr022cff10 *hdr, unsigned short next, int fillValue)
+void *WlReq_MlmeJoin(Hdr022cff10 *hdr, unsigned short next, int fillValue)
 {
     hdr->f0 = 0;
     hdr->f2 = 0;
@@ -38,7 +38,7 @@ void *FUN_022cff10(Hdr022cff10 *hdr, unsigned short next, int fillValue)
         unsigned char *trailer = (unsigned char *)hdr + (len << 1);
         *(unsigned short *)(trailer + 0x10) = type;
         *(unsigned short *)(trailer + 0x12) = 5;
-        FUN_022ce1d8(hdr);
+        WlReq_Send(hdr);
         return trailer + 0x10;
     }
 }

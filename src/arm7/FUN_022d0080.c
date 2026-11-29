@@ -5,7 +5,7 @@
 // type/count at +0x0c/+0x0e, copies a 6-byte payload into the body, drops
 // two more halfword arguments into body[3]/body[4], then opens the next
 // element (type = the header's own type, length 3) at the window that starts
-// p->count halfwords into the frame. FUN_022ce1d8 posts the frame.
+// p->count halfwords into the frame. WlReq_Send posts the frame.
 
 typedef struct Frame0080 {
     unsigned short f00, f02, f04, f06, f08, f0a;
@@ -15,7 +15,7 @@ typedef struct Frame0080 {
 } Frame0080;
 
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
-extern void FUN_022ce1d8(Frame0080 *f);
+extern void WlReq_Send(Frame0080 *f);
 
 unsigned short *FUN_022d0080(Frame0080 *p, const void *src, unsigned short c,
                              unsigned short d)
@@ -39,6 +39,6 @@ unsigned short *FUN_022d0080(Frame0080 *p, const void *src, unsigned short c,
     q = (Frame0080 *)((unsigned short *)p + n);
     q->body[0] = p->type;
     q->body[1] = 3;
-    FUN_022ce1d8(p);
+    WlReq_Send(p);
     return q->body;
 }

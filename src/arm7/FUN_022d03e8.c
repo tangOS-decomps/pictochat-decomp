@@ -4,7 +4,7 @@
 // Starts a type-0x104 frame in `p`: zeroes the six header halfwords, writes
 // the type/count pair at +0xc/+0xe, drops `arg` into the first body slot and
 // then opens the next element (type = the header's own type, length 1) at the
-// window that starts p->count halfwords into the frame. FUN_022ce1d8 posts the
+// window that starts p->count halfwords into the frame. WlReq_Send posts the
 // frame; the new element's address is returned so the caller can keep filling
 // it in.
 //
@@ -24,7 +24,7 @@ typedef struct Frame {
     unsigned short body[1]; /* +0x10 */
 } Frame;
 
-extern void FUN_022ce1d8(Frame *f);
+extern void WlReq_Send(Frame *f);
 
 unsigned short *FUN_022d03e8(Frame *p, unsigned short arg)
 {
@@ -45,6 +45,6 @@ unsigned short *FUN_022d03e8(Frame *p, unsigned short arg)
     q = (Frame *)((unsigned short *)p + n);
     q->body[0] = p->type;
     q->body[1] = 1;
-    FUN_022ce1d8(p);
+    WlReq_Send(p);
     return q->body;
 }

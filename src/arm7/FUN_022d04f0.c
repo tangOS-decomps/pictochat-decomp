@@ -12,7 +12,7 @@ typedef struct Frame04f0 {
     unsigned short body[1];
 } Frame04f0;
 
-extern void FUN_022ce1d8(Frame04f0 *frame);
+extern void WlReq_Send(Frame04f0 *frame);
 
 unsigned short *FUN_022d04f0(Frame04f0 *frame, unsigned short arg) {
     unsigned short *p;
@@ -28,6 +28,6 @@ unsigned short *FUN_022d04f0(Frame04f0 *frame, unsigned short arg) {
     p = (unsigned short *)frame + frame->count;
     p[8] = frame->type;
     p[9] = 1;
-    FUN_022ce1d8(frame);
+    WlReq_Send(frame);
     return p + 8;
 }

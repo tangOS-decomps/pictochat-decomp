@@ -3,7 +3,7 @@
 
 // FUN_022cfda4 command builder with opcode 0x242 and a single argument.
 
-extern void FUN_022ce1d8(void *blk);
+extern void WlReq_Send(void *blk);
 
 unsigned short *FUN_022d0798(unsigned short *p, unsigned short a)
 {
@@ -23,6 +23,6 @@ unsigned short *FUN_022d0798(unsigned short *p, unsigned short a)
     q[8] = p[6];
     q[9] = 1;
 
-    FUN_022ce1d8(p);
+    WlReq_Send(p);
     return q + 8;
 }

@@ -5,7 +5,7 @@
 // slots, sets the opcode to 0x212 and the payload count to 1, stores the
 // caller's word as the first payload item, then appends the opcode and the
 // count as a two-halfword trailer just past the payload and hands the block
-// to FUN_022ce1d8. Returns the address of that trailer.
+// to WlReq_Send. Returns the address of that trailer.
 
 typedef struct CmdBlock {
     unsigned short f00;
@@ -19,7 +19,7 @@ typedef struct CmdBlock {
     unsigned short data[2];
 } CmdBlock;
 
-extern void FUN_022ce1d8(CmdBlock *p);
+extern void WlReq_Send(CmdBlock *p);
 
 unsigned short *FUN_022d0684(CmdBlock *p, unsigned short a)
 {
@@ -39,6 +39,6 @@ unsigned short *FUN_022d0684(CmdBlock *p, unsigned short a)
     tail->data[0] = p->op;
     tail->data[1] = 1;
 
-    FUN_022ce1d8(p);
+    WlReq_Send(p);
     return tail->data;
 }

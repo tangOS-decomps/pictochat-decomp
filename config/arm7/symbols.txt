@@ -172,11 +172,11 @@ name=FUN_022cd6e0 module=arm7 addr=0x022cd6e0 size=0xce
 name=FUN_022cdb44 module=arm7 addr=0x022cdb44 size=0x68
 name=FUN_022cdbfc module=arm7 addr=0x022cdbfc size=0x5a
 name=FUN_022cdca8 module=arm7 addr=0x022cdca8 size=0x3a
-name=FUN_022ce1d8 module=arm7 addr=0x022ce1d8 size=0x70
+name=WlReq_Send module=arm7 addr=0x022ce1d8 size=0x70
 name=FUN_022ce25c module=arm7 addr=0x022ce25c size=0x60
 name=FUN_022ce2c4 module=arm7 addr=0x022ce2c4 size=0x5c
 name=WlBeacon_SetGameInfo module=arm7 addr=0x022ce324 size=0xc4
-name=WlMlme_SendJoinReq module=arm7 addr=0x022ce3e8 size=0x148
+name=WlParam_SendSetAll module=arm7 addr=0x022ce3e8 size=0x148
 name=WlRssi_Push module=arm7 addr=0x022ce538 size=0x38
 name=WlRssi_Fill module=arm7 addr=0x022ce57c size=0x30
 name=WlRssi_GetAverage module=arm7 addr=0x022ce5b4 size=0x34
@@ -199,9 +199,9 @@ name=FUN_022cfc48 module=arm7 addr=0x022cfc48 size=0x88
 name=FUN_022cfcd8 module=arm7 addr=0x022cfcd8 size=0x1c
 name=FUN_022cfcfc module=arm7 addr=0x022cfcfc size=0x98
 name=FUN_022cfda4 module=arm7 addr=0x022cfda4 size=0x54
-name=FUN_022cfdf8 module=arm7 addr=0x022cfdf8 size=0x60
-name=FUN_022cfe58 module=arm7 addr=0x022cfe58 size=0xb8
-name=FUN_022cff10 module=arm7 addr=0x022cff10 size=0x78
+name=WlReq_MlmePowerMgt module=arm7 addr=0x022cfdf8 size=0x60
+name=WlReq_MlmeScan module=arm7 addr=0x022cfe58 size=0xb8
+name=WlReq_MlmeJoin module=arm7 addr=0x022cff10 size=0x78
 name=FUN_022cff88 module=arm7 addr=0x022cff88 size=0x80
 name=FUN_022d0008 module=arm7 addr=0x022d0008 size=0x78
 name=FUN_022d0080 module=arm7 addr=0x022d0080 size=0x7c
@@ -211,7 +211,7 @@ name=FUN_022d023c module=arm7 addr=0x022d023c size=0xac
 name=FUN_022d02e8 module=arm7 addr=0x022d02e8 size=0x64
 name=FUN_022d0350 module=arm7 addr=0x022d0350 size=0x94
 name=FUN_022d03e8 module=arm7 addr=0x022d03e8 size=0x58
-name=FUN_022d0440 module=arm7 addr=0x022d0440 size=0x54
+name=WlReq_ParamSetAll module=arm7 addr=0x022d0440 size=0x54
 name=FUN_022d0494 module=arm7 addr=0x022d0494 size=0x58
 name=FUN_022d04f0 module=arm7 addr=0x022d04f0 size=0x58
 name=FUN_022d054c module=arm7 addr=0x022d054c size=0x70

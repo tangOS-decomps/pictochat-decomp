@@ -1,7 +1,7 @@
 // decomp: module=arm7 addr=0x022d0008 name=FUN_022d0008
 // flags: -noThumb
 
-// Sibling of FUN_022cff10: same fixed-header-plus-trailer shape (type=5,
+// Sibling of WlReq_MlmeJoin: same fixed-header-plus-trailer shape (type=5,
 // len=4), but the caller-supplied fill value goes into the small 6-byte body
 // instead of a field, and the third parameter is stamped directly into the
 // header after the body fill.
@@ -15,7 +15,7 @@ typedef struct {
 } Hdr022d0008;
 
 extern void FUN_037cb78c(int value, void *dest, unsigned int size);
-extern void FUN_022ce1d8(void *conn);
+extern void WlReq_Send(void *conn);
 
 void *FUN_022d0008(Hdr022d0008 *hdr, unsigned short fillValue, unsigned short f16val)
 {
@@ -38,7 +38,7 @@ void *FUN_022d0008(Hdr022d0008 *hdr, unsigned short fillValue, unsigned short f1
         unsigned char *trailer = (unsigned char *)hdr + (len << 1);
         *(unsigned short *)(trailer + 0x10) = type;
         *(unsigned short *)(trailer + 0x12) = 4;
-        FUN_022ce1d8(hdr);
+        WlReq_Send(hdr);
         return trailer + 0x10;
     }
 }

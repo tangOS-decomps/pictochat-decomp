@@ -6,11 +6,11 @@
 // (+0xe = 0x18) fields, hands `a1` off to FUN_037cb78c for a 0x30-byte
 // setup sourced from `a0+0x10`, clears a scattered set of `a1`'s halfword
 // fields, then derives a sub-header inside `a0` (at `a0 + elemSize*2`),
-// fills its size/type fields, initializes it via FUN_022ce1d8(a0), and
+// fills its size/type fields, initializes it via WlReq_Send(a0), and
 // returns a pointer 0x10 into that sub-header.
 
 extern void FUN_037cb78c(void *dst, void *src, unsigned int n);
-extern void FUN_022ce1d8(void *ctx);
+extern void WlReq_Send(void *ctx);
 
 void *FUN_022d023c(void *a0, void *a1)
 {
@@ -55,7 +55,7 @@ void *FUN_022d023c(void *a0, void *a1)
     *(unsigned short *)(sub + 0x10) = cap;
     *(unsigned short *)(sub + 0x12) = 2;
 
-    FUN_022ce1d8(a0);
+    WlReq_Send(a0);
 
     return sub + 0x10;
 }

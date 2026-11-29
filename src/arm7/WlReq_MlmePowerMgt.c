@@ -1,10 +1,10 @@
-// decomp: module=arm7 addr=0x022cfdf8 name=FUN_022cfdf8
+// decomp: module=arm7 addr=0x022cfdf8 name=WlReq_MlmePowerMgt
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
-extern void FUN_022ce1d8(WlRequest *req);
+extern void WlReq_Send(WlRequest *req);
 
-WlConfirm *FUN_022cfdf8(WlRequest *req, unsigned short pwrMgtMode, unsigned short wakeUp,
+WlConfirm *WlReq_MlmePowerMgt(WlRequest *req, unsigned short pwrMgtMode, unsigned short wakeUp,
                         unsigned short receiveDtims)
 {
     WlConfirm *cfm;
@@ -24,6 +24,6 @@ WlConfirm *FUN_022cfdf8(WlRequest *req, unsigned short pwrMgtMode, unsigned shor
     cfm = WL_REQ_CONFIRM(req);
     cfm->code = req->code;
     cfm->length = 1;
-    FUN_022ce1d8(req);
+    WlReq_Send(req);
     return cfm;
 }

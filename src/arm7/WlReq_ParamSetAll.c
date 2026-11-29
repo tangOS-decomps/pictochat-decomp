@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d0440 name=FUN_022d0440
+// decomp: module=arm7 addr=0x022d0440 name=WlReq_ParamSetAll
 // flags: -noThumb
 
 // Resets a channel descriptor: clears the six header words, sets the default
@@ -28,9 +28,9 @@ typedef struct Cursor {
     u16 slot1;
 } Cursor;
 
-extern void FUN_022ce1d8(Chan *chan);
+extern void WlReq_Send(Chan *chan);
 
-u16 *FUN_022d0440(Chan *chan) {
+u16 *WlReq_ParamSetAll(Chan *chan) {
     Cursor *cur;
     int start;
     chan->f0 = 0;
@@ -45,6 +45,6 @@ u16 *FUN_022d0440(Chan *chan) {
     cur = (Cursor *)((u16 *)chan + start);
     cur->slot0 = chan->span;
     cur->slot1 = 1;
-    FUN_022ce1d8(chan);
+    WlReq_Send(chan);
     return &cur->slot0;
 }

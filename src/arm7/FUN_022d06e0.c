@@ -15,7 +15,7 @@ typedef struct CmdBlock {
     unsigned short data[2];
 } CmdBlock;
 
-extern void FUN_022ce1d8(CmdBlock *p);
+extern void WlReq_Send(CmdBlock *p);
 
 unsigned short *FUN_022d06e0(CmdBlock *p, unsigned short a)
 {
@@ -35,6 +35,6 @@ unsigned short *FUN_022d06e0(CmdBlock *p, unsigned short a)
     tail->data[0] = p->op;
     tail->data[1] = 1;
 
-    FUN_022ce1d8(p);
+    WlReq_Send(p);
     return tail->data;
 }
