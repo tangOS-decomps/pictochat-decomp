@@ -39,7 +39,7 @@ extern struct State G_0239fe68;
 #define REG_04001010   (*(volatile int *)0x04001010)
 
 extern void FUN_0233746c(int, void *, int);
-extern void FUN_023234c0(void);
+extern void Keyboard_CancelPress(void);
 extern void RepeatTimer_InitDefault(void *);
 extern void FUN_02336880(void *, int, int);
 extern int Owner_GetFavoriteColor(void);
@@ -65,7 +65,7 @@ extern void Dialog_InitSprites(void *);
 void FUN_023279bc(void)
 {
     FUN_0233746c(0, G_0239fe78, 0x20);
-    FUN_023234c0();
+    Keyboard_CancelPress();
     G_0239fe68.f20 = -1;
     RepeatTimer_InitDefault(G_0239fe80);
     FUN_02336880(G_023488e4, 0, G_endB_02348ae4 - G_023488e4);

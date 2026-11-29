@@ -155,7 +155,7 @@ extern void ColorCycle_Apply(void);
 extern void FUN_02322d68(void);
 extern void ColorCycle_Init(int);
 extern int Keyboard_GetDragChar(void);
-extern void FUN_023234c0(void);
+extern void Keyboard_CancelPress(void);
 extern void Keyboard_SelectPage(int);
 extern void Keyboard_NextPage(void);
 extern int Keyboard_GetPage(void);
@@ -450,7 +450,7 @@ void FUN_02327e80(void)
         } else if (!(KeyRepeat_GetRepeated() & 2) && Input_GetTrigger(2) != 0 && app->page == 0 &&
                    ((struct Slot *)((u8 *)app + app->page * 0x104))->f156 == 0 &&
                    Input_IsTouching() == 0) {
-            FUN_023234c0();
+            Keyboard_CancelPress();
             Dialog_RefreshLabels();
             TextLayout_SetLineHeight(G_0239fe98, *FUN_023260bc());
             Dialog_ShowText(0x39, 2, G_0239fe98);
