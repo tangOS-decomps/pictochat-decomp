@@ -176,3 +176,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d6f6c	FUN_022d6f6c	WlHw_SetMacMode	coined	rejects mode > 3 with 5, stores it at work+0x32e/+0x350 and in the low 3 bits of W_MODE_WEP (0x04808006)
 2026-11-29	arm7	0x022d7c08	FUN_022d7c08	WlHw_LoadConfig140	coined	reads 2 firmware bytes at 0x58 (default 0xe2e2), adds 0x202, adjusts when FUN_022d85b4()==0x14, writes W reg 0x04808140
 2026-11-29	arm7	0x022d86ec	FUN_022d86ec	WlWork_LoadFwBytes40	coined	clears 16 bytes at work+0x5f8 and reads firmware bytes 0x40..0x43 into its first four halfwords via FUN_022e2e4c
+2026-11-29	arm7	0x022d87fc	FUN_022d87fc	WlHw_InitFromFirmware	coined	writes 16 W registers from firmware 0x44.. via the offset table G_02316418, sets W_RF_CNT from the RF bit count, then sends the RF init entries from firmware 0xce through FUN_022d865c (RF write)
+2026-11-29	arm7	0x022d86ec	WlWork_LoadFwBytes40	WlWork_LoadRfInfo	coined	reads firmware 0x40..0x43 (RF type, bits per entry, entry count) into work+0x5f8, which WlHw_InitFromFirmware consumes

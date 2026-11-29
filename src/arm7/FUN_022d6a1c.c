@@ -58,11 +58,11 @@ extern void FUN_022da700(void);
 extern void FUN_022dc0cc(void);
 extern void FUN_022da490(void);
 extern void FUN_022d8984(void);
-extern void WlWork_LoadFwBytes40(void);
+extern void WlWork_LoadRfInfo(void);
 extern void FUN_022d923c(void);
 extern void FUN_022d7db8(void);
 extern void FUN_022d875c(void);
-extern void FUN_022d87fc(void);
+extern void WlHw_InitFromFirmware(void);
 extern void FUN_022d93e0(void);
 extern void FUN_022d956c(void);
 extern void FUN_022d8794(void);
@@ -111,11 +111,11 @@ unsigned short FUN_022d6a1c(Config *cfg)
     if (FUN_022e2d50(&probe) != 0) {
         G_0380fff4->f33e |= 0x80;
     } else {
-        WlWork_LoadFwBytes40();
+        WlWork_LoadRfInfo();
         FUN_022d923c();
         FUN_022d7db8();
         FUN_022d875c();
-        FUN_022d87fc();
+        WlHw_InitFromFirmware();
         FUN_022d93e0();
         FUN_022d956c();
         FUN_022d8794();

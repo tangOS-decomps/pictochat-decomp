@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d87fc name=FUN_022d87fc
+// decomp: module=arm7 addr=0x022d87fc name=WlHw_InitFromFirmware
 // flags: -O4,s -noThumb
 //
 // Wireless init from the firmware header: 16 W registers from firmware 0x44
@@ -29,7 +29,7 @@ extern const unsigned short G_02316418[16];
 extern void FUN_022e2e4c(int offset, int length, void *dst);
 extern void FUN_022d865c(unsigned int value);
 
-void FUN_022d87fc(void)
+void WlHw_InitFromFirmware(void)
 {
     unsigned int i;
     int offset;
