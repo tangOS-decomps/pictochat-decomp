@@ -13,14 +13,14 @@ extern "C" {
 
 void FUN_0232b854(CommRing *ring);
 void FUN_0232c8c0(int port, void (*callback)(void), int unk);
-void FUN_0232bb1c(void);
+void CommPort_OnControlRecv(void);
 void FUN_0232bccc(void);
 
 void CommPort_Reset(void)
 {
     u32 saved = IRQ::Disable();
 
-    G_023bd814.unk_0 = 0xffff;
+    G_023bd814.peer = 0xffff;
     G_023bd814.sending = 0;
     G_023bd814.unk_38 = 0;
     G_023bd814.unk_4 = 0;
@@ -29,7 +29,7 @@ void CommPort_Reset(void)
     FUN_0232b854(&G_023bd854);
     FUN_0232b854(&G_023bd864);
     IRQ::Restore(saved);
-    FUN_0232c8c0(13, FUN_0232bb1c, 0);
+    FUN_0232c8c0(13, CommPort_OnControlRecv, 0);
     FUN_0232c8c0(14, FUN_0232bccc, 0);
 }
 

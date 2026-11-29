@@ -15,11 +15,11 @@ void CommPort_OnTransferDone(void *unused, const CommPortMsg *msg)
     }
     G_023bd814.unk_20 = -1;
     if (G_023bd814.onReceive != NULL && msg->unk_c != 0) {
-        G_023bd814.onReceive(G_023bd814.unk_0, G_023bd814.buf_30, G_023bd814.unk_18);
+        G_023bd814.onReceive(G_023bd814.peer, G_023bd814.buf_30, G_023bd814.unk_18);
     }
     if (FUN_0232a4e8() == 0 && G_023bd814.sending == 2) {
         G_023bd814.sending = 0;
-        G_023bd814.unk_0 = 0xffff;
+        G_023bd814.peer = 0xffff;
     }
     FUN_0232bd8c();
 }

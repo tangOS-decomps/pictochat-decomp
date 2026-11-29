@@ -225,7 +225,7 @@ extern CommMacAddr G_023bd7b4[COMM_PEER_COUNT];
 
 /* Data port block at 0x023bd814, set up by CommPort_Init. */
 typedef struct {
-    u16 unk_0;
+    u16 peer;           /* aid of the transfer partner, 0xffff for none */
     u16 pad_2;
     u32 unk_4;
     u32 packetSize;     /* 0x08 */
@@ -244,9 +244,14 @@ typedef struct {
     void (*onReceive)(u16 sender, void *data, u32 size); /* 0x3c */
 } CommPort;
 
+#define COMM_PORT_MSG_DATA 0
+#define COMM_PORT_MSG_ACK  1
+#define COMM_PORT_MSG_DONE 3
+
 /* Control message on the data port (passed to the port 13/14 handlers). */
 typedef struct {
-    u32 unk_0;
+    u16 kind;           /* COMM_PORT_MSG_* */
+    u16 pad_2;
     u8 sender;          /* 0x04: aid */
     u8 pad_5[3];
     u32 size;           /* 0x08 */
