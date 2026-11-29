@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c720c name=FUN_022c720c
+// decomp: module=arm7 addr=0x022c720c name=PAD_InitXYButton
 // flags: -O4,s
 
 // Arms the periodic housekeeping alarm at 0x0380522c: only if both readiness
@@ -19,7 +19,7 @@ extern void FUN_037fed40(void);
 extern int G_03805228;
 extern int G_0380522c;
 
-int FUN_022c720c(void)
+int PAD_InitXYButton(void)
 {
     if (FUN_022c7274() == 0 || FUN_022c7280() == 0) {
         return 0;

@@ -63,7 +63,7 @@ extern int FUN_022c09a0(int id, void *start, void *end);
 extern void FUN_022c09ac(void);
 extern void FUN_022c09b8(int id, int heap);
 extern void SND_CreateThread(int prio);
-extern void FUN_022c720c(void);
+extern void PAD_InitXYButton(void);
 extern void FUN_022c09c4(int id);
 extern void FUN_022ca0ec(int n);
 extern int FUN_022c09d4(void);
@@ -143,7 +143,7 @@ void NitroSpMain(void)
     SP_MAIN_WORK->heap = heap;
 
     SND_CreateThread(3);
-    FUN_022c720c();
+    PAD_InitXYButton();
     FUN_022c09c4(8);
     FUN_022ca0ec(2);
     SP_MAIN_WORK->cardLockId = FUN_022c09d4();
