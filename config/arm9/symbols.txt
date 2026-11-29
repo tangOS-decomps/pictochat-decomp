@@ -277,9 +277,9 @@ name=NameTag_GetWidth module=unk_autoload_0 addr=0x02327990 size=0x10
 name=NameTag_GetExtraWidth module=unk_autoload_0 addr=0x023279a4 size=0x16
 name=FUN_023279bc module=unk_autoload_0 addr=0x023279bc size=0x132
 name=FUN_02327b54 module=unk_autoload_0 addr=0x02327b54 size=0x82
-name=FUN_02327bfc module=unk_autoload_0 addr=0x02327bfc size=0x58
-name=FUN_02327c54 module=unk_autoload_0 addr=0x02327c54 size=0x1c
-name=FUN_02327c70 module=unk_autoload_0 addr=0x02327c70 size=0x2c
+name=DrawCanvas_Send module=unk_autoload_0 addr=0x02327bfc size=0x58
+name=DrawCanvas_CopyFromLog module=unk_autoload_0 addr=0x02327c54 size=0x1c
+name=DrawCanvas_ClearWithSound module=unk_autoload_0 addr=0x02327c70 size=0x2c
 name=FUN_02327c9c module=unk_autoload_0 addr=0x02327c9c size=0x40
 name=FUN_02327ce0 module=unk_autoload_0 addr=0x02327ce0 size=0x40
 name=FUN_02327d24 module=unk_autoload_0 addr=0x02327d24 size=0x3e

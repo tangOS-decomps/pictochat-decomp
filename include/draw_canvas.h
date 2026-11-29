@@ -146,6 +146,9 @@ void FUN_02325834(DrawCanvas *canvas, BOOL backUpALine);
 void FUN_0232529c(u16 *pixels, int x, int y, int color);
 void DrawCanvas_PlotBrush(DrawCanvas *canvas, int x, int y);
 int DrawCanvas_GetCycleColor(DrawCanvas *canvas);
+void DrawCanvas_Clear(DrawCanvas *canvas);
+u8 *DrawCanvas_FindUsedBands(u8 *pixels, int *bandCount, BOOL skipNameTag);
+void Sound_PlaySeq(int seq);
 
 #ifdef __cplusplus
 }

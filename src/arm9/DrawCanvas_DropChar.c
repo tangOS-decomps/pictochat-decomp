@@ -13,8 +13,6 @@
 #define TEXT_LAYER_LEFT 0x18
 #define TEXT_LAYER_TOP 0x10
 
-void FUN_02320978(int sound);
-
 static inline BOOL IsInTextArea(int x, int y)
 {
     if (x >= DRAW_AREA_LEFT && x < TEXT_AREA_RIGHT && y >= DRAW_AREA_TOP && y < TEXT_AREA_BOTTOM) {
@@ -41,6 +39,6 @@ void DrawCanvas_DropChar(DrawCanvas *canvas, u16 ch, int x, int y)
         DrawCanvas_OverlayPixels((u8 *)canvas->layers[0].pixels, (u8 *)canvas->layers[1].pixels, canvas->bufferSize);
         DrawCanvas_ResetText(canvas, left - TEXT_LAYER_LEFT, top - TEXT_LAYER_TOP);
         DrawCanvas_TypeChar(canvas, ch);
-        FUN_02320978(SOUND_DROP_CHAR);
+        Sound_PlaySeq(SOUND_DROP_CHAR);
     }
 }
