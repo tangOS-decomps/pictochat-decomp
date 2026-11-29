@@ -24,7 +24,7 @@ typedef struct Reader {
 
 extern Window G_0380581c;
 extern u8 G_03805828[];
-extern void func_022c8bf0(u32 pos);
+extern void SndSeq_LoadCache(u32 pos);
 
 u8 SndSeq_FetchByte(Reader *r)
 {
@@ -32,7 +32,7 @@ u8 SndSeq_FetchByte(Reader *r)
     u8 v;
 
     if (pos < G_0380581c.start || pos >= G_0380581c.end) {
-        func_022c8bf0(pos);
+        SndSeq_LoadCache(pos);
     }
     v = G_03805828[pos - G_0380581c.start];
     r->pos++;

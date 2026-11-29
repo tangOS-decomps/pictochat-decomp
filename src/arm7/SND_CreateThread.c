@@ -11,7 +11,7 @@ extern int G_03805300;
 extern char G_03805370[];  // OSThread
 extern char G_03805814[];  // stack top
 
-extern void func_022c9c18(void);
+extern void SND_CommandInit(void);
 extern void func_022c09e0(void *thread, void (*fn)(void *), void *arg,
                           void *stackTop, unsigned int stackSize,
                           unsigned int prio);
@@ -21,7 +21,7 @@ void SND_CreateThread(unsigned int prio)
 {
     if (G_03805300 == 0) {
         G_03805300 = 1;
-        func_022c9c18();
+        SND_CommandInit();
         func_022c09e0(G_03805370, (void (*)(void *))0x037ff671, 0,
                       G_03805814, 0x400, prio);
         func_022c0a20(G_03805370);
