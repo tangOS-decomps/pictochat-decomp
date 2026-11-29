@@ -540,7 +540,7 @@ name=FUN_0232dfd0 module=unk_autoload_0 addr=0x0232dfd0 size=0x18
 name=FUN_0232dfe8 module=unk_autoload_0 addr=0x0232dfe8 size=0x6
 name=FUN_0232dff0 module=unk_autoload_0 addr=0x0232dff0 size=0x4
 name=FUN_0232dff4 module=unk_autoload_0 addr=0x0232dff4 size=0xc
-name=FUN_0232e000 module=unk_autoload_0 addr=0x0232e000 size=0x4
+name=HitBoxTable_GetCount module=unk_autoload_0 addr=0x0232e000 size=0x4
 name=FUN_0232e004 module=unk_autoload_0 addr=0x0232e004 size=0x7e
 name=NNS_FndInitList module=unk_autoload_0 addr=0x0232e084 size=0xc
 name=NNSi_FndSetFirstListObject module=unk_autoload_0 addr=0x0232e090 size=0x1a

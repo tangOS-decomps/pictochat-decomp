@@ -24,3 +24,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232e178	FUN_0232e178	NNS_FndGetNextListObject	sdk	NitroSystem fnd list.c: head when object is NULL, else the link's nextObject; FindContainHeap walks heaps with it.
 2026-11-29	unk_autoload_0	0x0232e188	FUN_0232e188	NNS_FndGetPrevListObject	sdk	NitroSystem fnd list.c: tail when object is NULL, else the link's prevObject.
 2026-11-29	unk_autoload_0	0x0232e1d8	FUN_0232e1d8	NNSi_FndFindListContainHeap	sdk	NitroSystem fnd heapcommon.c static FindListContainHeap: child list of the heap holding the block (NNSi_FndFindContainHeap from the root list G_023be524), else the root list.
+2026-11-29	unk_autoload_0	0x0232e000	FUN_0232e000	HitBoxTable_GetCount	coined	Returns the u16 count at +6 of the box table that HitBoxTable_FindAt loops over.
