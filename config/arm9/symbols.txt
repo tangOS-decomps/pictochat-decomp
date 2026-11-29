@@ -397,9 +397,9 @@ name=Comm_OnHostPeerTable module=unk_autoload_0 addr=0x0232ad44 size=0x38
 name=CommLink_CheckLeaving module=unk_autoload_0 addr=0x0232ad80 size=0x24
 name=FUN_0232ada8 module=unk_autoload_0 addr=0x0232ada8 size=0x20
 name=FUN_0232ade8 module=unk_autoload_0 addr=0x0232ade8 size=0x22
-name=FUN_0232ae14 module=unk_autoload_0 addr=0x0232ae14 size=0x70
+name=Comm_OnParentEvent module=unk_autoload_0 addr=0x0232ae14 size=0x70
 name=FUN_0232ae88 module=unk_autoload_0 addr=0x0232ae88 size=0x14
-name=FUN_0232aea0 module=unk_autoload_0 addr=0x0232aea0 size=0x76
+name=Comm_OnLinkClosed module=unk_autoload_0 addr=0x0232aea0 size=0x76
 name=FUN_0232af28 module=unk_autoload_0 addr=0x0232af28 size=0x2a
 name=FUN_0232af58 module=unk_autoload_0 addr=0x0232af58 size=0x96
 name=FUN_0232b00c module=unk_autoload_0 addr=0x0232b00c size=0x20
