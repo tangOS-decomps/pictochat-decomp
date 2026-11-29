@@ -1,0 +1,34 @@
+// decomp: module=unk_autoload_0 addr=0x023326f0 name=CARD_TerminateForPulledOut
+#include "include/nds/types.h"
+
+#define PM_RESULT_SUCCESS 0
+#define PM_RESULT_BUSY 4
+
+// Set by the launcher when the system should power off once the card is pulled.
+#define OS_SHUTDOWN_FLAG (*(volatile u16 *)0x02ffffa8)
+
+u32 FUN_023393e0(void);            // asks the ARM7 to power off (PM_ForceToPowerOff)
+void OS_SpinWaitSysCycles(u32 cycles);
+void FUN_0233273c(u32 a, u32 b);
+void FUN_023373a8(void);
+void OSi_TerminateAfterExitHook(void);
+
+// Card pulled out: power off if possible, otherwise stop the program.
+void CARD_TerminateForPulledOut(void)
+{
+    int fallback = 1;
+
+    if ((OS_SHUTDOWN_FLAG & 0x8000) >> 15) {
+        u32 result = FUN_023393e0();
+        while (result == PM_RESULT_BUSY) {
+            OS_SpinWaitSysCycles(0x51d23);
+            result = FUN_023393e0();
+        }
+        if (result == PM_RESULT_SUCCESS)
+            fallback = 0;
+    }
+    if (fallback)
+        FUN_0233273c(1, 1);
+    FUN_023373a8();
+    OSi_TerminateAfterExitHook();
+}

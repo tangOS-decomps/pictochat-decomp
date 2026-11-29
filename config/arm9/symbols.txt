@@ -818,7 +818,7 @@ name=CARDi_StartReadPage module=unk_autoload_0 addr=0x0233256c size=0x1e
 name=FUN_02332598 module=unk_autoload_0 addr=0x02332598 size=0xb4
 name=CARDi_InitRomReadFunc module=unk_autoload_0 addr=0x02332660 size=0x8
 name=FUN_02332670 module=unk_autoload_0 addr=0x02332670 size=0x1e
-name=FUN_023326f0 module=unk_autoload_0 addr=0x023326f0 size=0x44
+name=CARD_TerminateForPulledOut module=unk_autoload_0 addr=0x023326f0 size=0x44
 name=FUN_0233273c module=unk_autoload_0 addr=0x0233273c size=0x2e
 name=FUN_0233276c module=unk_autoload_0 addr=0x0233276c size=0x12
 name=FUN_02332788 module=unk_autoload_0 addr=0x02332788 size=0x1a
