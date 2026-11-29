@@ -15,6 +15,10 @@ typedef union {
         s16 affineParam;
     };
     struct {
+        u32 attr01;
+        u32 attr23;
+    };
+    struct {
         u32 y : 8;
         u32 affineMode : 2;
         u32 objMode : 2;
