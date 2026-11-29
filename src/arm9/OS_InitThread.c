@@ -56,7 +56,7 @@ void OS_InitThread(void)
     OSi_ThreadInfo.irqDepth = 0;
     HW_THREADINFO_MAIN = &OSi_ThreadInfo;
 
-    (void)FUN_02331064(NULL);
+    (void)OS_SetSwitchThreadCallback(NULL);
 
     OS_CreateThread(&OSi_IdleThread, FUN_02331080, NULL,
                     OSi_IdleThreadStack + sizeof(OSi_IdleThreadStack) / sizeof(u32),

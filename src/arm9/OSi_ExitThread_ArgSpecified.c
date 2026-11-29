@@ -10,7 +10,7 @@ void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg)
         thread->context.r[0] = (u32)arg;
         thread->context.cpsr |= HW_PSR_IRQ_DISABLE;
         thread->state = OS_THREAD_STATE_READY;
-        FUN_02331194(&thread->context);
+        OS_LoadContext(&thread->context);
     } else {
         OSi_ExitThread(arg);
     }

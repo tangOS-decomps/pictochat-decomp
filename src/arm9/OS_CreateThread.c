@@ -30,7 +30,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     thread->mutex = NULL;
     thread->mutexQueue.head = NULL;
     thread->mutexQueue.tail = NULL;
-    FUN_023310d4(thread, NULL);
+    OS_SetThreadDestructor(thread, NULL);
 
     thread->queue = NULL;
     thread->link.prev = thread->link.next = NULL;

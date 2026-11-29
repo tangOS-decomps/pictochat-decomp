@@ -5,7 +5,7 @@ void OSi_ExitThread_Destroy(void)
 {
     OSThread *currentThread = *OSi_CurrentThreadPtr;
 
-    (void)FUN_0233108c();
+    (void)OS_DisableScheduler();
     FUN_02331400(currentThread);
 
     if (currentThread->queue)
@@ -15,7 +15,7 @@ void OSi_ExitThread_Destroy(void)
     currentThread->state = OS_THREAD_STATE_TERMINATED;
     OS_WakeupThread(&currentThread->joinQueue);
 
-    (void)FUN_023310b0();
+    (void)OS_EnableScheduler();
     OS_RescheduleThread();
     FUN_02332274();
 }

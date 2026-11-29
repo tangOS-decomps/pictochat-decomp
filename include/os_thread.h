@@ -120,10 +120,10 @@ enum {
 
 u32 ARMProcessorMode(void);     // OS_GetProcMode
 int FUN_02331148(OSContext *context);   // OS_SaveContext
-void FUN_02331194(OSContext *context);  // OS_LoadContext
+void OS_LoadContext(OSContext *context);
 void FUN_023310dc(OSContext *context, void (*newpc)(void *), void *newsp);   // OS_InitContext
-u32 FUN_0233108c(void);         // OS_DisableScheduler
-u32 FUN_023310b0(void);         // OS_EnableScheduler
+u32 OS_DisableScheduler(void);
+u32 OS_EnableScheduler(void);
 void FUN_02331400(OSThread *thread);    // OSi_UnlockAllMutex
 void FUN_02332274(void);        // OS_Terminate
 
@@ -147,9 +147,9 @@ void OS_WakeupThreadDirect(OSThread *thread);
 void OS_RescheduleThread(void);
 void OS_InitThread(void);
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
-OSSwitchThreadCallback FUN_02331064(OSSwitchThreadCallback callback);   // OS_SetSwitchThreadCallback
+OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback);
 void FUN_02331080(void *arg);   // OSi_IdleThreadProc (no symbols.txt row)
-void FUN_023310d4(OSThread *thread, void (*destructor)(void *));   // OS_SetThreadDestructor
+void OS_SetThreadDestructor(OSThread *thread, void (*destructor)(void *));
 void FUN_02337440(u32 value, void *dst, u32 size);      // MIi_CpuClear32
 OSThread *OS_SelectThread(void);
 int OS_SetThreadPriority(OSThread *thread, u32 prio);

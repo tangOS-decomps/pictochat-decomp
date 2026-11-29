@@ -1,5 +1,5 @@
-// decomp: module=unk_autoload_0 addr=0x02331194 name=FUN_02331194
-asm void FUN_02331194(void *ctx)
+// decomp: module=unk_autoload_0 addr=0x02331194 name=OS_LoadContext
+asm void OS_LoadContext(void *ctx)
 {
     stmfd sp!, {r0, lr}
     add r0, r0, #0x48

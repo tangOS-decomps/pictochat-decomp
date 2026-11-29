@@ -26,7 +26,7 @@ void OSi_RescheduleThread(void)
                 info->switchCallback(currentThread, nextThread);
 
             OSi_ThreadInfo.current = nextThread;
-            FUN_02331194(&nextThread->context);
+            OS_LoadContext(&nextThread->context);
         }
     }
 }

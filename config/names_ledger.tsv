@@ -89,3 +89,8 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02330e78	FUN_02330e78	OS_ExitThread	coined	
 2026-11-29	unk_autoload_0	0x02330fb4	FUN_02330fb4	OS_WakeupThreadDirect	coined	
 2026-11-29	unk_autoload_0	0x02330fe8	FUN_02330fe8	OS_RescheduleThread	coined	
+2026-11-29	unk_autoload_0	0x02331064	FUN_02331064	OS_SetSwitchThreadCallback	coined	
+2026-11-29	unk_autoload_0	0x0233108c	FUN_0233108c	OS_DisableScheduler	coined	
+2026-11-29	unk_autoload_0	0x023310b0	FUN_023310b0	OS_EnableScheduler	coined	
+2026-11-29	unk_autoload_0	0x023310d4	FUN_023310d4	OS_SetThreadDestructor	coined	
+2026-11-29	unk_autoload_0	0x02331194	FUN_02331194	OS_LoadContext	coined	
