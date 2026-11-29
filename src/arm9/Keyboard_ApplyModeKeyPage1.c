@@ -1,10 +1,10 @@
-// decomp: module=unk_autoload_0 addr=0x023242c0 name=FUN_023242c0
+// decomp: module=unk_autoload_0 addr=0x023242c0 name=Keyboard_ApplyModeKeyPage1
 #pragma optimize_for_size on
 #include "include/keyboard.h"
 
 extern const KeyCharTable G_0233fe1c;
 
-void FUN_023242c0(KeyboardPanel *panel)
+void Keyboard_ApplyModeKeyPage1(KeyboardPanel *panel)
 {
     if (panel->action >= 4 && panel->action <= 5) {
         switch (panel->action) {
