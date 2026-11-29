@@ -10,6 +10,7 @@ Ghidra cache instead. Regenerate it if it goes stale.
 """
 import json
 import pathlib
+import re
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -52,11 +53,41 @@ def src_dir_for(module):
     return REPO / "src" / ("arm7" if module == "arm7" else "arm9")
 
 
-def load_funcs():
-    """All Ghidra-known functions: [{cpu,name,addr,size,mode,bytes,module}, ...].
+EXTRA_RE = re.compile(r"^name=(\S+)\s+module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+"
+                      r"size=0x([0-9a-fA-F]+)\s+mode=(arm|thumb)(?:\s|$)")
 
-    `module` is resolved here from addr via the module table - the raw cache
-    only records `cpu` (arm9/arm7), not which of arm9's four segments a
+
+def load_extra(cpu):
+    """Rows of config/<cpu>/symbols_extra.txt: functions the Ghidra export misses
+    (or sizes it gets wrong), found by tools/census.py and checked against the ROM.
+    [{cpu,name,module,addr,size,mode}]."""
+    p = REPO / "config" / cpu / "symbols_extra.txt"
+    out = []
+    if p.is_file():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            m = EXTRA_RE.match(line.strip())
+            if m:
+                out.append({"cpu": cpu, "name": m.group(1), "module": m.group(2),
+                            "addr": int(m.group(3), 16), "size": int(m.group(4), 16),
+                            "mode": m.group(5)})
+    return out
+
+
+def _module_bytes(module, addr, size):
+    rel, base = MODULES[module]
+    with open(DSD_EXTRACT / rel, "rb") as fh:          # read-only
+        fh.seek(addr - base)
+        return fh.read(size)
+
+
+def load_funcs():
+    """All known functions: [{cpu,name,addr,size,mode,bytes,module}, ...].
+
+    The Ghidra cache, merged with the committed config/<cpu>/symbols_extra.txt
+    (rule: an extra row whose cpu+addr is in the cache overrides its size and
+    mode; any other extra row is added, its bytes read from the extracted module
+    binary). `module` is resolved here from addr via the module table - the raw
+    cache only records `cpu` (arm9/arm7), not which of arm9's four segments a
     function lives in.
     """
     if not FUNCS_CACHE.is_file():
@@ -66,6 +97,21 @@ def load_funcs():
         f = dict(f)
         f["module"] = module_for(f["cpu"], f["addr"])
         out.append(f)
+    index = {(f["cpu"], f["addr"]): f for f in out}
+    for cpu in ("arm9", "arm7"):
+        for x in load_extra(cpu):
+            if module_for(cpu, x["addr"]) != x["module"]:
+                continue
+            f = index.get((cpu, x["addr"]))
+            if f is None:
+                f = {"cpu": cpu, "name": x["name"], "addr": x["addr"], "gap_bytes": "",
+                     "module": x["module"]}
+                out.append(f)
+                index[(cpu, x["addr"])] = f
+            f["size"] = x["size"]
+            f["mode"] = x["mode"]
+            f["bytes"] = _module_bytes(x["module"], x["addr"], x["size"]).hex()
+    out.sort(key=lambda f: (f["cpu"], f["addr"]))
     return out
 
 
