@@ -196,7 +196,7 @@ extern void G2S_SetWndOutsidePlane(int, int);
 extern void G2S_SetWndOBJInsidePlane(int, int);
 extern void SubScreen_LoadColorPalette(int);
 extern void Comm_ResetPeers(int);
-extern int FUN_02329124(void);
+extern int Comm_GetFailureKind(void);
 extern int Comm_CanSend(void);
 extern void TextLayout_SetSpacing(u16 *, int);
 extern void TextLayout_SetLineHeight(void *, int);
@@ -315,7 +315,7 @@ void ChatScene_Update(void)
         }
     }
 
-    if (App_IsScreenActive() != 0 && G_0239fe68.state == 0 && FUN_02329124() != 0) {
+    if (App_IsScreenActive() != 0 && G_0239fe68.state == 0 && Comm_GetFailureKind() != 0) {
         G_0239fe68.state = 8;
     }
 
@@ -556,7 +556,7 @@ void ChatScene_Update(void)
             break;
         case 3:
             if (id == G_0239fe68.sel && id == 0x10) {
-                if (FUN_02329124() == 2) {
+                if (Comm_GetFailureKind() == 2) {
                     FUN_023393e0();
                 } else {
                     G_0239fe68.state = 10;
@@ -566,7 +566,7 @@ void ChatScene_Update(void)
             break;
         }
         if (Input_GetTrigger(1) != 0) {
-            if (FUN_02329124() == 2) {
+            if (Comm_GetFailureKind() == 2) {
                 FUN_023393e0();
             } else {
                 G_0239fe68.state = 10;
