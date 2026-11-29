@@ -58,7 +58,7 @@ extern void TextCanvas_GetSub(void);
 extern void System_UpdateFrame(void);
 extern void SysSync_RequestHandOff(void);
 extern void SysSync_RequestFinish(void);
-extern void FUN_02320970(void);
+extern void Sound_Main(void);
 extern void Boot_VBlankIntr(void);
 extern void Boot_WaitAndApplyScreenSettings(void *);
 
@@ -157,6 +157,6 @@ void NitroMain(void)
             SysSync_RequestFinish();
             break;
         }
-        FUN_02320970();
+        Sound_Main();
     }
 }
