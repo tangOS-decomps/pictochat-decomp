@@ -297,7 +297,7 @@ name=FUN_02328e1c module=unk_autoload_0 addr=0x02328e1c size=0x3e
 name=FUN_02328e74 module=unk_autoload_0 addr=0x02328e74 size=0x2c
 name=FUN_02328ea8 module=unk_autoload_0 addr=0x02328ea8 size=0x26a
 name=FUN_02329124 module=unk_autoload_0 addr=0x02329124 size=0x20
-name=FUN_02329144 module=unk_autoload_0 addr=0x02329144 size=0xca
+name=Comm_SendDrawing module=unk_autoload_0 addr=0x02329144 size=0xca
 name=Comm_CanSend module=unk_autoload_0 addr=0x02329228 size=0x48
 name=FUN_02329270 module=unk_autoload_0 addr=0x02329270 size=0x2c
 name=FUN_023292a8 module=unk_autoload_0 addr=0x023292a8 size=0xa
