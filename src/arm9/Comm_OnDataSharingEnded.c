@@ -6,7 +6,7 @@
 BOOL Comm_HandleRequest(void);
 void Comm_SetState(int state);
 void Comm_EndWMParent(void);
-void FUN_0232b00c(int unk);
+void Comm_WMDisconnect(int unk);
 
 void Comm_OnDataSharingEnded(const CommCallbackArg *arg)
 {
@@ -18,7 +18,7 @@ void Comm_OnDataSharingEnded(const CommCallbackArg *arg)
             if (G_023bd698.aid == 0) {
                 Comm_EndWMParent();
             } else if (G_023bd698.aid != 0) {
-                FUN_0232b00c(0);
+                Comm_WMDisconnect(0);
             }
         }
     } else {
