@@ -1,6 +1,6 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x02337454 name=FUN_02337454
-// NONMATCHING: matches the target exactly except the two moves are `ldmlt/stmlt r!,{r2}` (one-register block transfers) where mwcc emits `ldrlt/strlt r2,[r],#4`, and the end pointer sits in ip rather than r3. Same family as FUN_02337440. (div=4). Logic verified correct vs ROM; not
+// NONMATCHING: matches the target exactly except the two moves are `ldmlt/stmlt r!,{r2}` (one-register block transfers) where mwcc emits `ldrlt/strlt r2,[r],#4`, and the end pointer sits in ip rather than r3. Same family as MIi_CpuClear32. (div=4). Logic verified correct vs ROM; not
 // byte-matchable from C at mwccarm 2.0/sp1 (see notes/matching-style.md).
 // Counts as decompiled, not matched.
 // flags: -noThumb
