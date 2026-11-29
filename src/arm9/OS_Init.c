@@ -1,10 +1,10 @@
-// decomp: module=unk_autoload_0 addr=0x02331554 name=FUN_02331554
+// decomp: module=unk_autoload_0 addr=0x02331554 name=OS_Init
 extern void FUN_023381f8(void);
-extern void FUN_02331598(void);
+extern void OS_InitArena(void);
 extern void OS_InitLock(void);
-extern void FUN_02331648(void);
+extern void OS_InitArenaEx(void);
 extern void OS_InitIrqTable(void);
-extern void FUN_0233083c(void);
+extern void OS_SetIrqStackChecker(void);
 extern void FUN_023318fc(void);
 extern void FUN_023376bc(void);
 extern void FUN_02332044(void);
@@ -16,13 +16,16 @@ extern void FUN_023322a8(void);
 extern void FUN_023390dc(void);
 extern void OSi_WaitVCount0(void);
 
-void FUN_02331554(void) {
+// Start-up of the OS layer, in dependency order. The FUN_ calls are other
+// SDK init routines not matched yet.
+void OS_Init(void)
+{
     FUN_023381f8();
-    FUN_02331598();
+    OS_InitArena();
     OS_InitLock();
-    FUN_02331648();
+    OS_InitArenaEx();
     OS_InitIrqTable();
-    FUN_0233083c();
+    OS_SetIrqStackChecker();
     FUN_023318fc();
     FUN_023376bc();
     FUN_02332044();

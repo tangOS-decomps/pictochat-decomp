@@ -98,3 +98,7 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02331230	FUN_02331230	OS_InitMessageQueue	coined	
 2026-11-29	unk_autoload_0	0x02331368	FUN_02331368	OS_InitMutex	coined	
 2026-11-29	unk_autoload_0	0x0233144c	FUN_0233144c	OSi_DequeueItem	coined	
+2026-11-29	unk_autoload_0	0x02331648	FUN_02331648	OS_InitArenaEx	coined	
+2026-11-29	unk_autoload_0	0x0233178c	FUN_0233178c	OS_SetArenaHi	coined	
+2026-11-29	unk_autoload_0	0x02331798	FUN_02331798	OS_SetArenaLo	coined	
+2026-11-29	unk_autoload_0	0x02331554	FUN_02331554	OS_Init	coined	
