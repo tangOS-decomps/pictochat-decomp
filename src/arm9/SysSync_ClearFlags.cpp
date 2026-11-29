@@ -1,0 +1,16 @@
+//cpp
+// decomp: module=unk_autoload_0 addr=0x0232d294 name=SysSync_ClearFlags
+#pragma thumb on
+#include "include/sys_sync.h"
+
+extern "C" void SysSync_ClearFlags(u32 mask)
+{
+    SysSyncFlags *sync = SYSSYNC_FLAGS;
+    u16 ime = REG_IME;
+    REG_IME = 0;
+    FUN_02330938(SYSSYNC_LOCK_ID, &sync->lock, NULL);
+    sync->flags &= ~mask;
+    FUN_02330998(SYSSYNC_LOCK_ID, &sync->lock, NULL);
+    (void)REG_IME;
+    REG_IME = ime;
+}
