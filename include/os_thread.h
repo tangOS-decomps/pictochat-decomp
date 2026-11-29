@@ -64,6 +64,8 @@ struct OSThread {
     void *specific[3];          // 0xa4
     void *alarmForSleep;        // 0xb0
     void (*destructor)(void *arg);  // 0xb4
+    void *userParameter;        // 0xb8
+    s32 systemErrno;            // 0xbc
 };
 
 typedef void (*OSSwitchThreadCallback)(OSThread *from, OSThread *to);
@@ -87,6 +89,9 @@ typedef struct OSThreadStatics {
     void *stackForDestructor;   // 0x14
     s32 threadIdCount;          // 0x18
     OSThreadInfo threadInfo;    // 0x1c
+    OSThread idleThread;        // 0x2c
+    OSThread launcherThread;    // 0xec
+    u32 idleThreadStack[0xc8 / sizeof(u32)];   // 0x1ac
 } OSThreadStatics;
 
 extern OSThreadStatics G_023c07c4;
@@ -97,6 +102,9 @@ extern OSThreadStatics G_023c07c4;
 #define OSi_CurrentThreadPtr G_023c07c4.currentThreadPtr
 #define OSi_IsThreadInitialized G_023c07c4.isThreadInitialized
 #define OSi_StackForDestructor G_023c07c4.stackForDestructor
+#define OSi_IdleThread G_023c07c4.idleThread
+#define OSi_LauncherThread G_023c07c4.launcherThread
+#define OSi_IdleThreadStack G_023c07c4.idleThreadStack
 
 enum {
     OS_THREAD_STATE_WAITING = 0,
@@ -107,7 +115,6 @@ enum {
 #define OS_PROCMODE_IRQ 0x12
 
 u32 ARMProcessorMode(void);     // OS_GetProcMode
-OSThread *FUN_02330fd0(void);   // OS_SelectThread
 int FUN_02331148(OSContext *context);   // OS_SaveContext
 void FUN_02331194(OSContext *context);  // OS_LoadContext
 void FUN_023310dc(OSContext *context, void (*newpc)(void *), void *newsp);   // OS_InitContext
@@ -134,6 +141,8 @@ void OS_SleepThread(OSThreadQueue *queue);
 void OS_WakeupThread(OSThreadQueue *queue);
 void OS_WakeupThreadDirect(OSThread *thread);
 void OS_RescheduleThread(void);
+OSThread *OS_SelectThread(void);
+int OS_SetThreadPriority(OSThread *thread, u32 prio);
 
 #ifdef __cplusplus
 }

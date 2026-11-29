@@ -12,7 +12,7 @@ void OSi_RescheduleThread(void)
             info->isNeedRescheduling = TRUE;
         } else {
             OSThread *currentThread = *OSi_CurrentThreadPtr;
-            OSThread *nextThread = FUN_02330fd0();
+            OSThread *nextThread = OS_SelectThread();
 
             if (currentThread == nextThread || nextThread == NULL)
                 return;
