@@ -451,9 +451,9 @@ name=CommSendQueue_Add module=unk_autoload_0 addr=0x0232c100 size=0x7a
 name=CommSendQueue_Pump module=unk_autoload_0 addr=0x0232c184 size=0x4e
 name=FUN_0232c210 module=unk_autoload_0 addr=0x0232c210 size=0x18
 name=FUN_0232c22c module=unk_autoload_0 addr=0x0232c22c size=0x134
-name=FUN_0232c374 module=unk_autoload_0 addr=0x0232c374 size=0x44
+name=WM_Finish module=unk_autoload_0 addr=0x0232c374 size=0x44
 name=FUN_0232c3bc module=unk_autoload_0 addr=0x0232c3bc size=0xc
-name=FUN_0232c3cc module=unk_autoload_0 addr=0x0232c3cc size=0x38
+name=WmGetCommandBuffer4Arm7 module=unk_autoload_0 addr=0x0232c3cc size=0x38
 name=FUN_0232c408 module=unk_autoload_0 addr=0x0232c408 size=0x76
 name=FUN_0232c484 module=unk_autoload_0 addr=0x0232c484 size=0x46
 name=FUN_0232c4d0 module=unk_autoload_0 addr=0x0232c4d0 size=0x6

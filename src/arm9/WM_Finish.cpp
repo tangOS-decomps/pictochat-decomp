@@ -1,0 +1,55 @@
+//cpp
+// decomp: module=unk_autoload_0 addr=0x0232c374 name=WM_Finish
+#include "include/game_common.h"
+
+#pragma thumb on
+
+namespace IRQ {
+u32 Disable();
+void Restore(u32 saved);
+}
+
+extern "C" {
+
+#define WM_ERRCODE_SUCCESS       0
+#define WM_ERRCODE_ILLEGAL_STATE 3
+#define WM_STATE_READY           0
+#define PXI_FIFO_TAG_WM          10
+
+/* NitroSDK wm_system.c state: whether WM_Init ran, and the shared ARM7 buffer. */
+typedef struct {
+    u16 initialized;
+    u16 pad_2;
+    void *wm9buf;
+} WMSystemState;
+
+extern WMSystemState G_023bd8a0;
+
+int FUN_0232c4dc(void);
+int FUN_0232c520(int count, ...);
+void FUN_0232c820(void);
+void FUN_023382ac(int tag, void *callback);
+
+int WM_Finish(void)
+{
+    u32 saved = IRQ::Disable();
+    int result;
+
+    if (FUN_0232c4dc() != WM_ERRCODE_SUCCESS) {
+        IRQ::Restore(saved);
+        return WM_ERRCODE_ILLEGAL_STATE;
+    }
+    /* The SDK's WM_CHECK_RESULT returns here without restoring interrupts. */
+    result = FUN_0232c520(1, WM_STATE_READY);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    FUN_0232c820();
+    FUN_023382ac(PXI_FIFO_TAG_WM, NULL);
+    G_023bd8a0.wm9buf = NULL;
+    G_023bd8a0.initialized = 0;
+    IRQ::Restore(saved);
+    return WM_ERRCODE_SUCCESS;
+}
+
+}
