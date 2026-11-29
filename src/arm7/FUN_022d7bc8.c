@@ -2,9 +2,9 @@
 // flags: -noThumb
 
 // Copies the two halfwords of `a` into the pair at +0x3a4 of the ARM7 state
-// block - the second slot getting the OR of both - then kicks FUN_022d7c08.
+// block - the second slot getting the OR of both - then kicks WlHw_LoadConfig140.
 
-extern void FUN_022d7c08(void);
+extern void WlHw_LoadConfig140(void);
 
 int FUN_022d7bc8(unsigned short *a)
 {
@@ -14,6 +14,6 @@ int FUN_022d7bc8(unsigned short *a)
     *(unsigned short *)(s + 0x3a4) = a[0];
     q = (unsigned short *)(s + 0x3a4);
     q[1] = a[1] | a[0];
-    FUN_022d7c08();
+    WlHw_LoadConfig140();
     return 0;
 }

@@ -335,7 +335,7 @@ name=FUN_022d771c module=arm7 addr=0x022d771c size=0x50
 name=FUN_022d77ec module=arm7 addr=0x022d77ec size=0x134
 name=FUN_022d793c module=arm7 addr=0x022d793c size=0x27c
 name=FUN_022d7bc8 module=arm7 addr=0x022d7bc8 size=0x3c
-name=FUN_022d7c08 module=arm7 addr=0x022d7c08 size=0x74
+name=WlHw_LoadConfig140 module=arm7 addr=0x022d7c08 size=0x74
 name=FUN_022d7c88 module=arm7 addr=0x022d7c88 size=0x60
 name=FUN_022d7cf0 module=arm7 addr=0x022d7cf0 size=0x24
 name=FUN_022d7d1c module=arm7 addr=0x022d7d1c size=0x10

@@ -10,7 +10,7 @@
 // mirrored into +0x2e of the descriptor hanging off +0x4ac. Rejects anything
 // but 0/1 with error 5.
 
-extern void FUN_022d7c08(void);
+extern void WlHw_LoadConfig140(void);
 
 typedef struct Mode {
     unsigned short b0 : 1;
@@ -59,6 +59,6 @@ int FUN_022d72cc(unsigned short v)
         *(volatile unsigned short *)0x048080bc |= 6;
     }
 
-    FUN_022d7c08();
+    WlHw_LoadConfig140();
     return 0;
 }

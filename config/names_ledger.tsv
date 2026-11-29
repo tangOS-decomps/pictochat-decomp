@@ -174,3 +174,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d0798	WlReq_SetParam0242	WlReq_SetBeaconPeriod	coined	builds param-set request 0x242; WMSP_SetBeaconPeriod (WM id 0x24) sends its period through it
 2026-11-29	arm7	0x022d6c00	FUN_022d6c00	WlWork_ResetSlotLists	coined	sets the 4 index lists at *0x0380fff4 to 0xffff and the 24 slots at +0xbc to {0xffff, 0, table[i]}; called from the init chain FUN_022d69d0
 2026-11-29	arm7	0x022d6f6c	FUN_022d6f6c	WlHw_SetMacMode	coined	rejects mode > 3 with 5, stores it at work+0x32e/+0x350 and in the low 3 bits of W_MODE_WEP (0x04808006)
+2026-11-29	arm7	0x022d7c08	FUN_022d7c08	WlHw_LoadConfig140	coined	reads 2 firmware bytes at 0x58 (default 0xe2e2), adds 0x202, adjusts when FUN_022d85b4()==0x14, writes W reg 0x04808140

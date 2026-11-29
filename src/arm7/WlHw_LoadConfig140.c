@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d7c08 name=FUN_022d7c08
+// decomp: module=arm7 addr=0x022d7c08 name=WlHw_LoadConfig140
 // flags: -O4,s -noThumb
 //
 // Programs W register 0x140 from the firmware word at 0x58 (default 0xe2e2),
@@ -10,7 +10,7 @@
 extern void FUN_022e2e4c(int offset, int length, void *dst);
 extern int FUN_022d85b4(void);
 
-void FUN_022d7c08(void)
+void WlHw_LoadConfig140(void)
 {
     unsigned int value = 0xe2e2;
 
