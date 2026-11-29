@@ -11,7 +11,7 @@ extern void OS_InitVAlarm(void);
 extern void OSi_InitResourceOwners(void);
 extern void OS_InitThread(void);
 extern void OS_InitReset(void);
-extern void FUN_023329cc(void);
+extern void CTRDG_Init(void);
 extern void CARD_Init(void);
 extern void FUN_023390dc(void);
 extern void OSi_WaitVCount0(void);
@@ -32,7 +32,7 @@ void OS_Init(void)
     OSi_InitResourceOwners();
     OS_InitThread();
     OS_InitReset();
-    FUN_023329cc();
+    CTRDG_Init();
     CARD_Init();
     FUN_023390dc();
     OSi_WaitVCount0();
