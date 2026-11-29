@@ -20,7 +20,7 @@ extern "C" int WM_SetGameInfo(WMCallbackFunc callback, const u16 *userGameInfo, 
         return WM_ERRCODE_INVALID_PARAM;
 
     FUN_02337424(userGameInfo, wmGameInfoBuf, userGameInfoSize);
-    DC_StoreRange(wmGameInfoBuf, userGameInfoSize);
+    _ZN4CP1514FlushDataCacheEjj(wmGameInfoBuf, userGameInfoSize);
     FUN_0232c3bc(WM_APIID_SET_GAMEINFO, callback);
     result = FUN_0232c408(WM_APIID_SET_GAMEINFO, 5, wmGameInfoBuf, userGameInfoSize, ggid, tgid, attr);
     if (result != WM_ERRCODE_SUCCESS)

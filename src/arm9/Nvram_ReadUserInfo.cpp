@@ -15,7 +15,7 @@ extern "C" void FUN_0232d9dc(u32 tag, u32 data, int err);
 extern "C" void FUN_023382ac(int tag, void (*callback)(u32, u32, int));
 extern "C" int FUN_0232d6f8(int cmd, u32 offset, u32 size, void *dst);
 extern "C" int FUN_0232d64c(const void *buf);
-extern "C" void DC_InvalidateRange(void *start, u32 size);
+extern "C" void _ZN4CP1519InvalidateDataCacheEjj(void *start, u32 size);
 
 extern "C" int Nvram_ReadUserInfo(UserInfo *dst)
 {
@@ -27,7 +27,7 @@ extern "C" int Nvram_ReadUserInfo(UserInfo *dst)
         ;
     while (FUN_0232d6f8(1, SYSSYNC_SHARED->nvramUserInfoOffset + 0x100, 0x80, buf + 0x80) == 0)
         ;
-    DC_InvalidateRange(buf, 0x100);
+    _ZN4CP1519InvalidateDataCacheEjj(buf, 0x100);
     if (FUN_0232d64c(buf)) {
         invalid = 1;
         nvramState.nextCount = 1;

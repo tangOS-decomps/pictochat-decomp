@@ -235,10 +235,10 @@ int WM_GetMPReceiveBufferSize(void);
 int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u16 *sendBuf,
                   u16 sendBufSize, const WMMPTmpParam *tmpParam);
 
-void DC_InvalidateRange(void *start, u32 size);
-void DC_StoreRange(void *start, u32 size);
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
+void _ZN4CP1519InvalidateDataCacheEjj(void *start, u32 size);
+void _ZN4CP1514FlushDataCacheEjj(void *start, u32 size);
+u32 _ZN3IRQ7DisableEv(void);
+u32 _ZN3IRQ7RestoreEj(u32 state);
 
 #ifdef __cplusplus
 }

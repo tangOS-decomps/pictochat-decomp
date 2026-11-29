@@ -11,15 +11,15 @@ extern "C" int WM_GetMPReceiveBufferSize(void)
 
     if (FUN_0232c520(2, WM_STATE_PARENT, WM_STATE_CHILD) != WM_ERRCODE_SUCCESS)
         return 0;
-    DC_InvalidateRange(&p->status->mp_flag, 4);
+    _ZN4CP1519InvalidateDataCacheEjj(&p->status->mp_flag, 4);
     if (p->status->mp_flag == 1)
         return 0;
-    DC_InvalidateRange(&p->status->aid, 2);
+    _ZN4CP1519InvalidateDataCacheEjj(&p->status->aid, 2);
     isParent = (p->status->aid == 0) ? 1 : 0;
-    DC_InvalidateRange(&p->status->mp_maxRecvSize, 2);
+    _ZN4CP1519InvalidateDataCacheEjj(&p->status->mp_maxRecvSize, 2);
     mtu = p->status->mp_maxRecvSize;
     if (isParent == 1) {
-        DC_InvalidateRange(&p->status->maxEntry, 2);
+        _ZN4CP1519InvalidateDataCacheEjj(&p->status->maxEntry, 2);
         return (((mtu + 0xc) * p->status->maxEntry + 0x29) & ~0x1f) * 2;
     }
     return ((mtu + 0x51) & ~0x1f) * 2;

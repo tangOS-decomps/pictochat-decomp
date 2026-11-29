@@ -11,7 +11,7 @@ extern "C" int WM_EndMP(WMCallbackFunc callback)
     result = FUN_0232c520(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
-    DC_InvalidateRange(&p->status->mp_flag, 4);
+    _ZN4CP1519InvalidateDataCacheEjj(&p->status->mp_flag, 4);
     if (p->status->mp_flag == 0)
         return WM_ERRCODE_ILLEGAL_STATE;
     FUN_0232c3bc(WM_APIID_END_MP, callback);
