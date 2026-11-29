@@ -271,3 +271,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232c484	FUN_0232c484	WMi_SendCommandDirect	coined	NitroSDK WMi_SendCommandDirect(data, length): copies a prepared request into an ARM7 command buffer, flushes it, sends over PXI tag 10, returns the buffer; FIFO_ERROR or OPERATING
 2026-11-29	unk_autoload_0	0x0232c4f0	FUN_0232c4f0	WMi_CheckIdle	coined	NitroSDK WMi_CheckIdle: initialised check, then ILLEGAL_STATE while the shared WMStatus state is READY or STOP
 2026-11-29	unk_autoload_0	0x0232c520	FUN_0232c520	WMi_CheckStateEx	coined	NitroSDK WMi_CheckStateEx(paramNum, ...): initialised check, then SUCCESS if the shared WMStatus state equals any of the listed states, else ILLEGAL_STATE; WM_Finish calls it with (1, READY)
+2026-11-29	unk_autoload_0	0x0232c210	FUN_0232c210	WM_Init	coined	NitroSDK WM_Init shape

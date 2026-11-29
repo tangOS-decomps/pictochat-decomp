@@ -16,7 +16,7 @@ extern "C" {
 #define WM_STATE_READY           0
 #define PXI_FIFO_TAG_WM          10
 
-/* NitroSDK wm_system.c state: whether WM_Init ran, and the shared ARM7 buffer. */
+/* NitroSDK wm_system.c state: whether WM is initialised, and the shared ARM7 buffer. */
 typedef struct {
     u16 initialized;
     u16 pad_2;
