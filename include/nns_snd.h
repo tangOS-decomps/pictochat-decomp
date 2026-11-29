@@ -170,7 +170,7 @@ void NNSi_SndStopSeq(NNSSndSeqPlayer *seqPlayer, int fadeFrame);
 void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
 NNSSndSeqPlayer *NNSi_SndAllocSeqPlayer(int prio);
 void NNSi_SndPlayerHeapDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
-void FUN_02337720(int playerNo, int ratio);                          // SND_SetPlayerTempoRatio
+void FUN_02337720(int playerNo, int prio);                           // SND_SetPlayerChannelPriority
 void FUN_02337730(int playerNo, u32 trackBitMask, int pitch);        // SND_SetTrackPitch
 void FUN_02337740(int playerNo, u32 trackBitMask, int pan);          // SND_SetTrackPan
 
