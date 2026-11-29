@@ -138,3 +138,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02332408	FUN_02332408	CARDi_ExecuteOldTypeTask	sdk	
 2026-11-29	unk_autoload_0	0x02332494	FUN_02332494	CARDi_EndTask	sdk	
 2026-11-29	unk_autoload_0	0x023324f8	FUN_023324f8	CARDi_SetRomOp	sdk	
+2026-11-29	unk_autoload_0	0x0233256c	FUN_0233256c	CARDi_StartReadPage	coined	
