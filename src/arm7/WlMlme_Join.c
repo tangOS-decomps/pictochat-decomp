@@ -62,7 +62,7 @@ extern void WlParam_SetPreambleType(int on);
 extern void WlParam_SetBssid(unsigned short *p);
 extern void WlParam_SetSsid(unsigned short n, unsigned char *p);
 extern void WlParam_SetBeaconPeriod(unsigned short n);
-extern void FUN_022d793c(unsigned short n, int flag);
+extern void WlHw_SetChannel(unsigned short channel, int fromCache);
 extern void WlParam_SetRateSet(unsigned short *p);
 
 int WlMlme_Join(Cfg *cfg, Req *req)
@@ -119,7 +119,7 @@ int WlMlme_Join(Cfg *cfg, Req *req)
     WlParam_SetBssid(&cfg->f18);
     WlParam_SetSsid(cfg->f1e, cfg->f20);
     WlParam_SetBeaconPeriod(cfg->f46);
-    FUN_022d793c(cfg->f4a, 0);
+    WlHw_SetChannel(cfg->f4a, 0);
     WlParam_SetRateSet(&cfg->f42);
 
     c->cfg = cfg;
