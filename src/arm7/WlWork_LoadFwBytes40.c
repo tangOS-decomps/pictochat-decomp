@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d86ec name=FUN_022d86ec
+// decomp: module=arm7 addr=0x022d86ec name=WlWork_LoadFwBytes40
 // flags: -O4,s -noThumb
 //
 // Clears the 8-halfword table at work+0x5f8 and fills its first four slots
@@ -14,7 +14,7 @@ typedef struct WlWork {
 extern void FUN_037cb774(int value, void *dst, unsigned int size);
 extern void FUN_022e2e4c(int offset, int length, void *dst);
 
-void FUN_022d86ec(void)
+void WlWork_LoadFwBytes40(void)
 {
     unsigned short *dst = WL_WORK->fwBytes40;
 

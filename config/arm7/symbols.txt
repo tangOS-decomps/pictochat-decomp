@@ -359,7 +359,7 @@ name=FUN_022d8600 module=arm7 addr=0x022d8600 size=0x24
 name=FUN_022d862c module=arm7 addr=0x022d862c size=0x2c
 name=FUN_022d865c module=arm7 addr=0x022d865c size=0x18
 name=FUN_022d867c module=arm7 addr=0x022d867c size=0x70
-name=FUN_022d86ec module=arm7 addr=0x022d86ec size=0x6c
+name=WlWork_LoadFwBytes40 module=arm7 addr=0x022d86ec size=0x6c
 name=FUN_022d875c module=arm7 addr=0x022d875c size=0x34
 name=FUN_022d8794 module=arm7 addr=0x022d8794 size=0x64
 name=FUN_022d87fc module=arm7 addr=0x022d87fc size=0x17c

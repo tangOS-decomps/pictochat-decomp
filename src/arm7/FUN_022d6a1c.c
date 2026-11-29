@@ -58,7 +58,7 @@ extern void FUN_022da700(void);
 extern void FUN_022dc0cc(void);
 extern void FUN_022da490(void);
 extern void FUN_022d8984(void);
-extern void FUN_022d86ec(void);
+extern void WlWork_LoadFwBytes40(void);
 extern void FUN_022d923c(void);
 extern void FUN_022d7db8(void);
 extern void FUN_022d875c(void);
@@ -111,7 +111,7 @@ unsigned short FUN_022d6a1c(Config *cfg)
     if (FUN_022e2d50(&probe) != 0) {
         G_0380fff4->f33e |= 0x80;
     } else {
-        FUN_022d86ec();
+        WlWork_LoadFwBytes40();
         FUN_022d923c();
         FUN_022d7db8();
         FUN_022d875c();
