@@ -1200,3 +1200,30 @@ computable from committed `src/` alone; the total/percentage needs a local
 project's `config/` never finished generating (unlike sm64ds-decomp, whose
 `progress.py` can run from committed data alone with no ROM - see the file's
 own docstring for why that's not true here yet).
+
+## tools/census.py - functions the Ghidra export misses
+
+The function table (config/<cpu>/symbols.txt) comes from a Ghidra export, and Ghidra
+misses real functions on this title: code reached only through a pointer (vtables,
+callback tables), Thumb tail-call stubs (`ldr r3,=f; bx r3`), the ARM7 SVC stubs, MSL
+long-long runtime entries that fall into a shared body, whole SND/WM stretches of ARM7,
+and code past a row's end (it stops early in switch-heavy functions).
+
+    python tools/census.py              # report: NEW / MIDROW / LONGER / SHORTER / OVERLAP / VENEER / DOUBT
+    python tools/census.py --extra      # merge findings into config/<cpu>/symbols_extra.txt
+    python tools/gen_symbols.py         # then regenerate symbols.txt and commit both
+
+It reads the extracted module binaries only (never writes extracted/). Starts come from
+bl/blx targets, tail-call `b`s that leave their function, pool and data words that point
+exactly at uncovered code (bit 0 = Thumb), a `push {..lr}` right after a terminator inside
+a new function (second entry), and clean code in a gap between rows. A function's size is
+a flow sweep to its last terminator plus its own literal pool, bounded by the next start.
+Linker veneers (`bx pc; nop; ldr pc,[pc,#-4]; .word` and the ARM forms) are reported, never
+added. Anything it cannot decide is a DOUBT line and stays out of the table.
+
+Merge rule: tools/funcs.py `load_funcs()` reads config/<cpu>/symbols_extra.txt after the
+Ghidra cache. An extra row whose addr is in the cache overrides its size and mode; any
+other row is added with its bytes read from the module binary. So match.py, verify_batch.py,
+progress.py, disasm.py and gen_symbols.py all see the same table, and `gen_symbols --check`
+stays green. Hand-checked rows live in census.py `MANUAL`; LONGER rows left alone (runtime
+asm) are in `RESIZE_SKIP`. Extra-file sizes include the literal pool.
