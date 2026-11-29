@@ -49,6 +49,7 @@ SYMBOL_RE = re.compile(
 
 sys.path.insert(0, str(REPO / "tools"))
 import ledger as L   # noqa: E402
+import symnames as S  # noqa: E402
 
 
 def matched_files():
@@ -145,6 +146,35 @@ def matched_stats(sizes=None):
     return n, sized
 
 
+def named_stats():
+    """(named, total, named_bytes, total_bytes) from config/**/symbols.txt alone, or
+    None without the tables. Rulebook 14.4.18: a function counts as named when its
+    row is neither a placeholder (FUN_xxxxxxxx) nor a tool-made name carrying its
+    own address (msl_runtime_02339e6c), and a mangled name holds no placeholder
+    part. Names reach the table through tools/sync_names.py / tools/rename.py, so
+    the bar moves with every rename and nobody sets it by hand."""
+    rows = [r for cpu in S.CPUS for r in S.read_symbols(cpu)[1]]
+    if not rows:
+        return None
+    named = [r for r in rows if not S.is_placeholder(r["name"])]
+    return (len(named), len(rows), sum(r["size"] for r in named), sum(r["size"] for r in rows))
+
+
+def _bar(pct):
+    filled = int(pct / 5)
+    return "#" * filled + "-" * (20 - filled)
+
+
+def render_named(stats):
+    if stats is None:
+        return None
+    named, total, nb, tb = stats
+    pct = 100.0 * named / total if total else 0.0
+    bpct = 100.0 * nb / tb if tb else 0.0
+    return (f"**{named} / {total} functions named ({pct:.1f}%)**  `[{_bar(pct)}]`\n"
+            f"{nb} / {tb} bytes ({bpct:.1f}%) under a real name in config/**/symbols.txt")
+
+
 def render_bar(matched, total, matched_bytes, total_bytes, nonmatching):
     nm_suffix = f"  ({nonmatching} more parked NONMATCHING - logic-correct, not byte-exact)" if nonmatching else ""
     if total is None:
@@ -183,6 +213,9 @@ def main():
     total_n, total_b = known if known else (None, None)
 
     block = render_bar(matched, total_n, matched_b, total_b, nonmatching)
+    named_block = render_named(named_stats())
+    if named_block:
+        block += "\n\n" + named_block
 
     if args.write_readme:
         write_readme(block)
@@ -199,6 +232,10 @@ def main():
         print(f"total (known functions): {total_n} function(s), {total_b} bytes")
         print(f"progress: {100.0 * matched / total_n:.2f}% of functions, "
               f"{100.0 * (matched_b or 0) / total_b:.2f}% of bytes")
+        ns = named_stats()
+        if ns:
+            print(f"named: {ns[0]} / {ns[1]} function(s) ({100.0 * ns[0] / ns[1]:.2f}%), "
+                  f"{ns[2]} / {ns[3]} bytes")
     else:
         print("total: unknown (no config/**/symbols.txt and no local "
               "extracted/pictochat_funcs.json - run tools/gen_symbols.py)")
