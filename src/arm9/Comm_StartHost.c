@@ -6,7 +6,7 @@
 void CommLink_CancelTimer(void);
 void Comm_SetState(int state);
 void Comm_SetupParentParam(void);
-void FUN_0232ada8(void);
+void Comm_SetWMParentParam(void);
 
 void Comm_StartHost(u32 unk_2c)
 {
@@ -15,6 +15,6 @@ void Comm_StartHost(u32 unk_2c)
         Comm_SetState(4);
         G_023bd698.unk_2c = unk_2c;
         Comm_SetupParentParam();
-        FUN_0232ada8();
+        Comm_SetWMParentParam();
     }
 }
