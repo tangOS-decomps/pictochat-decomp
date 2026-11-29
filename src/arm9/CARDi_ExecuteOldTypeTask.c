@@ -13,7 +13,7 @@ BOOL CARDi_ExecuteOldTypeTask(CARDiTaskFunc task, BOOL async)
         OS_WakeupThreadDirect(&cmn->thread);
     } else {
         task(cmn);
-        FUN_02332494(cmn);
+        CARDi_EndTask(cmn);
     }
     return async ? TRUE : cmn->cmd->result == 0;
 }
