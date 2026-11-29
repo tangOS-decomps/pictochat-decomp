@@ -1,0 +1,70 @@
+#ifndef OS_IRQ_H
+#define OS_IRQ_H
+
+// NitroSDK os_irq.c / os_interrupt.c: interrupt masks, the IRQ handler table
+// and the callbacks the SDK keeps for DMA and timer interrupts.
+
+#include "include/nds/types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifndef NULL
+#define NULL 0
+#endif
+
+#ifndef TRUE
+#define TRUE 1
+#define FALSE 0
+#endif
+
+typedef u32 OSIrqMask;
+typedef void (*OSIrqFunction)(void);
+
+#define reg_OS_IME (*(volatile u16 *)0x04000208)
+#define reg_OS_IE  (*(volatile u32 *)0x04000210)
+#define reg_OS_IF  (*(volatile u32 *)0x04000214)
+
+#define OS_IRQ_TABLE_MAX 22
+#define OS_IE_DMA0       (1 << 8)
+#define OS_IE_TIMER0     (1 << 3)
+
+// DTCM: the handler table at the start, the BIOS IRQ check flags near the top.
+#define OS_IRQTable ((OSIrqFunction *)0x03000000)
+#define OS_IRQ_CHECK_FLAG (*(volatile OSIrqMask *)(0x03000000 + 0x3ff8))
+
+typedef struct OSIrqCallbackInfo {
+    void (*func)(void *arg);    // 0x00
+    u32 enable;                 // 0x04
+    void *arg;                  // 0x08
+} OSIrqCallbackInfo;
+
+// Four DMA channels, then four timers.
+extern OSIrqCallbackInfo G_023c075c[8];
+#define OSi_IrqCallbackInfo G_023c075c
+
+static inline u16 OS_DisableIrq(void)
+{
+    u16 prep = reg_OS_IME;
+    reg_OS_IME = 0;
+    return prep;
+}
+
+static inline u16 OS_RestoreIrq(u16 enable)
+{
+    u16 prep = reg_OS_IME;
+    reg_OS_IME = enable;
+    return prep;
+}
+
+OSIrqMask OS_SetIrqMask(OSIrqMask intr);
+OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
+OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
+OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // OS_IRQ_H
