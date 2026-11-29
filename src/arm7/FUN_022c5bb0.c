@@ -1,22 +1,22 @@
 // decomp: module=arm7 addr=0x022c5bb0 name=FUN_022c5bb0
 // flags: -noThumb
 
-typedef struct Link {
-    struct Link *next;
-    struct Link *prev;
-} Link;
+typedef struct Cell {
+    struct Cell *prev;
+    struct Cell *next;
+} Cell;
 
-Link *FUN_022c5bb0(Link *head, Link *link)
+Cell *FUN_022c5bb0(Cell *list, Cell *cell)
 {
-    if (link->prev != 0) {
-        link->prev->next = link->next;
+    if (cell->next != 0) {
+        cell->next->prev = cell->prev;
     }
 
-    if (link->next == 0) {
-        head = link->prev;
+    if (cell->prev == 0) {
+        list = cell->next;
     } else {
-        link->next->prev = link->prev;
+        cell->prev->next = cell->next;
     }
 
-    return head;
+    return list;
 }
