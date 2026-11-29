@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x02321d20 name=FUN_02321d20
+// decomp: module=unk_autoload_0 addr=0x02321d20 name=StringTable_GetStringForLanguage
 #pragma optimize_for_size on
 #include "include/game_common.h"
 
@@ -10,7 +10,7 @@ typedef struct {
 extern StringTableFile G_0238dbf8[];
 extern u16 G_0238dc28[];
 
-const u16 *FUN_02321d20(int id, int language)
+const u16 *StringTable_GetStringForLanguage(int id, int language)
 {
     const u8 *src = G_0238dbf8[language].data + G_0238dbf8[language].info[(u16)id];
     u16 *dest = G_0238dc28;
