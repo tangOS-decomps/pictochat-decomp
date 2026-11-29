@@ -28,7 +28,7 @@ extern Root G_023190dc;
 extern Rsp *FUN_022d0904(void *buf);
 extern Rsp *FUN_022d08d4(void *buf);
 extern Rsp *FUN_022d0890(void *buf);
-extern void WlReq_SetParam0211(void *buf, int a, int b, int c);
+extern void WlReq_SetLifeTime(void *buf, int a, int b, int c);
 extern Rsp *FUN_022d0930(void *buf);
 extern Rsp *FUN_022d0878(void *buf);
 extern Rsp *WlReq_SetParam0215(void *buf, int a);
@@ -77,7 +77,7 @@ int FUN_022d6158(unsigned short *stage, unsigned short *status)
     *(unsigned short *)(base + 0x1f4) = (unsigned short)chan;
     *(unsigned short *)(base + 0x1f6) = FUN_037d1510((chan << 15) >> 16);
 
-    WlReq_SetParam0211(buf, 0xffff, 0x28, 5);
+    WlReq_SetLifeTime(buf, 0xffff, 0x28, 5);
     *(int *)(base + 0x7b8) = 0x001ff621;
     *(int *)(base + 0x7bc) = 0;
     *(unsigned short *)(base + 0x1ec) = 2;

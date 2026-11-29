@@ -33,7 +33,7 @@ typedef struct WlConfirm {
 #define WL_REQ_MA_MP            0x0102
 #define WL_REQ_MA_CLRDATA       0x0104
 #define WL_REQ_PARAM_SET_ALL    0x0200
-#define WL_REQ_PARAM_SET_0211   0x0211
+#define WL_REQ_PARAM_SET_LIFETIME 0x0211
 #define WL_REQ_PARAM_SET_GAMEINFO 0x0245
 
 #endif

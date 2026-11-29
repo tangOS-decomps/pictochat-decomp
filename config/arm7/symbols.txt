@@ -216,7 +216,7 @@ name=WlReq_SetParam0207 module=arm7 addr=0x022d0494 size=0x58
 name=WlReq_SetParam020b module=arm7 addr=0x022d04f0 size=0x58
 name=WlReq_SetParam020d module=arm7 addr=0x022d054c size=0x70
 name=WlReq_SetParam020e module=arm7 addr=0x022d05c0 size=0x58
-name=WlReq_SetParam0211 module=arm7 addr=0x022d061c size=0x64
+name=WlReq_SetLifeTime module=arm7 addr=0x022d061c size=0x64
 name=WlReq_SetParam0212 module=arm7 addr=0x022d0684 size=0x58
 name=WlReq_SetParam0215 module=arm7 addr=0x022d06e0 size=0x58
 name=WlReq_SetParam0216 module=arm7 addr=0x022d073c size=0x58
@@ -268,7 +268,7 @@ name=WMSP_EndDCF module=arm7 addr=0x022d33c8 size=0xb8
 name=WMSP_SetWEPKey module=arm7 addr=0x022d3484 size=0xa4
 name=WMSP_StartTestMode module=arm7 addr=0x022d378c size=0x24
 name=WMSP_StopTestMode module=arm7 addr=0x022d37b0 size=0x24
-name=FUN_022d37d4 module=arm7 addr=0x022d37d4 size=0x118
+name=WMSP_SetLifeTime module=arm7 addr=0x022d37d4 size=0x118
 name=WMSP_MeasureChannel module=arm7 addr=0x022d38f8 size=0x19c
 name=FUN_022d3aa0 module=arm7 addr=0x022d3aa0 size=0x34
 name=WMSP_InitWirelessCounter module=arm7 addr=0x022d3ad4 size=0x68

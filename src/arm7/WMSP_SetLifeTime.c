@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d37d4 name=FUN_022d37d4
+// decomp: module=arm7 addr=0x022d37d4 name=WMSP_SetLifeTime
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
@@ -28,13 +28,13 @@ typedef struct WlSetLifeTimeMsg {
 
 extern WlManagerLife G_023190dc;
 
-extern WlConfirm *WlReq_SetParam0211(WlRequest *req, unsigned short a, unsigned short b,
+extern WlConfirm *WlReq_SetLifeTime(WlRequest *req, unsigned short a, unsigned short b,
                                      unsigned short c);
 extern OSTick FUN_037caa3c(void);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *reply);
 
-void FUN_022d37d4(WlSetLifeTimeMsg *msg)
+void WMSP_SetLifeTime(WlSetLifeTimeMsg *msg)
 {
     unsigned short buf[0x100];
     unsigned short tableNumber = (unsigned short)msg->tableNumber;
@@ -47,7 +47,7 @@ void FUN_022d37d4(WlSetLifeTimeMsg *msg)
     OSTick now;
     int i;
 
-    result = WlReq_SetParam0211((WlRequest *)buf, tableNumber, camLifeTime, frameLifeTime)->resultCode;
+    result = WlReq_SetLifeTime((WlRequest *)buf, tableNumber, camLifeTime, frameLifeTime)->resultCode;
     if (result != 0) {
         reply = FUN_037d14bc();
         reply[0] = 0x1d;
