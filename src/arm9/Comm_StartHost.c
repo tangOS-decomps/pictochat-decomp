@@ -1,0 +1,20 @@
+// decomp: module=unk_autoload_0 addr=0x0232a5f8 name=Comm_StartHost
+#include "include/comm_state.h"
+
+#pragma thumb on
+
+void FUN_0232aabc(void);
+void FUN_02329bd8(int state);
+void Comm_SetupParentParam(void);
+void FUN_0232ada8(void);
+
+void Comm_StartHost(u32 unk_2c)
+{
+    if (FUN_0232996c() == 1) {
+        FUN_0232aabc();
+        FUN_02329bd8(4);
+        G_023bd698.unk_2c = unk_2c;
+        Comm_SetupParentParam();
+        FUN_0232ada8();
+    }
+}

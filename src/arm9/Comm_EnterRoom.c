@@ -17,7 +17,7 @@ void FUN_0232b9e4(void);
 void FUN_0232c0c4(void);
 void FUN_0232aa0c(void);
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
-void FUN_0232a620(CommHost *host, int unk);
+void Comm_JoinHost(CommHost *host, int unk);
 
 BOOL Comm_EnterRoom(int room, CommHost *host)
 {
@@ -43,7 +43,7 @@ BOOL Comm_EnterRoom(int room, CommHost *host)
             G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;
             return Comm_OpenRoom(room, TRUE, TRUE, 500 + (G_023bd698.randSeed % 200) * 2);
         }
-        FUN_0232a620(host, 0);
+        Comm_JoinHost(host, 0);
         return TRUE;
     }
     return FALSE;

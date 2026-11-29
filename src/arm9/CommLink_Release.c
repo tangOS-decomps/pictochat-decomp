@@ -17,7 +17,7 @@ void CommLink_Release(void)
         CommFree_023bd5ec(G_023bd698.buf_28);
         CommFree_023bd5ec(G_023bd698.buf_18);
         CommFree_023bd5ec(G_023bd698.buf_34);
-        CommFree_023bd5ec(G_023bd698.buf_50);
+        CommFree_023bd5ec(G_023bd698.parentParam);
     }
     FUN_0232c8c0(12, 0, 0);
 }

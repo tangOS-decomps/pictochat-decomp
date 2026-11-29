@@ -9,7 +9,7 @@ BOOL Comm_HandleRequest(void);
 void FUN_02329bd8(int state);
 int FUN_0232b68c(u8 *entry);
 BOOL Comm_JoinBestHost(void);
-void FUN_0232a5f8(int unk);
+void Comm_StartHost(int unk);
 
 void Comm_OnScanEnd(const CommCallbackArg *arg)
 {
@@ -26,7 +26,7 @@ void Comm_OnScanEnd(const CommCallbackArg *arg)
             joined = Comm_JoinBestHost();
         }
         if (G_023bd60c.unk_8 != 0 && !joined) {
-            FUN_0232a5f8(1);
+            Comm_StartHost(1);
         }
     } else {
         FUN_02329bd8(12);

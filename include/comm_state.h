@@ -32,7 +32,8 @@ typedef struct {
     u16 orderHi;
     u16 orderLo;
     volatile u16 tag;   /* COMM_TAG_* */
-    u8 unk_a[0xd6];
+    u8 unk_a[0x16];
+    u8 bssDesc[0xc0];   /* 0x20 */
 } CommHost;
 
 /* Scan request handed to the wireless driver (laid out like WMScanParam). */
@@ -102,11 +103,31 @@ typedef struct {
     u16 half[3];
 } CommMacAddr;
 
+/* Host-side beacon setup in CommLink.buf_50, laid out like WMParentParam. */
+typedef struct {
+    void *gameInfo;
+    u16 gameInfoLength;
+    u16 pad_6;
+    u32 ggid;
+    u16 tgid;           /* 0x0c */
+    u16 entryFlag;      /* 0x0e */
+    u16 maxEntry;       /* 0x10 */
+    u8 pad_12[6];
+    u16 beaconPeriod;   /* 0x18 */
+    u8 pad_1a[0x18];
+    u16 channel;        /* 0x32 */
+    u16 parentMaxSize;  /* 0x34 */
+    u16 childMaxSize;   /* 0x36 */
+    u8 pad_38[8];
+} CommParentParam;
+
 /* Link state block at 0x023bd698. */
 typedef struct {
     u16 unk_0;
     u16 bufSize_18;     /* 0x02: size of buf_18 */
-    u8 pad_4[6];
+    u16 gameInfoLength; /* 0x04 */
+    u16 unk_6;
+    u16 tgid;           /* 0x08: bumped each time a room is opened */
     u16 bufSize_28;     /* 0x0a: size of buf_28 */
     u16 unk_c;
     u8 pad_e[2];
@@ -126,7 +147,7 @@ typedef struct {
     void *buf_44;       /* 0xc0 bytes */
     u32 unk_48;
     u32 randSeed;       /* 0x4c */
-    void *buf_50;       /* 0x40 bytes */
+    CommParentParam *parentParam; /* 0x50 */
     u32 unk_54;
     u32 unk_58;
     u32 unk_5c;

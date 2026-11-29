@@ -221,3 +221,7 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232a428	FUN_0232a428	Comm_LeaveRoom	coined	with interrupts off: cancels the link alarm and host filter, then in state 7 flags the link to close (unk_30) or, if not idle, FUN_02329734; finally FUN_023298d8(0)
 2026-11-29	unk_autoload_0	0x0232a480	FUN_0232a480	Comm_DropLink	coined	only in state 7: same alarm/filter reset and close flag as Comm_LeaveRoom, plus unk_40 = 1 and FUN_0232b1c0
 2026-11-29	unk_autoload_0	0x0232a51c	FUN_0232a51c	Comm_SetGameInfo	coined	builds the 8-byte beacon game info in link.buf_34: tag (0xe34d keeps the stored one), a fresh LCG value, the room from FUN_02329dac, a caller byte and version 4
+2026-11-29	unk_autoload_0	0x0232a4c8	FUN_0232a4c8	CommLink_NextRandom	coined	steps the link LCG (x * 0x5eedf715 + 0x1b0cb173) in G_023bd698.randSeed and returns it; old file declared it void
+2026-11-29	unk_autoload_0	0x0232a57c	FUN_0232a57c	Comm_SetupParentParam	coined	fills the WMParentParam-shaped block at link.parentParam: game info (JOIN_LATER, length 8), max entry 15, beacon period 100-109 from CommLink_NextRandom, 0xc0 packet sizes, a bumped tgid and the channel
+2026-11-29	unk_autoload_0	0x0232a5f8	FUN_0232a5f8	Comm_StartHost	coined	in state 1: FUN_0232aabc, state 4, stores the caller's flag, Comm_SetupParentParam, then FUN_0232ada8 to start hosting
+2026-11-29	unk_autoload_0	0x0232a620	FUN_0232a620	Comm_JoinHost	coined	in state 1: state 5, stores the caller's flag, connects to the host's BSS descriptor (host + 0x20) with FUN_0232af28

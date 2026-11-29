@@ -7,7 +7,7 @@
 #define HOST_ORDER(host) ((u32)(((host)->orderHi << 16) | (host)->orderLo))
 
 CommHost *FUN_0232b690(u8 *entry, u32 index);
-void FUN_0232a620(CommHost *host, int unk);
+void Comm_JoinHost(CommHost *host, int unk);
 
 BOOL Comm_JoinBestHost(void)
 {
@@ -33,7 +33,7 @@ BOOL Comm_JoinBestHost(void)
         }
     }
     if (best != NULL) {
-        FUN_0232a620(best, 1);
+        Comm_JoinHost(best, 1);
         return TRUE;
     }
     return FALSE;

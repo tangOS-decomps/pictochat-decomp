@@ -12,7 +12,7 @@ void CommLink_Reset(void);
 void CommLink_Init(void)
 {
     if (CommAlloc_023bd5fc != NULL) {
-        G_023bd698.buf_50 = CommAlloc_023bd5fc(0x40, 0x20);
+        G_023bd698.parentParam = CommAlloc_023bd5fc(0x40, 0x20);
         G_023bd698.buf_34 = CommAlloc_023bd5fc(0x70, 0x20);
         G_023bd698.bufSize_18 = 0x1840;
         G_023bd698.buf_18 = CommAlloc_023bd5fc(G_023bd698.bufSize_18, 0x20);
