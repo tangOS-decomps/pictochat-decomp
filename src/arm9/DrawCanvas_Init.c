@@ -7,8 +7,6 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-void DrawCanvas_Clear(DrawCanvas *canvas);
-
 void DrawCanvas_Init(DrawCanvas *canvas)
 {
     MI_CpuFill8(canvas, 0, sizeof(DrawCanvas));

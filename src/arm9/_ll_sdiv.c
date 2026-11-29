@@ -1,11 +1,11 @@
 // decomp: module=unk_autoload_0 addr=0x02335bf4 name=_ll_sdiv
 // flags: -noThumb
 #include "include/nds/types.h"
+#include "include/os_message.h"
 // HAND-ASM PRIMITIVE: Metrowerks runtime signed 64-bit divide. r4 carries the
 // result sign in bit 31 and, when _ll_mod enters with bit 0 set, asks for the
 // remainder instead of the quotient. Small operands go through _s32_div_f;
 // the rest use a 64-bit shift-subtract loop that _ull_mod also branches into.
-void _s32_div_f(void);
 
 asm void _ll_sdiv(void)
 {

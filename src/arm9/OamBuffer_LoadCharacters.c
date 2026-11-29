@@ -2,9 +2,7 @@
 #pragma optimize_for_size on
 #include "include/oam_buffer.h"
 #include "include/nitro/gx/gx_load.h"
-
-extern void *CharData_GetPixels(void *charData);
-extern u32 CharData_GetSize(void *charData);
+#include "include/sprite_data.h"
 
 void OamBuffer_LoadCharacters(OamBuffer *buf, void *charData)
 {

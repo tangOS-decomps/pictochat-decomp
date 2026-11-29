@@ -1,6 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02322104 name=Dialog_HandleYesNoInput
 #pragma optimize_for_size on
 #include "include/dialog.h"
+#include "include/draw_canvas.h"
+#include "include/repeat_timer.h"
 
 #define PAD_BUTTON_A 0x0001
 #define PAD_BUTTON_B 0x0002
@@ -16,8 +18,6 @@ extern const u8 G_0233b4c4[];
 
 extern void TouchButton_Update(TouchButton *button, const void *hitAreas);
 extern BOOL TouchButton_WasTapped(const TouchButton *button, int id);
-extern int Input_GetTrigger(int mask);
-extern void Sound_PlaySeq(int seq);
 
 int Dialog_HandleYesNoInput(void)
 {

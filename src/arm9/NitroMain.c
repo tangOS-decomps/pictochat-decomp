@@ -10,6 +10,8 @@
 #include "include/nitro/os/tick.h"
 #include "include/nitro/rtc/rtc.h"
 #include "include/nitro/spi/tp.h"
+#include "include/name_tag_cache.h"
+#include "include/sys_sync.h"
 
 /* Touch-screen calibration points from the firmware user settings. */
 typedef struct {
@@ -32,7 +34,6 @@ extern void System_InitState(void);
 extern void SysSync_WaitAndLoadUserInfo(void);
 extern void FUN_02322554(void);
 extern void System_CheckBootButtons(void);
-extern void SysSync_SetFlags(u32);
 extern void Boot_EmptyHookEarly(void);
 extern int SysSync_Update(void);
 extern void Sleep_Init(void);
@@ -43,9 +44,7 @@ extern void FUN_023202b0(int mode);
 extern void Boot_EmptyHookLate(void);
 extern void Input_EnableTouch(void);
 extern void Oam_FinishFrame(void);
-extern void TextCanvas_GetMain(void);
 extern void TextCanvas_LoadPendingSprites(void);
-extern void TextCanvas_GetSub(void);
 extern void System_UpdateFrame(void);
 extern void SysSync_RequestHandOff(void);
 extern void SysSync_RequestFinish(void);

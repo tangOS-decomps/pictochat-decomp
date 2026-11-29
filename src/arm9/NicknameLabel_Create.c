@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02320a64 name=NicknameLabel_Create
 #include "include/text_sprite.h"
+#include "include/name_tag_cache.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -16,9 +17,7 @@ extern TextSprite G_0236c820;
 extern u8 G_0233ba78[];         /* message table */
 
 extern void TextSprite_CreateFromString(TextCanvas *canvas, TextSprite *sprite, void *messages, int stringId);
-extern void TextSprite_SetText(TextSprite *sprite, const u16 *string);
 extern u16 *Owner_LoadNickname(void);
-extern TextCanvas *TextCanvas_GetMain(void);
 
 void NicknameLabel_Create(int mode)
 {

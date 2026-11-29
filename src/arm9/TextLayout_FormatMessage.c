@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02329668 name=TextLayout_FormatMessage
 #include "include/game_common.h"
+#include "include/kana.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -9,7 +10,6 @@
 #define TEXT_DIGIT_GLYPH_0  0xe029
 
 extern const u16 *StringTable_GetString(int id);
-extern u16 *wcschr(const u16 *string, u16 ch);
 extern void wcscpy(u16 *dest, const u16 *src);
 extern void wcscat(u16 *dest, const u16 *src);
 

@@ -1,10 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x02323798 name=Keyboard_SelectPage
 #include "include/keyboard.h"
 #include "include/owner_info.h"
+#include "include/draw_canvas.h"
 
 #pragma optimize_for_size on
-
-extern void Sound_PlaySeq(int sound);
 
 void Keyboard_SelectPage(int index)
 {

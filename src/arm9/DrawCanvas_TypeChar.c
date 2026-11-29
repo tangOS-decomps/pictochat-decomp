@@ -8,8 +8,6 @@
 #define TEXT_RIGHT_EDGE 0xe1
 #define TEXT_LAYER_LEFT 0x18
 
-BOOL DrawCanvas_NewLine(DrawCanvas *canvas);
-
 void DrawCanvas_TypeChar(DrawCanvas *canvas, u16 ch)
 {
     u16 width;

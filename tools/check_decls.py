@@ -15,6 +15,9 @@ are the first thing a reader of the code notices. This check fails on them:
            operator, reference or ::). Plain C goes in a .c file, without //cpp
            and without extern "C".
   EXTERNC  extern "C" in a .c file, or //cpp at the top of a .c file.
+  DUPTYPE  a struct, union or typedef a header already defines (a private copy of
+           OSAlarm, WMPortSendCallback ...), or a private u8/u16/u32/BOOL typedef.
+           Use the header's type; if it is wrong, fix the header.
 
 Game functions without a header yet (Comm_*, FUN_*, ...) may still be declared
 where they are used; SDK functions may not.
@@ -74,7 +77,7 @@ def top_level_decls(text):
         elif ch == ";" and depth == 0:
             stmt = "\n".join(l for l in buf.split("\n") if not l.strip().startswith("#"))
             m = DECL.match(stmt)
-            if m and "=" not in stmt and m.group(1) not in KEYWORDS                     and not re.match(r"\s*typedef", stmt):
+            if m and "=" not in stmt and m.group(1) not in KEYWORDS                     and not re.match(r"\s*typedef\b", stmt):
                 out.append((m.group(1), start))
             buf = ""
         elif ch == "\n" and depth == 0 and buf.strip().startswith("#"):
@@ -92,9 +95,41 @@ def header_index():
     return idx
 
 
+TYPE_DEF = re.compile(r"\}\s*(\w+)\s*;|\btypedef\s+(?:struct|union|enum)\s+(\w+)\s+\w+\s*;"
+                      r"|^\s*(?:typedef\s+)?(?:struct|union)\s+(\w+)\s*\{|\btypedef\s+[^;{}()]*?\b(\w+)\s*;", re.M)
+BASIC_TYPES = {"u8", "u16", "u32", "u64", "s8", "s16", "s32", "s64", "vu8", "vu16", "vu32", "vu64",
+               "vs8", "vs16", "vs32", "vs64", "BOOL"}
+
+
+def defined_types(text):
+    """{type name: line} for every struct/union/typedef name defined in `text`."""
+    code = _strip_comments(text)
+    out = {}
+    for m in TYPE_DEF.finditer(code):
+        name = next(g for g in m.groups() if g)
+        out.setdefault(name, code.count("\n", 0, m.start()) + 1)
+    return out
+
+
+_TYPE_IDX = None
+
+
+def type_index():
+    """{type name: first header that defines it}."""
+    global _TYPE_IDX
+    if _TYPE_IDX is None:
+        _TYPE_IDX = {}
+        for h in sorted((REPO / "include").rglob("*.h")):
+            rel = h.relative_to(REPO).as_posix()
+            for name in defined_types(h.read_text(encoding="utf-8", errors="ignore")):
+                _TYPE_IDX.setdefault(name, rel)
+    return _TYPE_IDX
+
+
 def check(paths, idx=None):
     """[(path, line, rule, message)] for each file in `paths` (repo-relative or absolute)."""
     idx = header_index() if idx is None else idx
+    tidx = type_index()
     hits = []
     for p in paths:
         p = pathlib.Path(p)
@@ -106,6 +141,11 @@ def check(paths, idx=None):
                 hits.append((rel, line, "REDECL", f"{name} is declared in {idx[name]}; include it"))
             elif SDK_PREFIX.match(name):
                 hits.append((rel, line, "SDKDECL", f"{name} is an SDK function; declare it in include/nitro/"))
+        for name, line in defined_types(text).items():
+            if name in BASIC_TYPES:
+                hits.append((rel, line, "DUPTYPE", f"private typedef of {name}; include include/nds/types.h"))
+            elif name in tidx:
+                hits.append((rel, line, "DUPTYPE", f"{name} is defined in {tidx[name]}; use that one"))
         code = _strip_comments(text)
         if full.suffix == ".cpp" and not CPP_HINT.search(code.replace('extern "C"', "")):
             hits.append((rel, 1, "CPP", "nothing C++ in this file; make it a .c"))

@@ -2,6 +2,7 @@
 #include "include/game_common.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/cache.h"
+#include "include/repeat_timer.h"
 
 #pragma thumb on
 
@@ -34,7 +35,6 @@ extern const u16 G_0233aeda[];
 
 BOOL CommPort_CanSend(void);
 void *Comm_GetMacAddress(void);
-int Input_GetHeld(int mask);
 BOOL CommPort_Send(const void *data, u32 size);
 
 void Comm_SendDrawing(const u8 *image, int size)

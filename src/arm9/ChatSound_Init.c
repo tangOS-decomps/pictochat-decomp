@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02327874 name=ChatSound_Init
 #include "include/nitro/mi/memory.h"
+#include "include/melody.h"
 
 // Initialisation step: runs Melody_Init, then clears/fills two adjacent
 // structures in RAM - 0x1a bytes at G_0239fe4c through MI_CpuFill8 and 0x14
@@ -13,8 +14,6 @@
 #pragma thumb on
 extern int G_0239fe4c[];
 extern int G_0239fe38[];
-extern void Melody_Init(void);
-extern void NNS_SndHandleInit(int *);
 
 void ChatSound_Init(void)
 {
