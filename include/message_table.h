@@ -14,7 +14,7 @@ typedef struct MessageEntry {
     SpriteAnchor y;         /* 0x2 */
     s16 spacingX : 8;       /* 0x4: extra pixels between characters */
     s16 spacingY : 8;       /*      extra pixels between lines */
-    u16 unk_6 : 8;          /* 0x6 */
+    u16 color : 8;          /* 0x6: default text color */
     u16 palette : 4;
     u16 font : 4;
     u32 stringOffset;       /* 0x8: from the start of the table, 0 for none */

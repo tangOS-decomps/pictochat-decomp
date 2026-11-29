@@ -38,3 +38,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	unk_autoload_0	0x02321798	FUN_02321798	Oam_GetObjDimensions	coined	switch over the 12 OBJ shape|size codes writing width and height in pixels (8..64); used for TextSprite cell sizes
 2026-11-28	unk_autoload_0	0x02321864	FUN_02321864	Oam_GetObjSizeForArea	coined	rounds width and height up to 8px tiles and picks the OBJ shape|size code that covers them (square or wide)
 2026-11-29	unk_autoload_0	0x023218cc	FUN_023218cc	MessageTable_MeasureText	coined	looks up message entry id, measures the string with the entry's font and spacing (0232dec8/0232def4) and anchors x,y by width/height (0232df40/0232df74)
+2026-11-29	unk_autoload_0	0x02321940	FUN_02321940	TextCanvas_DrawMessage	coined	clears width*height/2 bytes of the canvas at charNo, sets up a glyph target (0232db10) and draws message entry id's string with its font, spacing, anchors and default color (0232dd40); returns 128-byte char units used
