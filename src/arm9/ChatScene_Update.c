@@ -152,7 +152,7 @@ extern void *Owner_LoadComment(void);
 extern int Owner_GetFavoriteColor(void);
 extern void ColorCycle_Step(void);
 extern void ColorCycle_Apply(void);
-extern void FUN_02322d68(void);
+extern void ColorCycle_ShowColor(void);
 extern void ColorCycle_Init(int);
 extern int Keyboard_GetDragChar(void);
 extern void Keyboard_CancelPress(void);
@@ -353,7 +353,7 @@ void ChatScene_Update(void)
                         frame = 0;
                     } else {
                         DrawCanvas_GetCycleColor(app);
-                        FUN_02322d68();
+                        ColorCycle_ShowColor();
                     }
                     app->f570 = (u8)frame;
                 }
