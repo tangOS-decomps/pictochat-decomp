@@ -78,7 +78,7 @@ name=TextSprite_LoadCharacters module=unk_autoload_0 addr=0x02321708 size=0x66
 name=TextCanvas_LoadPendingSprites module=unk_autoload_0 addr=0x02321770 size=0x26
 name=Oam_GetObjDimensions module=unk_autoload_0 addr=0x02321798 size=0xb6
 name=Oam_GetObjSizeForArea module=unk_autoload_0 addr=0x02321864 size=0x5e
-name=FUN_023218cc module=unk_autoload_0 addr=0x023218cc size=0x74
+name=MessageTable_MeasureText module=unk_autoload_0 addr=0x023218cc size=0x74
 name=FUN_02321940 module=unk_autoload_0 addr=0x02321940 size=0x126
 name=FUN_02321a6c module=unk_autoload_0 addr=0x02321a6c size=0x16c
 name=FUN_02321be0 module=unk_autoload_0 addr=0x02321be0 size=0x44

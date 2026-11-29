@@ -7,7 +7,7 @@ extern u16 Input_GetTouchX(void);
 extern u16 Input_GetTouchY(void);
 extern TouchState Input_GetTouchState(void);
 extern int FUN_0232e004(const void *hitAreas, int x, int y);
-extern void FUN_0232131c(TouchButton *button);
+extern void TouchButton_Reset(TouchButton *button);
 
 void TouchButton_Update(TouchButton *button, const void *hitAreas)
 {
@@ -37,5 +37,5 @@ void TouchButton_Update(TouchButton *button, const void *hitAreas)
         button->state = button->pressed == button->current ? TOUCH_BUTTON_RELEASED : TOUCH_BUTTON_HELD_OFF;
         return;
     }
-    FUN_0232131c(button);
+    TouchButton_Reset(button);
 }

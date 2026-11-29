@@ -37,3 +37,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	unk_autoload_0	0x02321770	FUN_02321770	TextCanvas_LoadPendingSprites	coined	walks the canvas sprite list (0232e178) and calls TextSprite_LoadCharacters on every sprite not yet loaded
 2026-11-28	unk_autoload_0	0x02321798	FUN_02321798	Oam_GetObjDimensions	coined	switch over the 12 OBJ shape|size codes writing width and height in pixels (8..64); used for TextSprite cell sizes
 2026-11-28	unk_autoload_0	0x02321864	FUN_02321864	Oam_GetObjSizeForArea	coined	rounds width and height up to 8px tiles and picks the OBJ shape|size code that covers them (square or wide)
+2026-11-29	unk_autoload_0	0x023218cc	FUN_023218cc	MessageTable_MeasureText	coined	looks up message entry id, measures the string with the entry's font and spacing (0232dec8/0232def4) and anchors x,y by width/height (0232df40/0232df74)
