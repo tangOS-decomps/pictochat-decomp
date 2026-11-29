@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6f6c name=FUN_022d6f6c
+// decomp: module=arm7 addr=0x022d6f6c name=WlHw_SetMacMode
 // flags: -O4,s -noThumb
 //
 // The work area is read through its fixed address rather than an extern: with
@@ -19,7 +19,7 @@ extern void FUN_022d7c88(unsigned short value);
 
 #define REG_W_MODE_WEP (*(volatile unsigned short *)0x04808006)
 
-int FUN_022d6f6c(unsigned short mode)
+int WlHw_SetMacMode(unsigned short mode)
 {
     if (mode > 3) {
         return 5;

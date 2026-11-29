@@ -312,7 +312,7 @@ name=FUN_022d6e18 module=arm7 addr=0x022d6e18 size=0x7c
 name=FUN_022d6e98 module=arm7 addr=0x022d6e98 size=0x58
 name=FUN_022d6ef8 module=arm7 addr=0x022d6ef8 size=0x2c
 name=FUN_022d6f2c module=arm7 addr=0x022d6f2c size=0x38
-name=FUN_022d6f6c module=arm7 addr=0x022d6f6c size=0x74
+name=WlHw_SetMacMode module=arm7 addr=0x022d6f6c size=0x74
 name=FUN_022d6fec module=arm7 addr=0x022d6fec size=0x30
 name=FUN_022d7020 module=arm7 addr=0x022d7020 size=0x94
 name=FUN_022d70c0 module=arm7 addr=0x022d70c0 size=0x20

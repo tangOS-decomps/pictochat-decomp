@@ -9,7 +9,7 @@
 extern int FUN_022d6e98(void *mac);
 extern int FUN_022d6ef8(unsigned int v);
 extern int FUN_022d6f2c(unsigned int v);
-extern int FUN_022d6f6c(unsigned int v);
+extern int WlHw_SetMacMode(unsigned int v);
 extern int FUN_022d6fec(unsigned int v);
 extern int FUN_022d7020(unsigned int v);
 extern int FUN_022d70c0(unsigned int v);
@@ -58,7 +58,7 @@ int FUN_022dc0f4(Cfgc0f4 *cfg, unsigned short *status)
     r = FUN_022d6e98(cfg->f10);
     r |= FUN_022d6ef8(cfg->f16);
     r |= FUN_022d6f2c(cfg->f18);
-    r |= FUN_022d6f6c(cfg->f1c);
+    r |= WlHw_SetMacMode(cfg->f1c);
     r |= FUN_022d6fec(cfg->f1e);
     r |= FUN_022d7020(cfg->f20);
     r |= FUN_022d70c0(cfg->f22);
