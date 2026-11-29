@@ -52,7 +52,9 @@ def diff(target: bytes, cand: bytes, relocs: set, compact: bool = False,
     rows = []  # (i, tw, cw, match, ts, cs, same_shape)
     for i in range(0, len(target), 4):
         tw, cw = target[i:i + 4], cand[i:i + 4]
-        match = True if i in relocs else tw == cw
+        exact = getattr(relocs, "bytes", None)
+        match = (all(tw[k] == cw[k] for k in range(len(tw)) if i + k not in exact) if exact
+                 else True) if i in relocs else tw == cw
         ti = next(M.md.disasm(tw, 0), None)
         ci = next(M.md.disasm(cw, 0), None)
         ts = f"{ti.mnemonic} {ti.op_str}" if ti else tw.hex()

@@ -45,7 +45,7 @@ for cf in sorted(pathlib.Path('scratch/batch').glob('FUN_*.c*')):
             if sz <= 0: continue
             try: tgt = M.target_bytes(f['module'], f['addr'], sz)
             except SystemExit: continue
-            if len(code) == sz and all(i//4*4 in relocs or code[i] == tgt[i] for i in range(sz)):
+            if len(code) == sz and all(i in relocs.bytes or code[i] == tgt[i] for i in range(sz)):
                 good.append(v); used = sz; good_obj = good_obj or obj; break
     rv = None
     if good:

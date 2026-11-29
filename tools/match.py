@@ -193,6 +193,19 @@ def compile_c(cfile: pathlib.Path, version: str, flags: str) -> bytes | None:
         return out_o.read_bytes()
 
 
+class RelocSet(set):
+    """Word offsets touched by a relocation (the old wildcard set, so existing
+    `off in relocs` callers keep working) plus `.bytes`: the exact byte offsets the
+    relocations occupy. compare() wildcards only those bytes. Wildcarding whole
+    words hid real differences: a Thumb BL at a 2-mod-4 offset touches two words,
+    so 8 bytes went unchecked for a 4-byte reloc, and a 12-byte Thumb function
+    with two BLs was wildcarded end to end and "matched" ARM code in the ROM."""
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.bytes = set()
+
+
 def extract_func(obj: bytes, func: str):
     import io
     elf = ELFFile(io.BytesIO(obj))
@@ -203,7 +216,7 @@ def extract_func(obj: bytes, func: str):
     sec = elf.get_section(sym["st_shndx"])
     start, size = sym["st_value"], sym["st_size"]
     code = sec.data()[start:start + size]
-    relocs = set()
+    relocs = RelocSet()
     reloc_info = []
     # mwccarm emits one '.text' section per function, so look the relocation
     # section up by the index it applies to (sh_info), not by name: a name lookup
@@ -225,6 +238,8 @@ def extract_func(obj: bytes, func: str):
                 # gets real-compared and spuriously mismatches.
                 relocs.add(o & ~3)
                 relocs.add((o + 3) & ~3)
+                width = 2 if r["r_info_type"] in (102, 103) else 4  # THM_JUMP11/8
+                relocs.bytes.update(range(o, o + width))
                 rsym = rsymtab.get_symbol(r["r_info_sym"])
                 reloc_info.append({"offset": o, "type": r["r_info_type"], "sym": rsym.name})
     return code, relocs, reloc_info
@@ -302,8 +317,12 @@ def compare(target: bytes, cand: bytes, relocs: set, verbose: bool = True):
         tw = target[i:i + 4]
         cw = cand[i:i + 4]
         if i in relocs:
-            tag = "reloc (wildcard)"
-            match = True
+            exact = getattr(relocs, "bytes", None)
+            if exact:
+                match = all(tw[k] == cw[k] for k in range(len(tw)) if i + k not in exact)
+            else:
+                match = True
+            tag = "reloc (wildcard)" if match else "<<< MISMATCH (outside the reloc bytes)"
         else:
             match = tw == cw
             tag = "OK" if match else "<<< MISMATCH"

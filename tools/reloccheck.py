@@ -243,16 +243,16 @@ def func_relocs(elf, shndx, start, size):
 
 
 def wildcard(relocs):
+    """Exact byte offsets the relocations occupy (not whole words: see
+    match.RelocSet for the false matches word wildcards let through)."""
     w = set()
     for r in relocs:
-        w.add(r["off"] & ~3)
-        w.add((r["off"] + 3) & ~3)
+        w.update(range(r["off"], r["off"] + (2 if r["type"] in (R_ARM_THM_JUMP11, R_ARM_THM_JUMP8) else 4)))
     return w
 
 
 def bytes_match(code, tgt, wild):
-    return len(code) == len(tgt) and all(
-        i in wild or code[i:i + 4] == tgt[i:i + 4] for i in range(0, len(code), 4))
+    return len(code) == len(tgt) and all(i in wild or code[i] == tgt[i] for i in range(len(code)))
 
 
 # ---------------------------------------------------------------- ROM slot decoding
