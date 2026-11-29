@@ -1,22 +1,22 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x023382f8 name=FUN_023382f8
-// verify: python tools/match.py --c src/arm9/FUN_023382f8.cpp --func FUN_023382f8 --addr 0x023382f8 --size 0x24 --module unk_autoload_0 --version 2.0/sp1
+// decomp: module=unk_autoload_0 addr=0x023382f8 name=PXI_IsCallbackReady
+// TRUE once CPU `proc` has installed a receive callback for `fifotag`.
 
-// Tests one bit of the shared-WRAM mask table at 0x02fffc00+0x388.
+#include "include/pxi_fifo.h"
 
 #pragma thumb on
+
 extern "C" {
-typedef struct Shared {
-    char pad[0x388];
-    unsigned int mask[1];
-} Shared;
 
-int FUN_023382f8(int bit, int idx)
+BOOL PXI_IsCallbackReady(int fifotag, int proc)
 {
-    Shared *s = (Shared *)0x02FFFC00;
-    int r = 1;
+    PXISystemWork *work = PXI_SYSTEM_WORK;
+    BOOL ready = TRUE;
 
-    if ((s->mask[idx] & (1u << bit)) == 0) r = 0;
-    return r;
+    if ((work->pxiHandleChecker[proc] & (1u << fifotag)) == 0) {
+        ready = FALSE;
+    }
+    return ready;
 }
+
 }

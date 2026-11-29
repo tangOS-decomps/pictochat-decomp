@@ -1,23 +1,27 @@
-// decomp: module=unk_autoload_0 addr=0x023381cc name=FUN_023381cc
-extern void SNDi_LockMutex(void);
-extern void SNDi_UnlockMutex(void);
+// decomp: module=unk_autoload_0 addr=0x023381cc name=SND_GetWaveDataAddress
+// Entries below main RAM are offsets into the archive file; anything else is
+// an address set by SND_SetWaveDataAddress.
 
-void *FUN_023381cc(char *base, int index)
+#include "include/snd_bank.h"
+
+#define HW_MAIN_MEM 0x02000000
+
+const void *SND_GetWaveDataAddress(const SNDWaveArc *waveArc, int index)
 {
     SNDi_LockMutex();
-    unsigned int v = *(unsigned int *)(base + index * 4 + 0x3c);
-    void *result;
+    u32 offset = waveArc->waveOffset[index];
+    const void *address;
 
-    if (v != 0) {
-        if (v < 0x02000000) {
-            result = base + v;
+    if (offset != 0) {
+        if (offset < HW_MAIN_MEM) {
+            address = (const u8 *)waveArc + offset;
         } else {
-            result = (void *)v;
+            address = (const void *)offset;
         }
     } else {
-        result = 0;
+        address = NULL;
     }
 
     SNDi_UnlockMutex();
-    return result;
+    return address;
 }

@@ -5,15 +5,14 @@
 // asked not to block.
 
 #include "include/snd_command.h"
+#include "include/pxi_fifo.h"
 
 #pragma thumb on
 
 extern "C" {
 
 #define SND_COMMAND_IMMEDIATE 2
-#define PXI_FIFO_TAG_SOUND    7
 
-int FUN_0233831c(int tag, u32 data, BOOL err);
 
 BOOL SND_FlushCommand(u32 flags)
 {
@@ -41,13 +40,13 @@ BOOL SND_FlushCommand(u32 flags)
 
     DC_FlushRange(G_023c1c40, sizeof(G_023c1c40));
 
-    if (FUN_0233831c(PXI_FIFO_TAG_SOUND, (u32)G_023c1960.reserveList, FALSE) < 0) {
+    if (PXI_SendWordByFifo(PXI_FIFO_TAG_SOUND, (u32)G_023c1960.reserveList, FALSE) < 0) {
         if ((flags & SND_COMMAND_BLOCK) == 0) {
             OS_RestoreInterrupts(enabled);
             return FALSE;
         }
         while (G_023c1960.waitingCount >= SND_PXI_FIFO_MESSAGE_BUFSIZE
-               || FUN_0233831c(PXI_FIFO_TAG_SOUND, (u32)G_023c1960.reserveList, FALSE) < 0) {
+               || PXI_SendWordByFifo(PXI_FIFO_TAG_SOUND, (u32)G_023c1960.reserveList, FALSE) < 0) {
             OS_RestoreInterrupts(enabled);
             SND_RecvCommandReply(SND_COMMAND_NOBLOCK);
             enabled = OS_DisableInterrupts();
