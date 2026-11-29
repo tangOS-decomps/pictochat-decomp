@@ -447,7 +447,7 @@ name=FUN_022dff6c module=arm7 addr=0x022dff6c size=0x54
 name=FUN_022dffc4 module=arm7 addr=0x022dffc4 size=0x48
 name=WlIe_WriteSsid module=arm7 addr=0x022e0078 size=0x70
 name=WlIe_WriteRates module=arm7 addr=0x022e00ec size=0x9c
-name=FUN_022e2d50 module=arm7 addr=0x022e2d50 size=0x9c
+name=WlWork_CheckConfigCrc module=arm7 addr=0x022e2d50 size=0x9c
 name=FUN_022e2df4 module=arm7 addr=0x022e2df4 size=0x40
 name=FUN_022e2e4c module=arm7 addr=0x022e2e4c size=0x5c
 name=FUN_022e2eac module=arm7 addr=0x022e2eac size=0x4c

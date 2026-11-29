@@ -3,7 +3,7 @@
 
 // Whole-subsystem bring-up: publishes the caller's 0x694-byte context block as
 // the global at 0x0380fff4, zeroes it, then fills in the timing/queue fields
-// from the config record and starts every sub-driver in turn.  FUN_022e2d50
+// from the config record and starts every sub-driver in turn.  WlWork_CheckConfigCrc
 // decides between "already configured" (just set bit 7 of the +0x33e flags)
 // and the full ten-call cold-start sequence.  Returns the +0x33e flag word.
 //
@@ -51,7 +51,7 @@ extern void FUN_022d6ca8(void *p);
 extern void FUN_022e2f20(void);
 extern void FUN_022e2e4c(int index, int n, unsigned char *dst);
 extern void FUN_022d6e18(int a, unsigned int b);
-extern int FUN_022e2d50(void *p);
+extern int WlWork_CheckConfigCrc(void *p);
 
 extern void WlWork_ResetSlotLists(void);
 extern void FUN_022da700(void);
@@ -108,7 +108,7 @@ unsigned short FUN_022d6a1c(Config *cfg)
     FUN_022da490();
     FUN_022d8984();
 
-    if (FUN_022e2d50(&probe) != 0) {
+    if (WlWork_CheckConfigCrc(&probe) != 0) {
         G_0380fff4->f33e |= 0x80;
     } else {
         WlWork_LoadRfInfo();

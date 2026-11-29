@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022e2d50 name=FUN_022e2d50
+// decomp: module=arm7 addr=0x022e2d50 name=WlWork_CheckConfigCrc
 // flags: -O4,s -noThumb
 //
 // Checks the CRC-16 of the firmware config block at work+0x318: the length at
@@ -20,7 +20,7 @@ typedef struct WlWork {
 extern unsigned int FUN_022d8d6c(const unsigned char *addr);
 extern unsigned int FUN_022d8e04(unsigned int data, unsigned short crc);
 
-int FUN_022e2d50(unsigned int *result)
+int WlWork_CheckConfigCrc(unsigned int *result)
 {
     WlFwConfig *config = WL_WORK->fwConfig;
     unsigned int crc;

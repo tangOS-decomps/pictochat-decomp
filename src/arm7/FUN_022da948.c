@@ -57,7 +57,7 @@ typedef struct Root {
 extern void func_037c62c0(int n);
 extern void func_037c5628(int a, int b);
 extern int FUN_022d84e0(unsigned short v);
-extern int FUN_022e2d50(int n);
+extern int WlWork_CheckConfigCrc(int n);
 extern void FUN_022d72cc(int on);
 extern void FUN_022d75a8(unsigned short *p);
 extern void FUN_022d760c(unsigned short n, unsigned char *p);
@@ -108,7 +108,7 @@ int FUN_022da948(Cfg *cfg, Req *req)
         return 5;
     if (cfg->f10 > 0x7d0)
         return 5;
-    if (FUN_022e2d50(0) != 0)
+    if (WlWork_CheckConfigCrc(0) != 0)
         return 0xe;
 
     if (cfg->f40 & 0x20)
