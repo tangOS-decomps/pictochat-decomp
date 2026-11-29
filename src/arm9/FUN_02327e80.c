@@ -187,7 +187,7 @@ extern void DrawCanvas_CopyFromLog(void *);
 extern void DrawCanvas_ClearWithSound(void *);
 extern void ChatLog_CursorUp(void);
 extern void ChatLog_ScrollUp(void);
-extern void FUN_02327d24(void);
+extern void ChatLog_CursorDown(void);
 extern void FUN_02327d68(void);
 extern void NameTag_DrawFrame(void);
 extern int ButtonPanel_GetButtonFrame(int, int);
@@ -376,7 +376,7 @@ void FUN_02327e80(void)
                 ChatLog_CursorUp();
                 break;
             case 4:
-                FUN_02327d24();
+                ChatLog_CursorDown();
                 break;
             case 18:
                 entry = FUN_023277ec(Input_GetTouchX());
@@ -394,7 +394,7 @@ void FUN_02327e80(void)
                 ChatLog_CursorUp();
                 break;
             case 4:
-                FUN_02327d24();
+                ChatLog_CursorDown();
                 break;
             }
             RepeatTimer_Step(G_0239fe80);
@@ -496,7 +496,7 @@ void FUN_02327e80(void)
             }
             if ((unsigned int)G_0239fe68.dir <= 2) {
                 if (keys & 0x200) {
-                    FUN_02327d24();
+                    ChatLog_CursorDown();
                 } else if (keys & 0x100) {
                     ChatLog_CursorUp();
                 }
