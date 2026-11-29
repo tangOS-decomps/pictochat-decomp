@@ -183,3 +183,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d8c1c	FUN_022d8c1c	WlHw_ReadRxBuf	coined	rounds length to halfwords and copies from W RAM, wrapping at 0x04805f60 back by work+0x3de (RX ring size)
 2026-11-29	arm7	0x022da52c	FUN_022da52c	WlWork_ResetStations	coined	clears stations[1..count) (0x1a bytes each, count at work+0x322) and sets the AID masks at work+0x52c to their idle values (assoc mask 0xfffe)
 2026-11-29	arm7	0x022decf0	FUN_022decf0	WlTx_ResetQueue	coined	writes the queue's bit from G_023169A8 to W_TXREQ_RESET (0x048080b4) under the IRQ lock and copies desc+4/+0x22 into the in-flight frame of tx queue [queue] at work+0x42c
+2026-11-29	arm7	0x022ded7c	FUN_022ded7c	WlTx_CancelAid	coined	walks the three TX lists at work+0x194 and cancels frames whose +2 AID matches; called with the AID from FUN_022da290 when a station times out

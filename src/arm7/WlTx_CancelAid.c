@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022ded7c name=FUN_022ded7c
+// decomp: module=arm7 addr=0x022ded7c name=WlTx_CancelAid
 // flags: -O4,s -noThumb
 //
 // Walks the three TX lists and cancels every frame addressed to `aid`. A frame
@@ -46,7 +46,7 @@ extern void FUN_022d9bf0(WlTxFrame *frame);
 extern void FUN_022d9b60(WlTxFrame *frame);
 extern void FUN_022dded8(WlTxList *list, WlTxNode *node);
 
-void FUN_022ded7c(unsigned short aid)
+void WlTx_CancelAid(unsigned short aid)
 {
     WlTxNode *node;
     WlTxNode *next;
