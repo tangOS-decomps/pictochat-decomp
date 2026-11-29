@@ -133,7 +133,7 @@ void OS_LoadContext(OSContext *context);
 void OS_InitContext(OSContext *context, void (*newpc)(void *), void *newsp);
 u32 OS_DisableScheduler(void);
 u32 OS_EnableScheduler(void);
-void OSi_TerminateAfterExitHook(void);        // OS_Terminate
+void OSi_TerminateAfterExitHook(void);
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);

@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void FUN_02332188(u8 *macAddress);
+void OS_GetMacAddress(u8 *macAddress);
 
 int WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg)
 {
@@ -26,7 +26,7 @@ int WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg)
         cb_Port.seqNo = 0xffff;
         cb_Port.arg = arg;
         cb_Port.aid = 0;
-        FUN_02332188(cb_Port.macAddress);
+        OS_GetMacAddress(cb_Port.macAddress);
     }
     e = OS_DisableInterrupts();
     result = FUN_0232c4dc();

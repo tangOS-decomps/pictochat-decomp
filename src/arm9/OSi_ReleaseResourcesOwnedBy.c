@@ -7,7 +7,7 @@ extern u32 G_023c0b14;
 extern u16 G_023c0b18[OS_RESOURCE_COUNT];
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);
-u32 FUN_023321f4(u32 x);
+u32 MATH_CountLeadingZerosFunc(u32 x);
 
 // Frees every resource in mask that is held by owner.
 void OSi_ReleaseResourcesOwnedBy(u32 mask, u16 owner)
@@ -16,7 +16,7 @@ void OSi_ReleaseResourcesOwnedBy(u32 mask, u16 owner)
     u32 pending = mask & G_023c0b14 & 0x1ff;
 
     for (;;) {
-        int bit = 31 - FUN_023321f4(pending);
+        int bit = 31 - MATH_CountLeadingZerosFunc(pending);
         u32 keep;
         if (bit < 0)
             break;

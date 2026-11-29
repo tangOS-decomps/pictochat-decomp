@@ -798,13 +798,13 @@ name=OS_WaitVBlankIntr module=unk_autoload_0 addr=0x0233210c size=0x12
 name=OS_GetBootType module=unk_autoload_0 addr=0x02332120 size=0xa
 name=OS_GetBootInfo module=unk_autoload_0 addr=0x0233212c size=0x4
 name=FUN_02332134 module=unk_autoload_0 addr=0x02332134 size=0x4c
-name=FUN_02332188 module=unk_autoload_0 addr=0x02332188 size=0xa
+name=OS_GetMacAddress module=unk_autoload_0 addr=0x02332188 size=0xa
 name=OS_GetOwnerInfo module=unk_autoload_0 addr=0x0233219c size=0x54
-name=FUN_023321f4 module=unk_autoload_0 addr=0x023321f4 size=0x8
+name=MATH_CountLeadingZerosFunc module=unk_autoload_0 addr=0x023321f4 size=0x8
 name=OSi_InitResourceOwners module=unk_autoload_0 addr=0x023321fc size=0x16
 name=OSi_ReleaseResourcesOwnedBy module=unk_autoload_0 addr=0x0233221c size=0x4c
 name=OSi_TerminateAfterExitHook module=unk_autoload_0 addr=0x02332274 size=0x18
-name=FUN_02332290 module=unk_autoload_0 addr=0x02332290 size=0xc
+name=OS_Terminate module=unk_autoload_0 addr=0x02332290 size=0xc
 name=_ZN4CP1516WaitForInterruptEv module=unk_autoload_0 addr=0x0233229c size=0xc
 name=FUN_023322a8 module=unk_autoload_0 addr=0x023322a8 size=0xaa
 name=FUN_02332370 module=unk_autoload_0 addr=0x02332370 size=0x6

@@ -12,7 +12,7 @@ typedef struct OSExitHookInfo {
 } OSExitHookInfo;
 
 extern OSExitHookInfo G_023c0b2c;
-void FUN_02332290(void);
+void OS_Terminate(void);
 
 void OSi_TerminateAfterExitHook(void)
 {
@@ -21,5 +21,5 @@ void OSi_TerminateAfterExitHook(void)
         G_023c0b2c.func = NULL;
         hook(G_023c0b2c.arg);
     }
-    FUN_02332290();
+    OS_Terminate();
 }

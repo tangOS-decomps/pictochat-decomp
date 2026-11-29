@@ -130,3 +130,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x023321fc	FUN_023321fc	OSi_InitResourceOwners	coined	
 2026-11-29	unk_autoload_0	0x0233221c	FUN_0233221c	OSi_ReleaseResourcesOwnedBy	coined	
 2026-11-29	unk_autoload_0	0x02332274	FUN_02332274	OSi_TerminateAfterExitHook	coined	
+2026-11-29	unk_autoload_0	0x02332188	FUN_02332188	OS_GetMacAddress	sdk	
+2026-11-29	unk_autoload_0	0x023321f4	FUN_023321f4	MATH_CountLeadingZerosFunc	sdk	
+2026-11-29	unk_autoload_0	0x02332290	FUN_02332290	OS_Terminate	sdk	

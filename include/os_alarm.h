@@ -57,7 +57,7 @@ void OS_CancelAlarm(OSAlarm *alarm);
 void OSi_ArrangeTimer(void);
 void OS_SetAlarmTag(OSAlarm *alarm, u32 tag);
 void OS_CancelAlarms(u32 tag);
-void OSi_TerminateAfterExitHook(void);    // OS_Terminate
+void OSi_TerminateAfterExitHook(void);
 
 #ifdef __cplusplus
 }
