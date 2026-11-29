@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d1e04 name=FUN_022d1e04
+// decomp: module=arm7 addr=0x022d1e04 name=WMSP_EndScan
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
@@ -21,7 +21,7 @@ extern WlConfirm *FUN_022d08d4(WlRequest *req);
 extern WlConfirm *WlReq_SetParam020e(WlRequest *req, unsigned short value);
 extern void FUN_022d1ed8(unsigned short code, unsigned short result);
 
-void FUN_022d1e04(void)
+void WMSP_EndScan(void)
 {
     unsigned short buf[0x100];
     WlRequest *req = (WlRequest *)buf;

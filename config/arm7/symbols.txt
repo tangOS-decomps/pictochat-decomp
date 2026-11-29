@@ -235,7 +235,7 @@ name=FUN_022d0948 module=arm7 addr=0x022d0948 size=0x10
 name=FUN_022d0960 module=arm7 addr=0x022d0960 size=0x10
 name=WlReq_Code0309 module=arm7 addr=0x022d0974 size=0x6c
 name=FUN_022d09e4 module=arm7 addr=0x022d09e4 size=0x48
-name=WlCmd_Init module=arm7 addr=0x022d0a2c size=0x9c
+name=WMSP_Initialize module=arm7 addr=0x022d0a2c size=0x9c
 name=FUN_022d0acc module=arm7 addr=0x022d0acc size=0x3cc
 name=FUN_022d0eac module=arm7 addr=0x022d0eac size=0x30
 name=FUN_022d0edc module=arm7 addr=0x022d0edc size=0xac
@@ -249,7 +249,7 @@ name=FUN_022d1878 module=arm7 addr=0x022d1878 size=0x14
 name=FUN_022d188c module=arm7 addr=0x022d188c size=0x18
 name=FUN_022d18a8 module=arm7 addr=0x022d18a8 size=0x500
 name=FUN_022d1dbc module=arm7 addr=0x022d1dbc size=0x48
-name=FUN_022d1e04 module=arm7 addr=0x022d1e04 size=0xc8
+name=WMSP_EndScan module=arm7 addr=0x022d1e04 size=0xc8
 name=FUN_022d1ed8 module=arm7 addr=0x022d1ed8 size=0x34
 name=FUN_022d1f0c module=arm7 addr=0x022d1f0c size=0x598
 name=FUN_022d24b8 module=arm7 addr=0x022d24b8 size=0x3c
