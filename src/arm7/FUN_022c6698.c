@@ -33,7 +33,7 @@ extern AlarmQueue G_03805200;
 
 extern void OS_DisableIrqMask(unsigned int mask);
 extern unsigned long long OS_GetTick(void);
-extern void FUN_022c6300(OSAlarm *alarm);
+extern void OSi_SetTimer(OSAlarm *alarm);
 // Third argument inferred from the r1/r2 pair set up at the call site.
 extern void FUN_022c63f0(OSAlarm *alarm, int a, int b);
 
@@ -55,7 +55,7 @@ void FUN_022c6698(void)
     }
 
     if (tick < alarm->fire) {
-        FUN_022c6300(alarm);
+        OSi_SetTimer(alarm);
         return;
     }
 
@@ -82,6 +82,6 @@ void FUN_022c6698(void)
     }
 
     if (G_03805200.head != 0) {
-        FUN_022c6300(G_03805200.head);
+        OSi_SetTimer(G_03805200.head);
     }
 }

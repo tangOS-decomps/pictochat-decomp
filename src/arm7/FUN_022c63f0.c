@@ -9,7 +9,7 @@
 // Overwriting the parameter is what lets mwcc keep `when` and the p->start
 // temp in the same r7:r6 pair.  The list walk inserts before the first node
 // the new one is due ahead of, using the wrap-safe signed test on the 64-bit
-// difference; if it lands at the head (or the list was empty) FUN_022c6300
+// difference; if it lands at the head (or the list was empty) OSi_SetTimer
 // reprograms the hardware.
 
 typedef struct TNode {
@@ -28,7 +28,7 @@ typedef struct TList {
 } TList;
 
 extern unsigned long long OS_GetTick(void);
-extern void FUN_022c6300(TNode *n);
+extern void OSi_SetTimer(TNode *n);
 
 extern TList G_03805200;
 
@@ -57,7 +57,7 @@ void FUN_022c63f0(TNode *p, unsigned long long when)
                 p->prev->next = p;
             } else {
                 G_03805200.head = p;
-                FUN_022c6300(p);
+                OSi_SetTimer(p);
             }
             return;
         }
@@ -73,6 +73,6 @@ void FUN_022c63f0(TNode *p, unsigned long long when)
     } else {
         G_03805200.tail = p;
         G_03805200.head = p;
-        FUN_022c6300(p);
+        OSi_SetTimer(p);
     }
 }

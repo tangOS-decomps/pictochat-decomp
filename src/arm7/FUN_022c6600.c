@@ -9,9 +9,9 @@
 //
 // A cleared +0x00 means the item is not queued; that path just re-enables
 // interrupts and leaves.  When the unlinked item was the queue head and a
-// successor exists, the new head is handed to FUN_022c6300 to be started.
+// successor exists, the new head is handed to OSi_SetTimer to be started.
 //
-// FUN_022c6300 taking the new head as its argument (inferred from register
+// OSi_SetTimer taking the new head as its argument (inferred from register
 // liveness at the bl) is what pins `next` to r0; spelled void() every register
 // in the body shifts by one against the ROM.  Its declaration elsewhere in
 // src/ (src/arm7/WlMac_SetState.c-style void externs) does not cover this callee.
@@ -33,7 +33,7 @@ typedef struct Queue {
 
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
-extern void FUN_022c6300(Item *item);
+extern void OSi_SetTimer(Item *item);
 
 void FUN_022c6600(Item *item)
 {
@@ -56,7 +56,7 @@ void FUN_022c6600(Item *item)
         } else {
             q->head = next;
             if (next != 0) {
-                FUN_022c6300(next);
+                OSi_SetTimer(next);
             }
         }
 

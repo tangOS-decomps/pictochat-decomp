@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c6300 name=FUN_022c6300
+// decomp: module=arm7 addr=0x022c6300 name=OSi_SetTimer
 // flags: -O4,s -noThumb
 
 typedef unsigned long long OSTick;
@@ -20,7 +20,7 @@ extern void FUN_037fe118(void *arg);
 #define OS_IE_TIMER1    0x10
 
 /* Programs timer 1 to fire when the alarm's tick comes due. */
-void FUN_022c6300(OSAlarm *alarm)
+void OSi_SetTimer(OSAlarm *alarm)
 {
     long long delta;
     OSTick tick = OS_GetTick();
