@@ -146,3 +146,7 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02332788	FUN_02332788	CTRDGi_InitCommon	sdk	
 2026-11-29	unk_autoload_0	0x023327b0	FUN_023327b0	CTRDG_IsPulledOut	sdk	
 2026-11-29	unk_autoload_0	0x023327dc	FUN_023327dc	CTRDG_IsExisting	sdk	
+2026-11-29	unk_autoload_0	0x023328e0	FUN_023328e0	CTRDGi_LockByProcessor	sdk	
+2026-11-29	unk_autoload_0	0x02332884	FUN_02332884	CTRDGi_ChangeLatestAccessCycle	sdk	
+2026-11-29	unk_autoload_0	0x023328b8	FUN_023328b8	CTRDGi_RestoreAccessCycle	sdk	
+2026-11-29	unk_autoload_0	0x0233291c	FUN_0233291c	CTRDGi_UnlockByProcessor	sdk	

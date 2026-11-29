@@ -22,8 +22,30 @@ typedef struct CTRDGModuleInfo {
 
 #define CTRDG_MODULE_INFO ((CTRDGModuleInfo *)0x02fffc30)
 
+// Slot-2 bus timing fields of EXMEMCNT, saved while the slowest timing is in use.
+typedef struct CTRDGRomCycle {
+    int c1;                 // bits 2-3
+    int c2;                 // bit 4
+} CTRDGRomCycle;
+
+typedef struct CTRDGLockByProc {
+    u32 locked;             // the ARM9 already held the slot-2 lock
+    u32 irq;                // interrupt state to restore on unlock
+} CTRDGLockByProc;
+
+typedef struct CTRDGWork {
+    u8 unk_00[6];
+    u16 lockID;             // 0x06
+} CTRDGWork;
+
+extern CTRDGWork G_023c130c;
+
 int CTRDGi_IsInsertedAtBoot(void);
 int CTRDG_IsExisting(void);
+void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
+void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
+void CTRDGi_ChangeLatestAccessCycle(CTRDGRomCycle *saved);
+void CTRDGi_RestoreAccessCycle(volatile CTRDGRomCycle *saved);
 
 #ifdef __cplusplus
 }

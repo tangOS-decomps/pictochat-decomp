@@ -1,14 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02332788 name=CTRDGi_InitCommon
-#include "include/nds/types.h"
+#include "include/ctrdg_common.h"
 
 #define SVC_CPUSET_FILL32(words) (0x05000000 | (words))
 
-typedef struct CTRDGWork {
-    u8 unk_00[6];
-    u16 lockID;             // 0x06
-} CTRDGWork;
-
-extern CTRDGWork G_023c130c;
 extern u32 G_023c1310;
 
 void SVC_CpuSet(const void *src, void *dst, u32 control);
