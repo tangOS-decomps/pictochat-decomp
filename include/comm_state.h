@@ -3,6 +3,23 @@
 
 #include "include/game_common.h"
 
+/* Tag word in a scanned host's record: JOIN_NOW hosts are taken at once,
+   JOIN_LATER hosts only after a short timer (see FUN_02329ed0). */
+#define COMM_TAG_JOIN_NOW   0xbd8a
+#define COMM_TAG_JOIN_LATER 0x2348
+
+#define COMM_HOSTS_PER_CHANNEL 8
+
+/* One scanned host, 0xe0 bytes, fetched with FUN_0232b690. */
+typedef struct {
+    u16 length;         /* 0 = empty slot */
+    u16 unk_2;
+    u16 orderHi;
+    u16 orderLo;
+    volatile u16 tag;   /* COMM_TAG_* */
+    u8 unk_a[0xd6];
+} CommHost;
+
 /* Scan request handed to the wireless driver (laid out like WMScanParam). */
 typedef struct {
     void *scanBuf;
@@ -24,7 +41,7 @@ typedef struct {
     u32 unk_14;
     CommScanParam *scanParam; /* 0x18 */
     u32 unk_1c;
-    u32 unk_20;
+    BOOL (*hostFilter)(void *bss); /* 0x20, set by FUN_02329d0c */
     void *scanBuf;      /* 0x24: 0xc0 bytes */
     u32 unk_28;
     u32 unk_2c;

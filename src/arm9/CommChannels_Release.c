@@ -20,7 +20,7 @@ void CommChannels_Release(void)
         CommFree_023bd5ec(G_023bd60c.scanParam);
         CommFree_023bd5ec(G_023bd60c.scanBuf);
     }
-    G_023bd60c.unk_20 = 0;
+    G_023bd60c.hostFilter = NULL;
     G_023bd60c.unk_1c = 0;
     G_023bd60c.unk_14 = 0;
     FUN_02331ef0(G_023bd60c.queueA);
