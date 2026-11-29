@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x0232987c name=FUN_0232987c
+// decomp: module=unk_autoload_0 addr=0x0232987c name=Comm_RequestStop
 
 // The Comm_RequestEnd shape, setting the state word to 0xb instead of clearing it.
 
@@ -9,7 +9,7 @@ extern int Comm_GetState(void);
 extern void Comm_BeginRequest(void (*)(void), int);
 extern void Comm_OnBeginRequest(void);
 extern int G_023bd5e0[];
-void FUN_0232987c(void)
+void Comm_RequestStop(void)
 {
     if (Comm_GetState() != 0) {
         G_023bd5e0[2] = 0xb;

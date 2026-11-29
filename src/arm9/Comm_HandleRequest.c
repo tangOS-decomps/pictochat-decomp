@@ -6,7 +6,7 @@
 
 void Comm_RequestReset(void);
 void Comm_RequestEnd(void);
-void FUN_0232987c(void);
+void Comm_RequestStop(void);
 
 /* Carries out a pending request; TRUE when something was busy or done. */
 BOOL Comm_HandleRequest(void)
@@ -26,7 +26,7 @@ BOOL Comm_HandleRequest(void)
             handled = TRUE;
             break;
         case 3:
-            FUN_0232987c();
+            Comm_RequestStop();
             handled = TRUE;
             break;
         }
