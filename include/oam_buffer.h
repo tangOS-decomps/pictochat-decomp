@@ -49,7 +49,7 @@ typedef struct {
     OamEntry entries[OAM_ENTRY_COUNT];      /* 0x000 */
     OamAffine affine[OAM_AFFINE_COUNT];     /* 0x400 */
     s32 entryCount;                         /* 0x600 */
-    u32 unk_604;                            /* 0x604 */
+    u32 affineCount;                            /* 0x604 */
     OamCharLoad charLoads[OAM_MAX_CHAR_LOADS]; /* 0x608 */
     s32 charLoadCount;                      /* 0x628 */
     u32 charVramOffset;                     /* 0x62c */

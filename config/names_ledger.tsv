@@ -9,3 +9,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	unk_autoload_0	0x02320f24	FUN_02320f24	OamBuffer_AddSpriteAtWithPriority	coined	wrapper: OamBuffer_AddSprite with x,y and a priority override
 2026-11-28	unk_autoload_0	0x02320f4c	FUN_02320f4c	OamBuffer_AddSpriteWithPaletteAndPriority	coined	wrapper: OamBuffer_AddSprite with x=y=0, palette and priority overrides
 2026-11-28	unk_autoload_0	0x02320f74	FUN_02320f74	OamBuffer_AddSpriteAtWithPaletteAndPriority	coined	wrapper: OamBuffer_AddSprite with x,y, palette and priority overrides
+2026-11-28	unk_autoload_0	0x02320fa0	FUN_02320fa0	OamBuffer_AddEntry	coined	appends one OamEntry (and optional affine matrix, recording its index in the entry) to an OamBuffer; FALSE when 127 entries or 31 matrices are used
+2026-11-28	unk_autoload_0	0x0232102c	FUN_0232102c	Oam_GetTileCount	coined	maps OAM shape|size bits (attr0 shape, attr1 size<<16) to the 8x8 tile count 1..64, 0 if invalid

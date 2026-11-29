@@ -42,8 +42,8 @@ name=OamBuffer_AddSpriteWithPriority module=unk_autoload_0 addr=0x02320f00 size=
 name=OamBuffer_AddSpriteAtWithPriority module=unk_autoload_0 addr=0x02320f24 size=0x28
 name=OamBuffer_AddSpriteWithPaletteAndPriority module=unk_autoload_0 addr=0x02320f4c size=0x26
 name=OamBuffer_AddSpriteAtWithPaletteAndPriority module=unk_autoload_0 addr=0x02320f74 size=0x2a
-name=FUN_02320fa0 module=unk_autoload_0 addr=0x02320fa0 size=0x82
-name=FUN_0232102c module=unk_autoload_0 addr=0x0232102c size=0x88
+name=OamBuffer_AddEntry module=unk_autoload_0 addr=0x02320fa0 size=0x82
+name=Oam_GetTileCount module=unk_autoload_0 addr=0x0232102c size=0x88
 name=FUN_023210c8 module=unk_autoload_0 addr=0x023210c8 size=0xc6
 name=FUN_02321198 module=unk_autoload_0 addr=0x02321198 size=0x14
 name=FUN_023211b4 module=unk_autoload_0 addr=0x023211b4 size=0xf6

@@ -13,5 +13,5 @@ void OamBuffer_Reset(OamBuffer *buf)
     buf->charLoadCount = 0;
     buf->charVramOffset = 0;
     buf->entryCount = 0;
-    buf->unk_604 = 0;
+    buf->affineCount = 0;
 }
