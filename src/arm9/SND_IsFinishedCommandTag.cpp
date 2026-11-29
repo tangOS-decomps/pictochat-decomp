@@ -1,34 +1,35 @@
 //cpp
-// NONMATCHING: PR validator reports 20 differing words at its authoritative merge target (div=20). Logic retained as a draft; not byte-exact there.
-// Counts as decompiled, not matched.
 // decomp: module=unk_autoload_0 addr=0x02337ccc name=SND_IsFinishedCommandTag
+// Tags wrap around, so "finished" means the tag is no more than half the
+// counter range ahead of the last tag the ARM7 reported.
+
+#include "include/snd_command.h"
+
 #pragma thumb on
 
 extern "C" {
-extern unsigned char G_0233aa54[];
 
-unsigned short SND_IsFinishedCommandTag(int v)
+BOOL SND_IsFinishedCommandTag(u32 tag)
 {
-    int kind;
-    unsigned char c;
+    u32 enabled = OS_DisableInterrupts();
+    BOOL result;
 
-    if (v < -0x2d3) {
-        v = -0x2d3;
-    } else if (v > 0) {
-        v = 0;
-    }
-
-    c = G_0233aa54[v + 0x2d3];
-
-    if (v < -0xf0) {
-        kind = 3;
-    } else if (v < -0x78) {
-        kind = 2;
-    } else if (v < -0x3c) {
-        kind = 1;
+    if (tag > G_023c1960.finishedTag) {
+        if (tag - G_023c1960.finishedTag < 0x80000000) {
+            result = FALSE;
+        } else {
+            result = TRUE;
+        }
     } else {
-        kind = 0;
+        if (G_023c1960.finishedTag - tag < 0x80000000) {
+            result = TRUE;
+        } else {
+            result = FALSE;
+        }
     }
-    return (unsigned short)((kind << 8) | c);
+
+    OS_RestoreInterrupts(enabled);
+    return result;
 }
+
 }
