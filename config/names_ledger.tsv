@@ -137,3 +137,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x023251cc	FUN_023251cc	RepeatTimer_IsDue	coined	TRUE on the frames count equals firstDelay or repeatAt; KeyRepeat_GetRepeated reports keys only then
 2026-11-29	unk_autoload_0	0x023251e4	Palette_GetActiveColor	RepeatTimer_HasFired	coined	returns the fired flag (+6) that RepeatTimer_Step sets
 2026-11-29	unk_autoload_0	0x02325278	FUN_02325278	Input_GetPressedOrRepeated	coined	returns the buttons newly pressed this frame (Input_GetTrigger 0x2fff) or, if none, the auto-repeated ones from KeyRepeat_GetRepeated; FUN_02323840 tests its bits for keyboard buttons
+2026-11-29	unk_autoload_0	0x023243e4	FUN_023243e4	SubScreenBlend_Init	coined	zeroes the step counter at 0x0239be50, shows BG0+BG3 on the sub engine and sets BLDALPHA for BG0 over BG3 at step 0, then redraws the sub screen parts; FUN_02325d28 calls it before the step loops
+2026-11-29	unk_autoload_0	0x02324448	FUN_02324448	SubScreenBlend_StepForward	coined	advances the 16-step counter; steps 0-7 cross-fade BG0 into BG3, steps 8-15 switch to BG1/BG2/OBJ and fade them over BG0; returns TRUE at step 16
+2026-11-29	unk_autoload_0	0x023244f4	FUN_023244f4	SubScreenBlend_StepBack	coined	the reverse of SubScreenBlend_StepForward: fades BG1/BG2/OBJ out over BG0 for steps 0-7, then BG0 back to BG3; returns TRUE at step 16

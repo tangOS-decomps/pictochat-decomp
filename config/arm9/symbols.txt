@@ -189,9 +189,9 @@ name=FUN_02323f80 module=unk_autoload_0 addr=0x02323f80 size=0x15a
 name=FUN_023240f4 module=unk_autoload_0 addr=0x023240f4 size=0x52
 name=FUN_0232414c module=unk_autoload_0 addr=0x0232414c size=0x16a
 name=Kana_SwapInPair module=unk_autoload_0 addr=0x023243a0 size=0x44
-name=FUN_023243e4 module=unk_autoload_0 addr=0x023243e4 size=0x54
-name=FUN_02324448 module=unk_autoload_0 addr=0x02324448 size=0x9c
-name=FUN_023244f4 module=unk_autoload_0 addr=0x023244f4 size=0x9c
+name=SubScreenBlend_Init module=unk_autoload_0 addr=0x023243e4 size=0x54
+name=SubScreenBlend_StepForward module=unk_autoload_0 addr=0x02324448 size=0x9c
+name=SubScreenBlend_StepBack module=unk_autoload_0 addr=0x023244f4 size=0x9c
 name=FUN_023245a0 module=unk_autoload_0 addr=0x023245a0 size=0x58
 name=FUN_023245fc module=unk_autoload_0 addr=0x023245fc size=0xc
 name=FUN_02324608 module=unk_autoload_0 addr=0x02324608 size=0x162

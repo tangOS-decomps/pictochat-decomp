@@ -1,0 +1,27 @@
+// decomp: module=unk_autoload_0 addr=0x023243e4 name=SubScreenBlend_Init
+#include "include/screen_transition.h"
+
+#pragma optimize_for_size on
+
+extern void FUN_023279bc(void);
+extern void FUN_023292e4(void);
+extern void FUN_02328ce4(void);
+extern void FUN_023272c8(void);
+extern void FUN_02326c9c(void);
+
+void SubScreenBlend_Init(void)
+{
+    int fadeOut;
+    int fadeIn;
+
+    G_0239be50 = 0;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~DISPCNT_LAYER_MASK) | DISPCNT_LAYERS_BG0_BG3;
+    fadeOut = Math_RemainingRatioFx4(G_0239be50, TRANSITION_HALF);
+    fadeIn = Math_RatioFx4(G_0239be50, TRANSITION_HALF);
+    FUN_02336428(REG_DB_BLDCNT, BLEND_PLANE_BG0, BLEND_PLANE_BG3, fadeIn, fadeOut);
+    FUN_023279bc();
+    FUN_023292e4();
+    FUN_02328ce4();
+    FUN_023272c8();
+    FUN_02326c9c();
+}
