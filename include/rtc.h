@@ -117,7 +117,7 @@ BOOL RTCi_ReadRawStatus2Async(void);
 BOOL RTCi_WriteRawStatus2Async(void);
 BOOL RTCi_WriteRawAdjustAsync(void);
 
-void FUN_02339ae4(int tag, u32 data, BOOL err);  // RtcCommonCallback
+void RtcCommonCallback(int tag, u32 data, BOOL err);
 void RtcGetResultCallback(RTCResult result, void *arg);
 BOOL RtcSendPxiCommand(u32 command);
 u32 RtcBCD2HEX(u32 bcd);

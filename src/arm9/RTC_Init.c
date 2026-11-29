@@ -25,5 +25,5 @@ void RTC_Init(void)
     PXI_Init();
     while (!PXI_IsCallbackReady(PXI_FIFO_TAG_RTC, PXI_PROC_ARM7)) {
     }
-    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_RTC, (PXIFifoCallback)FUN_02339ae4);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_RTC, (PXIFifoCallback)RtcCommonCallback);
 }
