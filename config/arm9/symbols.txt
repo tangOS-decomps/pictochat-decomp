@@ -142,12 +142,12 @@ name=FUN_02322c18 module=unk_autoload_0 addr=0x02322c18 size=0x2
 name=FUN_02322c1c module=unk_autoload_0 addr=0x02322c1c size=0x2
 name=FUN_02322c20 module=unk_autoload_0 addr=0x02322c20 size=0xc
 name=FUN_02322c34 module=unk_autoload_0 addr=0x02322c34 size=0xe
-name=FUN_02322c4c module=unk_autoload_0 addr=0x02322c4c size=0x5a
+name=Fade_Update module=unk_autoload_0 addr=0x02322c4c size=0x5a
 name=FUN_02322cb8 module=unk_autoload_0 addr=0x02322cb8 size=0x14
-name=FUN_02322cd8 module=unk_autoload_0 addr=0x02322cd8 size=0x4c
-name=FUN_02322d30 module=unk_autoload_0 addr=0x02322d30 size=0x28
+name=ColorCycle_Step module=unk_autoload_0 addr=0x02322cd8 size=0x4c
+name=ColorCycle_Apply module=unk_autoload_0 addr=0x02322d30 size=0x28
 name=FUN_02322d64 module=unk_autoload_0 addr=0x02322d64 size=0x2
-name=FUN_02322d70 module=unk_autoload_0 addr=0x02322d70 size=0x12
+name=ColorCycle_Init module=unk_autoload_0 addr=0x02322d70 size=0x12
 name=FUN_02322d8c module=unk_autoload_0 addr=0x02322d8c size=0x18
 name=FUN_02322da8 module=unk_autoload_0 addr=0x02322da8 size=0x6
 name=FUN_02322db4 module=unk_autoload_0 addr=0x02322db4 size=0x30
