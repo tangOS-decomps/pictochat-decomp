@@ -33,7 +33,7 @@ typedef struct NNSFndList {
 
 // Bit-field helpers the NitroSystem sources use on attribute words.
 #define NNSi_FndGetBitValue(data, st, bits) (((data) >> (st)) & ((1 << (bits)) - 1))
-#define NNSi_FndSetBitValue(data, st, bits, val)                            do {                                                                        u32 maskBits = (u32)((1 << (bits)) - 1);                                u32 newData = (data) & ~(maskBits << (st));                             newData |= ((val) & maskBits) << (st);                                  (data) = (u16)newData;                                              } while (0)
+#define NNSi_FndSetBitValue(data, st, bits, val)                            do {                                                                        u32 maskBits = (u32)((1 << (bits)) - 1);                                u32 newVal = (val) & maskBits;                                          (data) &= ~(maskBits << (st));                                          (data) |= newVal << (st);                                           } while (0)
 
 #define NNS_FND_OBJ_TO_LINK(list, obj) ((NNSFndLink *)((u32)(obj) + (list)->offset))
 
@@ -81,6 +81,8 @@ typedef struct NNSiMemRegion {
 #define NNS_FND_EXPHEAP_ALLOC_MODE_FIRST 0
 #define NNS_FND_EXPHEAP_ALLOC_MODE_NEAR 1
 
+#define NNS_FND_HEAP_OPT_0_CLEAR 1   // zero blocks on allocation
+
 #define NNSI_EXPHEAP_SIGNATURE 0x45585048   // 'EXPH'
 #define NNSI_EXPHEAP_FREE_SIGNATURE 0x4652  // 'FR'
 #define NNSI_EXPHEAP_USED_SIGNATURE 0x5544  // 'UD'
@@ -106,6 +108,36 @@ NNSiFndExpHeapMBlockHead *NNSi_FndInsertMBlock(NNSiFndExpMBlockList *list, NNSiF
                                                NNSiFndExpHeapMBlockHead *prev);
 NNSiFndExpHeapMBlockHead *NNSi_FndInitMBlock(const NNSiMemRegion *region, u16 signature);
 NNSiFndHeapHead *NNSi_FndInitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
+
+void FUN_02337440(u32 value, void *dst, u32 size);    // MIi_CpuClear32, not matched yet
+
+// Small helpers the expanded-heap code inlines.
+#define NNSI_EXPHEAP_MIN_FREE_BLOCK_SIZE 4
+static inline u32 GetOffsetFromPtr(const void *start, const void *end)
+{
+    return (u32)end - (u32)start;
+}
+
+static inline void FillAllocMemory(NNSiFndHeapHead *heap, void *address, u32 size)
+{
+    if ((u16)NNSi_FndGetBitValue(heap->attribute, 0, 8) & NNS_FND_HEAP_OPT_0_CLEAR)
+        FUN_02337440(0, address, size);
+}
+
+static inline void SetAllocDirForMBlock(NNSiFndExpHeapMBlockHead *block, u16 direction)
+{
+    NNSi_FndSetBitValue(block->attribute, 15, 1, direction);
+}
+
+static inline void SetAlignmentForMBlock(NNSiFndExpHeapMBlockHead *block, u16 alignment)
+{
+    NNSi_FndSetBitValue(block->attribute, 8, 7, alignment);
+}
+
+static inline void SetGroupIDForMBlock(NNSiFndExpHeapMBlockHead *block, u16 groupID)
+{
+    NNSi_FndSetBitValue(block->attribute, 0, 8, groupID);
+}
 
 // Top-level heaps (the ones not created inside another heap).
 extern NNSFndList G_023be524;
