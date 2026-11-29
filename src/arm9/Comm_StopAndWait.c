@@ -8,7 +8,7 @@
 #define COMM_STATE_STOPPED 11
 
 void Comm_LeaveRoom(void);
-void FUN_023298d8(int unk);
+void Comm_WaitForReady(int unk);
 void FUN_0232987c(void);
 
 void Comm_StopAndWait(void)
@@ -17,7 +17,7 @@ void Comm_StopAndWait(void)
         return;
     }
     Comm_LeaveRoom();
-    FUN_023298d8(1);
+    Comm_WaitForReady(1);
     if (FUN_0232996c() == COMM_STATE_IDLE) {
         return;
     }

@@ -327,7 +327,7 @@ name=FUN_02329858 module=unk_autoload_0 addr=0x02329858 size=0x1a
 name=FUN_0232987c module=unk_autoload_0 addr=0x0232987c size=0x1a
 name=Comm_Release module=unk_autoload_0 addr=0x023298a0 size=0x1c
 name=FUN_023298c0 module=unk_autoload_0 addr=0x023298c0 size=0x14
-name=FUN_023298d8 module=unk_autoload_0 addr=0x023298d8 size=0x8c
+name=Comm_WaitForReady module=unk_autoload_0 addr=0x023298d8 size=0x8c
 name=FUN_0232996c module=unk_autoload_0 addr=0x0232996c size=0x6
 name=Comm_GetStatusBuffer module=unk_autoload_0 addr=0x02329978 size=0x18
 name=FUN_02329994 module=unk_autoload_0 addr=0x02329994 size=0x12

@@ -14,7 +14,7 @@ extern "C" {
 void FUN_02331ef0(void *alarm);
 void FUN_02329d0c(int unk);
 void FUN_02329734(void);
-void FUN_023298d8(int unk);
+void Comm_WaitForReady(int unk);
 
 void Comm_LeaveRoom(void)
 {
@@ -30,7 +30,7 @@ void Comm_LeaveRoom(void)
         FUN_02329734();
     }
     IRQ::Restore(saved);
-    FUN_023298d8(0);
+    Comm_WaitForReady(0);
 }
 
 }

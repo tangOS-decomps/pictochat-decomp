@@ -9,7 +9,7 @@
 void FUN_02331ef0(void *alarm);
 u32 FUN_02331ca8(void);
 void FUN_02329d0c(int unk);
-void FUN_023298d8(int unk);
+void Comm_WaitForReady(int unk);
 void FUN_0232c8c0(int state, void (*callback)(void), int unk);
 void Comm_OnLinkEvent(void);
 void Comm_SelectChannel(int room);
@@ -28,7 +28,7 @@ BOOL Comm_EnterRoom(int room, CommHost *host)
     FUN_02331ef0(G_023bd6fc);
     G_023bd698.leaveRequested = 0;
     G_023bd698.leaving = 0;
-    FUN_023298d8(0);
+    Comm_WaitForReady(0);
     if (FUN_0232996c() == 1) {
         G_023bd698.randSeed = FUN_02331ca8();
         FUN_0232c8c0(12, Comm_OnLinkEvent, 0);

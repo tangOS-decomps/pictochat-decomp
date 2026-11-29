@@ -5,7 +5,7 @@
 
 #define CHANNEL_ENTRY_SIZE 16
 
-void FUN_023298d8(int unk);
+void Comm_WaitForReady(int unk);
 void Comm_SelectChannel(int room);
 void FUN_02329bd8(int state);
 void FUN_0232b6b0(u8 *entry);
@@ -16,7 +16,7 @@ void FUN_0232a0b8(void);
 
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c)
 {
-    FUN_023298d8(0);
+    Comm_WaitForReady(0);
     if (FUN_0232996c() == 1) {
         Comm_SelectChannel(room);
         FUN_02329bd8(3);
