@@ -16,7 +16,7 @@ extern u8 G_023a1500[RECEIVE_BUFFER_SIZE];
 extern u32 G_023a0f0c;
 extern u8 G_023a0f70[SEND_QUEUE_SIZE];
 
-void *FUN_023230e0(u32 size);
+void *Heap_AllocAligned(u32 size);
 void Heap_Free(void *block);
 void FUN_023293d0(void);
 void Comm_Init(int unk, void *(*alloc)(u32), void (*free)(void *));
@@ -26,7 +26,7 @@ void FUN_02329524(void);
 
 void ChatComm_Init(void)
 {
-    Comm_Init(2, FUN_023230e0, Heap_Free);
+    Comm_Init(2, Heap_AllocAligned, Heap_Free);
     FUN_0232b9cc(FUN_023293d0);
     FUN_0233746c(0, G_023a1500, sizeof(G_023a1500));
     G_023a0f0c = 0;
