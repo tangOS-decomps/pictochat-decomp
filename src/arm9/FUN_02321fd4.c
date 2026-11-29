@@ -4,5 +4,5 @@
 
 void FUN_02321fd4(void)
 {
-    G_0238e028.unk_24 = TRUE;
+    G_0238e028.closeRequested = TRUE;
 }

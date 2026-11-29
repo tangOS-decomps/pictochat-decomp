@@ -13,10 +13,10 @@ void Dialog_Reset(void)
     dialog->messageOffsetY = 0;
     dialog->buttonOffsetY = 0;
     dialog->x = 0;
-    dialog->unk_10 = 0;
-    dialog->type = 0;
-    dialog->unk_1c = 0;
-    dialog->unk_20 = 0;
-    dialog->unk_24 = FALSE;
+    dialog->timer = 0;
+    dialog->type = DIALOG_TYPE_TIMED;
+    dialog->phase = DIALOG_PHASE_OPENING;
+    dialog->targetXIndex = 0;
+    dialog->closeRequested = FALSE;
     TouchButton_Reset(&dialog->button);
 }

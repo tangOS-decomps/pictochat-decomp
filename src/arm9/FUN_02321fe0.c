@@ -4,5 +4,5 @@
 
 BOOL FUN_02321fe0(void)
 {
-    return G_0238e028.unk_24;
+    return G_0238e028.closeRequested;
 }
