@@ -259,7 +259,7 @@ name=FUN_023271c0 module=unk_autoload_0 addr=0x023271c0 size=0x104
 name=FUN_023272c8 module=unk_autoload_0 addr=0x023272c8 size=0xbc
 name=FUN_02327390 module=unk_autoload_0 addr=0x02327390 size=0xa
 name=NameTagCache_Init module=unk_autoload_0 addr=0x023273a0 size=0x32
-name=FUN_023273dc module=unk_autoload_0 addr=0x023273dc size=0x1c
+name=NameTagCache_ClearSeen module=unk_autoload_0 addr=0x023273dc size=0x1c
 name=NameTagCache_Get module=unk_autoload_0 addr=0x023273fc size=0x74
 name=NameTagCache_Purge module=unk_autoload_0 addr=0x02327474 size=0x3a
 name=FUN_023274b4 module=unk_autoload_0 addr=0x023274b4 size=0x36

@@ -1,10 +1,10 @@
-// decomp: module=unk_autoload_0 addr=0x023273dc name=FUN_023273dc
+// decomp: module=unk_autoload_0 addr=0x023273dc name=NameTagCache_ClearSeen
 #include "include/name_tag_cache.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
 
-void FUN_023273dc(void)
+void NameTagCache_ClearSeen(void)
 {
     int i;
 

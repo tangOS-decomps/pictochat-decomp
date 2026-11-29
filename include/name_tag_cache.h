@@ -12,7 +12,7 @@ typedef struct {
     u16 pad_16;
     TextSprite sprite;      /* 0x18 */
     u8 used;                /* 0x58: slot holds a name */
-    u8 seen;                /* 0x59: asked for since the last NameTagCache_ClearSeen */
+    u8 seen;                /* 0x59: asked for since seen flags were last cleared */
     u8 pad_5a[2];
 } NameTag;
 
