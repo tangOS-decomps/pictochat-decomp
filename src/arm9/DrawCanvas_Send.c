@@ -12,7 +12,7 @@ BOOL Comm_CanSend(void);
 int Owner_GetFavoriteColor(void);
 u16 *Owner_LoadNickname(void);
 void FUN_0232679c(u8 *image, int size, int color, u16 *nickname);
-void FUN_02327390(void);
+void ChatLog_JumpToHead(void);
 void Comm_SendDrawing(u8 *image, int size);
 
 void DrawCanvas_Send(DrawCanvas *canvas)
@@ -25,7 +25,7 @@ void DrawCanvas_Send(DrawCanvas *canvas)
     if (Comm_CanSend() && image != NULL) {
         size = bandCount << CANVAS_BAND_SHIFT;
         FUN_0232679c(image, size, Owner_GetFavoriteColor(), Owner_LoadNickname());
-        FUN_02327390();
+        ChatLog_JumpToHead();
         Comm_SendDrawing(image, size);
         DrawCanvas_Clear(canvas);
         Sound_PlaySeq(SOUND_SEND);
