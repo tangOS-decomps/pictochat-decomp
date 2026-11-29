@@ -38,7 +38,7 @@ extern const u16 G_0233aec0[];
 extern const u16 G_0233aeda[];
 
 BOOL FUN_0232b95c(void);
-void *FUN_02329994(void);
+void *Comm_GetMacAddress(void);
 int Input_GetHeld(int mask);
 BOOL CommPort_Send(const void *data, u32 size);
 void FUN_0233746c(u32 value, void *dest, u32 size);
@@ -51,7 +51,7 @@ void Comm_SendDrawing(const u8 *image, int size)
     if (FUN_0232b95c()) {
         packet = (DrawingPacket *)G_023a1500;
         FUN_0233746c(0, packet, DRAWING_PACKET_SIZE);
-        FUN_02337584(FUN_02329994(), packet->macAddress, sizeof(packet->macAddress));
+        FUN_02337584(Comm_GetMacAddress(), packet->macAddress, sizeof(packet->macAddress));
         packet->kind = DRAWING_PACKET_KIND;
         packet->version = DRAWING_PACKET_VERSION;
         FUN_02337584(G_0233ae70, packet->label, DRAWING_LABEL_SIZE);
