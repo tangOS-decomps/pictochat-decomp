@@ -197,11 +197,11 @@ name=FUN_023245fc module=unk_autoload_0 addr=0x023245fc size=0xc
 name=FUN_02324608 module=unk_autoload_0 addr=0x02324608 size=0x162
 name=FUN_023247c8 module=unk_autoload_0 addr=0x023247c8 size=0x17a
 name=FUN_02324958 module=unk_autoload_0 addr=0x02324958 size=0x13c
-name=FUN_02324ab4 module=unk_autoload_0 addr=0x02324ab4 size=0x52
+name=RoomSelect_StepFade module=unk_autoload_0 addr=0x02324ab4 size=0x52
 name=FUN_02324b10 module=unk_autoload_0 addr=0x02324b10 size=0x444
 name=FUN_02324f84 module=unk_autoload_0 addr=0x02324f84 size=0x10
 name=FUN_02324fa0 module=unk_autoload_0 addr=0x02324fa0 size=0x10
-name=FUN_02324fb0 module=unk_autoload_0 addr=0x02324fb0 size=0x8c
+name=RoomSelect_HandleJoinResult module=unk_autoload_0 addr=0x02324fb0 size=0x8c
 name=FUN_02325040 module=unk_autoload_0 addr=0x02325040 size=0x122
 name=RepeatTimer_InitDefault module=unk_autoload_0 addr=0x0232517c size=0x10
 name=RepeatTimer_Init module=unk_autoload_0 addr=0x0232518c size=0xe
