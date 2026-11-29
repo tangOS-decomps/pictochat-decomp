@@ -1,8 +1,7 @@
 #ifndef NITRO_OS_MUTEX_H
 #define NITRO_OS_MUTEX_H
 
-// NitroSDK os/mutex: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_mutex: thread mutexes.
 
 #include "include/nds/types.h"
 #include "include/os_thread.h"

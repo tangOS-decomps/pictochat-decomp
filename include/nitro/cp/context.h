@@ -1,8 +1,8 @@
 #ifndef NITRO_CP_CONTEXT_H
 #define NITRO_CP_CONTEXT_H
 
-// NitroSDK cp/context: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK cp: the ARM9 divider and square-root units, and saving their
+// state across a thread switch.
 
 #include "include/nds/types.h"
 

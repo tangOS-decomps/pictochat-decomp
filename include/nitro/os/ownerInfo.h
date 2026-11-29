@@ -1,8 +1,8 @@
 #ifndef NITRO_OS_OWNERINFO_H
 #define NITRO_OS_OWNERINFO_H
 
-// NitroSDK os/ownerInfo: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_ownerInfo: the user settings (name, birthday, language,
+// colour) the firmware leaves in main RAM.
 
 #include "include/nds/types.h"
 

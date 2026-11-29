@@ -87,13 +87,13 @@ typedef struct {
 typedef struct {
     u16 dmaNo;          /* 0x00: handed to WM_Initialize */
     u16 pad_2;
-    void *work;         /* 0x04: Comm work block; starts with the WM system buffer */
+    WMArm9Buf *work;    /* 0x04: the WM system buffer handed to WM_Initialize */
     volatile BOOL endMode; /* 0x08: after a reset, 0 ends WM and releases, 11 ends WM and stops, else stays up */
     void (*free)(void *block); /* 0x0c */
     u32 unk_10;
     s32 state;          /* 0x14 */
     s32 request;        /* 0x18 */
-    void *(*alloc)(u32 size, u32 align); /* 0x1c */
+    void *(*alloc)(u32 size, int align); /* 0x1c */
     volatile s32 retryCount;
     u8 macAddress[6];   /* 0x24: this console, see Comm_GetMacAddress */
 } CommState;
@@ -101,8 +101,10 @@ typedef struct {
 extern CommState G_023bd5e0;
 /* The channel code reaches the allocator hooks through their own symbols. */
 extern void (*CommFree_023bd5ec)(void *block);
-extern void *(*CommAlloc_023bd5fc)(u32 size, u32 align);
+extern void *(*CommAlloc_023bd5fc)(u32 size, int align);
 extern CommChannels G_023bd60c;
+
+BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, int align), void (*free)(void *block));
 
 int FUN_0232996c(void);
 
@@ -129,12 +131,13 @@ typedef struct {
     u16 mpSendBufSize;  /* 0x0a: bytes in mpSendBuf */
     volatile u16 aid;   /* 0x0c: 0 when hosting, 0xffff when not linked */
     u8 pad_e[2];
-    u32 unk_10;
-    u32 unk_14;
+    u32 keepAliveBusy;  /* 0x10: a keep-alive is queued; cleared by CommLink_OnKeepAliveSent */
+    u32 rejoining;      /* 0x14: the host dropped us; the room is reopened only to the peers
+                           in G_023bd7b4 while the new table collects in G_023bd754 */
     u16 *mpRecvBuf;     /* 0x18: WM_StartMPEx receive buffer */
     u32 unk_1c;
-    u32 unk_20;
-    u32 unk_24;
+    u32 peerTableBusy;  /* 0x20: a peer table is queued; cleared by CommLink_OnPeerTableSent */
+    u32 peerTablePending;   /* 0x24: the table changed while one was queued; send again */
     u16 *mpSendBuf;     /* 0x28: WM_StartMPEx send buffer */
     u32 unk_2c;
     u32 leaveRequested; /* 0x30 */

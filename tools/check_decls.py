@@ -17,7 +17,9 @@ are the first thing a reader of the code notices. This check fails on them:
   EXTERNC  extern "C" in a .c file, or //cpp at the top of a .c file.
   DUPTYPE  a struct, union or typedef a header already defines (a private copy of
            OSAlarm, WMPortSendCallback ...), or a private u8/u16/u32/BOOL typedef.
-           Use the header's type; if it is wrong, fix the header.
+           Use the header's type; if it is wrong, fix the header. A local view
+           that the bytes really need (a volatile copy, say) is allowed when one
+           of the three lines above it says `check_decls: allow <why>`.
 
 Game functions without a header yet (Comm_*, FUN_*, ...) may still be declared
 where they are used; SDK functions may not.
@@ -141,7 +143,10 @@ def check(paths, idx=None):
                 hits.append((rel, line, "REDECL", f"{name} is declared in {idx[name]}; include it"))
             elif SDK_PREFIX.match(name):
                 hits.append((rel, line, "SDKDECL", f"{name} is an SDK function; declare it in include/nitro/"))
+        lines = text.split("\n")
         for name, line in defined_types(text).items():
+            if any("check_decls: allow" in l for l in lines[max(0, line - 4):line]):
+                continue
             if name in BASIC_TYPES:
                 hits.append((rel, line, "DUPTYPE", f"private typedef of {name}; include include/nds/types.h"))
             elif name in tidx:

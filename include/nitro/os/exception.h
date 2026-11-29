@@ -1,8 +1,7 @@
 #ifndef NITRO_OS_EXCEPTION_H
 #define NITRO_OS_EXCEPTION_H
 
-// NitroSDK os/exception: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_exception: the exception vector and the user exception handler.
 
 #include "include/nds/types.h"
 #include "include/os_exception.h"

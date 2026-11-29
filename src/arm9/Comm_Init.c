@@ -14,7 +14,7 @@ void CommChannels_Init(int a, int b);
 void CommLink_Init(void);
 void Comm_Release(void);
 
-BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, u32 align), void (*free)(void *block))
+BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, int align), void (*free)(void *block))
 {
     OS_InitTick();
     OS_InitAlarm();

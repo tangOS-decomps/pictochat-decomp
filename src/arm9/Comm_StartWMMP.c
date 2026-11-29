@@ -14,9 +14,9 @@ void Comm_StartWMMP(void)
         CommPort_Reset();
         CommSendQueue_Clear();
 
-        G_023bd698.unk_10 = 0;
-        G_023bd698.unk_20 = 0;
-        G_023bd698.unk_24 = 0;
+        G_023bd698.keepAliveBusy = 0;
+        G_023bd698.peerTableBusy = 0;
+        G_023bd698.peerTablePending = 0;
 
         if (WM_StartMPEx(Comm_OnDataEvent,
                          G_023bd698.mpRecvBuf,

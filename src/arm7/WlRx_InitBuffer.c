@@ -1,28 +1,8 @@
 // decomp: module=arm7 addr=0x022c3a88 name=WlRx_InitBuffer
 // flags: -O4,s -noThumb
+#include "include/wl_work_arm7.h"
 #include "include/nitro/mi/memory.h"
 
-typedef struct WlRxState {
-    unsigned short f0;           /* +0x00 */
-    unsigned short f2;
-    unsigned short f4;           /* +0x04 */
-} WlRxState;
-
-typedef struct WlMacStatus {
-    unsigned char pad0[0xc];
-    unsigned short f0c;          /* +0x0c */
-    unsigned char pad1[0x9a - 0xe];
-    unsigned short rxBufFree;    /* +0x9a */
-} WlMacStatus;
-
-typedef struct WlWork {
-    unsigned char pad0[0x344];
-    WlMacStatus mac;             /* +0x344 */
-    unsigned char pad1[0x4dc - 0x344 - sizeof(WlMacStatus)];
-    WlRxState rx;                /* +0x4dc */
-} WlWork;
-
-#define WL_WORK (*(WlWork **)0x0380fff4)
 #define WL_REG(off) (*(volatile unsigned short *)(0x04808000 + (off)))
 #define WL_RAM(off) (*(volatile unsigned short *)(0x04804000 + (off)))
 
@@ -31,15 +11,15 @@ typedef struct WlWork {
 void WlRx_InitBuffer(void)
 {
     WlWork *work = WL_WORK;
-    WlMacStatus *mac = &work->mac;
+    WlMacState *mac = &work->mac;
     WlRxState *rx = &work->rx;
     unsigned int txSize;
     unsigned short rxStart;
 
-    MIi_CpuClear32(0, rx, 0x50);
+    MIi_CpuClear32(0, rx, sizeof(WlRxState));
     WL_REG(0x30) = 0x8000;
 
-    switch (WL_WORK->mac.f0c) {
+    switch (WL_WORK->mac.mode) {
     case 0:
         txSize = 0x794;
         break;
@@ -59,9 +39,9 @@ void WlRx_InitBuffer(void)
     WL_REG(0x56) = rxStart;
     WL_REG(0x52) = 0x5f60;
     WL_REG(0x5a) = rxStart;
-    rx->f4 = rxStart;
-    rx->f0 = 0xffff;
-    mac->rxBufFree = 0x5f60 - 0x4000 - txSize;
+    rx->readEnd = rxStart;
+    rx->unk_00 = 0xffff;
+    mac->rxBufLen = 0x5f60 - 0x4000 - txSize;
     WL_REG(0x62) = 0x5f5e;
     WL_REG(0x30) = 0x8001;
     WL_REG(0x24c) = 0xffff;

@@ -1,32 +1,33 @@
-// ==========================================================
-// C++ Class Implementation: TextLayoutEngine.cpp
-// ==========================================================
+// The five fixed-message formatters. Each one copies its string-table message into
+// out through TextLayout_FormatMessage, filling in the name and digit marks.
+#include "include/TextLayoutEngine.h"
 
-// --- TextLayoutEngine ---
-//cpp
 // decomp: module=unk_autoload_0 addr=0x02329628 name=TextLayout_DrawText
-extern int TextLayout_FormatMessage(int a, int b, int c, int code);
-int TextLayout_DrawText(int a, int b, int c) {
-    return TextLayout_FormatMessage(a, b, c, 5);
+void TextLayout_DrawText(u16 *out, int digit, const u16 *name)
+{
+    TextLayout_FormatMessage(out, digit, name, 5);
 }
 
 // decomp: module=unk_autoload_0 addr=0x02329634 name=TextLayout_DrawGlyph
-int TextLayout_DrawGlyph(int a, int b, int c) {
-    return TextLayout_FormatMessage(a, b, c, 6);
+void TextLayout_DrawGlyph(u16 *out, int digit, const u16 *name)
+{
+    TextLayout_FormatMessage(out, digit, name, 6);
 }
 
 // decomp: module=unk_autoload_0 addr=0x02329640 name=TextLayout_SetFont
-int TextLayout_SetFont(int a, int b) {
-    return TextLayout_FormatMessage(a, 0, b, 4);
+void TextLayout_SetFont(u16 *out, const u16 *name)
+{
+    TextLayout_FormatMessage(out, 0, name, 4);
 }
 
 // decomp: module=unk_autoload_0 addr=0x02329650 name=TextLayout_SetSpacing
-int TextLayout_SetSpacing(int a, int b) {
-    return TextLayout_FormatMessage(a, b, 0, 0x34);
+void TextLayout_SetSpacing(u16 *out, int digit)
+{
+    TextLayout_FormatMessage(out, digit, NULL, 0x34);
 }
 
 // decomp: module=unk_autoload_0 addr=0x0232965c name=TextLayout_SetLineHeight
-int TextLayout_SetLineHeight(int a, int b) {
-    return TextLayout_FormatMessage(a, b, 0, 0x39);
+void TextLayout_SetLineHeight(u16 *out, int digit)
+{
+    TextLayout_FormatMessage(out, digit, NULL, 0x39);
 }
-

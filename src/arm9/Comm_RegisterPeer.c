@@ -1,6 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x023293fc name=Comm_RegisterPeer
 #include "include/comm_queue.h"
 #include "include/clock.h"
+#include "include/chat_scene.h"
+#include "include/TextLayoutEngine.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -13,11 +15,8 @@ typedef struct {
 } MacWords;
 
 CommPeer *Comm_FindPeer(const u8 *macAddress);
-void *FUN_023260bc(void);
 void *Comm_GetMacAddress(void);
 void wcsncpy(u16 *dest, const u16 *src, u32 length);
-int TextLayout_DrawText(u16 *out, u32 format, const u16 *name);
-int TextLayout_SetFont(u16 *out, const u16 *name);
 void FUN_02326488(const u16 *text, int kind);
 void FUN_023274f8(void);
 
@@ -48,7 +47,7 @@ void Comm_RegisterPeer(const u8 *macAddress, const CommProfile *profile, BOOL jo
     if (peer == NULL) {
         wcsncpy(name, profile->name, 10);
         text[0] = 0;
-        TextLayout_DrawText(&text[1], *(u32 *)FUN_023260bc(), name);
+        TextLayout_DrawText(&text[1], *FUN_023260bc(), name);
         if (joined && !IsOwnMac(macAddress)) {
             FUN_02326488(&text[1], MESSAGE_KIND_JOIN);
             Clock_GetDate(&today);

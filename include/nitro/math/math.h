@@ -1,8 +1,7 @@
 #ifndef NITRO_MATH_MATH_H
 #define NITRO_MATH_MATH_H
 
-// NitroSDK math/math: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK math: integer helpers (count leading zeros).
 
 #include "include/nds/types.h"
 

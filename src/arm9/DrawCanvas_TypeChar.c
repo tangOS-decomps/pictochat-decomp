@@ -26,7 +26,7 @@ void DrawCanvas_TypeChar(DrawCanvas *canvas, u16 ch)
     canvas->lines[canvas->currentLine].chars[length] = ch;
 
     line = canvas->currentLine;
-    Font_DrawChar(Font_GetCanvasFont(), &canvas->layers[1].target,
+    Font_DrawChar(Font_GetCanvasFont(), &canvas->layers[1].target.canvas,
                  canvas->lines[line].x + TEXT_LAYER_LEFT - offset,
                  canvas->textTop + line * TEXT_LINE_HEIGHT, ch, 1);
     canvas->lines[canvas->currentLine].x += width + 1;

@@ -1,11 +1,10 @@
 // decomp: module=arm7 addr=0x022ce808 name=FUN_022ce808
 // flags: -O4,s -noThumb
+#include "include/nds/types.h"
 
 // Clamps a window size to 0x200 and publishes it to the active connection: the
 // raw value lands at +0x36/+0x32 and the value plus two goes to the pair of
 // fields selected by the direction flag at +0x188.
-
-typedef unsigned short u16;
 
 typedef struct Conn {
     char pad[0x32];

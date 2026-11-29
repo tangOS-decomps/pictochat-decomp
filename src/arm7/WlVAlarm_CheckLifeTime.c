@@ -2,6 +2,7 @@
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x118, not the nominal 0x104 - the stated size
 // excludes this function's own trailing 5-word literal pool.
+#include "include/nds/types.h"
 #include "include/nitro/wm/wm_sp.h"
 
 // Watchdog tick for the session whose control block hangs off +0x550 of the
@@ -27,8 +28,6 @@
 // lands in r0/r2 and the function comes out one word long.  INFERRED; if
 // FUN_037c9e90 is declared with two parameters elsewhere in src/, the two
 // declarations disagree and only this site's codegen is evidence.
-
-typedef unsigned long long u64;
 
 typedef struct Session {
     unsigned char pad0[0x0c];

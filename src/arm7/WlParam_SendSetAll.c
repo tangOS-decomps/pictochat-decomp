@@ -1,8 +1,6 @@
 // decomp: module=arm7 addr=0x022ce3e8 name=WlParam_SendSetAll
 // flags: -O4,s -noThumb
-
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "include/nds/types.h"
 
 /* Connection state the wireless manager keeps for the current parent. */
 typedef struct WlConn {

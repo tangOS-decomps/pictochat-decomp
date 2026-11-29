@@ -16,6 +16,7 @@
 #include "include/nitro/snd/common/exchannel.h"
 #include "include/nitro/snd/common/seq.h"
 #endif
+#include "include/snd_util.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -98,11 +99,10 @@ u32 SND_GetChannelStatus(void);
 // snd_util.c
 #define SND_VOLUME_DB_MIN (-723)
 u16 SND_CalcChannelVolume(int decibel);     // shift << 8 | volume
-extern const s16 G_0233a354[];              // decibel table, 0..127 -> 1/10 dB
 
 static inline s16 SND_CalcDecibelSquare(int scale)
 {
-    return G_0233a354[scale];
+    return SNDi_DecibelSquareTable[scale];
 }
 
 #endif // SDK_ARM9

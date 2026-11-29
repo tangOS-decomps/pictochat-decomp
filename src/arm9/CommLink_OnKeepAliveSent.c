@@ -3,5 +3,5 @@
 
 void CommLink_OnKeepAliveSent(void *arg)
 {
-    G_023bd698.unk_10 = 0;
+    G_023bd698.keepAliveBusy = 0;
 }

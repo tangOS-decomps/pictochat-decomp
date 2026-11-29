@@ -40,6 +40,8 @@ typedef struct NNSiFndHeapHead {
     u32 attribute;          // 0x20
 } NNSiFndHeapHead;
 
+typedef NNSiFndHeapHead *NNSFndHeapHandle;
+
 #define NNSI_HEAP_LINK_OFFSET ((u16)(u32)&((NNSiFndHeapHead *)0)->link)
 
 // Expanded heap: the heap head is followed by this, then the managed region.
@@ -141,11 +143,12 @@ void NNSi_FndFrmFreeHead(NNSiFndHeapHead *heap);
 void NNSi_FndFrmFreeTail(NNSiFndHeapHead *heap);
 NNSiFndHeapHead *NNSi_FndInitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
 NNSiFndHeapHead *NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFlag);
+void NNS_FndDestroyExpHeap(NNSiFndHeapHead *heap);
+void *NNS_FndAllocFromExpHeapEx(NNSiFndHeapHead *heap, u32 size, int alignment);
 void NNS_FndFreeToExpHeap(NNSiFndHeapHead *heap, void *memBlock);
 NNSiFndHeapHead *NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
 void *NNS_FndAllocFromFrmHeapEx(NNSiFndHeapHead *heap, u32 size, int alignment);
 void NNS_FndFreeToFrmHeap(NNSiFndHeapHead *heap, int mode);
-
 
 // Small helpers the expanded-heap code inlines.
 #define NNSI_EXPHEAP_MIN_FREE_BLOCK_SIZE 4

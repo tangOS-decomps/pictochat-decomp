@@ -6,8 +6,10 @@
 // the error and state codes) is modelled once, in wm_work.h.
 
 #include "include/nds/types.h"
+#include "include/msl_printf.h"  // va_list
 #include "include/os_message.h"
 #include "include/pm.h"
+#include "include/pxi_fifo.h"
 #include "include/wm_work.h"
 
 #ifdef __cplusplus
@@ -15,7 +17,6 @@ extern "C" {
 #endif
 
 #define WM_APIFIFO_BUF_SIZE 0x100
-#define PXI_FIFO_TAG_WM     10
 
 // wm_system.c's statics, reached through one base address (0x023bd8a0).
 typedef struct WMSystemState {
@@ -32,7 +33,6 @@ extern PMGenCallbackInfo G_023bd8a8;
 extern OSMessageQueue G_023bd8b8;
 
 // mwcc's stdarg for ARM: arguments sit in 4-byte stack slots after the last named one.
-typedef char *va_list;
 #define va_start(ap, last) ((ap) = (char *)(((u32)&(last) & ~3) + 4))
 #define va_arg(ap, type) (*(type *)(((ap) += 4) - 4))
 #define va_end(ap) ((void)0)

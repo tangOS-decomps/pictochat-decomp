@@ -1,8 +1,7 @@
 #ifndef NITRO_FS_FS_H
 #define NITRO_FS_FS_H
 
-// NitroSDK fs/fs: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK fs: the file system over the ROM's FAT/FNT and the FSFile handle.
 
 #include "include/nds/types.h"
 #include "include/fs_command.h"

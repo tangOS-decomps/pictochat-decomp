@@ -5,7 +5,7 @@
 
 /* A line of text rendered into a TextCanvas and shown as a grid of OBJ cells. */
 typedef struct TextSprite {
-    u8 unk_0[8];            /* 0x00: canvas list link */
+    NNSFndLink link;        /* 0x00: in TextCanvas.sprites */
     u16 x;                  /* 0x08: anchored text position */
     u16 y;                  /* 0x0a */
     u16 width;              /* 0x0c: text size in pixels */

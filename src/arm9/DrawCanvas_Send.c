@@ -21,7 +21,7 @@ void DrawCanvas_Send(DrawCanvas *canvas)
     u8 *image;
     int size;
 
-    image = DrawCanvas_FindUsedBands((u8 *)canvas->unk_3c, &bandCount, TRUE);
+    image = DrawCanvas_FindUsedBands((u8 *)canvas->merged, &bandCount, TRUE);
     if (Comm_CanSend() && image != NULL) {
         size = bandCount << CANVAS_BAND_SHIFT;
         FUN_0232679c(image, size, Owner_GetFavoriteColor(), Owner_LoadNickname());

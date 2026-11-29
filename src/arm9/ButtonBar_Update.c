@@ -2,10 +2,9 @@
 #pragma optimize_for_size on
 #include "include/button_bar.h"
 
-extern const u8 G_0233b4b0[];
+extern const HitBoxTable G_0233b4b0;
 
 extern void TextSprite_SetString(TextSprite *sprite, void *messages, int stringId);
-extern void TouchButton_Update(TouchButton *button, const void *hitAreas);
 
 void ButtonBar_Update(void)
 {
@@ -42,5 +41,5 @@ void ButtonBar_Update(void)
             item->slideOffset -= BUTTON_BAR_SLIDE_STEP;
         }
     }
-    TouchButton_Update(&G_0238e11c.button, G_0233b4b0);
+    TouchButton_Update(&G_0238e11c.button, &G_0233b4b0);
 }

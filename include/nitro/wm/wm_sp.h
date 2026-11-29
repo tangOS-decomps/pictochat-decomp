@@ -1,14 +1,34 @@
 #ifndef NITRO_WM_WM_SP_H
 #define NITRO_WM_WM_SP_H
 
-// NitroSDK wm/wm_sp: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK wm_sp: the ARM7 half of the wireless manager. It takes the API
+// requests the ARM9 WM library posts over the PXI FIFO, drives the WL driver
+// for them and keeps the status block (WMStatus) both CPUs read.
 
 #include "include/nds/types.h"
+#include "include/wm_work.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+// WMMPParam.mask bits: which fields a WM_SetMPParameter call sets.
+#define WM_MP_PARAM_MIN_FREQUENCY       0x0001
+#define WM_MP_PARAM_FREQUENCY           0x0002
+#define WM_MP_PARAM_MAX_FREQUENCY       0x0004
+#define WM_MP_PARAM_PARENT_SIZE         0x0008
+#define WM_MP_PARAM_CHILD_SIZE          0x0010
+#define WM_MP_PARAM_PARENT_INTERVAL     0x0020
+#define WM_MP_PARAM_CHILD_INTERVAL      0x0040
+#define WM_MP_PARAM_PARENT_VCOUNT       0x0080
+#define WM_MP_PARAM_CHILD_VCOUNT        0x0100
+#define WM_MP_PARAM_DEFAULT_RETRY_COUNT 0x0200
+#define WM_MP_PARAM_MIN_POLL_BMP_MODE   0x0400
+#define WM_MP_PARAM_SINGLE_PACKET_MODE  0x0800
+#define WM_MP_PARAM_IGNORE_FATAL_ERROR_MODE 0x1000
+#define WM_MP_PARAM_IGNORE_SIZE_PRECHECK_MODE 0x2000
+#define WM_MP_PARAM_MASK                0x3fff
+#define WM_MP_PARAM_MUST_SET_BEFORE_MP  0x2c00
 
 typedef struct WMMPParam {
     u32 mask;                       /* 0x00 */
@@ -43,8 +63,18 @@ typedef struct WMSetMPParameterCallback {
     WMMPParam oldParam;             /* 0x08 */
 } WMSetMPParameterCallback;
 
+// The ARM7 WM library's own work area. Only the parts the matched code
+// reaches are modelled.
+typedef struct WMSPWork {
+    u8 unk_000[0x550];
+    WMStatus *status;               /* 0x550: the block shared with the ARM9 */
+} WMSPWork;
+
 int WMSP_CancelVAlarm(void);
 void WMSP_CleanSendQueue(u16 aidBitmap);
+int WMSP_FlushSendQueue(int timeout, u16 pollBitmap);
+int WMSP_PutSendQueue(u32 childBitmap, int priority, u16 port, u32 destBitmap,
+                      const u16 *sendData, u16 sendDataSize, WMCallbackFunc callback, void *arg);
 void WMSP_IndicateDisconnectionFromMyself(int mode, u16 id, const void *mac);
 void WMSP_InitStatus(int flags);
 void WMSP_InitVAlarm(void);

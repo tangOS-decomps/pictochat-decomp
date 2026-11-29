@@ -1,8 +1,8 @@
 #ifndef NITRO_OS_ALARM_H
 #define NITRO_OS_ALARM_H
 
-// NitroSDK os/alarm: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_alarm: one-shot and periodic alarms driven by hardware timer 1
+// (ARM9) or timer 3 (ARM7).
 
 #include "include/nds/types.h"
 #include "include/os_alarm.h"

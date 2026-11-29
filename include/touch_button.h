@@ -2,6 +2,7 @@
 #define TOUCH_BUTTON_H
 
 #include "include/game_common.h"
+#include "include/hit_box.h"
 
 #define TOUCH_BUTTON_NONE (-1)
 
@@ -18,5 +19,11 @@ typedef struct {
     int current;    /* button under the touch now */
     int state;      /* TouchButtonState, or -1 */
 } TouchButton;
+
+void TouchButton_Reset(TouchButton *button);
+void TouchButton_Update(TouchButton *button, const HitBoxTable *hitAreas);
+int TouchButton_GetState(const TouchButton *button, int id);
+int TouchButton_GetPalette(const TouchButton *button, int id);
+BOOL TouchButton_WasTapped(const TouchButton *button, int id);
 
 #endif

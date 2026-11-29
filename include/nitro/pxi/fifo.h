@@ -1,8 +1,8 @@
 #ifndef NITRO_PXI_FIFO_H
 #define NITRO_PXI_FIFO_H
 
-// NitroSDK pxi/fifo: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK pxi_fifo: tagged messages between the ARM9 and the ARM7 over the
+// IPC FIFO.
 
 #include "include/nds/types.h"
 #include "include/pxi_fifo.h"

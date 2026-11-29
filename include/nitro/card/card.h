@@ -1,8 +1,7 @@
 #ifndef NITRO_CARD_CARD_H
 #define NITRO_CARD_CARD_H
 
-// NitroSDK card/card: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK card: access to the Game Card ROM over the card bus (both CPUs).
 
 #include "include/nds/types.h"
 #include "include/pxi_fifo.h"

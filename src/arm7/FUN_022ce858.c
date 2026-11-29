@@ -1,5 +1,5 @@
 // decomp: module=arm7 addr=0x022ce858 name=FUN_022ce858
-typedef unsigned short u16;
+#include "include/nds/types.h"
 
 typedef struct Conn {
     char pad[0x30];

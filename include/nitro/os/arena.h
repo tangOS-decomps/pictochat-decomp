@@ -1,8 +1,8 @@
 #ifndef NITRO_OS_ARENA_H
 #define NITRO_OS_ARENA_H
 
-// NitroSDK os/arena: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_arena: the memory arenas (main RAM, ITCM, DTCM, shared and
+// work RAM) and their low and high bounds.
 
 #include "include/nds/types.h"
 #include "include/os_arena.h"

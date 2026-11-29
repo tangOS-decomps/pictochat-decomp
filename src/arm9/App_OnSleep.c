@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023260d8 name=App_OnSleep
 #include "include/game_common.h"
+#include "include/nitro/gx/gx.h"
 
 #define REG_DISPCNT    (*(vu32 *)0x04000000)
 #define REG_DB_DISPCNT (*(vu32 *)0x04001000)
@@ -15,7 +16,6 @@ typedef struct {
 
 extern AppState G_0239c914;
 
-extern void GX_DispOff(void);   /* GX_DispOff */
 extern BOOL ButtonBar_ItemHasString(int stringId, int index);
 extern void FUN_02324608(BOOL fromChat);
 extern void FUN_0232647c(void);

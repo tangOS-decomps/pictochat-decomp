@@ -14,9 +14,9 @@ void CommLink_SendPeerTable(void)
 {
     CommPacketHeader header;
 
-    if (G_023bd698.unk_20 == 0) {
-        G_023bd698.unk_20 = 1;
-        G_023bd698.unk_24 = 0;
+    if (G_023bd698.peerTableBusy == 0) {
+        G_023bd698.peerTableBusy = 1;
+        G_023bd698.peerTablePending = 0;
         header.kind = 4;
         header.size = sizeof(header) + sizeof(G_023bd7b4);
         header.seed = G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;
@@ -24,6 +24,6 @@ void CommLink_SendPeerTable(void)
         MI_CpuCopy8(G_023bd7b4, (u8 *)G_023bd698.buf_44 + sizeof(header), sizeof(G_023bd7b4));
         CommSendQueue_Add(12, G_023bd698.buf_44, sizeof(header) + sizeof(G_023bd7b4), 0xffff, CommLink_OnPeerTableSent);
     } else {
-        G_023bd698.unk_24 = 1;
+        G_023bd698.peerTablePending = 1;
     }
 }

@@ -3,7 +3,6 @@
 
 // NitroSDK gx/gx_load: copy `szByte` bytes from `pSrc` to `offset` within a VRAM, palette or
 // OAM area (GXS_ = sub engine). Signatures are the real SDK ones.
-// Every caller includes this header; do not re-declare these in a .c file.
 
 #include "include/nds/types.h"
 

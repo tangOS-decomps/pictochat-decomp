@@ -1,8 +1,8 @@
 #ifndef NITRO_OS_CACHE_H
 #define NITRO_OS_CACHE_H
 
-// NitroSDK os/cache: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_cache: ARM9 data and instruction cache store, flush and
+// invalidate.
 
 #include "include/nds/types.h"
 

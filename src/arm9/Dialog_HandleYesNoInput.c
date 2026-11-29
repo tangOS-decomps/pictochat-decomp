@@ -14,10 +14,7 @@
 #define DIALOG_CHOICE_YES 1
 #define SEQ_CURSOR_MOVE 0x1d
 
-extern const u8 G_0233b4c4[];
-
-extern void TouchButton_Update(TouchButton *button, const void *hitAreas);
-extern BOOL TouchButton_WasTapped(const TouchButton *button, int id);
+extern const HitBoxTable G_0233b4c4;
 
 int Dialog_HandleYesNoInput(void)
 {
@@ -27,7 +24,7 @@ int Dialog_HandleYesNoInput(void)
         BOOL tappedYes = FALSE;
         BOOL tappedNo = FALSE;
 
-        TouchButton_Update(&G_0238e028.button, G_0233b4c4);
+        TouchButton_Update(&G_0238e028.button, &G_0233b4c4);
         if (TouchButton_WasTapped(&G_0238e028.button, DIALOG_CHOICE_YES)) {
             tappedYes = TRUE;
             G_0238e028.targetXIndex = DIALOG_CHOICE_YES;

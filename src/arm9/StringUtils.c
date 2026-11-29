@@ -1,9 +1,6 @@
-// ==========================================================
-// C++ Class / Module Implementation: StringUtils.cpp
-// ==========================================================
+// MSL C library memory and string routines, kept together as the ROM has them.
 
-// --- __fill_mem.cpp ---
-//cpp
+// --- __fill_mem ---
 // decomp: module=unk_autoload_0 addr=0x02332e70 name=__fill_mem
 void __fill_mem(unsigned char *dst, int c, unsigned int n) {
     unsigned int val = (unsigned char)c;
@@ -55,8 +52,7 @@ void __fill_mem(unsigned char *dst, int c, unsigned int n) {
     }
 }
 
-// --- memchr.cpp ---
-//cpp
+// --- memchr ---
 // decomp: module=unk_autoload_0 addr=0x02332e1c name=memchr
 // memchr-style byte search: scans n bytes from s for the byte value c,
 // returning a pointer to the first match or NULL. The `if (n != 0) { do
@@ -76,8 +72,7 @@ void *memchr(unsigned char *s, int c, unsigned int n) {
     return 0;
 }
 
-// --- memcmp.cpp ---
-//cpp
+// --- memcmp ---
 // decomp: module=unk_autoload_0 addr=0x02332e38 name=memcmp
 // memcmp-style ordering comparator: returns 0 if the first n bytes of p0/p1
 // are equal, else -1/1 by unsigned byte magnitude at the first mismatch
@@ -100,8 +95,7 @@ int memcmp(unsigned char *p0, unsigned char *p1, unsigned int n) {
     return 0;
 }
 
-// --- memcpy.cpp ---
-//cpp
+// --- memcpy ---
 // decomp: module=unk_autoload_0 addr=0x02332df4 name=memcpy
 // MSL's byte-at-a-time copy (dst, src, n). It returns the original dst
 // pointer, as the C standard requires - hence a separate walking pointer `d` (not
@@ -122,8 +116,7 @@ void *memcpy(char *dst, char *src, unsigned int n) {
     return dst;
 }
 
-// --- strlen.cpp ---
-//cpp
+// --- strlen ---
 // decomp: module=unk_autoload_0 addr=0x02334584 name=strlen
 int strlen(const signed char *p) {
     int len = -1;
@@ -137,8 +130,7 @@ int strlen(const signed char *p) {
     return len;
 }
 
-// --- wcslen.cpp ---
-//cpp
+// --- wcslen ---
 // decomp: module=unk_autoload_0 addr=0x023345fc name=wcslen
 int wcslen(const unsigned short *p) {
     int len = -1;
@@ -148,8 +140,7 @@ int wcslen(const unsigned short *p) {
     return len;
 }
 
-// --- __wctomb_noconv.cpp ---
-//cpp
+// --- __wctomb_noconv ---
 // decomp: module=unk_autoload_0 addr=0x02332d84 name=__wctomb_noconv
 int __wctomb_noconv(char *ptr, char val) {
     if (ptr == 0) {

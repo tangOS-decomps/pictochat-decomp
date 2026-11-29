@@ -30,10 +30,10 @@ s32 NNSi_SndArcReadFile(u32 fileId, void *buffer, s32 size, s32 offset)
         if (len == 0)
             break;
 
-        if (!FS_SeekFile(arc->file, file->offset + offset, FS_SEEK_SET))
+        if (!FS_SeekFile(&arc->file, file->offset + offset, FS_SEEK_SET))
             return -1;
 
-        len = FS_ReadFile(arc->file, buffer, len);
+        len = FS_ReadFile(&arc->file, buffer, len);
         if (len < 0)
             return len;
 

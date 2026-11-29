@@ -7,6 +7,7 @@
 
 #include "include/nns_sndheap.h"
 #include "include/nitro/snd/snd.h"
+#include "include/nitro/fs/fs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -65,7 +66,7 @@ typedef struct NNSSndArcInfo {
 typedef struct NNSSndArc {
     NNSSndArcHeader header;     // 0x00
     BOOL fileOpenFlag;          // 0x30
-    u8 file[0x48];              // 0x34: FSFile the archive is read through
+    FSFile file;                // 0x34: the archive is read through it
     u8 unk_7c[8];
     NNSSndArcFat *fat;          // 0x84
     void *symbol;               // 0x88
@@ -140,9 +141,6 @@ const NNSSndSeqArcSeqInfo *NNS_SndSeqArcGetSeqInfo(const NNSSndSeqArc *seqArc, i
 
 extern NNSSndArc *G_023bf010;
 #define sCurrent G_023bf010
-
-BOOL FS_SeekFile(void *file, s32 offset, int origin);      // FS_SeekFile
-s32 FS_ReadFile(void *file, void *dst, s32 len);           // FS_ReadFile
 
 void FUN_02337fa0(SNDBankData *bank, int index, SNDWaveArc *waveArc);    // SND_AssignWaveArc
 u32 GetContextField14(const SNDWaveArc *waveArc);                // SND_GetWaveDataCount

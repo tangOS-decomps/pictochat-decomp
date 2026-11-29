@@ -8,40 +8,9 @@
 // work+0x350. Mode 1 rounds the microsecond counter up to the next beacon
 // interval and arms the compare timer there before entering state 0x40; the
 // other modes enter state 0x20.
+#include "include/wl_work_arm7.h"
+#include "include/nds/types.h"
 #include "include/wl_mac_regs.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef unsigned long long u64;
-
-typedef struct WlMacCfg {
-    unsigned char pad[0x18];
-    u16 unk_18;             /* work+0x334 */
-    unsigned char pad2[4];
-    u16 pad3 : 2;
-    u16 bit2 : 1;           /* work+0x33a bit 2 */
-} WlMacCfg;
-
-typedef struct WlMacState {
-    unsigned char pad[0xc];
-    u16 mode;               /* work+0x350 */
-    u16 unk_e;              /* work+0x352 */
-    unsigned char pad2[2];
-    u16 unk_12;             /* work+0x356 */
-    unsigned char pad3[0x64 - 0x14];
-    u16 unk_64;             /* work+0x3a8 */
-    unsigned char pad4[0x6e - 0x66];
-    u16 beaconPeriod;       /* work+0x3b2 */
-    unsigned char pad5[0x7c - 0x70];
-    u16 unk_7c;             /* work+0x3c0 */
-} WlMacState;
-
-typedef struct WlWork {
-    unsigned char pad[0x690];
-    u16 unk_690;
-} WlWork;
-
-#define WL_WORK (*(WlWork **)0x0380fff4)
 
 extern void WlMac_Reset(void);
 extern void WlMac_SetState(u32 state);
@@ -58,8 +27,8 @@ extern u64 _ll_udiv(u64 a, u64 b);
 
 void WlMac_Start(void)
 {
-    WlMacState *mac = (WlMacState *)((unsigned char *)WL_WORK + 0x344);
-    WlMacCfg *cfg = (WlMacCfg *)((unsigned char *)WL_WORK + 0x31c);
+    WlMacState *mac = &WL_WORK->mac;
+    WlMacCfg *cfg = &WL_WORK->cfg;
     u64 tsf;
     u16 *t;
     u32 period;
@@ -67,11 +36,11 @@ void WlMac_Start(void)
     WlMac_Reset();
     FUN_00dd45a8(W_RANDOM + (W_RANDOM << 8), W_RANDOM);
 
-    mac->unk_7c = 1;
+    mac->beaconFlags = 1;
     if (cfg->bit2 == 1)
-        mac->unk_7c |= 0x20;
+        mac->beaconFlags |= 0x20;
     if (cfg->unk_18 != 0)
-        mac->unk_7c |= 0x10;
+        mac->beaconFlags |= 0x10;
     mac->unk_12 = 0;
 
     W_WEP_CNT = 0x8000;
@@ -88,7 +57,7 @@ void WlMac_Start(void)
     W_RXCNT = 0x8000;
     W_IF = 0xffff;
     W_RXSTAT_OVF_IE = 0x1fff;
-    if (WL_WORK->unk_690 & 8)
+    if (WL_WORK->features & 8)
         W_RXSTAT_INC_IE = 0x400;
     else
         W_RXSTAT_INC_IE = 0;
@@ -132,11 +101,11 @@ void WlMac_Start(void)
         break;
     case 2:
         W_IE = 0xe0bf;
-        if (WL_WORK->unk_690 & 0x20) {
+        if (WL_WORK->features & 0x20) {
             W_IE |= 0x40;
             W_RXSTAT_INC_IE |= 0x68;
         }
-        if (mac->unk_64 & 1)
+        if (mac->bssid[0] & 1)
             W_RXFILTER = 0x581;
         else
             W_RXFILTER = 0x181;
@@ -149,7 +118,7 @@ void WlMac_Start(void)
     case 3:
         W_IF = 0xffff;
         W_IE = 0xc03f;
-        if (mac->unk_64 & 1)
+        if (mac->bssid[0] & 1)
             W_RXFILTER = 0x401;
         else
             W_RXFILTER = 1;
@@ -171,7 +140,7 @@ void WlMac_Start(void)
     W_POWER_048 = 0;
     FUN_00dd36f0();
     W_TXREQ_SET = 2;
-    if (mac->unk_e == 1)
+    if (mac->powerMgtMode == 1)
         FUN_00dd3510(2); /* the ROM passes the 2 still in r0 */
     WlMac_WaitReady();
 }

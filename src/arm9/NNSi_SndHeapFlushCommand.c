@@ -2,8 +2,6 @@
 #include "include/nns_sndheap.h"
 #include "include/nitro/snd/snd.h"
 
-#define SND_COMMAND_BLOCK 1
-
 // Makes sure the ARM7 has finished with everything queued so far, so memory a
 // dispose callback released is no longer in use.
 void NNSi_SndHeapFlushCommand(void)

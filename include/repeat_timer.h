@@ -2,6 +2,7 @@
 #define REPEAT_TIMER_H
 
 #include "include/game_common.h"
+#include "include/input.h"
 
 /* Hold-to-repeat timer: due at firstDelay, then every (repeatAt - firstDelay) frames. */
 typedef struct {
@@ -32,8 +33,6 @@ void RepeatTimer_Step(RepeatTimer *timer);
 void RepeatTimer_Reset(RepeatTimer *timer);
 BOOL RepeatTimer_IsDue(const RepeatTimer *timer);
 u16 RepeatTimer_HasFired(const RepeatTimer *timer);
-int Input_GetTrigger(int mask);
-int Input_GetHeld(int mask);
 
 void KeyRepeat_Init(u16 mask);
 void KeyRepeat_Update(void);

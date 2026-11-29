@@ -5,8 +5,8 @@ void CommLink_SendPeerTable(void);
 
 void CommLink_OnPeerTableSent(void *arg)
 {
-    G_023bd698.unk_20 = 0;
-    if (G_023bd698.unk_24 != 0) {
+    G_023bd698.peerTableBusy = 0;
+    if (G_023bd698.peerTablePending != 0) {
         CommLink_SendPeerTable();
     }
 }

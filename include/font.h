@@ -48,6 +48,7 @@ typedef struct FontFlags {
     u32 unk_2 : 30;
 } FontFlags;
 
+// One font descriptor in the font table G_0238db74 (0x20 bytes).
 typedef struct Font {
     const u16 *bitmaps;         // 0x00
     const u16 *codes;           // 0x04: sorted single codes
@@ -69,6 +70,12 @@ typedef struct FontCanvas {
     u16 height;                 // 0x06
     u16 locked;                 // 0x08: nonzero blocks drawing
 } FontCanvas;
+
+// A canvas together with the font table drawn into it (set up by FontCanvas_Init).
+typedef struct FontTarget {
+    FontCanvas canvas;          // 0x00
+    const Font *fonts;          // 0x0c
+} FontTarget;
 
 // Text placement word, passed by value: a signed position, where that point
 // sits on the text block (anchor), and how each line sits inside the block
@@ -100,6 +107,10 @@ int Font_GetTextWidth(const Font *font, const u16 *str, int spacing);
 int Font_SetDefaultChar(Font *font, u16 code);
 int Font_GetStartX(FontAlign align, int width);
 int Font_GetStartY(FontAlign align, int height);
+void Font_Init(Font *font, const FontGlyphHeader *glyphs, const FontMapHeader *map);
+void FontCanvas_Init(FontTarget *target, u16 *pixels, u16 width, u16 height, int locked, const Font *fonts);
+void Font_DrawString(const Font *font, FontCanvas *canvas, FontAlign hAlign, FontAlign vAlign,
+                     int letterSpacing, int lineSpacing, const u16 *str, int color);
 
 #ifdef __cplusplus
 }

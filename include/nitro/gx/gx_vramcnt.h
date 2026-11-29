@@ -1,8 +1,8 @@
 #ifndef NITRO_GX_GX_VRAMCNT_H
 #define NITRO_GX_GX_VRAMCNT_H
 
-// NitroSDK gx/gx_vramcnt: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK gx_vramcnt: handing the VRAM banks to the 2D/3D engines and
+// taking them back.
 
 #include "include/nds/types.h"
 

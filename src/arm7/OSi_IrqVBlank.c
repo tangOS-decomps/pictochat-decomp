@@ -1,24 +1,18 @@
 // decomp: module=arm7 addr=0x022c46c4 name=OSi_IrqVBlank
 // flags: -O4,s -noThumb
+#include "include/os_irq.h"
 
 // V-blank interrupt entry: bumps the V-blank counter at 0x02fffc3c, runs the
-// V-blank callback slot of OSi_IrqCallbackInfo (G_03804ef4[8]) and sets the
-// V-blank bit of the IRQ check flag.
-
-typedef struct OSIrqCallbackInfo {
-    void (*func)(void);
-    unsigned int enable;
-    void *arg;
-} OSIrqCallbackInfo;
-
-extern OSIrqCallbackInfo G_03804ef4[];
+// V-blank callback slot of OSi_IrqCallbackInfo and sets the V-blank bit of the
+// IRQ check flag. The SDK calls this slot's function with no argument, through
+// the same cast.
 
 void OSi_IrqVBlank(void)
 {
     void (*func)(void);
-    func = G_03804ef4[8].func;
-    (*(unsigned int *)0x02fffc3c)++;
+    func = (void (*)(void))OSi_IrqCallbackInfo[OSi_IRQCALLBACK_NO_VBLANK].func;
+    HW_VBLANK_COUNT++;
     if (func != 0)
         func();
-    *(volatile unsigned int *)0x0380fff8 |= 1;
+    OS_IRQ_CHECK_FLAG |= OS_IE_V_BLANK;
 }

@@ -2,14 +2,9 @@
 #pragma optimize_for_size on
 #include "include/touch_button.h"
 #include "include/input.h"
+#include "include/hit_box.h"
 
-extern u16 Input_GetTouchX(void);
-extern u16 Input_GetTouchY(void);
-extern TouchState Input_GetTouchState(void);
-extern int HitBoxTable_FindAt(const void *hitAreas, int x, int y);
-extern void TouchButton_Reset(TouchButton *button);
-
-void TouchButton_Update(TouchButton *button, const void *hitAreas)
+void TouchButton_Update(TouchButton *button, const HitBoxTable *hitAreas)
 {
     int x = Input_GetTouchX();
     int y = Input_GetTouchY();

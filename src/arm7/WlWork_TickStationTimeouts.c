@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022da290 name=WlWork_TickStationTimeouts
 // flags: -O4,s -noThumb
+#include "include/wl_work_arm7.h"
 
 // Counts down the timeout of every live station entry (0xffff never expires).
 // An associated station that runs out goes back to state 0x20 and its queued
@@ -17,25 +18,6 @@ typedef struct WlStation {
     unsigned short unk_1a;
 } WlStation;
 
-typedef struct WlWork {
-    unsigned char pad0[0x31c];
-    WlStation *stations;            /* +0x31c */
-    unsigned char pad1[2];
-    unsigned short stationCount;    /* +0x322 */
-    unsigned char pad2[0x2c];
-    unsigned short mode;            /* +0x350 */
-    unsigned char pad3[0x7a];
-    unsigned short targetAid;       /* +0x3cc */
-    unsigned char pad4[0x15e];
-    unsigned short activeCount;     /* +0x52c */
-    unsigned short activeMask;      /* +0x52e */
-    unsigned short knownMask;       /* +0x530 */
-    unsigned short assocMask;       /* +0x532 */
-    unsigned short lostMask;        /* +0x534 */
-} WlWork;
-
-#define WL_WORK (*(WlWork **)0x0380fff4)
-
 extern unsigned int WlWork_GetStationState(unsigned int aid);
 extern void FUN_022d9c60(unsigned short aid, unsigned int state);
 extern void WlTx_CancelAid(unsigned int aid);
@@ -49,12 +31,12 @@ extern void WlWork_DropLink(void);
 void WlWork_TickStationTimeouts(void)
 {
     WlWork *work = WL_WORK;
-    WlStation *st = &work->stations[1];
+    WlStation *st = &work->cfg.stations[1];
     unsigned int aid;
     unsigned int seen = 0;
-    unsigned int active = work->activeCount;
+    unsigned int active = work->masks.activeCount;
 
-    for (aid = 1; aid < work->stationCount; aid++, st++) {
+    for (aid = 1; aid < work->cfg.stationCount; aid++, st++) {
         if (st->state != 0) {
             if (st->timeout != 0 && st->timeout != 0xffff) {
                 st->timeout--;
@@ -64,13 +46,13 @@ void WlWork_TickStationTimeouts(void)
 
                         FUN_022d9c60(aid, 0x20);
                         WlTx_CancelAid(aid);
-                        if (work->mode == 1) {
+                        if (work->mac.mode == 1) {
                             if (prev > 0x20) {
                                 unsigned short *ind;
 
-                                WL_WORK->lostMask |= 1 << aid;
+                                WL_WORK->masks.lostMask |= 1 << aid;
                                 WlWork_SetTxPendingBit(aid, 0);
-                                WL_WORK->knownMask |= 1 << aid;
+                                WL_WORK->masks.knownMask |= 1 << aid;
                                 ind = FUN_022dfed8(st->mac, 1, 0);
                                 if (ind != 0) {
                                     *ind = 1;
@@ -80,7 +62,7 @@ void WlWork_TickStationTimeouts(void)
                                 }
                                 WlInd_PostDeauth(st->mac, 1);
                             }
-                        } else if (aid == work->targetAid) {
+                        } else if (aid == work->mac.targetAid) {
                             unsigned short *ind = FUN_022dfed8(st->mac, 1, 0);
 
                             if (ind != 0) {
@@ -95,7 +77,7 @@ void WlWork_TickStationTimeouts(void)
                         }
                     }
                     st->state = 0;
-                    work->activeCount--;
+                    work->masks.activeCount--;
                 }
             }
             seen++;

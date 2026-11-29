@@ -18,7 +18,7 @@ void FUN_0232a648(u16 aid, const u8 *macAddress);
 
 void CommLink_OnRejoinAlarm(void *arg)
 {
-    G_023bd698.unk_14 = 0;
+    G_023bd698.rejoining = 0;
     CommChannels_SetHostFilter(NULL);
     if (G_023bd698.aid == 0 && Comm_GetState() == 7) {
         MI_CpuCopy8(G_023bd754, G_023bd7b4, sizeof(G_023bd7b4));

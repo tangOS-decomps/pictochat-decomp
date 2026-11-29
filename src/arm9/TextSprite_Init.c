@@ -5,10 +5,7 @@
 
 #define STRING_ID_NONE 0xFFFF
 
-extern MessageEntry *MessageTable_GetEntry(void *messages, int id);
 extern const u16 *StringTable_GetString(int stringId);
-extern void NNS_FndAppendListObject(TextCanvas *canvas, TextSprite *sprite);
-extern void MessageTable_MeasureText(void *messages, int id, int *x, int *y, int *width, int *height, const u16 *string);
 extern u32 Oam_GetObjSizeForArea(int width, int height);
 extern void Oam_GetObjDimensions(u32 objSize, int *width, int *height);
 extern int TextCanvas_DrawMessage(TextCanvas *canvas, void *messages, int id, int originX, int originY,
@@ -60,7 +57,7 @@ void TextSprite_Init(TextCanvas *canvas, TextSprite *sprite, void *messages, int
     sprite->height = (u8)height;
 
     if (allocate) {
-        NNS_FndAppendListObject(canvas, sprite);
+        NNS_FndAppendListObject(&canvas->sprites, sprite);
         sprite->charNo = canvas->charBase2;
         sprite->objSize = Oam_GetObjSizeForArea(width, height);
         Oam_GetObjDimensions(sprite->objSize, &cellWidth, &cellHeight);

@@ -1,8 +1,7 @@
 #ifndef NITRO_SPI_TP_H
 #define NITRO_SPI_TP_H
 
-// NitroSDK spi/tp: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK spi/tp: the touch panel, sampled by the ARM7.
 
 #include "include/nds/types.h"
 #include "include/tp.h"

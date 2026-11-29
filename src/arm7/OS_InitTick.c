@@ -4,41 +4,29 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/tick.h"
 
-// One-shot bring-up for the SPI/AUX block guarded by the flag word at
-// 0x038051f0: marks it busy, sets bit 0 of the 0x038051ec status word, clears
-// the two callback slots, resets REG_SPICNT/REG_SPIDATA and re-enables SPI with
-// 0xc1, installs the 0x037fdc84 handler on IRQ source 8 and unmasks it.
+// One-shot start of the tick counter: reserves hardware timer 0, clears the
+// 64-bit overflow count, restarts the timer with its overflow interrupt
+// (prescaler /64) and installs OSi_CountUpTick as the timer-0 IRQ handler.
 
-extern void FUN_037fdc84(void);
-
-typedef struct Spi {
-    unsigned short busy;    // 0x00
-    unsigned short pad;     // 0x02
-    int state;              // 0x04
-    int callback;           // 0x08
-    int userdata;           // 0x0c
-} Spi;
-
-extern Spi G_038051f0;
+extern void FUN_037fdc84(void);   /* OSi_CountUpTick (WRAM copy) */
 
 void OS_InitTick(void)
 {
-    if (G_038051f0.busy != 0) {
+    if (OSi_UseTick) {
         return;
     }
 
-    G_038051f0.busy = 1;
-    OSi_SetTimerReserved(0);
+    OSi_UseTick = TRUE;
+    OSi_SetTimerReserved(OS_TIMER_0);
 
-    G_038051f0.callback = 0;
-    G_038051f0.userdata = 0;
+    OSi_TickCounter = 0;
 
-    *(volatile unsigned short *)0x04000102 = 0;
-    *(volatile unsigned short *)0x04000100 = 0;
-    *(volatile unsigned short *)0x04000102 = 0xc1;
+    reg_OS_TM0CNT_H = 0;
+    reg_OS_TM0CNT_L = 0;
+    reg_OS_TM0CNT_H = OSi_TICK_TIMER_CONTROL;
 
-    OS_SetIrqFunction(8, (void *)FUN_037fdc84);
-    OS_EnableIrqMask(8);
+    OS_SetIrqFunction(OS_IE_TIMER0, FUN_037fdc84);
+    OS_EnableIrqMask(OS_IE_TIMER0);
 
-    G_038051f0.state = 0;
+    OSi_NeedResetTimer = FALSE;
 }

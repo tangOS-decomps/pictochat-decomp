@@ -1,8 +1,7 @@
 #ifndef NITRO_MI_DMA_H
 #define NITRO_MI_DMA_H
 
-// NitroSDK mi/dma: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK mi_dma: copies and fills through the four DMA channels.
 
 #include "include/nds/types.h"
 

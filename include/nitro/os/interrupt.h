@@ -1,8 +1,8 @@
 #ifndef NITRO_OS_INTERRUPT_H
 #define NITRO_OS_INTERRUPT_H
 
-// NitroSDK os/interrupt: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_interrupt / os_irqHandler: interrupt masking, the IRQ handler
+// table and the IRQ entry point.
 
 #include "include/nds/types.h"
 #include "include/os_irq.h"

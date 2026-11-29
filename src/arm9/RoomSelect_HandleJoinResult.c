@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02324fb0 name=RoomSelect_HandleJoinResult
 #include "include/room_select.h"
+#include "include/chat_scene.h"
+#include "include/TextLayoutEngine.h"
 
 #pragma optimize_for_size on
 
@@ -8,8 +10,6 @@
 #define ROOM_RESULT_FAILED 14
 
 extern int Comm_GetState(void);
-extern u32 *FUN_023260bc(void);
-extern int TextLayout_SetSpacing(u16 *dest, u32 format);
 extern void Dialog_ShowString(int stringId, int type);
 extern void Dialog_ShowText(int stringId, int type, const u16 *text);
 extern void ButtonBar_SetItemString(int stringId, int index);

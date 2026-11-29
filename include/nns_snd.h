@@ -6,7 +6,7 @@
 
 #include "include/nds/types.h"
 #include "include/nns_fnd.h"
-#include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 #include "include/os_message.h"
 #include "include/nitro/snd/snd.h"
 
@@ -139,6 +139,15 @@ static inline BOOL NNS_SndHandleIsValid(const NNSSndHandle *handle)
 
 void NNSi_SndStopSeq(NNSSndSeqPlayer *seqPlayer, int fadeFrame);
 void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
+void NNS_SndHandleInit(NNSSndHandle *handle);
+void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int fadeFrame);
+void NNS_SndPlayerStopSeqAll(int fadeFrame);
+void NNS_SndPlayerMoveVolume(NNSSndHandle *handle, int targetVolume, int frames);
+void NNS_SndPlayerSetTrackPitch(NNSSndHandle *handle, u32 trackBitMask, int pitch);
+void NNS_SndPlayerSetTrackPan(NNSSndHandle *handle, u32 trackBitMask, int pan);
+int NNS_SndPlayerCountPlayingSeqByPlayerNo(int playerNo);
+void NNS_SndInit(void);
+void NNS_SndMain(void);
 NNSSndSeqPlayer *NNSi_SndAllocSeqPlayer(int prio);
 void NNSi_SndPlayerHeapDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
 
@@ -185,8 +194,6 @@ extern NNSFndList G_023bee48;
 #define sStrmList G_023bee48
 extern NNSiSndStrmChannel G_023bee54[16];
 #define sStrmChannel G_023bee54
-
-void PM_DeletePostSleepCallback(PMGenCallbackInfo *info);       // PM_DeletePostSleepCallback
 
 void NNSi_SndStrmForceStop(NNSSndStrm *stream);
 void NNSi_SndStrmShutdown(NNSSndStrm *stream);
@@ -249,13 +256,10 @@ BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int for
                   int capOut, BOOL repeat, int sampleRate, int volume, int panL, int panR,
                   int numBlocks, NNSSndCaptureCallback callback, void *arg);  // StartCapture
 
-
 extern NNSiSndMainWork G_023be530;
 #define sSndMain G_023be530
 
 // SDK and NNS calls not matched yet.
-void PM_PrependPreSleepCallback(PMGenCallbackInfo *info);               // PM_AppendPreSleepCallback
-void PM_AppendPostSleepCallback(PMGenCallbackInfo *info);               // PM_AppendPostSleepCallback
 void NNSi_SndBeginSleep(void *arg);                               // BeginSleep (no symbol row)
 void NNSi_SndEndSleep(void *arg);                               // EndSleep (no symbol row)
 void NNSi_SndInitResourceMgr(void);
@@ -272,7 +276,6 @@ void NNSi_SndPlayerInit(void);                                    // NNSi_SndPla
 void NNSi_SndPlayerMain(void);                                    // NNSi_SndPlayerMain
 void NNSi_SndCaptureMain(void);
 void NNSi_SndArcStrmMain(void);                                    // NNSi_SndArcStrmMain
-
 
 #ifdef __cplusplus
 }

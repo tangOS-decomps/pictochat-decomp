@@ -13,6 +13,7 @@ extern "C" {
 #define SND_PLAYER_VARIABLE_NUM 16
 #define SND_GLOBAL_VARIABLE_NUM 16
 
+// Shared with the ARM7 sound driver; read through DC_InvalidateRange.
 typedef struct SNDSharedWork {
     vu32 finishCommandTag;      // 0x00
     vu32 playerStatus;          // 0x04: bit per playing sequence player
@@ -32,7 +33,7 @@ typedef struct SNDSharedWork {
 #include "include/nitro/snd/common/alarm.h"
 
 // SNDi_Work. The linker splits it into several symbols, so code reaches the
-// parts through G_0380583c (channels, alarms) and G_03805d7c (players).
+// channels and alarms through one base address and the players through another.
 typedef struct SNDWork {
     SNDExChannel channel[SND_CHANNEL_NUM];  // 0x000
     SNDPlayer player[SND_PLAYER_NUM];       // 0x540

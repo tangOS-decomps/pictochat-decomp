@@ -7,13 +7,9 @@
 
 #define COMM_STATUS_SIZE 0x7d0
 
-typedef struct {
-    u32 unk_0;
-    void *status;
-} CommWork;
-
-void *Comm_GetStatusBuffer(void)
+/* The WM status block the ARM7 keeps up to date, freshly read from memory. */
+WMStatus *Comm_GetStatusBuffer(void)
 {
-    DC_InvalidateRange(((CommWork *)G_023bd5e0.work)->status, COMM_STATUS_SIZE);
-    return ((CommWork *)G_023bd5e0.work)->status;
+    DC_InvalidateRange(G_023bd5e0.work->status, COMM_STATUS_SIZE);
+    return G_023bd5e0.work->status;
 }

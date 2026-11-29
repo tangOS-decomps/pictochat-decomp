@@ -2,8 +2,6 @@
 #include "include/sound.h"
 #include "include/nitro/snd/snd.h"
 
-extern u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(int player);
-
 BOOL Sound_IsBusy(void)
 {
     int player = 0;

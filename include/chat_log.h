@@ -34,4 +34,12 @@ typedef struct {
 
 extern ChatLog G_0239c930;
 
+/* Steps the log cursor one entry older (direction < 0) or newer; TRUE when it moved.
+   The arrow buttons call it with scrollView 0, the scroll buttons with 1. */
+BOOL ChatLog_StepCursor(int direction, BOOL scrollView);
+void ChatLog_CursorUp(void);
+void ChatLog_CursorDown(void);
+void ChatLog_ScrollUp(void);
+void ChatLog_ScrollDown(void);
+
 #endif

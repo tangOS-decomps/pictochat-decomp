@@ -14,7 +14,7 @@ void Comm_DropLink(void)
 
     if (Comm_GetState() == 7) {
         saved = OS_DisableInterrupts();
-        G_023bd698.unk_14 = 0;
+        G_023bd698.rejoining = 0;
         OS_CancelAlarm(&G_023bd728);
         CommChannels_SetHostFilter(NULL);
         G_023bd698.leaveRequested = 1;

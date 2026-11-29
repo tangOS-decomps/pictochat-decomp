@@ -28,10 +28,16 @@ typedef struct OSTickStatics {
     vu64 tickCounter;       // 0x08: timer 0 overflows so far
 } OSTickStatics;
 
+#ifdef SDK_ARM7
+extern OSTickStatics G_038051f0;
+#define OSi_TickStatics G_038051f0
+#else
 extern OSTickStatics G_023c0ae0;
-#define OSi_UseTick G_023c0ae0.useTick
-#define OSi_NeedResetTimer G_023c0ae0.needResetTimer
-#define OSi_TickCounter G_023c0ae0.tickCounter
+#define OSi_TickStatics G_023c0ae0
+#endif
+#define OSi_UseTick OSi_TickStatics.useTick
+#define OSi_NeedResetTimer OSi_TickStatics.needResetTimer
+#define OSi_TickCounter OSi_TickStatics.tickCounter
 
 // os_timer.c: one bit per hardware timer the SDK has reserved.
 #ifdef SDK_ARM7

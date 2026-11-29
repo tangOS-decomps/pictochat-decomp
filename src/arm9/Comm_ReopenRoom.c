@@ -22,7 +22,7 @@ void Comm_ReopenRoom(void *arg)
     Comm_ClearBusy();
     if (cb->errcode == 0) {
         Comm_SetState(1);
-        if (G_023bd698.unk_14 != 0) {
+        if (G_023bd698.rejoining != 0) {
             int rank = CommLink_GetMacRank();
 
             CommChannels_SetHostFilter(CommLink_IsKnownPeer);

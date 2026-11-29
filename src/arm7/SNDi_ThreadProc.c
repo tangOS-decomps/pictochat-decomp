@@ -1,13 +1,13 @@
 // decomp: module=arm7 addr=0x022c7be0 name=SNDi_ThreadProc
 // flags: -O4,s
 #include "include/nitro/snd/snd.h"
+#include "include/os_tick.h"
 
 // Sound thread body: sets up the driver and a periodic alarm, then services one
 // message at a time (1 = periodic tick, 2 = wakeup) forever.
 
 #pragma thumb on
 
-typedef unsigned long long OSTick;
 
 extern unsigned char G_03805324[];
 extern void *G_03805304[8];

@@ -29,4 +29,16 @@ typedef struct {
 
 extern InputState G_0236d50c;
 
+void Input_Init(void);
+void Input_Update(void);
+void Input_EnableTouch(void);
+u16 Input_ReadPad(void);
+int Input_GetTrigger(int mask);
+int Input_GetHeld(int mask);
+int Input_GetRelease(int mask);
+u16 Input_IsTouching(void);
+TouchState Input_GetTouchState(void);
+u16 Input_GetTouchX(void);
+u16 Input_GetTouchY(void);
+
 #endif

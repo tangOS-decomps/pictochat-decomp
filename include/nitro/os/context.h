@@ -1,8 +1,7 @@
 #ifndef NITRO_OS_CONTEXT_H
 #define NITRO_OS_CONTEXT_H
 
-// NitroSDK os/context: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_context: saving and loading a thread's registers.
 
 #include "include/nds/types.h"
 #include "include/os_thread.h"

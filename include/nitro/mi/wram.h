@@ -1,8 +1,7 @@
 #ifndef NITRO_MI_WRAM_H
 #define NITRO_MI_WRAM_H
 
-// NitroSDK mi/wram: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK mi_wram: which CPU owns the shared work RAM banks.
 
 #include "include/nds/types.h"
 

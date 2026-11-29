@@ -19,11 +19,11 @@ void CommLink_Reset(void)
     G_023bd698.leaving = 0;
     G_023bd698.unk_2c = 0;
     G_023bd698.unk_48 = 0;
-    G_023bd698.unk_14 = 0;
+    G_023bd698.rejoining = 0;
     G_023bd698.unk_1c = 0;
-    G_023bd698.unk_10 = 0;
-    G_023bd698.unk_20 = 0;
-    G_023bd698.unk_24 = 0;
+    G_023bd698.keepAliveBusy = 0;
+    G_023bd698.peerTableBusy = 0;
+    G_023bd698.peerTablePending = 0;
     G_023bd698.unk_0 = 8;
     G_023bd698.tickLo = 0;
     G_023bd698.tickHi = 0;

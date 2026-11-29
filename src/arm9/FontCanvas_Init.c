@@ -2,13 +2,7 @@
 #pragma thumb on
 #include "include/font.h"
 
-// A canvas together with the font table drawn into it.
-typedef struct FontTarget {
-    FontCanvas canvas;      // 0x00
-    const Font *fonts;      // 0x0c
-} FontTarget;
-
-void FontCanvas_Init(FontTarget *target, u16 *pixels, int width, int height, int locked, const Font *fonts)
+void FontCanvas_Init(FontTarget *target, u16 *pixels, u16 width, u16 height, int locked, const Font *fonts)
 {
     target->canvas.pixels = pixels;
     target->canvas.width = width;

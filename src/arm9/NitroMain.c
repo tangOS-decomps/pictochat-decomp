@@ -10,6 +10,8 @@
 #include "include/nitro/os/tick.h"
 #include "include/nitro/rtc/rtc.h"
 #include "include/nitro/spi/tp.h"
+#include "include/font_access.h"
+#include "include/input.h"
 #include "include/name_tag_cache.h"
 #include "include/sys_sync.h"
 
@@ -37,12 +39,10 @@ extern void System_CheckBootButtons(void);
 extern void Boot_EmptyHookEarly(void);
 extern int SysSync_Update(void);
 extern void Sleep_Init(void);
-extern void Font_InitAll(void);
 extern void FUN_02321c70(void);
 extern void Sound_Init(void);
 extern void FUN_023202b0(int mode);
 extern void Boot_EmptyHookLate(void);
-extern void Input_EnableTouch(void);
 extern void Oam_FinishFrame(void);
 extern void TextCanvas_LoadPendingSprites(void);
 extern void System_UpdateFrame(void);

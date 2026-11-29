@@ -2,17 +2,13 @@
 #define SPRITE_ANIM_H
 
 #include "include/oam_buffer.h"
+#include "include/font.h"
 
-/* Where a frame's offset is measured from, relative to the frame's size. */
+/* A frame is placed with the same anchor word the text code uses: x.pos/y.pos is
+   measured from the point given by x.anchor/y.anchor on the frame's size. */
 typedef struct {
-    s16 offset : 12;
-    u16 align : 2;
-    u16 : 2;
-} SpriteAnchor;
-
-typedef struct {
-    SpriteAnchor x;
-    SpriteAnchor y;
+    FontAlign x;
+    FontAlign y;
     u32 frame;
 } SpriteAnimFrame;
 
@@ -25,7 +21,6 @@ typedef struct {
     u8 header[8];
     SpriteAnimFrame frames[1];
 } SpriteAnim;
-
 
 /* One OAM entry of a frame, plus the character index relative to the sprite's char data. */
 typedef struct {

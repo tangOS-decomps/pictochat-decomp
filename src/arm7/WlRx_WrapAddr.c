@@ -1,8 +1,6 @@
 // decomp: module=arm7 addr=0x022c2f70 name=WlRx_WrapAddr
 // flags: -O4,s -noThumb
-
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "include/nds/types.h"
 
 extern unsigned char *G_0380fff4;
 

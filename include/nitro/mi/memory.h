@@ -1,8 +1,7 @@
 #ifndef NITRO_MI_MEMORY_H
 #define NITRO_MI_MEMORY_H
 
-// NitroSDK mi/memory: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK mi_memory: CPU copies and fills of 8, 16 and 32-bit units.
 
 #include "include/nds/types.h"
 

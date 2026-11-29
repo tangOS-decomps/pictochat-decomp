@@ -14,10 +14,10 @@ void CommLink_SendKeepAlive(void)
 {
     CommPacketHeader header;
 
-    if (G_023bd698.unk_10 != 0) {
+    if (G_023bd698.keepAliveBusy != 0) {
         return;
     }
-    G_023bd698.unk_10 = 1;
+    G_023bd698.keepAliveBusy = 1;
     header.kind = 5;
     header.size = sizeof(header) + sizeof(G_023bd7b4);
     header.seed = G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;

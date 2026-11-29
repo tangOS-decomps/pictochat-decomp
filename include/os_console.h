@@ -11,6 +11,7 @@ extern "C" {
 
 #define OS_CONSOLE_NITRO        0x80000000
 #define OS_CONSOLE_ISDEBUGGER   0x10000000
+#define OS_CONSOLE_SIZE_MASK    0x0000000f
 #define OS_CONSOLE_SIZE_4MB     0x00000001
 #define OSi_CONSOLE_NOT_DETECT  0xffffffff
 

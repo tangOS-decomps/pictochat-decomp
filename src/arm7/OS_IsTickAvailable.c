@@ -2,9 +2,7 @@
 // flags: -O4,s -noThumb
 #include "include/nitro/os/tick.h"
 
-extern unsigned short G_038051f0;
-
 int OS_IsTickAvailable(void)
 {
-    return G_038051f0;
+    return OSi_UseTick;
 }

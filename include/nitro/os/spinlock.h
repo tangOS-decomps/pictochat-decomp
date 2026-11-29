@@ -1,8 +1,8 @@
 #ifndef NITRO_OS_SPINLOCK_H
 #define NITRO_OS_SPINLOCK_H
 
-// NitroSDK os/spinlock: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_spinLock: lock words shared between the CPUs, and the card
+// and cartridge bus locks built on them.
 
 #include "include/nds/types.h"
 #include "include/os_spinlock.h"

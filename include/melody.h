@@ -2,6 +2,8 @@
 #define MELODY_H
 
 #include "include/game_common.h"
+#include "include/nns_snd.h"
+#include "include/nns_sndarc.h"
 
 #define MELODY_MAX_NOTES   16
 #define MELODY_NUM_PLAYERS 4
@@ -31,7 +33,7 @@ typedef struct {
 } Melody;
 
 typedef struct {
-    u32 soundHandle;
+    NNSSndHandle soundHandle;
     Melody melody;
     u32 startTime;
     BOOL playing;
@@ -49,16 +51,12 @@ typedef struct {
 extern const Melody G_0233ae70;
 extern MelodyQueue G_0238ee3c;
 extern MelodyPlayer G_0238ee44[MELODY_NUM_PLAYERS];
+/* The chat screen's melody buffer: a received or composed melody is copied here and queued. */
+extern Melody G_0239fe4c;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void NNS_SndHandleInit(u32 *handle);
-void NNS_SndPlayerStopSeq(u32 *handle, int fadeFrames);
-void NNS_SndPlayerSetTrackPitch(u32 *handle, int trackMask, int pitch);
-void NNS_SndPlayerSetTrackPan(u32 *handle, int trackMask, int pan);
-void NNS_SndArcPlayerStartSeqArcEx(u32 *handle, int player, int bank, int priority, int unk_4, int unk_5);
-
 void Melody_Init(void);
 void Melody_Clear(Melody *melody, int length);
 void Melody_Queue(const Melody *melody);
@@ -66,6 +64,8 @@ int Melody_GetLength(const Melody *melody);
 void Melody_StartQueued(void);
 void Melody_Update(void);
 void Melody_SetNoteWait(int index);
+void ChatSound_Init(void);
+void ChatSound_PlayMelody(const Melody *melody);
 #ifdef __cplusplus
 }
 #endif

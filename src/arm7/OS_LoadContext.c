@@ -11,7 +11,7 @@
 // original (CPSR/SPSR bank switching, user-bank ldm, and an S-bit pc write have
 // no C spelling at all), so the asm block is the faithful source, not a
 // transcription of a compiled function.  Counts as matched under the
-// asm-primitive policy - cf. src/arm7/_ZN3IRQ10DisableAllEv_022c6d6c.cpp.
+// asm-primitive policy - cf. src/arm7/OS_DisableInterrupts_IrqAndFiq.c.
 #include "include/nitro/os/context.h"
 
 asm void OS_LoadContext(OSContext *context)

@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022ce538 name=WlRssi_Push
 // flags: -noThumb
+#include "include/nds/types.h"
+
 // NONMATCHING: 3 base-pointer registers live simultaneously -> spills to push/pop{r3,lr} the target doesn't need; tried 3 phrasings (div=999). Logic verified correct vs ROM; not
 // byte-matchable from C at mwccarm dsi/1.3 (see notes/matching-style.md).
 // Counts as decompiled, not matched.
@@ -16,9 +18,6 @@
 // statement reordering) - the base-pointer overlap didn't change; not a
 // logic issue (div counted via size mismatch, candidate compiles 4 bytes
 // larger from the extra push/pop pair). Counts as decompiled, not matched.
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 typedef struct ConnMgr2 {
     char pad[0x574];

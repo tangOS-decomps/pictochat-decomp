@@ -1,8 +1,8 @@
 #ifndef NITRO_CTRDG_CTRDG_H
 #define NITRO_CTRDG_CTRDG_H
 
-// NitroSDK ctrdg/ctrdg: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK ctrdg: detecting and accessing a Game Boy Advance cartridge in
+// slot 2.
 
 #include "include/nds/types.h"
 #include "include/ctrdg_common.h"

@@ -6,6 +6,8 @@
 // internal helpers every WM_ call goes through.
 
 #include "include/nds/types.h"
+#include "include/os_thread.h"
+#include "include/os_tick.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -62,31 +64,107 @@ enum {
     WM_APIID_PORT_RECV = 0x82
 };
 
-// Status block shared with the ARM7. Only the fields this code reads are
-// named; the ARM7 writes it, so every read is preceded by a cache invalidate.
+// One queued MP port send (WM_SetMPDataToPortEx), kept by the ARM7 in the
+// status block. Entries are chained by index; 0xffff ends a chain.
+#define WM_SEND_QUEUE_NUM 32
+#define WM_SEND_QUEUE_END 0xffff
+#define WM_PRIORITY_LEVEL 4
+
+typedef struct WMPortSendQueueData {
+    u16 next;                   // 0x00: next entry index
+    u16 port;                   // 0x02
+    u16 destBitmap;             // 0x04: AIDs asked for
+    u16 restBitmap;             // 0x06: AIDs still to reach
+    u16 sentBitmap;             // 0x08: AIDs reached so far
+    u16 sendingBitmap;          // 0x0a: AIDs the current exchange went to
+    u16 padding;                // 0x0c
+    u16 size;                   // 0x0e: bytes
+    u16 seqNo;                  // 0x10
+    u16 retryCount;             // 0x12
+    const u16 *data;            // 0x14
+    WMCallbackFunc callback;    // 0x18
+    void *arg;                  // 0x1c
+} WMPortSendQueueData;
+
+typedef struct WMPortSendQueue {
+    u16 head;
+    u16 tail;
+} WMPortSendQueue;
+
+// Status block shared with the ARM7. The ARM7 writes it, so every read on the
+// ARM9 is preceded by a cache invalidate. Fields neither side's matched code
+// touches are left as byte runs.
 typedef struct WMStatus {
-    u16 state;              // 0x000
-    u8 unk_002[0xa];
-    u32 mp_flag;            // 0x00c
-    u8 unk_010[0x2c];
+    u16 state;              // 0x000: WM_STATE_*
+    u16 BusyApiid;          // 0x002
+    BOOL apiBusy;           // 0x004
+    BOOL scan_continue;     // 0x008
+    u32 mp_flag;            // 0x00c: MP running
+    BOOL dcf_flag;          // 0x010
+    BOOL ks_flag;           // 0x014
+    BOOL dcf_sendFlag;      // 0x018
+    BOOL VSyncFlag;         // 0x01c
+    u8 wlVersion[8];        // 0x020
+    u16 macVersion;         // 0x028
+    u16 rfVersion;          // 0x02a
+    u16 bbpVersion[2];      // 0x02c
+    u16 mp_parentSize;      // 0x030: MP data bytes per parent frame
+    u16 mp_childSize;       // 0x032: MP data bytes per child frame
+    u16 mp_parentMaxSize;   // 0x034
+    u16 mp_childMaxSize;    // 0x036
+    u16 mp_sendSize;        // 0x038
+    u16 mp_recvSize;        // 0x03a
     u16 mp_maxSendSize;     // 0x03c
     u16 mp_maxRecvSize;     // 0x03e
-    u8 unk_040[0x3c];
+    u16 mp_parentVCount;    // 0x040
+    u16 mp_childVCount;     // 0x042
+    u16 mp_parentInterval;  // 0x044: microseconds
+    u16 mp_childInterval;   // 0x046: microseconds
+    OSTick mp_parentIntervalTick;   // 0x048: the same in ticks
+    OSTick mp_childIntervalTick;    // 0x050
+    u16 mp_minFreq;         // 0x058
+    u16 mp_freq;            // 0x05a
+    u16 mp_maxFreq;         // 0x05c
+    u16 mp_vsyncOrderedFlag;    // 0x05e
+    u16 mp_vsyncFlag;       // 0x060
+    s16 mp_count;           // 0x062
+    s16 mp_limitCount;      // 0x064
+    u8 unk_066[0x16];
     u16 *mp_sendBuf;        // 0x07c
     u8 unk_080[6];
-    u16 unk_086;
-    u8 unk_088[0x14];
+    u16 unk_086;            // read by WM_SetMPDataToPortEx after child_bitmap
+    u8 unk_088[0xa];
+    u16 mp_minPollBmpMode;  // 0x092
+    u16 mp_singlePacketMode;    // 0x094
+    u16 unk_096;
+    u16 mp_defaultRetryCount;   // 0x098
+    u16 mp_ignoreFatalErrorMode;    // 0x09a
     u16 mp_ignoreSizePrecheckMode;  // 0x09c
     u8 unk_09e[0x1e];
     u16 linkLevel;          // 0x0bc
     u8 unk_0be[8];
-    u16 unk_0c6;
+    u16 unk_0c6;            // a child may only start MP while this is 1
     u8 unk_0c8[0x30];
     u16 maxEntry;           // 0x0f8
     u8 unk_0fa[0x88];
-    u16 child_bitmap;       // 0x182
+    u16 child_bitmap;       // 0x182: AIDs of the connected children
     u8 unk_184[4];
-    u16 aid;                // 0x188
+    u16 aid;                // 0x188: own AID, 0 for the parent
+    u8 unk_18a[0x16e];
+    WMPortSendQueueData sendQueueData[WM_SEND_QUEUE_NUM];  // 0x2f8
+    WMPortSendQueue sendQueueFreeList;  // 0x6f8
+    WMPortSendQueue sendQueue[WM_PRIORITY_LEVEL];   // 0x6fc: waiting for an MP exchange
+    WMPortSendQueue readyQueue[WM_PRIORITY_LEVEL];  // 0x70c: kept for another try
+    OSMutex sendQueueMutex; // 0x71c
+    BOOL sendQueueInUse;    // 0x734
+    OSTick mp_lastRecvTick[16]; // 0x738: per AID
+    OSTick mp_lifeTimeTick; // 0x7b8
+    u16 mp_current_minFreq; // 0x7c0: the values MP is running with
+    u16 mp_current_freq;    // 0x7c2
+    u16 mp_current_maxFreq; // 0x7c4
+    u8 unk_7c6[4];
+    u16 mp_current_defaultRetryCount;   // 0x7ca
+    u16 mp_current_ignoreFatalErrorMode;    // 0x7cc
 } WMStatus;
 
 typedef struct WMArm9Buf {
@@ -253,6 +331,8 @@ typedef struct WMPortSendCallback {
     u16 seqNo;                  // 0x1a
     WMCallbackFunc callback;    // 0x1c
     void *arg;                  // 0x20
+    u16 maxSendDataSize;        // 0x24
+    u16 maxRecvDataSize;        // 0x26
 } WMPortSendCallback;
 
 // Passed to a port callback when it is installed and on every receive.

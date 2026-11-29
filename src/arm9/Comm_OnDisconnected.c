@@ -12,7 +12,7 @@ void Comm_OnDisconnected(const WMStartConnectCallback *cb)
     FUN_0232a648(0, NULL);
     if (G_023bd698.leaveRequested == 0) {
         if (Comm_GetState() == 6) {
-            G_023bd698.unk_14 = 1;
+            G_023bd698.rejoining = 1;
         }
         Comm_BeginRequest(Comm_ReopenRoom, FALSE);
     }

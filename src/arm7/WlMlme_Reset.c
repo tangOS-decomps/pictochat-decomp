@@ -1,7 +1,6 @@
 // decomp: module=arm7 addr=0x022da71c name=WlMlme_Reset
 // flags: -noThumb -O4,s
-
-typedef unsigned short u16;
+#include "include/nds/types.h"
 
 extern void FUN_037c6220(u16 val);
 extern void WlWork_ClearCounters(void);

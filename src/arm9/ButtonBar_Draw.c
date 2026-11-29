@@ -18,7 +18,6 @@ extern OamBuffer *Oam_GetSubBuffer(void);
 extern void OamBuffer_AddSpriteAt(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y);
 extern void OamBuffer_AddSpriteAtWithPalette(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y, int palette);
 extern void FUN_023210c8(TextSprite *sprite, int x, int y, int priority, int objMode);
-extern int TouchButton_GetPalette(const TouchButton *button, int id);
 
 void ButtonBar_Draw(void)
 {

@@ -1,8 +1,8 @@
 #ifndef NITRO_WM_WM_H
 #define NITRO_WM_WM_H
 
-// NitroSDK wm/wm: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK wm: the ARM9 wireless manager API (WM_*), which posts requests to
+// the ARM7.
 
 #include "include/nds/types.h"
 #include "include/wm_work.h"

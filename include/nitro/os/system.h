@@ -1,8 +1,7 @@
 #ifndef NITRO_OS_SYSTEM_H
 #define NITRO_OS_SYSTEM_H
 
-// NitroSDK os/system: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_system: start-up, processor mode and boot information.
 
 #include "include/nds/types.h"
 #include "include/pxi_fifo.h"

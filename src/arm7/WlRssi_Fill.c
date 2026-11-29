@@ -1,13 +1,11 @@
 // decomp: module=arm7 addr=0x022ce57c name=WlRssi_Fill
 // flags: -O4,s -noThumb
+#include "include/nds/types.h"
 
 // Fills the 32-entry log ring buffer with a single value and rewinds its write
 // index back to zero.
 
 #pragma opt_strength_reduction off
-
-typedef unsigned char u8;
-typedef unsigned int u32;
 
 typedef struct ConnMgr2 {
     char pad[0x574];

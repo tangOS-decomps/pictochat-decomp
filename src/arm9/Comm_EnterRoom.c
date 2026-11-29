@@ -19,7 +19,7 @@ void Comm_JoinHost(CommHost *host, int unk);
 
 BOOL Comm_EnterRoom(int room, CommHost *host)
 {
-    G_023bd698.unk_14 = 0;
+    G_023bd698.rejoining = 0;
     OS_CancelAlarm(&G_023bd728);
     CommChannels_SetHostFilter(NULL);
     G_023bd698.timerArmed = 0;
@@ -33,9 +33,9 @@ BOOL Comm_EnterRoom(int room, CommHost *host)
         Comm_SelectChannel(room);
         CommPort_Reset();
         CommSendQueue_Clear();
-        G_023bd698.unk_10 = 0;
-        G_023bd698.unk_20 = 0;
-        G_023bd698.unk_24 = 0;
+        G_023bd698.keepAliveBusy = 0;
+        G_023bd698.peerTableBusy = 0;
+        G_023bd698.peerTablePending = 0;
         CommLink_ClearPeerTable();
         if (host == NULL) {
             G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;

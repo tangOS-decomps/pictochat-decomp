@@ -1,8 +1,7 @@
 #ifndef NITRO_OS_SYSTEMCALL_H
 #define NITRO_OS_SYSTEMCALL_H
 
-// NitroSDK os/systemCall: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_systemCall: the BIOS calls (wait, divide, decompress, CRC).
 
 #include "include/nds/types.h"
 

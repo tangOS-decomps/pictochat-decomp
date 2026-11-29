@@ -1,8 +1,8 @@
 #ifndef NITRO_OS_TICK_H
 #define NITRO_OS_TICK_H
 
-// NitroSDK os/tick: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_tick / os_timer: the 64-bit tick counter on hardware timer 0
+// and the record of reserved timers.
 
 #include "include/nds/types.h"
 #include "include/os_tick.h"

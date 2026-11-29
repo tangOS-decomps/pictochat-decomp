@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02328e1c name=ChatComm_Init
-#include "include/game_common.h"
+#include "include/game_heap.h"
+#include "include/comm_state.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/cache.h"
 
@@ -13,10 +14,7 @@ extern u8 G_023a1500[RECEIVE_BUFFER_SIZE];
 extern u32 G_023a0f0c;
 extern u8 G_023a0f70[SEND_QUEUE_SIZE];
 
-void *Heap_AllocAligned(u32 size);
-void Heap_Free(void *block);
 void ChatComm_OnReceive(void);
-void Comm_Init(int unk, void *(*alloc)(u32), void (*free)(void *));
 void CommPort_SetReceiveCallback(void (*callback)(void));
 void FUN_02329524(void);
 

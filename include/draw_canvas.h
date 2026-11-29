@@ -3,9 +3,12 @@
 
 #include "include/game_common.h"
 #include "include/input.h"
-#include "include/message_table.h"
+#include "include/font_access.h"
 #include "include/tiled_bitmap.h"
 #include "include/kana.h"
+#include "include/nitro/gx/gx_load.h"
+#include "include/sound.h"
+#include "include/pen_sound.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -43,14 +46,6 @@ typedef struct {
     u16 unk_9 : 7;
 } DrawPen;
 
-/* Target for glyph drawing, set up by FontCanvas_Init. */
-typedef struct {
-    TiledBitmap bitmap;
-    u16 unk_8;
-    u16 unk_a;
-    Font *fonts;
-} GlyphTarget;
-
 #define TEXT_LINE_COUNT 5
 #define TEXT_LINE_CHARS 0x80
 #define TEXT_LINE_HEIGHT 16
@@ -64,13 +59,13 @@ typedef struct {
 } TextLine;
 
 typedef struct {
-    GlyphTarget target;
+    FontTarget target;
     u16 *pixels;            /* 0x10: CANVAS_BUFFER_SIZE bytes, 4bpp tiled */
 } CanvasLayer;
 
 typedef struct {
     CanvasLayer layers[3];  /* 0x00 */
-    u16 *unk_3c;
+    u16 *merged;            /* 0x3c: drawing with the typed text laid over it; what gets sent */
     u16 *displayPixels;     /* 0x40: copy uploaded to OBJ VRAM */
     u32 bufferSize;         /* 0x44 */
     DrawPen pen;            /* 0x48 */
@@ -112,25 +107,11 @@ enum {
 #define PEN_SOUND_PEN 0xd
 #define PEN_SOUND_ERASER 0xe
 
-u16 Input_IsTouching(void);
-TouchState Input_GetTouchState(void);
-u16 Input_GetTouchX(void);
-u16 Input_GetTouchY(void);
-
-void PenSound_Start(int sound);
-void PenSound_Stop(void);
-void PenSound_Update(int distance);
 int DrawCanvas_IsInDrawArea(int x, int y);
 int DrawCanvas_AbsDiff(int a, int b);
 int Math_Distance(int x0, int y0, int x1, int y1);
-Font *Font_GetCanvasFont(void);
-void FontCanvas_Init(GlyphTarget *target, u16 *pixels, u16 width, u16 height, int unk, Font *fonts);
-void GXS_LoadBG1Char(const void *src, u32 offset, u32 size);
 int NameTag_GetWidth(void);
 void DrawCanvas_ResetText(DrawCanvas *canvas, int firstLineX, int top);
-u32 Font_GetCharAdvance(Font *font, u16 ch);
-u32 Font_GetCharLeft(Font *font, u16 ch);
-void Font_DrawChar(Font *font, GlyphTarget *target, int x, int y, u16 ch, int color);
 s32 Keyboard_GetPage(void);
 void TiledBitmap_FillRect(TiledBitmap *bitmap, int left, int top, int right, int bottom, u8 color);
 u16 DrawCanvas_GetLastChar(DrawCanvas *canvas);
@@ -144,7 +125,6 @@ void DrawCanvas_PlotBrush(DrawCanvas *canvas, int x, int y);
 int DrawCanvas_GetCycleColor(DrawCanvas *canvas);
 void DrawCanvas_Clear(DrawCanvas *canvas);
 u8 *DrawCanvas_FindUsedBands(u8 *pixels, int *bandCount, BOOL skipNameTag);
-void Sound_PlaySeq(int seq);
 
 #ifdef __cplusplus
 }

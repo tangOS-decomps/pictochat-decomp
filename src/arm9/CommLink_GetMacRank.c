@@ -6,9 +6,11 @@
 #define COMM_PEER_COUNT 16
 #define MAC_ORDER(mac) ((u32)(((mac).half[1] << 16) | (mac).half[2]))
 
+/* The header type moves a load; comm_state.h cannot be volatile without
+   breaking CommLink_Reset, so this file reads the table through its own type. */
 typedef struct {
     u16 half[3];
-} CommMacAddr;
+} CommMacAddr; /* check_decls: allow - read as volatile */
 
 /* Only the part of CommLink this needs; the peer table is filled in from WM
    callbacks and is read as volatile here. */

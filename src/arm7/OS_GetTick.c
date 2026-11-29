@@ -3,32 +3,20 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/tick.h"
 
-typedef unsigned long long OSTick;
-
-/* Tick module statics: init flag, then the 48-bit overflow counter. */
-typedef struct OSiTickStatics {
-    unsigned short useTick;
-    unsigned short pad;
-    int unk04;
-    volatile OSTick tickCounter;
-} OSiTickStatics;
-
-extern OSiTickStatics G_038051f0;
-
-#define REG_TM0CNT_L    (*(volatile unsigned short *)0x04000100)
-#define REG_IF          (*(volatile unsigned int *)0x04000214)
+// The tick is the 48-bit timer-0 overflow count (OSi_TickCounter) above the
+// live 16-bit timer value.
 
 OSTick OS_GetTick(void)
 {
     int enabled = OS_DisableInterrupts();
-    volatile unsigned short countL;
+    volatile u16 countL;
     volatile OSTick countH;
 
-    countL = REG_TM0CNT_L;
-    countH = G_038051f0.tickCounter & 0xffffffffffffULL;
+    countL = reg_OS_TM0CNT_L;
+    countH = OSi_TickCounter & 0xffffffffffffULL;
 
     /* An overflow that is raised but not yet serviced still counts. */
-    if ((REG_IF & OS_IE_TIMER0) && !(countL & 0x8000)) {
+    if ((reg_OS_IF & OS_IE_TIMER0) && !(countL & 0x8000)) {
         countH++;
     }
     OS_RestoreInterrupts(enabled);

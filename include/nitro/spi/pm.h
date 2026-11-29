@@ -1,8 +1,8 @@
 #ifndef NITRO_SPI_PM_H
 #define NITRO_SPI_PM_H
 
-// NitroSDK spi/pm: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK spi/pm: power management (LCD and backlight power, sleep), requested
+// from the ARM7.
 
 #include "include/nds/types.h"
 #include "include/pm.h"

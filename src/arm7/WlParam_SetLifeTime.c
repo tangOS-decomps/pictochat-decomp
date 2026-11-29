@@ -1,11 +1,10 @@
 // decomp: module=arm7 addr=0x022d7e6c name=WlParam_SetLifeTime
 // flags: -O4,s -noThumb
+#include "include/nds/types.h"
 
 // Sets the requested rate: 0xffff means "unlimited" and is stored verbatim,
 // otherwise the rate is scaled by the per-unit cost and the resulting budget is
 // rejected with code 5 when it overflows 0x10000.
-
-typedef unsigned short u16;
 
 typedef struct Req {
     char pad[0x1c];

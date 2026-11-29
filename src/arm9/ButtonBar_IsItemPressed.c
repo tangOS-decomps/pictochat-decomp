@@ -3,8 +3,6 @@
 #include "include/button_bar.h"
 #include "include/repeat_timer.h"
 
-extern BOOL TouchButton_WasTapped(const TouchButton *button, int id);
-
 BOOL ButtonBar_IsItemPressed(int index)
 {
     BOOL usable;

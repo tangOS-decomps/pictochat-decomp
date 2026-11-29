@@ -5,6 +5,7 @@
 // program image, one per memory region.
 
 #include "include/nds/types.h"
+#include "include/os_console.h"  // OS_GetConsoleType, OS_CONSOLE_SIZE_*
 #include "include/os_irq.h"   // G_03000000, the DTCM base (SDK_AUTOLOAD_DTCM_START)
 
 #ifdef __cplusplus
@@ -74,9 +75,6 @@ extern char G_03807258[];   // SDK_SUBPRIV_ARENA_LO: end of the ARM7 private WRA
 #define HW_PRV_WRAM 0x03800000
 #define HW_PRV_WRAM_IRQ_STACK_END 0x0380ff80
 
-#define OS_CONSOLE_SIZE_MASK 0x0000000f
-#define OS_CONSOLE_SIZE_4MB 0x00000001
-u32 OS_GetConsoleType(void);
 
 void OS_SetArenaHi(OSArenaId id, void *newHi);
 void OS_SetArenaLo(OSArenaId id, void *newLo);

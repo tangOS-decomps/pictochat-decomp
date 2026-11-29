@@ -1,5 +1,5 @@
 // decomp: module=arm7 addr=0x022c8bf0 name=SndSeq_LoadCache
-typedef unsigned int u32;
+#include "include/nds/types.h"
 
 typedef struct ControlBlock {
     u32 unused;

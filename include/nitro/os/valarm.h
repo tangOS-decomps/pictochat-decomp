@@ -1,8 +1,7 @@
 #ifndef NITRO_OS_VALARM_H
 #define NITRO_OS_VALARM_H
 
-// NitroSDK os/valarm: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_valarm: alarms that fire at a given V-count line.
 
 #include "include/nds/types.h"
 #include "include/os_valarm.h"

@@ -1,8 +1,8 @@
 #ifndef NITRO_GX_G2_H
 #define NITRO_GX_G2_H
 
-// NitroSDK gx/g2: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK gx/g2: 2D background base addresses and window planes for the main
+// (G2_) and sub (G2S_) engines.
 
 #include "include/nds/types.h"
 

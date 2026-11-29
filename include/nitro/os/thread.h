@@ -1,8 +1,7 @@
 #ifndef NITRO_OS_THREAD_H
 #define NITRO_OS_THREAD_H
 
-// NitroSDK os/thread: prototypes as the matched definitions in src/ declare them.
-// Every caller includes this header; do not re-declare these in a .c file.
+// NitroSDK os_thread: threads, the scheduler and thread queues.
 
 #include "include/nds/types.h"
 #include "include/os_thread.h"

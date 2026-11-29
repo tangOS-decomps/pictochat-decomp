@@ -13,7 +13,7 @@ void Comm_LeaveRoom(void)
 {
     u32 saved = OS_DisableInterrupts();
 
-    G_023bd698.unk_14 = 0;
+    G_023bd698.rejoining = 0;
     OS_CancelAlarm(&G_023bd728);
     CommChannels_SetHostFilter(NULL);
     if (Comm_GetState() == 7) {

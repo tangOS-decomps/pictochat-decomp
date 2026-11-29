@@ -19,7 +19,7 @@ void Comm_RetryOpenRoom(void *arg)
     Comm_ClearBusy();
     if (cb->errcode == 0) {
         Comm_SetState(1);
-        if (G_023bd698.unk_14 != 0) {
+        if (G_023bd698.rejoining != 0) {
             OS_CancelAlarm(&G_023bd728);
             OS_SetAlarm(&G_023bd728, OS_MilliSecondsToTicks(5000), CommLink_OnRejoinAlarm, NULL);
         }
