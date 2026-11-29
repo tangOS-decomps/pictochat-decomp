@@ -9,6 +9,7 @@
 #ifndef NULL
 #define NULL 0
 #endif
+typedef int BOOL;
 #ifndef TRUE
 #define TRUE 1
 #define FALSE 0
@@ -83,6 +84,9 @@ typedef struct NNSiMemRegion {
 
 #define NNS_FND_HEAP_OPT_0_CLEAR 1   // zero blocks on allocation
 
+#define NNS_FND_EXPHEAP_ALLOC_DIR_FRONT 0
+#define NNS_FND_EXPHEAP_ALLOC_DIR_REAR 1
+
 #define NNSI_EXPHEAP_SIGNATURE 0x45585048   // 'EXPH'
 #define NNSI_EXPHEAP_FREE_SIGNATURE 0x4652  // 'FR'
 #define NNSI_EXPHEAP_USED_SIGNATURE 0x5544  // 'UD'
@@ -107,6 +111,8 @@ NNSiFndExpHeapMBlockHead *NNSi_FndRemoveMBlock(NNSiFndExpMBlockList *list, NNSiF
 NNSiFndExpHeapMBlockHead *NNSi_FndInsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target,
                                                NNSiFndExpHeapMBlockHead *prev);
 NNSiFndExpHeapMBlockHead *NNSi_FndInitMBlock(const NNSiMemRegion *region, u16 signature);
+void *NNSi_FndAllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock,
+                                          void *mem, u32 size, u16 direction);
 NNSiFndHeapHead *NNSi_FndInitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
 
 void FUN_02337440(u32 value, void *dst, u32 size);    // MIi_CpuClear32, not matched yet
@@ -116,6 +122,39 @@ void FUN_02337440(u32 value, void *dst, u32 size);    // MIi_CpuClear32, not mat
 static inline u32 GetOffsetFromPtr(const void *start, const void *end)
 {
     return (u32)end - (u32)start;
+}
+
+static inline void *AddU32ToPtr(void *ptr, u32 val)
+{
+    return (void *)(val + (u32)ptr);
+}
+
+static inline void *SubU32ToPtr(void *ptr, u32 val)
+{
+    return (void *)((u32)ptr - val);
+}
+
+static inline int ComparePtr(const void *a, const void *b)
+{
+    return (int)((u32)a - (u32)b);
+}
+
+#define NNSi_FndRoundUpPtr(ptr, alignment)     ((void *)((((alignment) - 1) + (u32)(ptr)) & ~((alignment) - 1)))
+#define NNSi_FndRoundDownPtr(ptr, alignment)     ((void *)((u32)(ptr) & ~((alignment) - 1)))
+
+static inline NNSiFndExpHeapHead *GetExpHeapHeadPtrFromHeapHead(NNSiFndHeapHead *heap)
+{
+    return (NNSiFndExpHeapHead *)AddU32ToPtr(heap, sizeof(NNSiFndHeapHead));
+}
+
+static inline void *GetMemPtrForMBlock(NNSiFndExpHeapMBlockHead *block)
+{
+    return block + 1;
+}
+
+static inline u16 GetAllocMode(NNSiFndExpHeapHead *expHeap)
+{
+    return (u16)NNSi_FndGetBitValue(expHeap->feature, 0, 1);
 }
 
 static inline void FillAllocMemory(NNSiFndHeapHead *heap, void *address, u32 size)
