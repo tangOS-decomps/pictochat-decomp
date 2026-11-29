@@ -29,3 +29,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	arm7	0x022c59c8	FUN_022c59c8	OS_Init	sdk	Runs the OS init chain: arena, lock, irq table, tick, alarm, thread and others in order; NitroSDK OS_Init
 2026-11-28	arm7	0x022c5a14	FUN_022c5a14	OS_InitArena	sdk	Once-only guard flag, then sets up arenas 1, 7 and 8 (main subpriv, WRAM sub, WRAM subpriv); NitroSDK OS_InitArena
 2026-11-28	arm7	0x022c5a50	FUN_022c5a50	OSi_InitArenaRange	coined	Writes an arena's hi (0x02fffdc4[id]) and lo (0x02fffda0[id]) from the init-hi/init-lo getters; called by OS_InitArena for ids 1, 7, 8
+2026-11-28	arm7	0x022c5ab4	FUN_022c5ab4	OS_GetInitArenaHi	sdk	Per arena id returns the default upper bound: 0x027ff000 for main subpriv, 0x03800000 for WRAM sub, bottom of the system stack for WRAM subpriv; NitroSDK OS_GetInitArenaHi
+2026-11-28	arm7	0x022c5b30	FUN_022c5b30	OS_GetInitArenaLo	sdk	Per arena id returns the default lower bound (0x0231966c, end of static WRAM image clamped to 0x03800000); NitroSDK OS_GetInitArenaLo

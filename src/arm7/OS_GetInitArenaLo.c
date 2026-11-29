@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5b30 name=FUN_022c5b30
+// decomp: module=arm7 addr=0x022c5b30 name=OS_GetInitArenaLo
 // flags: -O4,s -noThumb
 //
 // Region lookup by id. Id 1 answers with a fixed main-RAM symbol; ids 7 and 8
@@ -12,7 +12,7 @@
 extern char G_0231966c[];
 extern char G_03807258[];
 
-void *FUN_022c5b30(int id)
+void *OS_GetInitArenaLo(int id)
 {
     switch (id) {
     case 1:

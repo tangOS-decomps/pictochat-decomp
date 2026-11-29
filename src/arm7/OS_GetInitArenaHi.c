@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5ab4 name=FUN_022c5ab4
+// decomp: module=arm7 addr=0x022c5ab4 name=OS_GetInitArenaHi
 // flags: -O4,s -noThumb
 
 /* Linker-defined stack sizes (their addresses are the values). */
@@ -9,7 +9,7 @@ extern char G_03807258[];   /* end of the ARM7 private WRAM image */
 #define HW_PRV_WRAM             0x03800000
 #define HW_PRV_WRAM_IRQ_STACK_END 0x0380ff80
 
-void *FUN_022c5ab4(int id)
+void *OS_GetInitArenaHi(int id)
 {
     switch (id) {
     case 1:     /* main memory, ARM7 private */

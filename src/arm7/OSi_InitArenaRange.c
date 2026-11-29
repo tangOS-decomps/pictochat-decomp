@@ -5,11 +5,11 @@
 // 0x02fffdc4 and 0x02fffda0, so later queries can read them without
 // recomputing.
 
-extern void *FUN_022c5ab4(int id);
-extern void *FUN_022c5b30(int id);
+extern void *OS_GetInitArenaHi(int id);
+extern void *OS_GetInitArenaLo(int id);
 
 void OSi_InitArenaRange(int id)
 {
-    ((void **)0x02fffdc4)[id] = FUN_022c5ab4(id);
-    ((void **)0x02fffda0)[id] = FUN_022c5b30(id);
+    ((void **)0x02fffdc4)[id] = OS_GetInitArenaHi(id);
+    ((void **)0x02fffda0)[id] = OS_GetInitArenaLo(id);
 }
