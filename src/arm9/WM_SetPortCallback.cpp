@@ -5,7 +5,6 @@
 
 extern "C" {
 
-void FUN_023374f0(void *dst, int value, u32 size);
 void FUN_02332188(u8 *macAddress);
 
 int WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg)

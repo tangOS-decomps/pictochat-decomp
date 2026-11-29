@@ -50,7 +50,14 @@ enum {
 
 enum {
     WM_APIID_INITIALIZE = 0,
+    WM_APIID_END = 2,
     WM_APIID_SET_P_PARAM = 7,
+    WM_APIID_START_PARENT = 8,
+    WM_APIID_END_PARENT = 9,
+    WM_APIID_START_SCAN = 10,
+    WM_APIID_END_SCAN = 11,
+    WM_APIID_START_CONNECT = 12,
+    WM_APIID_DISCONNECT = 13,
     WM_APIID_PORT_RECV = 0x82
 };
 
@@ -84,7 +91,58 @@ typedef struct WMArm9Buf {
     WMCallbackFunc callbackTable[45];   // 0x018
     WMCallbackFunc portCallbackTable[16];   // 0x0cc
     void *portCallbackArgument[16];     // 0x10c
+    u32 connectedAidBitmap;             // 0x14c
+    u16 myAid;                          // 0x150
 } WMArm9Buf;
+
+typedef struct WMParentParam {
+    void *userGameInfo;         // 0x00
+    u16 userGameInfoLength;     // 0x04
+    u16 padding;
+    u32 ggid;                   // 0x08
+    u16 tgid;                   // 0x0c
+    u16 entryFlag;
+    u16 maxEntry;               // 0x10
+    u16 multiBootFlag;
+    u16 KS_Flag;                // 0x14
+    u16 CS_Flag;
+    u16 beaconPeriod;           // 0x18
+    u16 rsv1[4];
+    u16 rsv2[8];
+    u16 channel;                // 0x32
+    u16 parentMaxSize;          // 0x34
+    u16 childMaxSize;           // 0x36
+    u16 rsv[4];
+} WMParentParam;
+
+typedef struct WMBssDesc {
+    u16 length;                 // in halfwords
+} WMBssDesc;
+
+typedef struct WMScanParam {
+    WMBssDesc *scanBuf;         // 0x00
+    u16 channel;                // 0x04
+    u16 maxChannelTime;         // 0x06
+    u8 bssid[6];                // 0x08
+} WMScanParam;
+
+// Requests posted straight into the ARM7 command FIFO.
+typedef struct WMStartScanReq {
+    u16 apiid;
+    u16 channel;
+    WMBssDesc *scanBuf;
+    u16 maxChannelTime;
+    u8 bssid[6];
+} WMStartScanReq;
+
+typedef struct WMStartConnectReq {
+    u16 apiid;
+    const WMBssDesc *pInfo;
+    u8 ssid[24];
+    u32 powerSave;
+    u16 reserved;
+    u16 authMode;
+} WMStartConnectReq;
 
 // Passed to a port callback when it is installed and on every receive.
 typedef struct WMPortRecvCallback {
@@ -114,9 +172,16 @@ int FUN_0232c210(void *wmSysBuf, int dmaNo);
 void FUN_0232c884(void);
 u16 FUN_0232c85c(void);                        // connected AID bitmap
 u16 FUN_0232c838(void);                        // own AID
+int FUN_0232c484(void *req, u32 size);         // posts a request record to the ARM7
+
+// Not matched yet: plain byte fill and copy.
+void FUN_023374f0(void *dst, int value, u32 size);
+void FUN_02337584(const void *src, void *dst, u32 size);
 
 // WM functions in this lane's range.
 int WMi_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo, u32 miscFlags);
+int WmCheckParentParameter(const WMParentParam *param);
+int WMi_StartParentEx(WMCallbackFunc callback, u32 powerSave);
 
 void DC_InvalidateRange(void *start, u32 size);
 void DC_StoreRange(void *start, u32 size);
