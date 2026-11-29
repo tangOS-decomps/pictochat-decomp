@@ -305,10 +305,10 @@ name=Comm_GetPeerPayload module=unk_autoload_0 addr=0x023292b8 size=0x2c
 name=FUN_023292e4 module=unk_autoload_0 addr=0x023292e4 size=0x50
 name=FUN_02329338 module=unk_autoload_0 addr=0x02329338 size=0x90
 name=FUN_023293fc module=unk_autoload_0 addr=0x023293fc size=0xe2
-name=FUN_023294e4 module=unk_autoload_0 addr=0x023294e4 size=0x3c
+name=Comm_FindPeer module=unk_autoload_0 addr=0x023294e4 size=0x3c
 name=FUN_02329524 module=unk_autoload_0 addr=0x02329524 size=0x40
-name=FUN_02329570 module=unk_autoload_0 addr=0x02329570 size=0x2e
-name=FUN_023295ac module=unk_autoload_0 addr=0x023295ac size=0x2a
+name=CommQueue_Pop module=unk_autoload_0 addr=0x02329570 size=0x2e
+name=CommQueue_Push module=unk_autoload_0 addr=0x023295ac size=0x2a
 name=FUN_023295e4 module=unk_autoload_0 addr=0x023295e4 size=0x18
 name=FUN_02329600 module=unk_autoload_0 addr=0x02329600 size=0x24
 name=TextLayout_DrawText module=unk_autoload_0 addr=0x02329628 size=0xa
