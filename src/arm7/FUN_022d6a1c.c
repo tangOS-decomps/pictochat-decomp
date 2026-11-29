@@ -53,7 +53,7 @@ extern void FUN_022e2e4c(int index, int n, unsigned char *dst);
 extern void FUN_022d6e18(int a, unsigned int b);
 extern int FUN_022e2d50(void *p);
 
-extern void FUN_022d6c00(void);
+extern void WlWork_ResetSlotLists(void);
 extern void FUN_022da700(void);
 extern void FUN_022dc0cc(void);
 extern void FUN_022da490(void);
@@ -102,7 +102,7 @@ unsigned short FUN_022d6a1c(Config *cfg)
 
     FUN_022d6e18(cfg->f2c, FUN_037c8a00(cfg->f30, 0x1c));
 
-    FUN_022d6c00();
+    WlWork_ResetSlotLists();
     FUN_022da700();
     FUN_022dc0cc();
     FUN_022da490();

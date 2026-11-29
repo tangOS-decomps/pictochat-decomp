@@ -303,7 +303,7 @@ name=WMSP_StopTestRxMode module=arm7 addr=0x022d69ac size=0x24
 name=FUN_022d69d0 module=arm7 addr=0x022d69d0 size=0x48
 name=FUN_022d6a1c module=arm7 addr=0x022d6a1c size=0x1c0
 name=FUN_022d6bec module=arm7 addr=0x022d6bec size=0x10
-name=FUN_022d6c00 module=arm7 addr=0x022d6c00 size=0x80
+name=WlWork_ResetSlotLists module=arm7 addr=0x022d6c00 size=0x80
 name=FUN_022d6c8c module=arm7 addr=0x022d6c8c size=0x1c
 name=FUN_022d6ca8 module=arm7 addr=0x022d6ca8 size=0xd4
 name=FUN_022d6d80 module=arm7 addr=0x022d6d80 size=0x54

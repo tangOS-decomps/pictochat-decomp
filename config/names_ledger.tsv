@@ -172,3 +172,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d061c	WlReq_SetParam0211	WlReq_SetLifeTime	coined	Request code 0x211 with table number, CAM lifetime and frame lifetime; WMSP_SetLifeTime is its caller
 2026-11-29	arm7	0x022d677c	FUN_022d677c	WMSP_SetBeaconPeriod	sdk	replies with WM API id 0x24 after sending param 0x242 with msg+4 as the period
 2026-11-29	arm7	0x022d0798	WlReq_SetParam0242	WlReq_SetBeaconPeriod	coined	builds param-set request 0x242; WMSP_SetBeaconPeriod (WM id 0x24) sends its period through it
+2026-11-29	arm7	0x022d6c00	FUN_022d6c00	WlWork_ResetSlotLists	coined	sets the 4 index lists at *0x0380fff4 to 0xffff and the 24 slots at +0xbc to {0xffff, 0, table[i]}; called from the init chain FUN_022d69d0
