@@ -3,6 +3,8 @@
 #pragma thumb on
 #include "include/sys_sync.h"
 
+extern "C" void SVC_CpuSetFast(const void *src, void *dst, u32 control);
+
 extern "C" void SysSync_LoadUserInfo(void)
 {
     u32 zero;
@@ -11,7 +13,7 @@ extern "C" void SysSync_LoadUserInfo(void)
     SYSSYNC_SHARED->userInfoInvalid = invalid;
     if (invalid) {
         zero = 0;
-        SVC_FastCopy(&zero, USER_INFO, 0x01000000 | sizeof(UserInfo) / 4);
+        SVC_CpuSetFast(&zero, USER_INFO, 0x01000000 | sizeof(UserInfo) / 4);
         USER_INFO->version = 5;
         USER_INFO->flags.backlightLevel = 2;
         USER_INFO->flags.language = 1;

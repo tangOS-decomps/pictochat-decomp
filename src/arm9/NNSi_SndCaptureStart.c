@@ -9,7 +9,7 @@ void FUN_023377f4(int alarmNo, u32 tick, u32 period, void (*callback)(void *), v
 enum { SND_WAVE_FORMAT_PCM8 = 0, SND_WAVE_FORMAT_PCM16 = 1 };
 enum { SND_CAPTURE_FORMAT_PCM16 = 0, SND_CAPTURE_FORMAT_PCM8 = 1 };
 
-void FUN_0232f424(void *arg);   // AlarmCallback (no symbol row)
+void NNSi_SndCaptureAlarmCallback(void *arg);
 
 BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int format, int capIn,
                   int capOut, BOOL repeat, int sampleRate, int volume, int panL, int panR,
@@ -82,7 +82,7 @@ BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int for
     FUN_023377c4(1, capFormat, bufR, bufSize >> 2, repeat, capIn, capOut);
 
     if (alarmNo >= 0)
-        FUN_023377f4(alarmNo, period + offset, period, FUN_0232f424, info);
+        FUN_023377f4(alarmNo, period + offset, period, NNSi_SndCaptureAlarmCallback, info);
 
     if (type == NNS_SND_CAPTURE_TYPE_EFFECT)
         FUN_023378c4(1, 2, 1, 1);

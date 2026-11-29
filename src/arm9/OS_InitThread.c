@@ -1,6 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02330cc0 name=OS_InitThread
 #include "include/os_thread.h"
 
+void OSi_IdleThreadProc(void *arg);
+
 // Linker-defined values with no symbols.txt rows; they go by their linked
 // values: the system stack size (0 here, meaning "the rest of DTCM"), the
 // IRQ stack size and the start of the free DTCM arena.
@@ -58,7 +60,7 @@ void OS_InitThread(void)
 
     (void)OS_SetSwitchThreadCallback(NULL);
 
-    OS_CreateThread(&OSi_IdleThread, FUN_02331080, NULL,
+    OS_CreateThread(&OSi_IdleThread, OSi_IdleThreadProc, NULL,
                     OSi_IdleThreadStack + sizeof(OSi_IdleThreadStack) / sizeof(u32),
                     sizeof(OSi_IdleThreadStack), OS_THREAD_PRIORITY_MAX);
     OSi_IdleThread.priority = OS_THREAD_PRIORITY_MAX + 1;

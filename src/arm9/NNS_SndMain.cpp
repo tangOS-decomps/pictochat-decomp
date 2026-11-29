@@ -3,6 +3,8 @@
 #pragma thumb on
 #include "include/nns_snd.h"
 
+extern "C" void NNSi_SndArcStrmMain(void);
+
 // Once per frame: collect finished ARM7 replies, update players, capture and
 // streams, then send the commands they queued.
 extern "C" void NNS_SndMain(void)
@@ -11,6 +13,6 @@ extern "C" void NNS_SndMain(void)
     }
     NNSi_SndPlayerMain();
     NNSi_SndCaptureMain();
-    FUN_0232ff20();
+    NNSi_SndArcStrmMain();
     FUN_02337b54(SND_COMMAND_NOBLOCK);
 }

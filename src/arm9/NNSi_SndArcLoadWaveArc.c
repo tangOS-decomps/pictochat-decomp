@@ -1,6 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x0232f9c8 name=NNSi_SndArcLoadWaveArc
 #include "include/nns_sndarc.h"
 
+SNDWaveArc *NNSi_SndArcLoadWaveArcTable(u32 fileId, NNSSndHeapHandle heap, BOOL bSetAddr);
+
 int NNSi_SndArcLoadWaveArc(int waveArcNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,
                            SNDWaveArc **pData)
 {
@@ -12,7 +14,7 @@ int NNSi_SndArcLoadWaveArc(int waveArcNo, u32 loadFlag, NNSSndHeapHandle heap, B
 
     if (loadFlag & NNS_SND_ARC_LOAD_WAVE) {
         if (info->flags & NNS_SND_ARC_WAVEARC_SINGLE_LOAD)
-            waveArc = FUN_0232fb10(info->fileId, heap, bSetAddr);
+            waveArc = NNSi_SndArcLoadWaveArcTable(info->fileId, heap, bSetAddr);
         else
             waveArc = NNSi_SndArcLoadWaveArcFile(info->fileId, heap, bSetAddr);
         if (waveArc == NULL)
