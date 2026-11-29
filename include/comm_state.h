@@ -121,7 +121,7 @@ typedef struct {
     u32 unk_40;
     void *buf_44;       /* 0xc0 bytes */
     u32 unk_48;
-    u32 unk_4c;
+    u32 randSeed;       /* 0x4c */
     void *buf_50;       /* 0x40 bytes */
     u32 unk_54;
     u32 unk_58;

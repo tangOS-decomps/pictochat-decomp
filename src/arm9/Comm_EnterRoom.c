@@ -1,0 +1,50 @@
+// decomp: module=unk_autoload_0 addr=0x0232a368 name=Comm_EnterRoom
+#include "include/comm_state.h"
+
+#pragma thumb on
+
+#define RAND_MULTIPLIER 0x5eedf715
+#define RAND_INCREMENT  0x1b0cb173
+
+void FUN_02331ef0(void *alarm);
+u32 FUN_02331ca8(void);
+void FUN_02329d0c(int unk);
+void FUN_023298d8(int unk);
+void FUN_0232c8c0(int state, void (*callback)(void), int unk);
+void FUN_0232aa3c(void);
+void Comm_SelectChannel(int room);
+void FUN_0232b9e4(void);
+void FUN_0232c0c4(void);
+void FUN_0232aa0c(void);
+BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
+void FUN_0232a620(CommHost *host, int unk);
+
+BOOL Comm_EnterRoom(int room, CommHost *host)
+{
+    G_023bd698.unk_14 = 0;
+    FUN_02331ef0(G_023bd728);
+    FUN_02329d0c(0);
+    G_023bd698.unk_54 = 0;
+    FUN_02331ef0(G_023bd6fc);
+    G_023bd698.unk_30 = 0;
+    G_023bd698.unk_40 = 0;
+    FUN_023298d8(0);
+    if (FUN_0232996c() == 1) {
+        G_023bd698.randSeed = FUN_02331ca8();
+        FUN_0232c8c0(12, FUN_0232aa3c, 0);
+        Comm_SelectChannel(room);
+        FUN_0232b9e4();
+        FUN_0232c0c4();
+        G_023bd698.unk_10 = 0;
+        G_023bd698.unk_20 = 0;
+        G_023bd698.unk_24 = 0;
+        FUN_0232aa0c();
+        if (host == NULL) {
+            G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;
+            return Comm_OpenRoom(room, TRUE, TRUE, 500 + (G_023bd698.randSeed % 200) * 2);
+        }
+        FUN_0232a620(host, 0);
+        return TRUE;
+    }
+    return FALSE;
+}

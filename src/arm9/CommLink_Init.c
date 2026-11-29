@@ -26,6 +26,6 @@ void CommLink_Init(void)
     FUN_02331dd4(G_023bd728);
     G_023bd698.unk_54 = 0;
     FUN_02331dd4(G_023bd6fc);
-    G_023bd698.unk_4c = FUN_02331ca8();
+    G_023bd698.randSeed = FUN_02331ca8();
     CommLink_Reset();
 }
