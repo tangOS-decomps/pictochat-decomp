@@ -16,7 +16,7 @@ void NNS_SndInit(void)
     FUN_0233984c(&sSndMain.preSleepCallback);
     FUN_02339864(&sSndMain.postSleepCallback);
 
-    FUN_0232e8b8();
+    NNSi_SndInitResourceMgr();
     FUN_0232f06c();
     FUN_0232ea30();
 

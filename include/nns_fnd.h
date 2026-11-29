@@ -9,7 +9,10 @@
 #ifndef NULL
 #define NULL 0
 #endif
+#ifndef NNS_BOOL_DEFINED
+#define NNS_BOOL_DEFINED
 typedef int BOOL;
+#endif
 #ifndef TRUE
 #define TRUE 1
 #define FALSE 0
