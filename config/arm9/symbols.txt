@@ -435,7 +435,7 @@ name=CommPort_OnHostData module=unk_autoload_0 addr=0x0232ba40 size=0x34
 name=FUN_0232ba7c module=unk_autoload_0 addr=0x0232ba7c size=0x44
 name=CommPort_OnTransferDone module=unk_autoload_0 addr=0x0232bac4 size=0x4e
 name=CommPort_OnControlRecv module=unk_autoload_0 addr=0x0232bb1c size=0x7e
-name=FUN_0232bb9c module=unk_autoload_0 addr=0x0232bb9c size=0xd8
+name=CommPort_OnChunkRecv module=unk_autoload_0 addr=0x0232bb9c size=0xd8
 name=CommPort_OnPeerLeft module=unk_autoload_0 addr=0x0232bc84 size=0x3a
 name=CommPort_OnDataRecv module=unk_autoload_0 addr=0x0232bccc size=0x30
 name=CommPort_AnnounceSend module=unk_autoload_0 addr=0x0232bcfc size=0x80
