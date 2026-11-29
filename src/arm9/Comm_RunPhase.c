@@ -7,7 +7,7 @@
 
 void Comm_StartWMScan(void);
 void FUN_0232b6a4(u8 *entry);
-void FUN_0232a16c(void);
+void Comm_EndWMScan(void);
 
 BOOL Comm_RunPhase(void)
 {
@@ -17,7 +17,7 @@ BOOL Comm_RunPhase(void)
     }
     if (G_023bd60c.phase == 1) {
         FUN_0232b6a4(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE);
-        FUN_0232a16c();
+        Comm_EndWMScan();
         return TRUE;
     }
     return FALSE;

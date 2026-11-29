@@ -2,7 +2,7 @@
 // decomp: module=unk_autoload_0 addr=0x023298c0 name=Comm_RequestReset
 
 // Registers Comm_OnBeginRequest through Comm_BeginRequest when Comm_GetState reports
-// non-zero - the callback-pool-word shape of FUN_0232a16c.
+// non-zero - the callback-pool-word shape of Comm_EndWMScan.
 
 #pragma thumb on
 extern "C" {

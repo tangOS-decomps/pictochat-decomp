@@ -1,7 +1,7 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232b1c0 name=FUN_0232b1c0
 
-// The FUN_0232a16c shape registering Comm_OnDataSharingEnded through WM_EndMP.
+// The Comm_EndWMScan shape registering Comm_OnDataSharingEnded through WM_EndMP.
 
 #pragma thumb on
 extern "C" {
