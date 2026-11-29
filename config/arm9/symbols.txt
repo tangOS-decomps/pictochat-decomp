@@ -828,11 +828,11 @@ name=CTRDGi_ChangeLatestAccessCycle module=unk_autoload_0 addr=0x02332884 size=0
 name=CTRDGi_RestoreAccessCycle module=unk_autoload_0 addr=0x023328b8 size=0x24
 name=CTRDGi_LockByProcessor module=unk_autoload_0 addr=0x023328e0 size=0x36
 name=CTRDGi_UnlockByProcessor module=unk_autoload_0 addr=0x0233291c size=0x16
-name=FUN_02332934 module=unk_autoload_0 addr=0x02332934 size=0x2e
-name=FUN_02332964 module=unk_autoload_0 addr=0x02332964 size=0x64
+name=CTRDGi_SendtoPxi module=unk_autoload_0 addr=0x02332934 size=0x2e
+name=CTRDG_Enable module=unk_autoload_0 addr=0x02332964 size=0x64
 name=FUN_023329cc module=unk_autoload_0 addr=0x023329cc size=0x64
 name=FUN_02332a44 module=unk_autoload_0 addr=0x02332a44 size=0x120
-name=FUN_02332be8 module=unk_autoload_0 addr=0x02332be8 size=0xe
+name=CTRDG_TerminateForPulledOut module=unk_autoload_0 addr=0x02332be8 size=0xe
 name=FUN_02332c04 module=unk_autoload_0 addr=0x02332c04 size=0x52
 name=InvokeSystemCallback module=unk_autoload_0 addr=0x02332c68 size=0x8
 name=FUN_02332c74 module=unk_autoload_0 addr=0x02332c74 size=0x90

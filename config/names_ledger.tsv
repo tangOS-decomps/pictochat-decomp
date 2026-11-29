@@ -154,3 +154,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x023317a4	_ZN4CP159EnableMPUEv	OS_EnableProtectionUnit	sdk	
 2026-11-29	unk_autoload_0	0x023317b4	_ZN4CP1510DisableMPUEv	OS_DisableProtectionUnit	sdk	
 2026-11-29	unk_autoload_0	0x0233229c	_ZN4CP1516WaitForInterruptEv	OS_Halt	sdk	
+2026-11-29	unk_autoload_0	0x02332934	FUN_02332934	CTRDGi_SendtoPxi	sdk	
+2026-11-29	unk_autoload_0	0x02332964	FUN_02332964	CTRDG_Enable	sdk	
+2026-11-29	unk_autoload_0	0x02332be8	FUN_02332be8	CTRDG_TerminateForPulledOut	sdk	

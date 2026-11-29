@@ -9,6 +9,12 @@
 extern "C" {
 #endif
 
+#ifndef TRUE
+typedef int BOOL;
+#define TRUE 1
+#define FALSE 0
+#endif
+
 // What the launcher found in slot 2 at boot (HW_CTRDG_MODULE_INFO_BUF).
 typedef struct CTRDGModuleInfo {
     u16 moduleID;           // 0xffff when nothing was inserted
@@ -34,7 +40,8 @@ typedef struct CTRDGLockByProc {
 } CTRDGLockByProc;
 
 typedef struct CTRDGWork {
-    u8 unk_00[6];
+    u32 accessEnabled;      // 0x00 set by CTRDG_Enable
+    u16 unk_04;
     u16 lockID;             // 0x06
 } CTRDGWork;
 
