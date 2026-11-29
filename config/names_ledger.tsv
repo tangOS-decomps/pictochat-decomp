@@ -5,3 +5,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	arm7	0x022c6d54	_ZN3IRQ7RestoreEj	OS_RestoreInterrupts	sdk	mrs/msr on cpsr I (and F) bits; NitroSDK os_interrupt
 2026-11-28	arm7	0x022c6d6c	_ZN3IRQ10DisableAllEv	OS_DisableInterrupts_IrqAndFiq	sdk	mrs/msr on cpsr I (and F) bits; NitroSDK os_interrupt
 2026-11-28	arm7	0x022c6d80	_ZN3IRQ10RestoreAllEj	OS_RestoreInterrupts_IrqAndFiq	sdk	mrs/msr on cpsr I (and F) bits; NitroSDK os_interrupt
+2026-11-28	arm7	0x022c4a10	FUN_022c4a10	OSi_DoUnlockByWord	sdk	returns -2 unless lockp->ownerID == lockID; with interrupts (and FIQ if asked) off clears ownerID, runs the control callback, clears lockFlag (NitroSDK os_spinLock)
+2026-11-28	arm7	0x022c4a9c	FUN_022c4a9c	OSi_DoTryLockByWord	sdk	with interrupts off swaps lockID into lockFlag (MI_SwapWord); on success runs the callback and sets ownerID; returns the old flag (NitroSDK os_spinLock)
