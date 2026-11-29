@@ -880,7 +880,7 @@ name=__timesdec module=unk_autoload_0 addr=0x02334a18 size=0x106
 name=__str2dec module=unk_autoload_0 addr=0x02334b20 size=0x60
 name=FUN_02334b80 module=unk_autoload_0 addr=0x02334b80 size=0x194
 name=FUN_02334dbc module=unk_autoload_0 addr=0x02334dbc size=0xf8
-name=FUN_02334eb4 module=unk_autoload_0 addr=0x02334eb4 size=0x5e
+name=__num2dec module=unk_autoload_0 addr=0x02334eb4 size=0x5e
 name=FUN_02334f14 module=unk_autoload_0 addr=0x02334f14 size=0x66
 name=FUN_02334f88 module=unk_autoload_0 addr=0x02334f88 size=0xe
 name=FUN_02334f98 module=unk_autoload_0 addr=0x02334f98 size=0x46

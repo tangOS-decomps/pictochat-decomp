@@ -17,4 +17,10 @@ typedef struct decimal {
     } sig;
 } decimal;
 
+typedef struct decform {
+    char style;
+    char unk_01;
+    short digits;
+} decform;
+
 #endif // MSL_DECIMAL_H
