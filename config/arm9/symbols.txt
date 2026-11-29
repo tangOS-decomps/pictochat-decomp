@@ -285,7 +285,7 @@ name=FUN_02327ce0 module=unk_autoload_0 addr=0x02327ce0 size=0x40
 name=FUN_02327d24 module=unk_autoload_0 addr=0x02327d24 size=0x3e
 name=FUN_02327d68 module=unk_autoload_0 addr=0x02327d68 size=0x3e
 name=FUN_02327dac module=unk_autoload_0 addr=0x02327dac size=0x62
-name=FUN_02327e20 module=unk_autoload_0 addr=0x02327e20 size=0x56
+name=ButtonPanel_GetButtonFrame module=unk_autoload_0 addr=0x02327e20 size=0x56
 name=FUN_02327e80 module=unk_autoload_0 addr=0x02327e80 size=0xd3c
 name=FUN_02328ce4 module=unk_autoload_0 addr=0x02328ce4 size=0x1e
 name=FUN_02328d08 module=unk_autoload_0 addr=0x02328d08 size=0x4c
