@@ -21,9 +21,9 @@ void *FUN_0232e5a0(void *start, u32 size, u16 options);
 void FUN_0232e5c0(void *heap);
 void *FUN_0232e5c8(void *heap, u32 size, int alignment);
 
-void FUN_0232308c(void);
-void FUN_023230b0(void);
-void *FUN_023230cc(u32 size);
+void Heap_Init(void);
+void Heap_Destroy(void);
+void *Heap_Alloc(u32 size);
 #ifdef __cplusplus
 }
 #endif
