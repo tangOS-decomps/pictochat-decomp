@@ -59,6 +59,9 @@ enum {
     WM_APIID_START_CONNECT = 12,
     WM_APIID_DISCONNECT = 13,
     WM_APIID_START_MP = 14,
+    WM_APIID_SET_MP_DATA = 15,
+    WM_APIID_END_MP = 16,
+    WM_APIID_SET_GAMEINFO = 24,
     WM_APIID_PORT_RECV = 0x82
 };
 
@@ -71,7 +74,11 @@ typedef struct WMStatus {
     u8 unk_010[0x2c];
     u16 mp_maxSendSize;     // 0x03c
     u16 mp_maxRecvSize;     // 0x03e
-    u8 unk_040[0x5c];
+    u8 unk_040[0x3c];
+    u16 *mp_sendBuf;        // 0x07c
+    u8 unk_080[6];
+    u16 unk_086;
+    u8 unk_088[0x14];
     u16 mp_ignoreSizePrecheckMode;  // 0x09c
     u8 unk_09e[0x1e];
     u16 linkLevel;          // 0x0bc
@@ -217,6 +224,7 @@ void FUN_023374f0(void *dst, int value, u32 size);
 void FUN_02337584(const void *src, void *dst, u32 size);
 void FUN_02337440(u32 value, void *dst, u32 size);
 void FUN_02337454(const void *src, void *dst, u32 size);
+void FUN_02337424(const void *src, void *dst, u32 size);
 
 // WM functions in this lane's range.
 int WMi_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo, u32 miscFlags);
