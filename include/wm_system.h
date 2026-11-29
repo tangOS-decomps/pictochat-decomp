@@ -29,7 +29,9 @@ typedef struct {
 typedef struct {
     void *unk_0;
     WMStatus *status;   /* 0x04: shared with the ARM7 */
-    u8 unk_8[0x144];
+    u8 unk_8[0xe];
+    u16 scanOnly;       /* 0x16: cleared by WM_Init */
+    u8 unk_18[0x134];
     u32 unk_14c;
     u16 unk_150;
 } WMArm9Buf;
