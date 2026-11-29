@@ -5,7 +5,7 @@
 
 // Allocates a message block of `size` payload bytes plus the 0xc-byte header,
 // using whichever allocator the ARM7 state block selects at +0x17c: 0 = the
-// built-in pool allocator FUN_022c5c80 driven by the heap pair at +0x180/+0x184,
+// built-in pool allocator OS_AllocFromHeap driven by the heap pair at +0x180/+0x184,
 // 1 = an indirect allocator whose function pointer sits at +0x180. Any other
 // selector leaves `blk` untouched - that is the ROM's own behaviour, the
 // default arm branches straight to the null test with r4 never written.
@@ -26,7 +26,7 @@ typedef struct Blk {
     unsigned short tag;   /* +0xa */
 } Blk;
 
-extern Blk *FUN_022c5c80(void *heap, void *heapEnd, unsigned int size);
+extern Blk *OS_AllocFromHeap(void *heap, void *heapEnd, unsigned int size);
 extern void BufList_Link(int owner, Blk *blk, int flags);
 
 Blk *BufList_Alloc(int owner, unsigned int size)
@@ -40,7 +40,7 @@ Blk *BufList_Alloc(int owner, unsigned int size)
 
     switch (c->allocator) {
     case 0:
-        blk = FUN_022c5c80(c->heap, c->heapEnd, size + 0xc);
+        blk = OS_AllocFromHeap(c->heap, c->heapEnd, size + 0xc);
         break;
     case 1:
         blk = ((Blk *(*)(unsigned int))c->heap)(size + 0xc);

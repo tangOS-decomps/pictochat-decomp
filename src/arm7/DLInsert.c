@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5bd8 name=FUN_022c5bd8
+// decomp: module=arm7 addr=0x022c5bd8 name=DLInsert
 // flags: -O4,s -noThumb
 
 // Free-list insert with coalescing. Walks the address-ordered list to find the
@@ -12,7 +12,7 @@ typedef struct Blk {
     unsigned int size;  /* +0x08 */
 } Blk;
 
-Blk *FUN_022c5bd8(Blk *head, Blk *blk)
+Blk *DLInsert(Blk *head, Blk *blk)
 {
     Blk *prev = 0;
     Blk *cur = head;

@@ -88,10 +88,10 @@ name=OS_InitArena module=arm7 addr=0x022c5a14 size=0x38
 name=OSi_InitArenaRange module=arm7 addr=0x022c5a50 size=0x3c
 name=OS_GetInitArenaHi module=arm7 addr=0x022c5ab4 size=0x68
 name=OS_GetInitArenaLo module=arm7 addr=0x022c5b30 size=0x50
-name=FUN_022c5bb0 module=arm7 addr=0x022c5bb0 size=0x28
-name=FUN_022c5bd8 module=arm7 addr=0x022c5bd8 size=0xa8
-name=FUN_022c5c80 module=arm7 addr=0x022c5c80 size=0x10c
-name=FUN_022c5d90 module=arm7 addr=0x022c5d90 size=0x68
+name=DLExtract module=arm7 addr=0x022c5bb0 size=0x28
+name=DLInsert module=arm7 addr=0x022c5bd8 size=0xa8
+name=OS_AllocFromHeap module=arm7 addr=0x022c5c80 size=0x10c
+name=OS_FreeToHeap module=arm7 addr=0x022c5d90 size=0x68
 name=FUN_022c5dfc module=arm7 addr=0x022c5dfc size=0x30
 name=FUN_022c5e30 module=arm7 addr=0x022c5e30 size=0xa4
 name=FUN_022c5f78 module=arm7 addr=0x022c5f78 size=0x44

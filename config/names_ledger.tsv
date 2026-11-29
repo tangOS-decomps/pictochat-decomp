@@ -31,3 +31,7 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	arm7	0x022c5a50	FUN_022c5a50	OSi_InitArenaRange	coined	Writes an arena's hi (0x02fffdc4[id]) and lo (0x02fffda0[id]) from the init-hi/init-lo getters; called by OS_InitArena for ids 1, 7, 8
 2026-11-28	arm7	0x022c5ab4	FUN_022c5ab4	OS_GetInitArenaHi	sdk	Per arena id returns the default upper bound: 0x027ff000 for main subpriv, 0x03800000 for WRAM sub, bottom of the system stack for WRAM subpriv; NitroSDK OS_GetInitArenaHi
 2026-11-28	arm7	0x022c5b30	FUN_022c5b30	OS_GetInitArenaLo	sdk	Per arena id returns the default lower bound (0x0231966c, end of static WRAM image clamped to 0x03800000); NitroSDK OS_GetInitArenaLo
+2026-11-28	arm7	0x022c5d90	FUN_022c5d90	OS_FreeToHeap	sdk	Moves the cell 0x20 before ptr from the heap's allocated list to its free list (current heap if negative) under interrupts off; NitroSDK OS_FreeToHeap
+2026-11-28	arm7	0x022c5bb0	FUN_022c5bb0	DLExtract	sdk	Unlinks a cell from a prev/next list and returns the new head; used by OS_FreeToHeap and OS_AllocFromHeap; NitroSDK os_alloc DLExtract
+2026-11-28	arm7	0x022c5bd8	FUN_022c5bd8	DLInsert	sdk	Inserts a cell into an address-sorted free list, merging with adjacent neighbours; used by OS_FreeToHeap; NitroSDK os_alloc DLInsert
+2026-11-28	arm7	0x022c5c80	FUN_022c5c80	OS_AllocFromHeap	sdk	Finds a first-fit free cell, splits it, moves it to the allocated list and returns cell+0x20; NitroSDK OS_AllocFromHeap

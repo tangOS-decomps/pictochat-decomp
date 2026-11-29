@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5c80 name=FUN_022c5c80
+// decomp: module=arm7 addr=0x022c5c80 name=OS_AllocFromHeap
 // flags: -O4,s -noThumb
 //
 // Allocator: rounds the request up to a 0x20-aligned size plus a 0x20 header,
@@ -8,7 +8,7 @@
 // Interrupts stay masked across the whole search via the OS_DisableInterrupts /
 // OS_RestoreInterrupts pair, whose state rides in r0 on the arena-missing path.
 //
-// The link layout matches the already-matched src/arm7/FUN_022c5bb0.c helper,
+// The link layout matches the already-matched src/arm7/DLExtract.c helper,
 // which is handed the free-list head and the block to unlink.
 
 typedef struct Blk {
@@ -32,9 +32,9 @@ typedef struct Heap {
 extern Heap *G_03805168[];
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
-extern Blk *FUN_022c5bb0(Blk *head, Blk *link);
+extern Blk *DLExtract(Blk *head, Blk *link);
 
-void *FUN_022c5c80(int arena, int which, int size)
+void *OS_AllocFromHeap(int arena, int which, int size)
 {
     Heap *h;
     List *l;
@@ -72,7 +72,7 @@ void *FUN_022c5c80(int arena, int which, int size)
 
     rem = b->size - size;
     if (rem < 0x40) {
-        l->free = FUN_022c5bb0(l->free, b);
+        l->free = DLExtract(l->free, b);
     } else {
         b->size = size;
         q = (Blk *)((char *)b + size);

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5bb0 name=FUN_022c5bb0
+// decomp: module=arm7 addr=0x022c5bb0 name=DLExtract
 // flags: -noThumb
 
 typedef struct Cell {
@@ -6,7 +6,7 @@ typedef struct Cell {
     struct Cell *next;
 } Cell;
 
-Cell *FUN_022c5bb0(Cell *list, Cell *cell)
+Cell *DLExtract(Cell *list, Cell *cell)
 {
     if (cell->next != 0) {
         cell->next->prev = cell->prev;
