@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x023209c4 name=FUN_023209c4
+// decomp: module=unk_autoload_0 addr=0x023209c4 name=Sound_RestartEffects
 #include "include/sound.h"
 
 extern void SndEffect_Stop(void);
@@ -6,7 +6,7 @@ extern void SndEffect_Start(void *buffer, u32 size, int);
 
 extern u8 G_0236b7e0[];
 
-void FUN_023209c4(void)
+void Sound_RestartEffects(void)
 {
     SndEffect_Stop();
     SndEffect_Start(G_0236b7e0, 0x1000, 1);
