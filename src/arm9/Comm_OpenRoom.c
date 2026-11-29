@@ -26,7 +26,7 @@ BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c)
             FUN_0232b6d8(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE, 500);
             FUN_02329d0c(0);
         }
-        G_023bd60c.unk_c = 0;
+        G_023bd60c.phase = 0;
         G_023bd60c.unk_1c = unk_1c;
         G_023bd60c.unk_14 = 0;
         FUN_02331ef0(G_023bd60c.queueA);

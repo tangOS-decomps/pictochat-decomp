@@ -3,6 +3,14 @@
 
 #include "include/game_common.h"
 
+/* Scan request handed to the wireless driver (laid out like WMScanParam). */
+typedef struct {
+    void *scanBuf;
+    u16 channel;
+    u16 maxChannelTime;
+    u8 bssid[6];
+} CommScanParam;
+
 typedef struct {
     u8 count;
     u8 unk_1;
@@ -11,13 +19,13 @@ typedef struct {
     u16 unk_4;
     u16 pad_6;
     u32 unk_8;
-    u32 unk_c;
+    volatile s32 phase;  /* 0 scanning, 1 connected; see Comm_RunPhase */
     u32 unk_10;
     u32 unk_14;
-    void *unk_18;
+    CommScanParam *scanParam; /* 0x18 */
     u32 unk_1c;
     u32 unk_20;
-    void *unk_24;
+    void *scanBuf;      /* 0x24: 0xc0 bytes */
     u32 unk_28;
     u32 unk_2c;
     u8 *entries;        /* 0x30: count records of 16 bytes */

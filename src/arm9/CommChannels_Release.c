@@ -17,8 +17,8 @@ void CommChannels_Release(void)
             FUN_0232b3e4(G_023bd60c.entries + i * CHANNEL_ENTRY_SIZE);
         }
         CommFree_023bd5ec(G_023bd60c.entries);
-        CommFree_023bd5ec(G_023bd60c.unk_18);
-        CommFree_023bd5ec(G_023bd60c.unk_24);
+        CommFree_023bd5ec(G_023bd60c.scanParam);
+        CommFree_023bd5ec(G_023bd60c.scanBuf);
     }
     G_023bd60c.unk_20 = 0;
     G_023bd60c.unk_1c = 0;

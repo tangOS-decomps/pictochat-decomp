@@ -20,8 +20,8 @@ void CommChannels_Init(int count, int unk)
         return;
     }
 
-    G_023bd60c.unk_18 = CommAlloc_023bd5fc(0x20, 0x20);
-    G_023bd60c.unk_24 = CommAlloc_023bd5fc(0xc0, 0x20);
+    G_023bd60c.scanParam = CommAlloc_023bd5fc(0x20, 0x20);
+    G_023bd60c.scanBuf = CommAlloc_023bd5fc(0xc0, 0x20);
     G_023bd60c.entries = CommAlloc_023bd5fc(G_023bd60c.count * CHANNEL_ENTRY_SIZE, 4);
     for (i = 0; i < G_023bd60c.count; i++) {
         FUN_0232b380(G_023bd60c.entries + i * CHANNEL_ENTRY_SIZE, i, G_023bd60c.unk_1);
