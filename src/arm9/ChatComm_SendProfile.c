@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x02329338 name=FUN_02329338
+// decomp: module=unk_autoload_0 addr=0x02329338 name=ChatComm_SendProfile
 #include "include/owner_info.h"
 
 #pragma thumb on
@@ -40,7 +40,7 @@ u16 *Owner_LoadNickname(void);
 u16 *Owner_LoadComment(void);
 int Owner_GetFavoriteColor(void);
 
-BOOL FUN_02329338(BOOL leaving)
+BOOL ChatComm_SendProfile(BOOL leaving)
 {
     ProfilePacket *packet;
 
