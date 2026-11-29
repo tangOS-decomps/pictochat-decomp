@@ -6,7 +6,7 @@
 #define CHANNEL_ENTRY_SIZE 16
 #define HOST_ORDER(host) ((u32)(((host)->orderHi << 16) | (host)->orderLo))
 
-CommHost *FUN_0232b690(u8 *entry, u32 index);
+CommHost *CommChannel_GetHost(u8 *entry, u32 index);
 void Comm_JoinHost(CommHost *host, int unk);
 
 BOOL Comm_JoinBestHost(void)
@@ -16,7 +16,7 @@ BOOL Comm_JoinBestHost(void)
     CommHost *host;
 
     for (i = 0; i < COMM_HOSTS_PER_CHANNEL; i++) {
-        host = FUN_0232b690(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE, i);
+        host = CommChannel_GetHost(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE, i);
         if (host->length != 0) {
             if (host->tag == COMM_TAG_JOIN_NOW) {
                 best = host;

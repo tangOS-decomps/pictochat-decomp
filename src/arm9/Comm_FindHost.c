@@ -5,7 +5,7 @@
 
 #define CHANNEL_ENTRY_SIZE 16
 
-CommHost *FUN_0232b690(u8 *entry, u32 index);
+CommHost *CommChannel_GetHost(u8 *entry, u32 index);
 
 CommHost *Comm_FindHost(int channel)
 {
@@ -13,13 +13,13 @@ CommHost *Comm_FindHost(int channel)
     CommHost *host;
 
     for (i = 0; i < COMM_HOSTS_PER_CHANNEL; i++) {
-        host = FUN_0232b690(G_023bd60c.entries + channel * CHANNEL_ENTRY_SIZE, i);
+        host = CommChannel_GetHost(G_023bd60c.entries + channel * CHANNEL_ENTRY_SIZE, i);
         if (host->length != 0 && host->tag == COMM_TAG_JOIN_NOW) {
             return host;
         }
     }
     for (i = 0; i < COMM_HOSTS_PER_CHANNEL; i++) {
-        host = FUN_0232b690(G_023bd60c.entries + channel * CHANNEL_ENTRY_SIZE, i);
+        host = CommChannel_GetHost(G_023bd60c.entries + channel * CHANNEL_ENTRY_SIZE, i);
         if (host->length != 0) {
             return host;
         }
