@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x02329e4c name=FUN_02329e4c
+// decomp: module=unk_autoload_0 addr=0x02329e4c name=Comm_RunPhase
 #include "include/comm_state.h"
 
 #pragma thumb on
@@ -9,7 +9,7 @@ void FUN_0232a0b8(void);
 void FUN_0232b6a4(u8 *entry);
 void FUN_0232a16c(void);
 
-BOOL FUN_02329e4c(void)
+BOOL Comm_RunPhase(void)
 {
     if (G_023bd60c.phase == 0) {
         FUN_0232a0b8();

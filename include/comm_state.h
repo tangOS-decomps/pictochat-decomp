@@ -19,7 +19,7 @@ typedef struct {
     u16 unk_4;
     u16 pad_6;
     u32 unk_8;
-    volatile s32 phase;  /* 0 scanning, 1 connected; see Comm_RunPhase */
+    volatile s32 phase;  /* 0 scanning, 1 connected */
     u32 unk_10;
     u32 unk_14;
     CommScanParam *scanParam; /* 0x18 */
