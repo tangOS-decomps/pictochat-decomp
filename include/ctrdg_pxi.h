@@ -38,9 +38,14 @@ typedef struct CTRDGiStatics {
 extern CTRDGiStatics G_023c1320;
 #define CTRDGi_Statics G_023c1320
 
-// Set when the ARM7 has answered the module info request.
-extern vu16 G_023c1310;
-#define CTRDGi_ModuleInfoReady G_023c1310
+// The ARM7's answer flag and, after it, the lock ID of CTRDGWork.
+typedef struct CTRDGiPxiWork {
+    vu16 moduleInfoReady;           // set when the ARM7 has filled in the module info
+    u16 lockID;
+} CTRDGiPxiWork;
+
+extern CTRDGiPxiWork G_023c1310;
+#define CTRDGi_ModuleInfoReady G_023c1310.moduleInfoReady
 
 void CTRDG_Init(void);
 void CTRDGi_InitCommon(void);
