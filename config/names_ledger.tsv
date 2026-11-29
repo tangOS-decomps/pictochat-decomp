@@ -58,3 +58,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02321f9c	FUN_02321f9c	Dialog_ShowString	coined	Dialog_Open then draws string stringId into the message sprite
 2026-11-29	unk_autoload_0	0x02321fbc	FUN_02321fbc	Dialog_ShowText	coined	Dialog_Open then sets the message sprite to an override UTF-16 text; replaces a false match
 2026-11-29	unk_autoload_0	0x02321fec	FUN_02321fec	Dialog_IsOpen	coined	returns stringId != -1
+2026-11-29	unk_autoload_0	0x02321fd4	FUN_02321fd4	Dialog_RequestClose	coined	sets Dialog.closeRequested; Dialog_Update closes WAIT and YES_NO dialogs once it is set
+2026-11-29	unk_autoload_0	0x02321fe0	FUN_02321fe0	Dialog_IsCloseRequested	coined	returns Dialog.closeRequested
