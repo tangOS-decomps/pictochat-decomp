@@ -5,7 +5,7 @@ typedef unsigned int size_t;
 #define MB_LEN_MAX 3
 
 int wctomb(char *s, wchar_t wchar);
-char *FUN_02334598(char *dst, const char *src, size_t n);  // strncpy
+char *strncpy(char *dst, const char *src, size_t n);
 
 size_t wcstombs(char *s, const wchar_t *pwcs, size_t n)
 {
@@ -24,7 +24,7 @@ size_t wcstombs(char *s, const wchar_t *pwcs, size_t n)
         } else {
             result = wctomb(temp, *source++);
             if ((chars_written + result) <= n) {
-                FUN_02334598(s + chars_written, temp, result);
+                strncpy(s + chars_written, temp, result);
                 chars_written += result;
             } else
                 break;
