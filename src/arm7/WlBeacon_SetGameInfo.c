@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022ce324 name=FUN_022ce324
+// decomp: module=arm7 addr=0x022ce324 name=WlBeacon_SetGameInfo
 // flags: -O4,s -noThumb
 
 /* Parent settings as the ARM9 hands them over (WMParentParam layout). */
@@ -38,7 +38,7 @@ typedef struct WlGameInfo {
 
 extern void FUN_037cb8b4(const void *src, void *dst, unsigned int size);
 
-void FUN_022ce324(WlGameInfo *info, const WlParentParam *param)
+void WlBeacon_SetGameInfo(WlGameInfo *info, const WlParentParam *param)
 {
     info->ggid = param->ggid;
     info->tgid = param->tgid;

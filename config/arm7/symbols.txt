@@ -175,7 +175,7 @@ name=FUN_022cdca8 module=arm7 addr=0x022cdca8 size=0x3a
 name=FUN_022ce1d8 module=arm7 addr=0x022ce1d8 size=0x70
 name=FUN_022ce25c module=arm7 addr=0x022ce25c size=0x60
 name=FUN_022ce2c4 module=arm7 addr=0x022ce2c4 size=0x5c
-name=FUN_022ce324 module=arm7 addr=0x022ce324 size=0xc4
+name=WlBeacon_SetGameInfo module=arm7 addr=0x022ce324 size=0xc4
 name=FUN_022ce3e8 module=arm7 addr=0x022ce3e8 size=0x148
 name=FUN_022ce538 module=arm7 addr=0x022ce538 size=0x38
 name=FUN_022ce57c module=arm7 addr=0x022ce57c size=0x30
