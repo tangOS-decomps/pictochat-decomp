@@ -216,7 +216,7 @@ name=Input_GetPressedOrRepeated module=unk_autoload_0 addr=0x02325278 size=0x1e
 name=FUN_0232529c module=unk_autoload_0 addr=0x0232529c size=0x6c
 name=DrawCanvas_PlotBrush module=unk_autoload_0 addr=0x02325308 size=0xd4
 name=DrawCanvas_GetCycleColor module=unk_autoload_0 addr=0x023253ec size=0x16
-name=FUN_02325408 module=unk_autoload_0 addr=0x02325408 size=0x22e
+name=DrawCanvas_UpdatePen module=unk_autoload_0 addr=0x02325408 size=0x22e
 name=FUN_0232563c module=unk_autoload_0 addr=0x0232563c size=0x18
 name=FUN_02325654 module=unk_autoload_0 addr=0x02325654 size=0xc4
 name=FUN_0232571c module=unk_autoload_0 addr=0x0232571c size=0x3e

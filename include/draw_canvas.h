@@ -2,6 +2,7 @@
 #define DRAW_CANVAS_H
 
 #include "include/game_common.h"
+#include "include/input.h"
 
 /* Pen tool kinds stored in DrawPen.tool. */
 enum {
@@ -43,11 +44,26 @@ typedef struct {
     u16 unk_4a;
     u16 lastX;              /* 0x4c */
     u16 lastY;              /* 0x4e */
-    u8 unk_50[0x520];
+    u16 wasTouching;        /* 0x50 */
+    u8 unk_52[0x51e];
     u8 rainbowMode;         /* 0x570 */
     u8 rainbowCounter;      /* 0x571 */
 } DrawCanvas;
 
+#define PEN_SOUND_PEN 0xd
+#define PEN_SOUND_ERASER 0xe
+
+u16 Input_IsTouching(void);
+TouchState Input_GetTouchState(void);
+u16 Input_GetTouchX(void);
+u16 Input_GetTouchY(void);
+
+void FUN_023278ac(int sound);
+void FUN_023278e0(void);
+void FUN_023278f0(int distance);
+int FUN_02325c4c(int x, int y);
+int FUN_02325c7c(int a, int b);
+int FUN_02325c88(int x0, int y0, int x1, int y1);
 void FUN_0232529c(u16 *pixels, int x, int y, int color);
 void DrawCanvas_PlotBrush(DrawCanvas *canvas, int x, int y);
 int DrawCanvas_GetCycleColor(DrawCanvas *canvas);
