@@ -8,7 +8,7 @@
 
 void OS_CancelAlarm(void *alarm);
 u32 OS_GetTick(void);
-void FUN_02329d0c(int unk);
+void CommChannels_SetHostFilter(int unk);
 void Comm_WaitForReady(int unk);
 void WM_SetPortCallback(int state, void (*callback)(void), int unk);
 void Comm_OnLinkEvent(void);
@@ -23,7 +23,7 @@ BOOL Comm_EnterRoom(int room, CommHost *host)
 {
     G_023bd698.unk_14 = 0;
     OS_CancelAlarm(G_023bd728);
-    FUN_02329d0c(0);
+    CommChannels_SetHostFilter(0);
     G_023bd698.unk_54 = 0;
     OS_CancelAlarm(G_023bd6fc);
     G_023bd698.leaveRequested = 0;

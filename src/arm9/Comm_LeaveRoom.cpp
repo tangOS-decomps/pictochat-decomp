@@ -13,7 +13,7 @@ extern "C" {
 
 int Comm_GetState(void);
 void OS_CancelAlarm(void *alarm);
-void FUN_02329d0c(int unk);
+void CommChannels_SetHostFilter(int unk);
 void Comm_ScheduleReset(void);
 void Comm_WaitForReady(int unk);
 
@@ -23,7 +23,7 @@ void Comm_LeaveRoom(void)
 
     G_023bd698.unk_14 = 0;
     OS_CancelAlarm(G_023bd728);
-    FUN_02329d0c(0);
+    CommChannels_SetHostFilter(0);
     if (Comm_GetState() == 7) {
         G_023bd698.leaveRequested = 1;
         G_023bd698.unk_2c = 0;
