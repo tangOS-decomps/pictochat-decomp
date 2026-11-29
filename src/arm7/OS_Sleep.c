@@ -11,7 +11,7 @@ typedef struct OSAlarm {
 
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
-extern void FUN_022c63e0(OSAlarm *alarm);
+extern void OS_CreateAlarm(OSAlarm *alarm);
 extern void OS_SetAlarm(OSAlarm *alarm, unsigned long long tick, void (*handler)(void *), void *arg);
 extern void OS_SleepThread(OSThreadQueue *queue);
 extern void FUN_037fcf74(void *arg);
@@ -22,7 +22,7 @@ void OS_Sleep(unsigned int msec)
     OSThread *volatile thread;
     int e;
 
-    FUN_022c63e0(&alarm);
+    OS_CreateAlarm(&alarm);
     thread = *G_03804f68.currentThreadPtr;
     e = OS_DisableInterrupts();
     thread->alarmForSleep = &alarm;
