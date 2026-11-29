@@ -97,3 +97,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02322cd8	FUN_02322cd8	ColorCycle_Step	coined	every 11 frames steps the palette number at 0x0238ede0+0xc, skipping +4 and wrapping past 15 back to 3, then formats the leftover plt_number debug strings
 2026-11-29	unk_autoload_0	0x02322d30	FUN_02322d30	ColorCycle_Apply	coined	formats the plt_number debug strings then loads palette entry G_023486E4[paletteNumber] through FUN_02328e04; FUN_02327e80 calls it right before ColorCycle_Step
 2026-11-29	unk_autoload_0	0x02322d70	FUN_02322d70	ColorCycle_Init	coined	sets paletteNumber = (color + 8) & 15 and clears the skip number and frame counter; FUN_02327e80 calls it with a colour index
+2026-11-29	unk_autoload_0	0x02322c20	FUN_02322c20	Fade_StartFromWhite	coined	sets fade mode 0 and clears the timer; Fade_Update then ramps master brightness from 16 (white) down to 0
+2026-11-29	unk_autoload_0	0x02322c34	FUN_02322c34	Fade_StartToWhite	coined	sets fade mode 1 and clears the timer; Fade_Update then ramps master brightness from 0 up to 16 (white)
+2026-11-29	unk_autoload_0	0x02322cb8	FUN_02322cb8	Fade_IsDone	coined	TRUE when the fade mode is back to -1, which Fade_Update sets when the timer reaches the duration; FUN_02325d28 polls it after Fade_Update

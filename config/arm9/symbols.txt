@@ -140,10 +140,10 @@ name=Clock_GetTime module=unk_autoload_0 addr=0x02322be8 size=0x14
 name=Clock_GetDate module=unk_autoload_0 addr=0x02322c00 size=0x14
 name=FUN_02322c18 module=unk_autoload_0 addr=0x02322c18 size=0x2
 name=FUN_02322c1c module=unk_autoload_0 addr=0x02322c1c size=0x2
-name=FUN_02322c20 module=unk_autoload_0 addr=0x02322c20 size=0xc
-name=FUN_02322c34 module=unk_autoload_0 addr=0x02322c34 size=0xe
+name=Fade_StartFromWhite module=unk_autoload_0 addr=0x02322c20 size=0xc
+name=Fade_StartToWhite module=unk_autoload_0 addr=0x02322c34 size=0xe
 name=Fade_Update module=unk_autoload_0 addr=0x02322c4c size=0x5a
-name=FUN_02322cb8 module=unk_autoload_0 addr=0x02322cb8 size=0x14
+name=Fade_IsDone module=unk_autoload_0 addr=0x02322cb8 size=0x14
 name=ColorCycle_Step module=unk_autoload_0 addr=0x02322cd8 size=0x4c
 name=ColorCycle_Apply module=unk_autoload_0 addr=0x02322d30 size=0x28
 name=FUN_02322d64 module=unk_autoload_0 addr=0x02322d64 size=0x2
