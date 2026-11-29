@@ -31,7 +31,7 @@ extern Ent8454 G_0380583c[];
 extern unsigned long G_03805814[];
 
 extern void FUN_022c4438(Ent8454 *e, int a, void *b, void *c);
-extern void FUN_022c77a0(int index, int a);
+extern void SND_StopChannel(int index, int a);
 extern void FUN_022c83d0(Ent8454 *e);
 
 void FUN_022c8454(unsigned long mask, int which)
@@ -49,7 +49,7 @@ void FUN_022c8454(unsigned long mask, int which)
                 if (e->f48 != 0) {
                     FUN_022c4438(e, 0, e->f4c, e->f48);
                 }
-                FUN_022c77a0(i, 0);
+                SND_StopChannel(i, 0);
                 e->f22 = 0;
                 FUN_022c83d0(e);
                 e->flags &= ~0xf8;

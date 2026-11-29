@@ -48,14 +48,14 @@ typedef struct Desc9948 {
 } Desc9948;
 
 extern unsigned int FUN_022c9918(Node9948 *node, unsigned int index);
-extern int FUN_022c8150(Desc9948 *desc, unsigned int handle, unsigned int body,
+extern int SND_StartExChannelPcm(Desc9948 *desc, unsigned int handle, unsigned int body,
                         int flags);
-extern int FUN_022c8178(Desc9948 *desc, unsigned int index, int flags);
-extern int FUN_022c81a8(Desc9948 *desc, int flags);
-extern void FUN_022c8238(Desc9948 *desc, unsigned char v);
-extern void FUN_022c8254(Desc9948 *desc, unsigned char v);
-extern void FUN_022c8268(Desc9948 *desc, unsigned char v);
-extern void FUN_022c826c(Desc9948 *desc, unsigned char v);
+extern int SND_StartExChannelPsg(Desc9948 *desc, unsigned int index, int flags);
+extern int SND_StartExChannelNoise(Desc9948 *desc, int flags);
+extern void SND_SetExChannelAttack(Desc9948 *desc, unsigned char v);
+extern void SND_SetExChannelDecay(Desc9948 *desc, unsigned char v);
+extern void SND_SetExChannelSustain(Desc9948 *desc, unsigned char v);
+extern void SND_SetExChannelRelease(Desc9948 *desc, unsigned char v);
 
 int FUN_022c9948(Desc9948 *desc, int a1, int a2, int a3, Tbl9948 *tbl,
                  Info9948 *info) {
@@ -92,16 +92,16 @@ int FUN_022c9948(Desc9948 *desc, int a1, int a2, int a3, Tbl9948 *tbl,
             handle = ((unsigned int)info->f4 << 16) | info->f2;
         }
         if (handle != 0) {
-            ok = FUN_022c8150(desc, handle, handle + 0xc, flags);
+            ok = SND_StartExChannelPcm(desc, handle, handle + 0xc, flags);
         } else {
             ok = 0;
         }
         break;
     case 2:
-        ok = FUN_022c8178(desc, info->f2, flags);
+        ok = SND_StartExChannelPsg(desc, info->f2, flags);
         break;
     case 3:
-        ok = FUN_022c81a8(desc, flags);
+        ok = SND_StartExChannelNoise(desc, flags);
         break;
     default:
         ok = 0;
@@ -115,10 +115,10 @@ int FUN_022c9948(Desc9948 *desc, int a1, int a2, int a3, Tbl9948 *tbl,
     desc->f8 = (unsigned char)a1;
     desc->f5 = info->f6;
     desc->f9 = (unsigned char)a2;
-    FUN_022c8238(desc, info->f7);
-    FUN_022c8254(desc, info->f8);
-    FUN_022c8268(desc, info->f9);
-    FUN_022c826c(desc, sub);
+    SND_SetExChannelAttack(desc, info->f7);
+    SND_SetExChannelDecay(desc, info->f8);
+    SND_SetExChannelSustain(desc, info->f9);
+    SND_SetExChannelRelease(desc, sub);
     desc->fa = info->fb - 0x40;
     return 1;
 }

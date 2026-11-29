@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c73a0 name=FUN_022c73a0
+// decomp: module=arm7 addr=0x022c73a0 name=PXI_SetFifoRecvCallback
 // flags: -O4,s
 
 // Installs (or clears) the handler for slot `idx` in the table at G_0380525c
@@ -17,7 +17,7 @@ extern int FUN_022c6f28(void);
 extern void FUN_022c6f34(int state);
 extern void *G_0380525c[];
 
-void FUN_022c73a0(int idx, void *fn)
+void PXI_SetFifoRecvCallback(int idx, void *fn)
 {
     unsigned int *mask = (unsigned int *)0x02fffc00;
     int state;

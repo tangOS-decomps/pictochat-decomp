@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c7b18 name=FUN_022c7b18
+// decomp: module=arm7 addr=0x022c7b18 name=SND_CreateThread
 // flags: -O4,s
 
 // One-shot startup of the worker thread: guarded by the flag at G_03805300, it
@@ -17,7 +17,7 @@ extern void func_022c09e0(void *thread, void (*fn)(void *), void *arg,
                           unsigned int prio);
 extern void func_022c0a20(void *thread);
 
-void FUN_022c7b18(unsigned int prio)
+void SND_CreateThread(unsigned int prio)
 {
     if (G_03805300 == 0) {
         G_03805300 = 1;

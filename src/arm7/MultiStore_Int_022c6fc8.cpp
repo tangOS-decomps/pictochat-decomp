@@ -1,9 +1,9 @@
 //cpp
 extern "C" {
-// decomp: module=arm7 addr=0x022c6fc8 name=MultiStore_Int
+// decomp: module=arm7 addr=0x022c6fc8 name=MIi_CpuClear32
 // Cross-matched from sm64ds-decomp (https://github.com/tangosdev/sm64ds-decomp),
-// src/MultiStore_Int.c. Compiles byte-identical here too (verified: tools/match.py
-// --func MultiStore_Int --addr 0x022c6fc8 --size 0x14 --module arm7
+// src/MIi_CpuClear32.c. Compiles byte-identical here too (verified: tools/match.py
+// --func MIi_CpuClear32 --addr 0x022c6fc8 --size 0x14 --module arm7
 // --version dsi/1.3) - this is a compiler-runtime/SDK primitive (MSL or
 // NitroSDK/TwlSDK hardware abstraction layer) statically linked unchanged
 // across both projects, not game-specific code. See notes/cross-project-matching.md.
@@ -11,7 +11,7 @@ extern "C" {
 // in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
 // switch, etc.), so there is no C to decompile it to -- the asm block is the
 // faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-asm void MultiStore_Int(int val, int *dst, int len) {
+asm void MIi_CpuClear32(int val, int *dst, int len) {
     add ip, r1, r2
 loop:
     cmp r1, ip

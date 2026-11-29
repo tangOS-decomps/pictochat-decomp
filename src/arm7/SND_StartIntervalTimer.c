@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c7b60 name=FUN_022c7b60
+// decomp: module=arm7 addr=0x022c7b60 name=SND_StartIntervalTimer
 // flags: -O4,s
 // Arms the periodic alarm object at 0x03805344 to first fire 0x10000 ticks
 // from now and then repeat every 0xaa8 ticks, with a null user argument.
@@ -17,7 +17,7 @@ extern OSTick FUN_022c7298(void);
 extern void FUN_022c72a4(void *alarm, OSTick start, OSTick period,
                          void *handler, void *arg);
 
-void FUN_022c7b60(void) {
+void SND_StartIntervalTimer(void) {
     FUN_022c72a4(G_03805344, FUN_022c7298() + 0x10000, 0xaa8,
                  (void *)0x037ff65d, 0);
 }

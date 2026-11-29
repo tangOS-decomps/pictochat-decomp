@@ -24,7 +24,7 @@ typedef struct WlWork {
 #define WL_REG(off) (*(volatile unsigned short *)(0x04808000 + (off)))
 #define WL_RAM(off) (*(volatile unsigned short *)(0x04804000 + (off)))
 
-extern void MultiStore_Int(unsigned int data, void *dest, unsigned int size);
+extern void MIi_CpuClear32(unsigned int data, void *dest, unsigned int size);
 
 // Lays out the RX ring in MAC RAM after a TX area whose size depends on the
 // configured mode, and programs the W_RXBUF_* registers to match.
@@ -36,7 +36,7 @@ void WlRx_InitBuffer(void)
     unsigned int txSize;
     unsigned short rxStart;
 
-    MultiStore_Int(0, rx, 0x50);
+    MIi_CpuClear32(0, rx, 0x50);
     WL_REG(0x30) = 0x8000;
 
     switch (WL_WORK->mac.f0c) {

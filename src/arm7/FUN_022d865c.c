@@ -3,7 +3,7 @@
 // NOTE: verify with --size 0x20, not the batch's 0x18 - the ROM's own 2
 // trailing literal-pool words (reg pointer, tail-call target) sit right
 // after `bx ip` and are part of the function's true byte range (same
-// excluded-pool-word issue as OSi_SetTimerReserved/FUN_022c7af4/FUN_022c9a24).
+// excluded-pool-word issue as OSi_SetTimerReserved/SND_CalcRandom/FUN_022c9a24).
 
 extern void FUN_037fb780(void);
 

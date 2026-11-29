@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c8178 name=FUN_022c8178
+// decomp: module=arm7 addr=0x022c8178 name=SND_StartExChannelPsg
 // flags: -O4,s
 
 // Submits a request block whose opcode byte at +0 lies in 8..0xd: marks it
@@ -9,7 +9,7 @@
 
 extern void FUN_022c864c(void *req, int arg);
 
-int FUN_022c8178(void *req, int user, int arg)
+int SND_StartExChannelPsg(void *req, int user, int arg)
 {
     unsigned char *p = (unsigned char *)req;
     unsigned char op = p[0];

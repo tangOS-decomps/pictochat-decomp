@@ -21,7 +21,7 @@ typedef struct Stream Stream;
 
 extern unsigned char FUN_022c88bc(Stream *s);
 extern short *FUN_022c9764(void *tbl, int key);
-extern int FUN_022c7af4(void);
+extern int SND_CalcRandom(void);
 
 int FUN_022c8c38(Stream *s, void *tbl, int tag)
 {
@@ -62,7 +62,7 @@ int FUN_022c8c38(Stream *s, void *tbl, int tag)
         a = (short)(unsigned short)((FUN_022c88bc(s) << 8) | lo);
         lo = FUN_022c88bc(s);
         b = (unsigned short)((FUN_022c88bc(s) << 8) | lo);
-        r = FUN_022c7af4();
+        r = SND_CalcRandom();
         r = (((short)b - a + 1) * r) >> 16;
         v = r + a;
         break;

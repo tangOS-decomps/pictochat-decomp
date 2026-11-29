@@ -1,7 +1,7 @@
-// decomp: module=arm7 addr=0x022c81a8 name=FUN_022c81a8
+// decomp: module=arm7 addr=0x022c81a8 name=SND_StartExChannelNoise
 // flags: -O4,s
 
-// Same shape as FUN_022c8178 but for the two opcodes 0xe..0xf: marks the
+// Same shape as SND_StartExChannelPsg but for the two opcodes 0xe..0xf: marks the
 // request block kind 2, sets the 0x1f46 timeout at +0x3c and forwards it to
 // 0x022c864c.  No user word is stored.  Out-of-range opcodes give 0.
 
@@ -9,7 +9,7 @@
 
 extern void FUN_022c864c(void *req, int arg);
 
-int FUN_022c81a8(void *req, int arg)
+int SND_StartExChannelNoise(void *req, int arg)
 {
     unsigned char *p = (unsigned char *)req;
     unsigned char op = p[0];

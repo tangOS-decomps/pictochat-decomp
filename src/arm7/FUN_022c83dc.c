@@ -8,7 +8,7 @@
 // Tears down every wifi port slot named by the caller's 16-bit port bitmask.
 // A slot is skipped when its bit is set in the "busy" word G_03805814[1].
 // For each surviving slot: run the pending completion callback (+0x48) with
-// its cookie (+0x4c), release the port through FUN_022c77a0, clear the +0x22
+// its cookie (+0x4c), release the port through SND_StopChannel, clear the +0x22
 // state byte, unhook the slot via FUN_022c83d0, and finally strip the 0xf8
 // and 0x01 flag bits at +0x03 - the ROM does those two as separate
 // read-modify-writes, so they are two statements here, not one &= ~0xf9.
@@ -31,7 +31,7 @@ extern unsigned int G_03805814[];
 // r2=+0x4c cookie, r3=+0x48 callback).  This disagrees with the placeholder
 // void FUN_022c4438(void) currently sitting in src/FUN_022c4438.c.
 extern void FUN_022c4438(Port *p, int arg, void *cookie, void *callback);
-extern void FUN_022c77a0(int slot, int arg);
+extern void SND_StopChannel(int slot, int arg);
 extern void FUN_022c83d0(Port *p);
 
 void FUN_022c83dc(unsigned int mask)
@@ -47,7 +47,7 @@ void FUN_022c83dc(unsigned int mask)
                 if (p->callback != 0) {
                     FUN_022c4438(p, 0, p->cookie, p->callback);
                 }
-                FUN_022c77a0(i, 0);
+                SND_StopChannel(i, 0);
                 p->state = 0;
                 FUN_022c83d0(p);
                 p->flags &= ~0xf8;

@@ -64,3 +64,18 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022c6e50	FUN_022c6e50	OS_InitReset	sdk	Once-only: registers the OS PXI receive callback on FIFO tag 0xc; NitroSDK OS_InitReset
 2026-11-29	arm7	0x022c6e94	FUN_022c6e94	OS_Terminate	sdk	Once runs a shutdown hook, then disables interrupts and halts forever; called when OS_SetAlarm gets a bad alarm; NitroSDK OS_Terminate
 2026-11-29	arm7	0x022c6d98	ARMProcessorMode	OS_GetProcMode	sdk	Returns cpsr & 0x1f; OSi_RescheduleThread compares it with 0x12 (IRQ mode); NitroSDK OS_GetProcMode
+2026-11-29	arm7	0x022c6fc8	MultiStore_Int	MIi_CpuClear32	sdk	Fills [dst, dst+size) with val one word at a time (stmltia loop); NitroSDK MIi_CpuClear32
+2026-11-29	arm7	0x022c73a0	FUN_022c73a0	PXI_SetFifoRecvCallback	sdk	Stores the callback in the per-tag table and sets/clears bit tag in the ARM7 PXI handle-checker word 0x02fffc00+0x38c; OS_InitReset registers tag 0xc through it; NitroSDK PXI_SetFifoRecvCallback
+2026-11-29	arm7	0x022c77a0	FUN_022c77a0	SND_StopChannel	sdk	Clears the start bit of SOUNDxCNT (0x04000400 + 16*ch) and sets the hold bit 0x8000 when flags bit 0 is set; NitroSDK SND_StopChannel
+2026-11-29	arm7	0x022c7af4	FUN_022c7af4	SND_CalcRandom	sdk	LCG u = u*0x19660d + 0x3c6ef35f, returns the top 16 bits; NitroSDK SND_CalcRandom
+2026-11-29	arm7	0x022c7b18	FUN_022c7b18	SND_CreateThread	sdk	Once-only: inits the sound system, creates the sound thread with a 0x400 stack at the given priority and wakes it; NitroSDK SND_CreateThread
+2026-11-29	arm7	0x022c7b60	FUN_022c7b60	SND_StartIntervalTimer	sdk	Starts a periodic alarm at now+0x10000 with period 0xaa8 (the sound frame interval); NitroSDK SND_StartIntervalTimer
+2026-11-29	arm7	0x022c8150	FUN_022c8150	SND_StartExChannelPcm	sdk	Sets channel type 0 (PCM), copies the 12-byte wave info to +0x38, data pointer to +0x44 and starts the channel; NitroSDK SND_StartExChannelPcm
+2026-11-29	arm7	0x022c8178	FUN_022c8178	SND_StartExChannelPsg	sdk	Accepts channels 8..13 only, sets type 1 (PSG), duty, timer 0x1f46 and starts the channel; NitroSDK SND_StartExChannelPsg
+2026-11-29	arm7	0x022c81a8	FUN_022c81a8	SND_StartExChannelNoise	sdk	Accepts channels 14..15 only, sets type 2 (noise), timer 0x1f46 and starts the channel; NitroSDK SND_StartExChannelNoise
+2026-11-29	arm7	0x022c8238	FUN_022c8238	SND_SetExChannelAttack	sdk	attack < 109 gives 255-attack, else a lookup in the attack table; stored at +0x1c; NitroSDK SND_SetExChannelAttack
+2026-11-29	arm7	0x022c8254	FUN_022c8254	SND_SetExChannelDecay	sdk	Stores the decay coefficient from the shared calc at +0x1e; NitroSDK SND_SetExChannelDecay
+2026-11-29	arm7	0x022c8268	FUN_022c8268	SND_SetExChannelSustain	sdk	Stores the sustain byte at +0x1d; NitroSDK SND_SetExChannelSustain
+2026-11-29	arm7	0x022c826c	FUN_022c826c	SND_SetExChannelRelease	sdk	Stores the release coefficient from the shared calc at +0x20; NitroSDK SND_SetExChannelRelease
+2026-11-29	arm7	0x022c8280	FUN_022c8280	SND_ReleaseExChannel	sdk	Sets the envelope state byte (+2) to 3 (release); NitroSDK SND_ReleaseExChannel
+2026-11-29	arm7	0x022c8288	FUN_022c8288	SND_IsExChannelActive	sdk	Returns the active bit of the flags byte at +3; NitroSDK SND_IsExChannelActive
