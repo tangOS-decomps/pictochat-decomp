@@ -688,3 +688,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02334eb4	FUN_02334eb4	__num2dec	sdk	
 2026-11-29	unk_autoload_0	0x02334f88	FUN_02334f88	__signbitd	sdk	
 2026-11-29	unk_autoload_0	0x02334f98	FUN_02334f98	__fpclassifyd	sdk	
+2026-11-29	unk_autoload_0	0x02332e70	memset	__fill_mem	coined	aligns dst to 4, replicates the byte into a word, stores 32 bytes per pass, returns nothing: MSL __fill_mem; memset at 0x02332e10 calls it and returns dst
+2026-11-29	unk_autoload_0	0x02332e10	FUN_02332e10	memset	coined	passes dst, c, n to __fill_mem at 0x02332e70 and returns dst: MSL memset

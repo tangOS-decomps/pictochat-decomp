@@ -2,10 +2,10 @@
 // C++ Class / Module Implementation: StringUtils.cpp
 // ==========================================================
 
-// --- memset.cpp ---
+// --- __fill_mem.cpp ---
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02332e70 name=memset
-extern "C" void memset(unsigned char *dst, int c, unsigned int n) {
+// decomp: module=unk_autoload_0 addr=0x02332e70 name=__fill_mem
+extern "C" void __fill_mem(unsigned char *dst, int c, unsigned int n) {
     unsigned int val = (unsigned char)c;
 
     if (n >= 0x20) {

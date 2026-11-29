@@ -846,10 +846,10 @@ name=__wctomb_noconv module=unk_autoload_0 addr=0x02332d84 size=0xe
 name=wctomb module=unk_autoload_0 addr=0x02332d94 size=0xc
 name=wcstombs module=unk_autoload_0 addr=0x02332da4 size=0x50
 name=memcpy module=unk_autoload_0 addr=0x02332df4 size=0x1a
-name=FUN_02332e10 module=unk_autoload_0 addr=0x02332e10 size=0xc
+name=memset module=unk_autoload_0 addr=0x02332e10 size=0xc
 name=memchr module=unk_autoload_0 addr=0x02332e1c size=0x1c
 name=memcmp module=unk_autoload_0 addr=0x02332e38 size=0x36
-name=memset module=unk_autoload_0 addr=0x02332e70 size=0x72
+name=__fill_mem module=unk_autoload_0 addr=0x02332e70 size=0x72
 name=FUN_02332ee4 module=unk_autoload_0 addr=0x02332ee4 size=0x362
 name=FUN_02333288 module=unk_autoload_0 addr=0x02333288 size=0x1a6
 name=FUN_02333434 module=unk_autoload_0 addr=0x02333434 size=0x210
