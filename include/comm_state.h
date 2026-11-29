@@ -92,4 +92,47 @@ extern CommChannels G_023bd60c;
 
 int FUN_0232996c(void);
 
+#define COMM_PEER_COUNT 16
+
+typedef struct {
+    u16 half[3];
+} CommMacAddr;
+
+/* Link state block at 0x023bd698, set up by CommLink_Init. */
+typedef struct {
+    u16 unk_0;
+    u16 bufSize_18;     /* 0x02: size of buf_18 */
+    u8 pad_4[6];
+    u16 bufSize_28;     /* 0x0a: size of buf_28 */
+    u16 unk_c;
+    u8 pad_e[2];
+    u32 unk_10;
+    u32 unk_14;
+    void *buf_18;
+    u32 unk_1c;
+    u32 unk_20;
+    u32 unk_24;
+    void *buf_28;
+    u32 unk_2c;
+    u32 unk_30;
+    void *buf_34;       /* 0x70 bytes */
+    u32 unk_38;
+    void *buf_3c;       /* 0xc0 bytes */
+    u32 unk_40;
+    void *buf_44;       /* 0xc0 bytes */
+    u32 unk_48;
+    u32 unk_4c;
+    void *buf_50;       /* 0x40 bytes */
+    u32 unk_54;
+    u32 unk_58;
+    u32 unk_5c;
+    u32 unk_60;
+} CommLink;
+
+extern CommLink G_023bd698;
+extern u8 G_023bd6fc[0x2c];     /* OSAlarm */
+extern u8 G_023bd728[0x2c];     /* OSAlarm */
+extern CommMacAddr G_023bd754[COMM_PEER_COUNT];
+extern CommMacAddr G_023bd7b4[COMM_PEER_COUNT];
+
 #endif
