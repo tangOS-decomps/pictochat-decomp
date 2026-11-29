@@ -5,7 +5,7 @@
 
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
-extern void FUN_022c5504(void *callback);
+extern void OS_SetSwitchThreadCallback(void *callback);
 extern void FUN_022c5038(OSThread *thread, void (*func)(void *), void *arg, void *stack, unsigned int stackSize, unsigned int prio);
 extern void FUN_037fcfc0(void *arg);
 
@@ -47,7 +47,7 @@ void OS_InitThread(void)
     G_03804f68.threadInfo.irqDepth = 0;
     *(OSThreadInfo **)0x02ffffa4 = &G_03804f68.threadInfo;
 
-    FUN_022c5504(0);
+    OS_SetSwitchThreadCallback(0);
 
     FUN_022c5038(&G_03804f68.idleThread, FUN_037fcfc0, 0,
                  G_03804f94 + sizeof(G_03804f94), sizeof(G_03804f94), 0x1f);

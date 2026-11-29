@@ -1,21 +1,25 @@
 // decomp: module=arm7 addr=0x022c3f7c name=_ll_udiv
+// decomp: module=arm7 addr=0x022c3f88 name=_ull_mod
 // flags: -noThumb
-// HAND-ASM PRIMITIVE: Metrowerks runtime 64-bit unsigned divide (_ll_udiv),
-// with the _ull_mod entry three words in (r4 = 1 returns the remainder). When
-// either high word is set it branches into the shared 64-bit shift-subtract
-// loop inside _ll_sdiv at 0x022c3e40, which has no symbol of its own, so that
-// branch is kept as its raw instruction word (bne 0x022c3e40).
+// HAND-ASM PRIMITIVE: Metrowerks runtime 64-bit unsigned divide (_ll_udiv)
+// and remainder (_ull_mod, r4 = 1 returns the remainder). _ll_udiv only sets
+// r4 = 0 and jumps into _ull_mod's shared body. Both cross-function branches
+// (b 0x022c3f90 into _ull_mod, and bne 0x022c3e40 into the 64-bit loop inside
+// _ll_sdiv when either high word is set) have no label to name, so they are
+// kept as raw instruction words.
 extern void _u32_div_not_0_f(void);
 
 asm void _ll_udiv(void)
 {
         stmdb   sp!, {r4, r5, r6, r7, r11, r12, lr}
         mov     r4, #0
-        b       @common
-        // _ull_mod enters here.
+        DCD     0xea000001
+}
+
+asm void _ull_mod(void)
+{
         stmdb   sp!, {r4, r5, r6, r7, r11, r12, lr}
         mov     r4, #1
-@common:
         orrs    r5, r3, r2
         bne     @nonzero
         ldmia   sp!, {r4, r5, r6, r7, r11, r12, lr}
