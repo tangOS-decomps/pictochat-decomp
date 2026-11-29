@@ -20,14 +20,14 @@ typedef struct Sched {
 
 extern Sched G_03804f84;
 
-extern int FUN_022c6d40(void);
-extern void FUN_022c6d54(int state);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int state);
 extern void FUN_022c59a4(Thread *t, Mutex *m);
 extern void FUN_022c52c8(Mutex *m);
 
 void FUN_022c58e8(Mutex *m)
 {
-    int state = FUN_022c6d40();
+    int state = OS_DisableInterrupts();
     Thread *cur = G_03804f84.cur;
 
     if (m->owner == cur) {
@@ -38,5 +38,5 @@ void FUN_022c58e8(Mutex *m)
         }
     }
 
-    FUN_022c6d54(state);
+    OS_RestoreInterrupts(state);
 }

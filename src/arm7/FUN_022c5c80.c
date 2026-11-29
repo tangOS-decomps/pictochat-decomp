@@ -5,8 +5,8 @@
 // walks the arena's free list for the first block that fits, and either unlinks
 // the block whole (when the leftover is under 0x40) or splits it in place. The
 // block is then pushed onto the in-use list and its payload address returned.
-// Interrupts stay masked across the whole search via the FUN_022c6d40 /
-// FUN_022c6d54 pair, whose state rides in r0 on the arena-missing path.
+// Interrupts stay masked across the whole search via the OS_DisableInterrupts /
+// OS_RestoreInterrupts pair, whose state rides in r0 on the arena-missing path.
 //
 // The link layout matches the already-matched src/arm7/FUN_022c5bb0.c helper,
 // which is handed the free-list head and the block to unlink.
@@ -30,8 +30,8 @@ typedef struct Heap {
 } Heap;
 
 extern Heap *G_03805168[];
-extern int FUN_022c6d40(void);
-extern void FUN_022c6d54(int state);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int state);
 extern Blk *FUN_022c5bb0(Blk *head, Blk *link);
 
 void *FUN_022c5c80(int arena, int which, int size)
@@ -44,11 +44,11 @@ void *FUN_022c5c80(int arena, int which, int size)
     unsigned int rem;
     int state;
 
-    state = FUN_022c6d40();
+    state = OS_DisableInterrupts();
     h = G_03805168[arena];
 
     if (h == 0) {
-        FUN_022c6d54(state);
+        OS_RestoreInterrupts(state);
         return 0;
     }
 
@@ -66,7 +66,7 @@ void *FUN_022c5c80(int arena, int which, int size)
     }
 
     if (b == 0) {
-        FUN_022c6d54(state);
+        OS_RestoreInterrupts(state);
         return 0;
     }
 
@@ -94,6 +94,6 @@ void *FUN_022c5c80(int arena, int which, int size)
     if (u != 0)
         u->f00 = b;
     l->used = b;
-    FUN_022c6d54(state);
+    OS_RestoreInterrupts(state);
     return (char *)b + 0x20;
 }

@@ -18,13 +18,13 @@ typedef struct Sys03804f68 {
 
 extern Sys03804f68 G_03804f68;
 
-extern int FUN_022c6d40(void);
+extern int OS_DisableInterrupts(void);
 extern void FUN_022c4c84(void *a, Sched5274 *b);
 extern void FUN_022c4e28(void);
-extern void FUN_022c6d54(int state);
+extern void OS_RestoreInterrupts(int state);
 
 void FUN_022c5274(void *arg) {
-    int state = FUN_022c6d40();
+    int state = OS_DisableInterrupts();
     Sched5274 *cur = G_03804f68.f8->cur;
     if (arg != 0) {
         cur->f5c = arg;
@@ -32,5 +32,5 @@ void FUN_022c5274(void *arg) {
     }
     cur->f48 = 0;
     FUN_022c4e28();
-    FUN_022c6d54(state);
+    OS_RestoreInterrupts(state);
 }

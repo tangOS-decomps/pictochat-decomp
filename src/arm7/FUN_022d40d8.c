@@ -29,8 +29,8 @@ typedef struct Mgr40d8 {
 extern Mgr40d8 G_023190dc;
 extern unsigned char G_023180dc[];
 
-extern int func_037cb520(void);  /* OS_DisableInterrupts */
-extern void func_037cb534(int state); /* OS_RestoreInterrupts */
+extern int func_037cb520(void);  /* IRQ disable, WRAM copy */
+extern void func_037cb534(int state); /* IRQ restore, WRAM copy */
 extern void *FUN_022ce718(void);
 extern int func_037c9e90(void *q, void *pkt, int block);
 extern void *func_037d14bc(void);

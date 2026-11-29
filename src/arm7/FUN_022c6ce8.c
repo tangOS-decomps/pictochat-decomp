@@ -5,8 +5,8 @@
 // backwards the wrap count at +8 is bumped. Runs with IRQs masked and returns
 // the (possibly bumped) wrap count.
 
-extern int func_022c6d40(void);       // OS_DisableInterrupts
-extern int func_022c6d54(int state);  // OS_RestoreInterrupts
+extern int OS_DisableInterrupts(void);
+extern int OS_RestoreInterrupts(int state);
 
 typedef struct Ctr {
     int f0;
@@ -18,11 +18,11 @@ extern Ctr G_0380520c;
 
 int FUN_022c6ce8(int v)
 {
-    int state = func_022c6d40();
+    int state = OS_DisableInterrupts();
     if (v < G_0380520c.last) {
         G_0380520c.wraps = G_0380520c.wraps + 1;
     }
     G_0380520c.last = v;
-    func_022c6d54(state);
+    OS_RestoreInterrupts(state);
     return G_0380520c.wraps;
 }

@@ -16,19 +16,19 @@ typedef struct Queue {
     int count;
 } Queue;
 
-extern int FUN_022c6d40(void);
-extern void FUN_022c6d54(int state);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int state);
 extern void FUN_022c5274(void *q);
 extern void FUN_022c52c8(void *sync);
 
 int FUN_022c56b0(Queue *q, void *msg, int flags)
 {
-    int state = FUN_022c6d40();
+    int state = OS_DisableInterrupts();
     int blocking = flags & 1;
 
     while (q->cap <= q->count) {
         if (blocking == 0) {
-            FUN_022c6d54(state);
+            OS_RestoreInterrupts(state);
             return 0;
         }
         FUN_022c5274(q);
@@ -37,6 +37,6 @@ int FUN_022c56b0(Queue *q, void *msg, int flags)
     q->buf[(q->head + q->count) % q->cap] = msg;
     q->count++;
     FUN_022c52c8(q->sync);
-    FUN_022c6d54(state);
+    OS_RestoreInterrupts(state);
     return 1;
 }

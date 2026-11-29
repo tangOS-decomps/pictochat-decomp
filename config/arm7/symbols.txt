@@ -115,10 +115,10 @@ name=FUN_022c6a78 module=arm7 addr=0x022c6a78 size=0x4c
 name=FUN_022c6ac4 module=arm7 addr=0x022c6ac4 size=0x70
 name=FUN_022c6b38 module=arm7 addr=0x022c6b38 size=0x1a0
 name=FUN_022c6ce8 module=arm7 addr=0x022c6ce8 size=0x40
-name=_ZN3IRQ7DisableEv module=arm7 addr=0x022c6d40 size=0x14
-name=_ZN3IRQ7RestoreEj module=arm7 addr=0x022c6d54 size=0x18
-name=_ZN3IRQ10DisableAllEv module=arm7 addr=0x022c6d6c size=0x14
-name=_ZN3IRQ10RestoreAllEj module=arm7 addr=0x022c6d80 size=0x18
+name=OS_DisableInterrupts module=arm7 addr=0x022c6d40 size=0x14
+name=OS_RestoreInterrupts module=arm7 addr=0x022c6d54 size=0x18
+name=OS_DisableInterrupts_IrqAndFiq module=arm7 addr=0x022c6d6c size=0x14
+name=OS_RestoreInterrupts_IrqAndFiq module=arm7 addr=0x022c6d80 size=0x18
 name=ARMProcessorMode module=arm7 addr=0x022c6d98 size=0xc
 name=FUN_022c6e50 module=arm7 addr=0x022c6e50 size=0x30
 name=FUN_022c6e94 module=arm7 addr=0x022c6e94 size=0x38

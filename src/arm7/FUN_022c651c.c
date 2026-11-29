@@ -20,8 +20,8 @@ typedef struct Alarm651c {
 } Alarm651c;
 
 extern void FUN_022c6e94(void);
-extern int FUN_022c6d40(void);
-extern void FUN_022c6d54(int state);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int state);
 extern long long FUN_022c625c(void);
 extern void FUN_022c63f0(Alarm651c *alarm, long long when);
 
@@ -33,11 +33,11 @@ void FUN_022c651c(Alarm651c *alarm, long long tick, void (*handler)(void *),
         FUN_022c6e94();
     }
 
-    state = FUN_022c6d40();
+    state = OS_DisableInterrupts();
     alarm->f1c = 0;
     alarm->f20 = 0;
     alarm->handler = handler;
     alarm->arg = arg;
     FUN_022c63f0(alarm, tick + FUN_022c625c());
-    FUN_022c6d54(state);
+    OS_RestoreInterrupts(state);
 }

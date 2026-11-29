@@ -15,8 +15,8 @@ typedef struct List {
 
 extern List G_0380520c;
 
-extern int FUN_022c6d40(void);
-extern void FUN_022c6d54(int state);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int state);
 extern void FUN_022c6e94(void);
 extern void FUN_022c6a78(Node *n);
 
@@ -26,7 +26,7 @@ void FUN_022c6ac4(int owner)
     Node *next;
     int state;
 
-    state = FUN_022c6d40();
+    state = OS_DisableInterrupts();
     if (owner == 0) {
         FUN_022c6e94();
     }
@@ -41,5 +41,5 @@ void FUN_022c6ac4(int owner)
         next = p != 0 ? p->next : 0;
     }
 
-    FUN_022c6d54(state);
+    OS_RestoreInterrupts(state);
 }

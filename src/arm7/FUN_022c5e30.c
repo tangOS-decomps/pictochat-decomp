@@ -6,8 +6,8 @@
 // header, every entry is stamped free (-1 / 0 / 0), and the heap that follows
 // the entries is rounded up to a 32-byte boundary. Returns that heap base.
 
-extern int FUN_022c6d40(void);
-extern void FUN_022c6d54(int state);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int state);
 
 extern void *G_03805168[];
 
@@ -27,7 +27,7 @@ typedef struct Pool5e30 {
 
 unsigned int FUN_022c5e30(int idx, Pool5e30 *p, unsigned int limit, int count)
 {
-    int state = FUN_022c6d40();
+    int state = OS_DisableInterrupts();
     unsigned int bytes;
     int i;
 
@@ -44,6 +44,6 @@ unsigned int FUN_022c5e30(int idx, Pool5e30 *p, unsigned int limit, int count)
     p->f0 = -1;
     p->f8 = ((unsigned int)p->ents + bytes + 0x1f) & ~0x1f;
     p->fc = limit & ~0x1f;
-    FUN_022c6d54(state);
+    OS_RestoreInterrupts(state);
     return p->f8;
 }

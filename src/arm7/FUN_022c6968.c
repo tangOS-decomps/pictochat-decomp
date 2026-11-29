@@ -9,8 +9,8 @@
 // NOTE: verify with --size 0x90, not funcs.json's 0x8c - the stated size
 // excludes this function's own trailing pool word.
 
-extern int FUN_022c6d40(void);
-extern void FUN_022c6d54(int state);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int state);
 extern void FUN_022c6e94(void);
 extern int FUN_022c6ce8(int vcount);
 extern void FUN_022c67e8(void *node);
@@ -30,7 +30,7 @@ typedef struct Alarm {
 
 void FUN_022c6968(Alarm *n, int line, int f12, void *fn, void *arg)
 {
-    int state = FUN_022c6d40();
+    int state = OS_DisableInterrupts();
     int vcount;
     int tick;
 
@@ -53,5 +53,5 @@ void FUN_022c6968(Alarm *n, int line, int f12, void *fn, void *arg)
     n->f24 = 0;
 
     FUN_022c67e8(n);
-    FUN_022c6d54(state);
+    OS_RestoreInterrupts(state);
 }

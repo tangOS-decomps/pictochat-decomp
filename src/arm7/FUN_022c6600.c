@@ -31,17 +31,17 @@ typedef struct Queue {
     Item *tail;             /* 0x03805208 */
 } Queue;
 
-extern int FUN_022c6d40(void);
-extern void FUN_022c6d54(int state);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int state);
 extern void FUN_022c6300(Item *item);
 
 void FUN_022c6600(Item *item)
 {
     Queue *q = (Queue *)0x03805200;
-    int state = FUN_022c6d40();
+    int state = OS_DisableInterrupts();
 
     if (item->queued == 0) {
-        FUN_022c6d54(state);
+        OS_RestoreInterrupts(state);
     } else {
         Item *next = item->next;
 
@@ -63,6 +63,6 @@ void FUN_022c6600(Item *item)
         item->queued = 0;
         item->result0 = 0;
         item->result1 = 0;
-        FUN_022c6d54(state);
+        OS_RestoreInterrupts(state);
     }
 }
