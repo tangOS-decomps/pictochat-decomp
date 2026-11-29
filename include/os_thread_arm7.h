@@ -48,6 +48,27 @@ typedef struct OSThreadInfo {
     void *switchCallback;
 } OSThreadInfo;
 
+typedef void *OSMessage;
+
+typedef struct OSMessageQueue {
+    OSThreadQueue queueSend;           /* +0x00 */
+    OSThreadQueue queueReceive;        /* +0x08 */
+    OSMessage *msgArray;               /* +0x10 */
+    int msgCount;                      /* +0x14 */
+    int firstIndex;                    /* +0x18 */
+    int usedCount;                     /* +0x1c */
+} OSMessageQueue;
+
+#define OS_MESSAGE_BLOCK            1
+
+typedef struct OSMutex {
+    OSThreadQueue queue;               /* +0x00 */
+    OSThread *thread;                  /* +0x08 */
+    int count;                         /* +0x0c */
+    struct OSMutex *linkNext;          /* +0x10 */
+    struct OSMutex *linkPrev;          /* +0x14 */
+} OSMutex;
+
 #define OS_THREAD_STATE_WAITING     0
 #define OS_THREAD_STATE_READY       1
 #define OSi_STACK_CHECKNUM_BOTTOM   0xd73bfdf7
