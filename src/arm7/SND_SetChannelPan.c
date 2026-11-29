@@ -12,5 +12,5 @@ void SND_SetChannelPan(int chNo, int pan)
         pan = G_03804944;
     REG_SOUNDxCNT_PAN(chNo) = (unsigned char)pan;
     if (G_038052dc > 0 && ((1 << chNo) & 0xfff5))
-        REG_SOUNDxCNT_VOL(chNo) = (unsigned char)FUN_022c7938(G_038052f0[chNo], pan);
+        REG_SOUNDxCNT_VOL(chNo) = (unsigned char)SND_CalcSurroundDecay(G_038052f0[chNo], pan);
 }

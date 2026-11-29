@@ -19,7 +19,7 @@ void SND_SetupChannelPcm(int chNo, const void *dataAddr, int format, int loop, i
         pan = G_03804944;
     G_038052f0[chNo] = (unsigned char)volume;
     if (G_038052dc > 0 && ((1 << chNo) & 0xfff5))
-        volume = FUN_022c7938(volume, pan);
+        volume = SND_CalcSurroundDecay(volume, pan);
     *(volatile unsigned int *)(REG_SOUND0CNT + off) =
         (unsigned int)((format << 29) | (loop << 27) | (pan << 16) | (shift << 8) | volume);
     *(volatile unsigned short *)(REG_SOUND0CNT + 8 + off) = (unsigned short)(0x10000 - timer);

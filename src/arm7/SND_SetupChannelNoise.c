@@ -16,7 +16,7 @@ void SND_SetupChannelNoise(int chNo, int volume, int shift, int timer, int pan)
         pan = G_03804944;
     G_038052f0[chNo] = (unsigned char)volume;
     if (G_038052dc > 0 && ((1 << chNo) & 0xfff5))
-        volume = FUN_022c7938(volume, pan);
+        volume = SND_CalcSurroundDecay(volume, pan);
     *(volatile unsigned int *)(REG_SOUND0CNT + off) =
         (unsigned int)((3 << 29) | (pan << 16) | (shift << 8) | volume);
     *(volatile unsigned short *)(REG_SOUND0CNT + 8 + off) = (unsigned short)(0x10000 - timer);
