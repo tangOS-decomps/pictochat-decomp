@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d1518 name=FUN_022d1518
+// decomp: module=arm7 addr=0x022d1518 name=WMSP_StartScan
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x360, not funcs.json's 0x350 - Ghidra's boundary
 // excludes this function's own trailing literal pool (the &G_023190dc word).
@@ -33,7 +33,7 @@ typedef struct ConnMgrD1518 {
 
 extern ConnMgrD1518 G_023190dc;
 
-void FUN_022d1518(void *arg0)
+void WMSP_StartScan(void *arg0)
 {
     unsigned char sp[0x238];
     void *r4 = sp + 0x38;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d0edc name=FUN_022d0edc
+// decomp: module=arm7 addr=0x022d0edc name=WMSP_End
 // flags: -O4,s -noThumb
 //
 // Type-2 (shutdown) request handler.  Refuses with reason 3 unless the state
@@ -24,7 +24,7 @@ extern void FUN_022d0f8c(int arg);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(void);
 
-void FUN_022d0edc(void) {
+void WMSP_End(void) {
     char buf[0x200];
     unsigned short *state = G_023190dc.state;
     unsigned short *msg;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d3484 name=FUN_022d3484
+// decomp: module=arm7 addr=0x022d3484 name=WMSP_SetWEPKey
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xa8, not the nominal 0xa4 - the stated size
 // excludes this function's own trailing pool word.
@@ -33,7 +33,7 @@ extern void func_037cb820(void *dst, int fill, int len);
 extern void *func_037d14bc(void);
 extern void func_037d1464(void *ind);
 
-void FUN_022d3484(Req *req)
+void WMSP_SetWEPKey(Req *req)
 {
     Conn *conn = G_023190dc.conn;
     unsigned short *ind;

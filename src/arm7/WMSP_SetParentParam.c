@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d0f98 name=FUN_022d0f98
+// decomp: module=arm7 addr=0x022d0f98 name=WMSP_SetParentParam
 // flags: -O4,s -noThumb
 //
 // Copies the 0x40-byte key block out to the caller's buffer, then reports the
@@ -34,7 +34,7 @@ extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *ind);
 extern unsigned short *WlReq_SetParam0212(void *buf, unsigned short a);
 
-void FUN_022d0f98(Req0f98 *req)
+void WMSP_SetParentParam(Req0f98 *req)
 {
     unsigned char buf[0x200];
     Blk0f98 *b = G_023190dc.f550;

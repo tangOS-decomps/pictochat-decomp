@@ -1,7 +1,7 @@
 // decomp: module=arm7 addr=0x022d5e9c name=FUN_022d5e9c
 // flags: -O4,s -noThumb
 //
-// (Re)initialises the work area published by FUN_022d5e4c: tears down a live
+// (Re)initialises the work area published by WMSP_Enable: tears down a live
 // session if one is still flagged at +0x0c, resets the counters/parameter block
 // and mirrors the timing triple at +0x58..+0x5c into the shadow copy at
 // +0x7c0, clears the 0x50-byte scratch at +0x19c, reloads the default timing

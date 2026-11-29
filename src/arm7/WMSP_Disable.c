@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6048 name=FUN_022d6048
+// decomp: module=arm7 addr=0x022d6048 name=WMSP_Disable
 // flags: -O4,s -noThumb
 //
 // Shuts the work area down.  If the state halfword the manager points at is
@@ -18,7 +18,7 @@ extern void FUN_022d0f8c(int arg);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(void);
 
-void FUN_022d6048(void) {
+void WMSP_Disable(void) {
     unsigned short *state = G_023190dc.state;
     unsigned short *msg;
 

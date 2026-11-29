@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d33c8 name=FUN_022d33c8
+// decomp: module=arm7 addr=0x022d33c8 name=WMSP_EndDCF
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xbc, not the nominal 0xb8 - the stated size
 // excludes this function's own trailing pool word.
@@ -34,7 +34,7 @@ extern void *func_037d14bc(void);
 extern void func_037d1464(void *ind);
 extern CmdResult *WlReq_MaClrData(void *frame, int cmd);
 
-void FUN_022d33c8(void)
+void WMSP_EndDCF(void)
 {
     unsigned char frame[0x200];
     Conn *conn = G_023190dc.conn;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d1320 name=FUN_022d1320
+// decomp: module=arm7 addr=0x022d1320 name=WMSP_EndParent
 // flags: -O4,s -noThumb
 
 // "Shut the network down" request.  Only legal from state 7; anything else is
@@ -60,7 +60,7 @@ typedef struct Base {
 
 extern Base *G_023190dc[];
 
-void FUN_022d1320(void)
+void WMSP_EndParent(void)
 {
     unsigned char mac[8];
     char work[0x200];

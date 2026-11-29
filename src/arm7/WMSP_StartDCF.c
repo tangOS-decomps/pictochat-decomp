@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d3244 name=FUN_022d3244
+// decomp: module=arm7 addr=0x022d3244 name=WMSP_StartDCF
 // flags: -O4,s -noThumb
 
 typedef struct WlDcfConn {
@@ -34,7 +34,7 @@ extern void FUN_037cb534(int enabled);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *reply);
 
-void FUN_022d3244(WlStartDcfMsg *msg)
+void WMSP_StartDCF(WlStartDcfMsg *msg)
 {
     WlDcfConn *conn = G_023190dc.conn;
     unsigned char *buf = msg->recvBuf;

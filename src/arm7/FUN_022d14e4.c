@@ -2,7 +2,7 @@
 // flags: -noThumb
 
 // Posts a type-9, length-1 message carrying two halfword arguments - the
-// FUN_022d378c shape with a payload.
+// WMSP_StartTestMode shape with a payload.
 
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(void);

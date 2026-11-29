@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d30f4 name=FUN_022d30f4
+// decomp: module=arm7 addr=0x022d30f4 name=WMSP_EndMP
 // flags: -O4,s -noThumb
 
 // Tears the session down from state 9/0xa into 7/8.  Anything else is rejected
@@ -37,7 +37,7 @@ typedef struct Blk30f4 {
 
 extern Blk30f4 *G_023190dc[];
 
-void FUN_022d30f4(void)
+void WMSP_EndMP(void)
 {
     unsigned short buf[0x100];
     int notify = 0;

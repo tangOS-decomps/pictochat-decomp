@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d60b0 name=FUN_022d60b0
+// decomp: module=arm7 addr=0x022d60b0 name=WMSP_PowerOn
 // flags: -O4,s -noThumb
 
 // Answers a status query on the shared indication channel. When the session
@@ -12,7 +12,7 @@ extern int FUN_022d6158(unsigned short *a, unsigned short *b);
 
 extern void *G_023190dc[];
 
-void FUN_022d60b0(void)
+void WMSP_PowerOn(void)
 {
     unsigned short a;
     unsigned short b;

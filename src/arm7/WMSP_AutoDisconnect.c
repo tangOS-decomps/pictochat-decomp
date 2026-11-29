@@ -1,8 +1,8 @@
-// decomp: module=arm7 addr=0x022d2be0 name=FUN_022d2be0
+// decomp: module=arm7 addr=0x022d2be0 name=WMSP_AutoDisconnect
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(void);
 
-void FUN_022d2be0(unsigned short a, unsigned short b, unsigned short c, unsigned short d)
+void WMSP_AutoDisconnect(unsigned short a, unsigned short b, unsigned short c, unsigned short d)
 {
     unsigned short *p = FUN_037d14bc();
     p[0] = 0x25;

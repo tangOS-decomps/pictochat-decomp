@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6368 name=FUN_022d6368
+// decomp: module=arm7 addr=0x022d6368 name=WMSP_PowerOff
 // flags: -O4,s -noThumb
 // size: 0xac - the nominal 0xa8 excludes the trailing pool word (0x023190dc).
 
@@ -27,7 +27,7 @@ extern LinkInfo *FUN_022d08bc(void *buf);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(void);
 
-void FUN_022d6368(void)
+void WMSP_PowerOff(void)
 {
     unsigned char buf[0x200];
     unsigned short *conn;

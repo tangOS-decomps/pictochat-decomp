@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d3ad4 name=FUN_022d3ad4
+// decomp: module=arm7 addr=0x022d3ad4 name=WMSP_InitWirelessCounter
 // flags: -O4,s -noThumb
 
 // Queries the 0x22d0918 service into a 0x200-byte scratch block and reports the
@@ -9,7 +9,7 @@ extern unsigned short *FUN_022d0918(void *buf);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(void);
 
-void FUN_022d3ad4(void)
+void WMSP_InitWirelessCounter(void)
 {
     unsigned char buf[0x200];
     unsigned short *r;

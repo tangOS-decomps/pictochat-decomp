@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d5d10 name=FUN_022d5d10
+// decomp: module=arm7 addr=0x022d5d10 name=WMSP_SetEntry
 // flags: -O4,s -noThumb
 //
 // Records the caller's word at +4 into the session block's halfword at 0xf6,
@@ -43,7 +43,7 @@ extern Res *WlReq_SetGameInfo(void *dst, unsigned short len, void *src);
 extern Msg *func_037d14bc(void);
 extern void func_037d1464(void);
 
-void FUN_022d5d10(Arg *a)
+void WMSP_SetEntry(Arg *a)
 {
     char large[0x200];
     char small[0x80];

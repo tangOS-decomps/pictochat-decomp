@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d5e4c name=FUN_022d5e4c
+// decomp: module=arm7 addr=0x022d5e4c name=WMSP_Enable
 // flags: -noThumb
 
 // Installs the work area described by the init block: the context and its
@@ -31,7 +31,7 @@ extern void FUN_022d5e9c(int);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(void);
 
-void FUN_022d5e4c(Init *init) {
+void WMSP_Enable(Init *init) {
     unsigned short *msg;
     void *buf;
     Ctx *ctx = init->f4;
