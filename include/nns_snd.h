@@ -70,6 +70,22 @@ typedef struct NNSiSndPlayer {
 extern NNSiSndPlayer G_023be9c4[];
 #define sPlayer G_023be9c4
 
+// Stream player state (snd strm.c). Only the fields this lane's code touches
+// are named.
+typedef struct NNSSndStrm {
+    u8 unk_00[8];
+    PMSleepCallbackInfo preSleepCallback;   // 0x08
+    PMSleepCallbackInfo postSleepCallback;  // 0x18
+    u32 unk_28;
+    u32 activeFlag : 1;                     // 0x2c
+    u32 startFlag : 1;
+    u32 unk_2c_2 : 30;
+    u8 unk_30[0x18];
+    int alarmNo;                            // 0x48
+    u32 chBitFlag;                          // 0x4c: channels locked for the stream
+    int numChannels;                        // 0x50
+} NNSSndStrm;
+
 extern NNSiSndMainWork G_023be530;
 #define sSndMain G_023be530
 

@@ -610,7 +610,7 @@ name=FUN_0232edc4 module=unk_autoload_0 addr=0x0232edc4 size=0x44
 name=FUN_0232ee10 module=unk_autoload_0 addr=0x0232ee10 size=0x4c
 name=FUN_0232ee64 module=unk_autoload_0 addr=0x0232ee64 size=0x2e
 name=FUN_0232ee98 module=unk_autoload_0 addr=0x0232ee98 size=0x3a
-name=FUN_0232eed8 module=unk_autoload_0 addr=0x0232eed8 size=0x16
+name=NNS_SndStrmFreeChannel module=unk_autoload_0 addr=0x0232eed8 size=0x16
 name=FUN_0232eef0 module=unk_autoload_0 addr=0x0232eef0 size=0x36
 name=FUN_0232ef28 module=unk_autoload_0 addr=0x0232ef28 size=0x10
 name=FUN_0232ef38 module=unk_autoload_0 addr=0x0232ef38 size=0x3e
