@@ -139,6 +139,17 @@ void NNSi_SndInsertPlayerList(struct NNSiSndPlayer *player, NNSSndSeqPlayer *seq
 void NNSi_SndInsertPrioList(NNSSndSeqPlayer *seqPlayer);
 void NNSi_SndInitPlayer(NNSSndSeqPlayer *seqPlayer);
 
+static inline BOOL NNS_SndHandleIsValid(const NNSSndHandle *handle)
+{
+    return handle->player != NULL;
+}
+
+void NNSi_SndStopSeq(NNSSndSeqPlayer *seqPlayer, int fadeFrame);
+void NNSi_SndPlayerHeapDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
+void FUN_02337720(int playerNo, int ratio);                          // SND_SetPlayerTempoRatio
+void FUN_02337730(int playerNo, u32 trackBitMask, int pitch);        // SND_SetTrackPitch
+void FUN_02337740(int playerNo, u32 trackBitMask, int pan);          // SND_SetTrackPan
+
 // Per player-number settings and lists, snd player.c sPlayer[].
 typedef struct NNSiSndPlayer {
     NNSFndList playerList;      // 0x00: sequence players running under this number

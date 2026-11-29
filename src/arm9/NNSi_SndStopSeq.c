@@ -1,8 +1,8 @@
-// decomp: module=unk_autoload_0 addr=0x0232ec6c name=NNS_SndPlayerStopSeq
+// decomp: module=unk_autoload_0 addr=0x0232ec6c name=NNSi_SndStopSeq
 #include "include/nns_snd.h"
 
 // Stops at once, or fades out over fadeFrame frames at the lowest priority.
-void NNS_SndPlayerStopSeq(NNSSndSeqPlayer *seqPlayer, int fadeFrame)
+void NNSi_SndStopSeq(NNSSndSeqPlayer *seqPlayer, int fadeFrame)
 {
     if (seqPlayer == NULL)
         return;

@@ -40,3 +40,12 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232e8dc	FUN_0232e8dc	NNS_SndPlayerSetAllocatableChannel	sdk	NitroSystem snd player.c: stores a channel bitmask into player n (+4 from the count) of the same table.
 2026-11-29	unk_autoload_0	0x0232eed8	FUN_0232eed8	NNS_SndStrmFreeChannel	sdk	NitroSystem snd strm.c: if the stream holds channels (+0x4c) unlocks them with NNS_SndUnlockChannel and clears the mask and channel count (+0x50); called from 023300ec.
 2026-11-29	unk_autoload_0	0x0232ed94	FUN_0232ed94	NNSi_SndForceStopSeq	sdk	NitroSystem snd player.c static ForceStopSeq: if fading out (+0x2c == 2) drops the SND player volume to -723 (min), SND_StopSeq on the SND player number (+0x3c), then NNSi_SndShutdownPlayer.
+2026-11-29	unk_autoload_0	0x0232ec6c	NNS_SndPlayerStopSeq	NNSi_SndStopSeq	sdk	NitroSystem snd player.c static StopSeq(seqPlayer, fadeFrame); the public NNS_SndPlayerStopSeq (0232e94c) passes handle->player to it.
+2026-11-29	unk_autoload_0	0x0232e94c	FUN_0232e94c	NNS_SndPlayerStopSeq	sdk	NitroSystem snd player.c: passes handle->player and the fade frames to NNSi_SndStopSeq.
+2026-11-29	unk_autoload_0	0x0232e980	FUN_0232e980	NNS_SndHandleInit	sdk	NitroSystem snd player.c: handle->player = NULL.
+2026-11-29	unk_autoload_0	0x0232e988	FUN_0232e988	NNS_SndHandleReleaseSeq	sdk	NitroSystem snd player.c: unbinds handle and sequence player in both directions without stopping it.
+2026-11-29	unk_autoload_0	0x0232e998	FUN_0232e998	NNS_SndPlayerCountPlayingSeqByPlayerNo	sdk	NitroSystem snd player.c: numObjects of the player number's sequence list (G_023be9c4 + n*0x24 + 8).
+2026-11-29	unk_autoload_0	0x0232e9a8	FUN_0232e9a8	NNS_SndPlayerSetVolume	sdk	NitroSystem snd player.c: stores the volume byte (+0x40) of the handle's sequence player.
+2026-11-29	unk_autoload_0	0x0232e9d8	FUN_0232e9d8	NNS_SndPlayerSetTempoRatio	sdk	NitroSystem snd player.c: forwards to SND 02337720 with the SND player number (+0x3c) of a valid handle.
+2026-11-29	unk_autoload_0	0x0232e9ec	FUN_0232e9ec	NNS_SndPlayerSetTrackPitch	sdk	NitroSystem snd player.c: forwards track mask and value to SND 02337730 for a valid handle.
+2026-11-29	unk_autoload_0	0x0232ea00	FUN_0232ea00	NNS_SndPlayerSetTrackPan	sdk	NitroSystem snd player.c: forwards track mask and value to SND 02337740 for a valid handle.
