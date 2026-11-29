@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02325b00 name=DrawCanvas_DropChar
 #include "include/draw_canvas.h"
+#include "include/font_access.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -33,7 +34,7 @@ void DrawCanvas_DropChar(DrawCanvas *canvas, u16 ch, int x, int y)
     int left;
     int top;
 
-    left = x - (int)Font_GetCharAdvance(FUN_02321c60(), ch) / 2 - 1;
+    left = x - (int)Font_GetCharAdvance(Font_GetCanvasFont(), ch) / 2 - 1;
     top = y - 8;
     if (IsInTextArea(left, top)) {
         DrawCanvas_OverlayPixels((u8 *)canvas->layers[0].pixels, (u8 *)canvas->layers[1].pixels, canvas->bufferSize);

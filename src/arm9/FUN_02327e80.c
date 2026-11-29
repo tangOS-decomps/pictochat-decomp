@@ -139,7 +139,7 @@ extern int Input_GetTouchState(void);
 extern int Input_GetTouchX(void);
 extern int Input_GetTouchY(void);
 extern void TextSprite_SetText(void *, void *);
-extern int FUN_02321c60(void);
+extern int Font_GetCanvasFont(void);
 extern int StringTable_GetString(int);
 extern void Dialog_ShowText(int, int, void *);
 extern void Dialog_RequestClose(void);
@@ -253,10 +253,10 @@ void FUN_02327e80(void)
             view.v[0].y.v = 0x1a;
             view.v[0].x.v = 0x12;
             wcsncpy(line0, names, 0xd);
-            Font_DrawString(FUN_02321c60(), G_023a00c0, view.v[0].y, view.v[0].x, 1, 3, line0, 1);
+            Font_DrawString(Font_GetCanvasFont(), G_023a00c0, view.v[0].y, view.v[0].x, 1, 3, line0, 1);
             view.v[0].x.v += 0x10;
             wcsncpy(line0, &names[13], 0xd);
-            Font_DrawString(FUN_02321c60(), G_023a00c0, view.v[0].y, view.v[0].x, 1, 3, line0, 1);
+            Font_DrawString(Font_GetCanvasFont(), G_023a00c0, view.v[0].y, view.v[0].x, 1, 3, line0, 1);
             TextSprite_SetText(&G_023a060c, G_0239fe68.unk24);
             G_0239fe68.sel = -1;
             SubScreen_SetDimmed(1);
@@ -298,7 +298,7 @@ void FUN_02327e80(void)
                 wcscpy(line1, StringTable_GetString(0x33));
                 break;
             }
-            Font_DrawString(FUN_02321c60(), G_023a00c0, view.v[1].y, view.v[1].x, 1, 4, line1, 1);
+            Font_DrawString(Font_GetCanvasFont(), G_023a00c0, view.v[1].y, view.v[1].x, 1, 4, line1, 1);
             G_0239fe68.sel = -1;
             Sound_PlaySeq(0x23);
             SubScreen_SetDimmed(1);
