@@ -1,12 +1,12 @@
 //cpp
-// decomp: module=arm7 addr=0x022c3fc4 name=FUN_022c3fc4
+// decomp: module=arm7 addr=0x022c3fc4 name=_ll_mul
 // flags: -noThumb
 extern "C" {
 
 // HAND-ASM PRIMITIVE: 64-bit integer multiply runtime helper. The target is
 // the conventional ARM UMULL/MLA implementation; compiling the equivalent C
 // uses ip/lr instead of the runtime's callee-saved r4/r5 pair.
-asm unsigned long long FUN_022c3fc4(unsigned long long left,
+asm unsigned long long _ll_mul(unsigned long long left,
                                     unsigned long long right)
 {
     stmdb sp!, {r4, r5, lr}
