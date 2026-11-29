@@ -35,3 +35,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	arm7	0x022c5bb0	FUN_022c5bb0	DLExtract	sdk	Unlinks a cell from a prev/next list and returns the new head; used by OS_FreeToHeap and OS_AllocFromHeap; NitroSDK os_alloc DLExtract
 2026-11-28	arm7	0x022c5bd8	FUN_022c5bd8	DLInsert	sdk	Inserts a cell into an address-sorted free list, merging with adjacent neighbours; used by OS_FreeToHeap; NitroSDK os_alloc DLInsert
 2026-11-28	arm7	0x022c5c80	FUN_022c5c80	OS_AllocFromHeap	sdk	Finds a first-fit free cell, splits it, moves it to the allocated list and returns cell+0x20; NitroSDK OS_AllocFromHeap
+2026-11-28	arm7	0x022c5dfc	FUN_022c5dfc	OS_SetCurrentHeap	sdk	Swaps heapInfo->currentHeap for arena id under interrupts off and returns the old value; NitroSDK OS_SetCurrentHeap
+2026-11-28	arm7	0x022c5e30	FUN_022c5e30	OS_InitAlloc	sdk	Places an OSHeapInfo at arena start, points heapArray after it, marks every HeapDesc unused (size -1) and returns the new arena start; NitroSDK OS_InitAlloc
+2026-11-28	arm7	0x022c5f78	FUN_022c5f78	OS_InitException	sdk	Keeps the debugger exception hook at 0x02fffd9c only if it points into main RAM, else installs the own handler into HW_EXCP_VECTOR_BUF 0x0380ffdc; called from OS_Init; NitroSDK OS_InitException

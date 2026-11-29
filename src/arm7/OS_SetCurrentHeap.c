@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5dfc name=FUN_022c5dfc
+// decomp: module=arm7 addr=0x022c5dfc name=OS_SetCurrentHeap
 // flags: -O4,s -noThumb
 
 // Atomically swaps the word pointed at by slot `i` of the pointer table at
@@ -12,7 +12,7 @@ extern void OS_RestoreInterrupts(int state);
 
 extern int *G_03805168[];
 
-int FUN_022c5dfc(int i, int value)
+int OS_SetCurrentHeap(int i, int value)
 {
     int state = OS_DisableInterrupts();
     int *slot = G_03805168[i];

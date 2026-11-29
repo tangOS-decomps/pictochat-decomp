@@ -92,9 +92,9 @@ name=DLExtract module=arm7 addr=0x022c5bb0 size=0x28
 name=DLInsert module=arm7 addr=0x022c5bd8 size=0xa8
 name=OS_AllocFromHeap module=arm7 addr=0x022c5c80 size=0x10c
 name=OS_FreeToHeap module=arm7 addr=0x022c5d90 size=0x68
-name=FUN_022c5dfc module=arm7 addr=0x022c5dfc size=0x30
-name=FUN_022c5e30 module=arm7 addr=0x022c5e30 size=0xa4
-name=FUN_022c5f78 module=arm7 addr=0x022c5f78 size=0x44
+name=OS_SetCurrentHeap module=arm7 addr=0x022c5dfc size=0x30
+name=OS_InitAlloc module=arm7 addr=0x022c5e30 size=0xa4
+name=OS_InitException module=arm7 addr=0x022c5f78 size=0x44
 name=FUN_022c614c module=arm7 addr=0x022c614c size=0x18
 name=FUN_022c6168 module=arm7 addr=0x022c6168 size=0x70
 name=FUN_022c625c module=arm7 addr=0x022c625c size=0x98

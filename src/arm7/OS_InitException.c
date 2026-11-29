@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5f78 name=FUN_022c5f78
+// decomp: module=arm7 addr=0x022c5f78 name=OS_InitException
 // flags: -noThumb
 
 // Picks up the handoff pointer left at 0x02fffd9c, keeping it only when it
@@ -8,7 +8,7 @@
 extern unsigned int G_0380518c[];
 extern void FUN_037fda5c(void);
 
-void FUN_022c5f78(void)
+void OS_InitException(void)
 {
     unsigned int v;
 

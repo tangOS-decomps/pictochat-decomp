@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5e30 name=FUN_022c5e30
+// decomp: module=arm7 addr=0x022c5e30 name=OS_InitAlloc
 // flags: -O4,s -noThumb
 //
 // Publishes a fixed-slot allocator into slot `idx` of the table at G_03805168
@@ -25,7 +25,7 @@ typedef struct Pool5e30 {
     Ent5e30 *ents;
 } Pool5e30;
 
-unsigned int FUN_022c5e30(int idx, Pool5e30 *p, unsigned int limit, int count)
+unsigned int OS_InitAlloc(int idx, Pool5e30 *p, unsigned int limit, int count)
 {
     int state = OS_DisableInterrupts();
     unsigned int bytes;
