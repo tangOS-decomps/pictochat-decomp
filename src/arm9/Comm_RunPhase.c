@@ -5,14 +5,14 @@
 
 #define CHANNEL_ENTRY_SIZE 16
 
-void FUN_0232a0b8(void);
+void Comm_StartWMScan(void);
 void FUN_0232b6a4(u8 *entry);
 void FUN_0232a16c(void);
 
 BOOL Comm_RunPhase(void)
 {
     if (G_023bd60c.phase == 0) {
-        FUN_0232a0b8();
+        Comm_StartWMScan();
         return TRUE;
     }
     if (G_023bd60c.phase == 1) {

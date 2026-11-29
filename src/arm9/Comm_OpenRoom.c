@@ -12,7 +12,7 @@ void FUN_0232b6b0(u8 *entry);
 void CommChannel_ArmHostAlarms(u8 *entry, int timeout);
 void CommChannels_SetHostFilter(int unk);
 void OS_CancelAlarm(void *alarm);
-void FUN_0232a0b8(void);
+void Comm_StartWMScan(void);
 
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c)
 {
@@ -34,7 +34,7 @@ BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c)
         G_023bd60c.unk_8 = unk_8;
         G_023bd60c.unk_28 = 1;
         G_023bd60c.unk_2c = unk_2c;
-        FUN_0232a0b8();
+        Comm_StartWMScan();
     }
     return TRUE;
 }
