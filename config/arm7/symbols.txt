@@ -123,7 +123,7 @@ name=ARMProcessorMode module=arm7 addr=0x022c6d98 size=0xc
 name=FUN_022c6e50 module=arm7 addr=0x022c6e50 size=0x30
 name=FUN_022c6e94 module=arm7 addr=0x022c6e94 size=0x38
 name=MultiStore_Int module=arm7 addr=0x022c6fc8 size=0x14
-name=FUN_022c7204 module=arm7 addr=0x022c7204 size=0x8
+name=MI_SwapWord module=arm7 addr=0x022c7204 size=0x8
 name=FUN_022c720c module=arm7 addr=0x022c720c size=0x56
 name=FUN_022c73a0 module=arm7 addr=0x022c73a0 size=0x46
 name=FUN_022c77a0 module=arm7 addr=0x022c77a0 size=0x1e
