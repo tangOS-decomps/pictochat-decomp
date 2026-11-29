@@ -6,7 +6,7 @@
 extern void FUN_023279bc(void);
 extern void Greeting_Show(void);
 extern void FUN_02328ce4(void);
-extern void FUN_023272c8(void);
+extern void ChatLog_LoadVisibleRows(void);
 extern void FUN_02326c9c(void);
 
 void SubScreenBlend_Init(void)
@@ -22,6 +22,6 @@ void SubScreenBlend_Init(void)
     FUN_023279bc();
     Greeting_Show();
     FUN_02328ce4();
-    FUN_023272c8();
+    ChatLog_LoadVisibleRows();
     FUN_02326c9c();
 }

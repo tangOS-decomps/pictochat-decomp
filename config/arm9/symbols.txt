@@ -256,7 +256,7 @@ name=ChatLog_OverlayScrolledImage module=unk_autoload_0 addr=0x02326bac size=0x7
 name=ChatLog_DrawRowSprite module=unk_autoload_0 addr=0x02326c2c size=0x64
 name=FUN_02326c9c module=unk_autoload_0 addr=0x02326c9c size=0x502
 name=FUN_023271c0 module=unk_autoload_0 addr=0x023271c0 size=0x104
-name=FUN_023272c8 module=unk_autoload_0 addr=0x023272c8 size=0xbc
+name=ChatLog_LoadVisibleRows module=unk_autoload_0 addr=0x023272c8 size=0xbc
 name=FUN_02327390 module=unk_autoload_0 addr=0x02327390 size=0xa
 name=NameTagCache_Init module=unk_autoload_0 addr=0x023273a0 size=0x32
 name=NameTagCache_ClearSeen module=unk_autoload_0 addr=0x023273dc size=0x1c
