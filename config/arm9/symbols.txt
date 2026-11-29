@@ -574,7 +574,7 @@ name=FUN_0232e6e8 module=unk_autoload_0 addr=0x0232e6e8 size=0x20
 name=FUN_0232e710 module=unk_autoload_0 addr=0x0232e710 size=0x22
 name=FUN_0232e734 module=unk_autoload_0 addr=0x0232e734 size=0x1e
 name=FUN_0232e754 module=unk_autoload_0 addr=0x0232e754 size=0x48
-name=FUN_0232e7b0 module=unk_autoload_0 addr=0x0232e7b0 size=0x22
+name=NNS_SndMain module=unk_autoload_0 addr=0x0232e7b0 size=0x22
 name=FUN_0232e804 module=unk_autoload_0 addr=0x0232e804 size=0x28
 name=FUN_0232e830 module=unk_autoload_0 addr=0x0232e830 size=0x18
 name=FUN_0232e84c module=unk_autoload_0 addr=0x0232e84c size=0x16

@@ -31,3 +31,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232e298	FUN_0232e298	NNSi_FndInsertMBlock	sdk	NitroSystem fnd expheap.c static InsertMBlock: links a block after prev (or at the head), returns it.
 2026-11-29	unk_autoload_0	0x0232e5e8	FUN_0232e5e8	NNS_FndFreeToExpHeap	sdk	NitroSystem fnd expheap.c: header = memBlock-0x10, GetRegionOfMBlock, remove from the used list (+0x2c), NNSi_FndRecycleRegion.
 2026-11-29	unk_autoload_0	0x0232e6bc	FUN_0232e6bc	NNSi_FndFrmFreeHead	sdk	NitroSystem fnd frameheap.c static FreeHead: headAllocator (+0x24) = heapStart, saved state pointer (+0x2c) = NULL.
+2026-11-29	unk_autoload_0	0x0232e7b0	FUN_0232e7b0	NNS_SndMain	sdk	NitroSystem snd main.c: drains SND_RecvCommandReply (02337a28) until empty, runs the player (0232eaa8), capture (0232f080) and stream (0232ff20) frame updates, then SND_FlushCommand (02337b54); called once per frame from 02320938 next to NNS_SndInit.
