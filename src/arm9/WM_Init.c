@@ -3,11 +3,11 @@
 
 #pragma thumb on
 
-u32 FUN_0232c22c(void *sysBuf, u16 dmaNo, u32 mask);
+u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 mask);
 
 u32 WM_Init(void *sysBuf, u16 dmaNo)
 {
-    u32 result = FUN_0232c22c(sysBuf, dmaNo, 0xf00);
+    u32 result = WMi_InitCore(sysBuf, dmaNo, 0xf00);
 
     if (result == WM_ERRCODE_SUCCESS) {
         G_023bd8a0.wm9buf->scanOnly = FALSE;

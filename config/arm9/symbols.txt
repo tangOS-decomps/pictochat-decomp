@@ -450,7 +450,7 @@ name=FUN_0232c0dc module=unk_autoload_0 addr=0x0232c0dc size=0x1c
 name=CommSendQueue_Add module=unk_autoload_0 addr=0x0232c100 size=0x7a
 name=CommSendQueue_Pump module=unk_autoload_0 addr=0x0232c184 size=0x4e
 name=WM_Init module=unk_autoload_0 addr=0x0232c210 size=0x18
-name=FUN_0232c22c module=unk_autoload_0 addr=0x0232c22c size=0x134
+name=WMi_InitCore module=unk_autoload_0 addr=0x0232c22c size=0x134
 name=WM_Finish module=unk_autoload_0 addr=0x0232c374 size=0x44
 name=FUN_0232c3bc module=unk_autoload_0 addr=0x0232c3bc size=0xc
 name=WmGetCommandBuffer4Arm7 module=unk_autoload_0 addr=0x0232c3cc size=0x38

@@ -12,6 +12,8 @@ extern "C" {
 #define WM_ERRCODE_SUCCESS       0
 #define WM_ERRCODE_OPERATING     2
 #define WM_ERRCODE_ILLEGAL_STATE 3
+#define WM_ERRCODE_WM_DISABLE    4
+#define WM_ERRCODE_INVALID_PARAM 6
 #define WM_ERRCODE_FIFO_ERROR    8
 
 #define WM_STATE_READY 0
@@ -27,11 +29,16 @@ typedef struct {
 } WMStatus;
 
 typedef struct {
-    void *unk_0;
+    u8 *arm7buf;        /* 0x00: the ARM7's half, 0x200 into the system buffer */
     WMStatus *status;   /* 0x04: shared with the ARM7 */
-    u8 unk_8[0xe];
+    u32 unk_8;
+    u8 *fifo9to7;       /* 0x0c */
+    u8 *fifo7to9;       /* 0x10 */
+    u16 dmaNo;          /* 0x14 */
     u16 scanOnly;       /* 0x16: cleared on a full init */
-    u8 unk_18[0x134];
+    u8 unk_18[0xb4];
+    void *callbackTable[16];    /* 0xcc */
+    void *unk_10c[16];
     u32 unk_14c;
     u16 unk_150;
 } WMArm9Buf;
