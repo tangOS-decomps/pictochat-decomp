@@ -17,7 +17,15 @@ typedef struct OwnerComment {
     u8 length;
 } OwnerComment;
 
+typedef struct OwnerConfig {
+    u16 language : 3;
+    u16 unk_3 : 13;
+} OwnerConfig;
+
+#define LANGUAGE_JAPANESE 0
+
 #define OWNER_NICKNAME ((OwnerNickname *)0x02FFFC86)
 #define OWNER_COMMENT ((OwnerComment *)0x02FFFC9C)
+#define OWNER_CONFIG ((const OwnerConfig *)0x02FFFCE4)
 
 #endif

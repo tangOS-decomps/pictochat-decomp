@@ -1,0 +1,72 @@
+#ifndef KEYBOARD_H
+#define KEYBOARD_H
+
+#include "include/game_common.h"
+
+typedef enum {
+    KEYBOARD_PAGE_0,
+    KEYBOARD_PAGE_1,
+    KEYBOARD_PAGE_2,
+    KEYBOARD_PAGE_3,
+    KEYBOARD_PAGE_4,
+    KEYBOARD_PAGE_COUNT
+} KeyboardPage;
+
+/* One key on the touch keyboard, in pixels relative to the keyboard origin. */
+typedef struct {
+    u16 x : 8;
+    u16 y : 8;
+    u16 width : 8;
+    u16 height : 8;
+    u16 unk_4;
+    u16 type;
+} KeyRect;
+
+/* Called with callbackArg when a key is entered; the exact arguments are not known yet. */
+typedef void (*KeyboardCallback)();
+
+typedef struct {
+    const KeyRect *keys;
+    u8 unk_4[8];
+    u16 unk_c;
+    u16 count;
+} KeyLayout;
+
+typedef struct {
+    u32 unk_0;
+    u32 unk_4;
+    const KeyLayout *layout;
+    KeyboardCallback callback;
+    void *callbackArg;
+    const u16 *keyChars;
+    u8 unk_18[8];
+    u16 action;
+    u16 unk_22;
+    u16 unk_24;
+    u16 unk_26;
+    s32 page;
+    const KeyRect *touchedKey;
+    BOOL keyTouched;
+    BOOL unk_34;
+} KeyboardPanel;
+
+typedef struct {
+    u32 unk_0;
+    s32 x;
+    s32 y;
+    KeyboardPanel panel;
+} Keyboard;
+
+extern Keyboard G_0238ef0c;
+extern const KeyRect G_0233af1c[2];
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+const KeyRect *FUN_0232310c(KeyboardPanel *panel, int x, int y);
+void FUN_023236cc(s32 page);
+#ifdef __cplusplus
+}
+#endif
+
+#endif
