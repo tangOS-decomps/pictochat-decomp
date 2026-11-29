@@ -4,7 +4,7 @@
 #pragma thumb on
 
 u16 FUN_0232a4e8(void);
-void FUN_0232bd8c(void);
+void CommPort_HostNextAnnounce(void);
 
 void CommPort_OnTransferDone(void *unused, const CommPortMsg *msg)
 {
@@ -21,5 +21,5 @@ void CommPort_OnTransferDone(void *unused, const CommPortMsg *msg)
         G_023bd814.sending = 0;
         G_023bd814.peer = 0xffff;
     }
-    FUN_0232bd8c();
+    CommPort_HostNextAnnounce();
 }

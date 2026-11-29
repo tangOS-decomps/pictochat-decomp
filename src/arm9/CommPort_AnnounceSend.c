@@ -11,7 +11,7 @@ void FUN_0232bf8c(void *arg);
 BOOL FUN_0232b794(CommRing *ring, const void *src, u32 size);
 void Comm_DropLink(void);
 void FUN_02329bd8(int state);
-void FUN_0232bd8c(void);
+void CommPort_HostNextAnnounce(void);
 
 void CommPort_AnnounceSend(void)
 {
@@ -31,6 +31,6 @@ void CommPort_AnnounceSend(void)
         Comm_DropLink();
         FUN_02329bd8(12);
     } else if (G_023bd814.unk_38 == 0) {
-        FUN_0232bd8c();
+        CommPort_HostNextAnnounce();
     }
 }

@@ -7,7 +7,7 @@ u16 FUN_0232a4e8(void);
 BOOL FUN_0232b794(CommRing *ring, const void *src, u32 size);
 void Comm_DropLink(void);
 void FUN_02329bd8(int state);
-void FUN_0232bd8c(void);
+void CommPort_HostNextAnnounce(void);
 
 void CommPort_OnHostData(const CommPortRecvArg *arg)
 {
@@ -20,6 +20,6 @@ void CommPort_OnHostData(const CommPortRecvArg *arg)
         return;
     }
     if (G_023bd814.unk_38 == 0) {
-        FUN_0232bd8c();
+        CommPort_HostNextAnnounce();
     }
 }
