@@ -6,6 +6,14 @@
 
 #include "include/nds/types.h"
 
+#ifndef NULL
+#define NULL 0
+#endif
+#ifndef TRUE
+#define TRUE 1
+#define FALSE 0
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -87,6 +95,9 @@ int Font_GetJustifyOffset(FontAlign align, int width);
 u32 Font_GetCharAdvance(const Font *font, u16 code);
 u32 Font_GetCharLeft(const Font *font, u16 code);
 int Font_GetTextHeight(const Font *font, const u16 *str, int lineSpacing);
+const u16 *Font_MeasureLine(const Font *font, const u16 *str, int *outWidth, int spacing);
+int Font_GetTextWidth(const Font *font, const u16 *str, int spacing);
+int Font_SetDefaultChar(Font *font, u16 code);
 int Font_GetStartX(FontAlign align, int width);
 int Font_GetStartY(FontAlign align, int height);
 
