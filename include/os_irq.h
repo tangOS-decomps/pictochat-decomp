@@ -31,7 +31,11 @@ typedef void (*OSIrqFunction)(void);
 #define OS_IE_TIMER0     (1 << 3)
 
 // DTCM: the handler table at the start, the BIOS IRQ check flags near the top.
-#define OS_IRQTable ((OSIrqFunction *)0x03000000)
+// The DTCM base is a linker symbol (SDK_AUTOLOAD_DTCM_START) with no row in
+// symbols.txt, so it goes by its linked address.
+extern OSIrqFunction G_03000000[];
+#define OS_IRQTable G_03000000
+#define HW_DTCM ((u32)G_03000000)
 #define OS_IRQ_CHECK_FLAG (*(volatile OSIrqMask *)(0x03000000 + 0x3ff8))
 
 typedef struct OSIrqCallbackInfo {
@@ -62,6 +66,9 @@ OSIrqMask OS_SetIrqMask(OSIrqMask intr);
 OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
+void OS_SetIrqStackChecker(void);
+void OS_SetIrqFunction(OSIrqMask intrBit, OSIrqFunction function);
+void OSi_EnterTimerCallback(u32 timerNo, void (*callback)(void *), void *arg);
 
 #ifdef __cplusplus
 }
