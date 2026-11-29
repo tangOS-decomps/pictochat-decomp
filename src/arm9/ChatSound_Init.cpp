@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02327874 name=FUN_02327874
+// decomp: module=unk_autoload_0 addr=0x02327874 name=ChatSound_Init
 
 // Initialisation step: runs Melody_Init, then clears/fills two adjacent
 // structures in RAM - 0x1a bytes at G_0239fe4c through FUN_023374f0 and 0x14
@@ -19,7 +19,7 @@ extern void FUN_023374f0(void *, int, int);
 extern void FUN_0233746c(int, void *, int);
 extern void NNS_SndHandleInit(int *);
 
-void FUN_02327874(void)
+void ChatSound_Init(void)
 {
     Melody_Init();
     FUN_023374f0(G_0239fe4c, 0, 0x1a);
