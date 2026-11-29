@@ -17,9 +17,12 @@ typedef struct {
 } NameTag;
 
 typedef struct {
-    u8 unk_0[0x50];
+    u8 unk_0[0x4c];
+    u16 colorIndex;         /* 0x4c: sender colour; bit 0 picks the frame cell */
+    u16 pad_4e;
     TextSprite sprite;      /* 0x50 */
-    u8 unk_90[4];
+    u16 y;                  /* 0x90: top of the row in sub-screen pixels */
+    u16 pad_92;
 } SubTextSlot;
 
 #define SUB_TEXT_SLOT_COUNT 16
