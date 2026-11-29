@@ -12,7 +12,7 @@ void Comm_SetState(int state);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
 void Comm_OnLinkClosed(void *arg);
 void Comm_SetGameInfo(u16 tag, u8 unk_5);
-void FUN_0232b064(void);
+void Comm_SetWMGameInfo(void);
 
 void Comm_OnBeaconSent(const CommParentEventArg *arg)
 {
@@ -30,7 +30,7 @@ void Comm_OnBeaconSent(const CommParentEventArg *arg)
     }
     if (G_023bd698.unk_38 != 0) {
         Comm_SetGameInfo(COMM_TAG_LINK_UPDATE, G_023bd698.memberCount);
-        FUN_0232b064();
+        Comm_SetWMGameInfo();
         G_023bd698.unk_38 = 0;
     }
 }

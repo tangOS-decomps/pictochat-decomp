@@ -8,7 +8,7 @@ void Comm_SetState(int state);
 void CommSendQueue_Clear(void);
 void CommLink_ClearPeerTable(void);
 void Comm_SetGameInfo(u16 tag, u8 unk_5);
-void FUN_0232b064(void);
+void Comm_SetWMGameInfo(void);
 void FUN_0232a648(u16 aid, const u8 *macAddress);
 
 void Comm_OnChildJoined(const CommParentEventArg *arg)
@@ -24,7 +24,7 @@ void Comm_OnChildJoined(const CommParentEventArg *arg)
         CommLink_ClearPeerTable();
         G_023bd698.unk_1c = 1;
         Comm_SetGameInfo(COMM_TAG_JOIN_NOW, G_023bd698.memberCount);
-        FUN_0232b064();
+        Comm_SetWMGameInfo();
     }
     FUN_0232a648(arg->aid, arg->macAddress);
 }
