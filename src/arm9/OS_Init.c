@@ -5,7 +5,7 @@ extern void OS_InitLock(void);
 extern void OS_InitArenaEx(void);
 extern void OS_InitIrqTable(void);
 extern void OS_SetIrqStackChecker(void);
-extern void FUN_023318fc(void);
+extern void OS_InitException(void);
 extern void FUN_023376bc(void);
 extern void FUN_02332044(void);
 extern void FUN_023321fc(void);
@@ -26,7 +26,7 @@ void OS_Init(void)
     OS_InitArenaEx();
     OS_InitIrqTable();
     OS_SetIrqStackChecker();
-    FUN_023318fc();
+    OS_InitException();
     FUN_023376bc();
     FUN_02332044();
     FUN_023321fc();
