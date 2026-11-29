@@ -20,7 +20,7 @@ extern u32 G_023c10d0;
 u32 OS_GetBootType(void);
 void FUN_02337584(const void *src, void *dst, u32 size);    // MI_CpuCopy8
 void CARDi_ResetLockOwner(void);
-void FUN_0233245c(void *arg);                               // CARD task thread
+void CARDi_TaskThread(void *arg);
 void FUN_02332394(void);
 void CARDi_InitRomReadFunc(void);
 void FUN_02332670(void);
@@ -54,7 +54,7 @@ void CARD_Init(void)
     cmn->common.callbackArg = NULL;
     cmn->common.busyQueue.head = cmn->common.busyQueue.tail = NULL;
 
-    OS_CreateThread(&cmn->common.thread, FUN_0233245c, NULL,
+    OS_CreateThread(&cmn->common.thread, CARDi_TaskThread, NULL,
                     cmn->common.threadStack + sizeof(cmn->common.threadStack),
                     sizeof(cmn->common.threadStack), cmn->common.priority);
     OS_WakeupThreadDirect(&cmn->common.thread);
