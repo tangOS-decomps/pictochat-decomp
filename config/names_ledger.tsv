@@ -29,3 +29,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232e260	FUN_0232e260	NNSi_FndGetRegionOfMBlock	sdk	NitroSystem fnd expheap.c static GetRegionOfMBlock: start = block minus its 7-bit alignment padding (attribute bits 8-14), end = block header + 0x10 + blockSize.
 2026-11-29	unk_autoload_0	0x0232e27c	FUN_0232e27c	NNSi_FndRemoveMBlock	sdk	NitroSystem fnd expheap.c static RemoveMBlock: unlinks a block (prev +8, next +0xc) from a head/tail block list, returns prev.
 2026-11-29	unk_autoload_0	0x0232e298	FUN_0232e298	NNSi_FndInsertMBlock	sdk	NitroSystem fnd expheap.c static InsertMBlock: links a block after prev (or at the head), returns it.
+2026-11-29	unk_autoload_0	0x0232e5e8	FUN_0232e5e8	NNS_FndFreeToExpHeap	sdk	NitroSystem fnd expheap.c: header = memBlock-0x10, GetRegionOfMBlock, remove from the used list (+0x2c), NNSi_FndRecycleRegion.

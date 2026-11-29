@@ -82,6 +82,7 @@ typedef struct NNSiMemRegion {
 #define NNS_FND_EXPHEAP_ALLOC_MODE_FIRST 0
 #define NNS_FND_EXPHEAP_ALLOC_MODE_NEAR 1
 
+#define NNS_FND_HEAP_INVALID_HANDLE NULL
 #define NNS_FND_HEAP_OPT_0_CLEAR 1   // zero blocks on allocation
 
 #define NNS_FND_EXPHEAP_ALLOC_DIR_FRONT 0
@@ -113,6 +114,9 @@ NNSiFndExpHeapMBlockHead *NNSi_FndInsertMBlock(NNSiFndExpMBlockList *list, NNSiF
 NNSiFndExpHeapMBlockHead *NNSi_FndInitMBlock(const NNSiMemRegion *region, u16 signature);
 void *NNSi_FndAllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock,
                                           void *mem, u32 size, u16 direction);
+void *NNSi_FndAllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment);
+void *NNSi_FndAllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment);
+BOOL NNSi_FndRecycleRegion(NNSiFndExpHeapHead *expHeap, const NNSiMemRegion *region);
 NNSiFndHeapHead *NNSi_FndInitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
 
 void FUN_02337440(u32 value, void *dst, u32 size);    // MIi_CpuClear32, not matched yet
@@ -150,6 +154,16 @@ static inline NNSiFndExpHeapHead *GetExpHeapHeadPtrFromHeapHead(NNSiFndHeapHead 
 static inline void *GetMemPtrForMBlock(NNSiFndExpHeapMBlockHead *block)
 {
     return block + 1;
+}
+
+static inline NNSiFndExpHeapMBlockHead *GetMBlockHeadPtr(void *memBlock)
+{
+    return (NNSiFndExpHeapMBlockHead *)SubU32ToPtr(memBlock, sizeof(NNSiFndExpHeapMBlockHead));
+}
+
+static inline void *GetMBlockEndAddr(NNSiFndExpHeapMBlockHead *block)
+{
+    return AddU32ToPtr(GetMemPtrForMBlock(block), block->blockSize);
 }
 
 static inline u16 GetAllocMode(NNSiFndExpHeapHead *expHeap)
