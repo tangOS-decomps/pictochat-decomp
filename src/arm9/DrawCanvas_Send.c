@@ -8,7 +8,7 @@
 #define SOUND_NOTHING_TO_DO 0xf
 #define CANVAS_BAND_SHIFT 11
 
-BOOL FUN_02329228(void);
+BOOL Comm_CanSend(void);
 int Owner_GetFavoriteColor(void);
 u16 *Owner_LoadNickname(void);
 void FUN_0232679c(u8 *image, int size, int color, u16 *nickname);
@@ -22,7 +22,7 @@ void DrawCanvas_Send(DrawCanvas *canvas)
     int size;
 
     image = DrawCanvas_FindUsedBands((u8 *)canvas->unk_3c, &bandCount, TRUE);
-    if (FUN_02329228() && image != NULL) {
+    if (Comm_CanSend() && image != NULL) {
         size = bandCount << CANVAS_BAND_SHIFT;
         FUN_0232679c(image, size, Owner_GetFavoriteColor(), Owner_LoadNickname());
         FUN_02327390();
