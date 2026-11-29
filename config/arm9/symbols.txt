@@ -605,7 +605,7 @@ name=FUN_0232eca4 module=unk_autoload_0 addr=0x0232eca4 size=0x36
 name=FUN_0232ece0 module=unk_autoload_0 addr=0x0232ece0 size=0x40
 name=FUN_0232ed20 module=unk_autoload_0 addr=0x0232ed20 size=0x36
 name=FUN_0232ed58 module=unk_autoload_0 addr=0x0232ed58 size=0x36
-name=FUN_0232ed94 module=unk_autoload_0 addr=0x0232ed94 size=0x2a
+name=NNSi_SndForceStopSeq module=unk_autoload_0 addr=0x0232ed94 size=0x2a
 name=FUN_0232edc4 module=unk_autoload_0 addr=0x0232edc4 size=0x44
 name=FUN_0232ee10 module=unk_autoload_0 addr=0x0232ee10 size=0x4c
 name=FUN_0232ee64 module=unk_autoload_0 addr=0x0232ee64 size=0x2e

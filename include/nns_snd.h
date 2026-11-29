@@ -55,6 +55,90 @@ extern NNSiSndResourceWork G_023be560;
 
 #define SND_ALARM_NUM 8
 
+// Volume ramp: value goes from origin to target over frame steps (in 1/256).
+typedef struct NNSSndFader {
+    int origin;
+    int target;
+    int counter;
+    int frame;
+} NNSSndFader;
+
+typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;
+struct NNSiSndPlayer;
+
+typedef struct NNSSndHandle {
+    NNSSndSeqPlayer *player;
+} NNSSndHandle;
+
+// A block reserved for one player number; a sequence playing under that number
+// borrows it for its data.
+typedef struct NNSSndPlayerHeap {
+    NNSFndLink link;                // 0x00: in NNSiSndPlayer.heapList
+    void *handle;                   // 0x08: frame heap inside the block
+    NNSSndSeqPlayer *player;        // 0x0c: borrower
+    int playerNo;                   // 0x10
+} NNSSndPlayerHeap;
+
+enum {
+    NNS_SND_SEQ_PLAYER_STATUS_FREE = 0,
+    NNS_SND_SEQ_PLAYER_STATUS_PLAY = 1,
+    NNS_SND_SEQ_PLAYER_STATUS_FADEOUT = 2
+};
+
+struct NNSSndSeqPlayer {
+    NNSSndHandle *handle;           // 0x00
+    struct NNSiSndPlayer *player;   // 0x04
+    NNSSndPlayerHeap *heap;         // 0x08
+    NNSFndLink playerLink;          // 0x0c: in NNSiSndPlayer.playerList
+    NNSFndLink prioLink;            // 0x14: in the priority list or the free list
+    NNSSndFader fader;              // 0x1c
+    u8 status;                      // 0x2c
+    u8 pauseFlag;                   // 0x2d
+    u8 unk_2e;
+    u8 startFlag;                   // 0x2f
+    u32 commandTag;                 // 0x30: SND command tag when started
+    u16 unk_34;
+    u16 unk_36;
+    u16 unk_38;
+    u16 unk_3a;
+    u8 playerNo;                    // 0x3c: SND sequence player number
+    u8 prio;                        // 0x3d
+    u16 unk_3e;
+    u8 volume;                      // 0x40
+    u8 unk_41;
+    u8 unk_42[2];
+};
+
+#define NNS_SND_SEQ_PLAYER_NUM 16
+
+extern NNSFndList G_023be56c;
+#define sFreeList G_023be56c
+extern NNSFndList G_023be578;
+#define sPrioList G_023be578
+extern NNSSndSeqPlayer G_023be584[NNS_SND_SEQ_PLAYER_NUM];
+#define sSeqPlayer G_023be584
+
+// Fader helpers (their file still carries placeholder Wireless_ names).
+void Wireless_ResetState(NNSSndFader *fader);                // NNSi_SndFaderInit
+void FUN_02330590(NNSSndFader *fader, int target, int frames);  // NNSi_SndFaderSet
+
+void FUN_023376e0(int playerNo);                             // SND_ (prepare seq)
+void FUN_02337750(int playerNo, u32 trackBitMask, u32 chBitMask);  // SND_SetTrackAllocatableChannel
+u32 FUN_02337cac(void);                                      // SND_GetCurrentCommandTag
+void *FUN_0232f7dc(void *heapHandle);                        // player heap clear
+void FUN_0232f7cc(void *heapHandle);                         // player heap destroy
+void FUN_02337710(int playerNo, int volume);                 // SND_SetPlayerVolume
+void FUN_023376cc(int playerNo);                             // SND_StopSeq
+
+#define SND_VOLUME_DB_MIN (-723)
+
+void NNSi_SndForceStopSeq(NNSSndSeqPlayer *seqPlayer);
+void NNSi_SndShutdownPlayer(NNSSndSeqPlayer *seqPlayer);
+void NNSi_SndSetPlayerPriority(NNSSndSeqPlayer *seqPlayer, int prio);
+void NNSi_SndInsertPlayerList(struct NNSiSndPlayer *player, NNSSndSeqPlayer *seqPlayer);
+void NNSi_SndInsertPrioList(NNSSndSeqPlayer *seqPlayer);
+void NNSi_SndInitPlayer(NNSSndSeqPlayer *seqPlayer);
+
 // Per player-number settings and lists, snd player.c sPlayer[].
 typedef struct NNSiSndPlayer {
     NNSFndList playerList;      // 0x00: sequence players running under this number
@@ -105,7 +189,7 @@ void NNSi_SndFreeCapture(u32 captureBitFlag);
 int NNSi_SndAllocAlarm(void);
 void NNSi_SndFreeAlarm(int alarmNo);
 void FUN_0232f06c(void);                                    // NNSi_SndCaptureInit
-void FUN_0232ea30(void);                                    // NNSi_SndPlayerInit
+void NNSi_SndPlayerInit(void);                                    // NNSi_SndPlayerInit
 void *FUN_02337a28(int flags);                              // SND_RecvCommandReply
 int FUN_02337b54(int flags);                                // SND_FlushCommand
 void FUN_0232eaa8(void);                                    // NNSi_SndPlayerMain

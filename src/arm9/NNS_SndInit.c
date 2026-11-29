@@ -18,7 +18,7 @@ void NNS_SndInit(void)
 
     NNSi_SndInitResourceMgr();
     FUN_0232f06c();
-    FUN_0232ea30();
+    NNSi_SndPlayerInit();
 
     sSndMain.masterPan = -1;
     sSndMain.surroundDecayFlag = 1;
