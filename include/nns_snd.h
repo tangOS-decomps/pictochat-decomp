@@ -78,6 +78,7 @@ typedef void (*NNSSndHeapDisposeCallback)(void *mem, u32 size, u32 data1, u32 da
 
 NNSSndHeapHandle NNS_SndHeapCreate(void *startAddress, u32 size);
 void NNS_SndHeapDestroy(NNSSndHeapHandle heap);
+BOOL NNS_SndPlayerCreateHeap(int playerNo, NNSSndHeapHandle heap, u32 size);
 void NNS_SndHeapClear(NNSSndHeapHandle heap);
 void *NNS_SndHeapAlloc(NNSSndHeapHandle heap, u32 size, NNSSndHeapDisposeCallback callback,
                    u32 data1, u32 data2);

@@ -187,6 +187,8 @@ s32 NNSi_SndArcReadFile(u32 fileId, void *buffer, s32 size, s32 offset);
 void *NNS_SndArcGetFileAddress(u32 fileId);
 void NNSi_SndArcSetFileAddress(u32 fileId, void *address);
 
+BOOL NNS_SndArcPlayerSetup(NNSSndHeapHandle heap);
+
 // sndarc_loader.c
 int NNSi_SndArcLoadBank(int bankNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,
                         SNDBankData **pData);
