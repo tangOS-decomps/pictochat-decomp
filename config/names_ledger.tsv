@@ -18,3 +18,9 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232df14	FUN_0232df14	Font_GetCharLeft	coined	Low byte of the glyph's widths entry, same table as Font_GetCharAdvance; FUN_0232dd40 subtracts the same byte from x before drawing (left bearing).
 2026-11-29	unk_autoload_0	0x0232df40	FUN_0232df40	Font_GetStartX	coined	Signed 12-bit position minus 0, half or all of a size by the 2-bit anchor; FUN_0232dd40 passes the horizontal align word and the widest line width.
 2026-11-29	unk_autoload_0	0x0232df74	FUN_0232df74	Font_GetStartY	coined	Same body as Font_GetStartX; FUN_0232dd40 passes the vertical align word and the text height from Font_GetTextHeight.
+2026-11-29	unk_autoload_0	0x0232e084	FUN_0232e084	NNS_FndInitList	sdk	NitroSystem fnd list.c: clears head/tail/count and stores the link offset at +0xa; the list functions after it all reach the link through that offset.
+2026-11-29	unk_autoload_0	0x0232e090	FUN_0232e090	NNSi_FndSetFirstListObject	sdk	NitroSystem fnd list.c static SetFirstObject: nulls the object's link, makes it head and tail, count+1; called by NNS_FndAppend/PrependListObject on an empty list.
+2026-11-29	unk_autoload_0	0x0232e13c	FUN_0232e13c	NNS_FndRemoveListObject	sdk	NitroSystem fnd list.c: unlinks an object through the per-list link offset, fixing head/tail, count-1.
+2026-11-29	unk_autoload_0	0x0232e178	FUN_0232e178	NNS_FndGetNextListObject	sdk	NitroSystem fnd list.c: head when object is NULL, else the link's nextObject; FindContainHeap walks heaps with it.
+2026-11-29	unk_autoload_0	0x0232e188	FUN_0232e188	NNS_FndGetPrevListObject	sdk	NitroSystem fnd list.c: tail when object is NULL, else the link's prevObject.
+2026-11-29	unk_autoload_0	0x0232e1d8	FUN_0232e1d8	NNSi_FndFindListContainHeap	sdk	NitroSystem fnd heapcommon.c static FindListContainHeap: child list of the heap holding the block (NNSi_FndFindContainHeap from the root list G_023be524), else the root list.

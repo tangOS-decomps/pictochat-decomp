@@ -3,7 +3,7 @@
 // NONMATCHING: byte-identical ONLY under `#pragma optimize_for_size on`, which
 // the surrounding code contradicts. Counts as decompiled, not matched.
 //
-// Walks the list rooted at `p` with the iterator FUN_0232e178, calling
+// Walks the list rooted at `p` with the iterator NNS_FndGetNextListObject, calling
 // FUN_02321708 on every element whose byte at +0x28 is zero. The logic is not
 // in doubt - the shape below compiles to the target's exact instructions.
 //
@@ -38,13 +38,13 @@
 
 #pragma thumb on
 extern "C" {
-extern int FUN_0232e178(int *, int);
+extern int NNS_FndGetNextListObject(int *, int);
 extern void FUN_02321708(int);
 
 void FUN_02321770(int *p)
 {
     int e = 0;
-    while ((e = FUN_0232e178(p, e)) != 0) {
+    while ((e = NNS_FndGetNextListObject(p, e)) != 0) {
         if (*(unsigned char *)(e + 0x28) == 0)
             FUN_02321708(e);
     }

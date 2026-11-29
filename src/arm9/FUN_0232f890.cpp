@@ -3,6 +3,6 @@
 
 #pragma thumb on
 extern "C" {
-extern void FUN_0232e084(int, int);
-void FUN_0232f890(int a) { FUN_0232e084(a, 0); }
+extern void NNS_FndInitList(int, int);
+void FUN_0232f890(int a) { NNS_FndInitList(a, 0); }
 }
