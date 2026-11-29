@@ -11,7 +11,7 @@ void FUN_02331c10(void);
 void FUN_02331d84(void);
 BOOL FUN_02329a5c(void);
 void CommChannels_Init(int a, int b);
-void FUN_0232a264(void);
+void CommLink_Init(void);
 void Comm_Release(void);
 
 BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, u32 align), void (*free)(void *block))
@@ -27,7 +27,7 @@ BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, u32 align), void (*free)(void *
         G_023bd5e0.unk_4 = alloc(COMM_WORK_SIZE, COMM_WORK_ALIGN);
         if (FUN_02329a5c()) {
             CommChannels_Init(4, 8);
-            FUN_0232a264();
+            CommLink_Init();
             return TRUE;
         }
         Comm_Release();

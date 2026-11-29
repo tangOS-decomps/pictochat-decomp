@@ -361,7 +361,7 @@ name=FUN_0232a0b8 module=unk_autoload_0 addr=0x0232a0b8 size=0x24
 name=FUN_0232a16c module=unk_autoload_0 addr=0x0232a16c size=0x1c
 name=Comm_OnScanEnd module=unk_autoload_0 addr=0x0232a18c size=0x54
 name=CommLink_Reset module=unk_autoload_0 addr=0x0232a1e4 size=0x70
-name=FUN_0232a264 module=unk_autoload_0 addr=0x0232a264 size=0x90
+name=CommLink_Init module=unk_autoload_0 addr=0x0232a264 size=0x90
 name=CommLink_Release module=unk_autoload_0 addr=0x0232a304 size=0x5a
 name=FUN_0232a368 module=unk_autoload_0 addr=0x0232a368 size=0xa6
 name=FUN_0232a428 module=unk_autoload_0 addr=0x0232a428 size=0x50

@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232a264 name=FUN_0232a264
+// decomp: module=unk_autoload_0 addr=0x0232a264 name=CommLink_Init
 #include "include/comm_state.h"
 
 #pragma thumb on
@@ -9,7 +9,7 @@ void FUN_02331dd4(void *alarm);
 u32 FUN_02331ca8(void);
 void CommLink_Reset(void);
 
-void FUN_0232a264(void)
+void CommLink_Init(void)
 {
     if (CommAlloc_023bd5fc != NULL) {
         G_023bd698.buf_50 = CommAlloc_023bd5fc(0x40, 0x20);

@@ -98,7 +98,7 @@ typedef struct {
     u16 half[3];
 } CommMacAddr;
 
-/* Link state block at 0x023bd698, set up by CommLink_Init. */
+/* Link state block at 0x023bd698. */
 typedef struct {
     u16 unk_0;
     u16 bufSize_18;     /* 0x02: size of buf_18 */
