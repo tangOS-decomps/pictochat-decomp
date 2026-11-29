@@ -47,7 +47,7 @@ extern void WlMac_Reset(void);
 extern void WlMac_SetState(u32 state);
 extern void WlMac_WaitReady(void);
 extern void WlRx_InitBuffer(void);
-extern void FUN_022c3768(void);
+extern void WlTx_InitBuffer(void);
 extern void FUN_00dd45a8(u32 seed, u32 b);
 extern void FUN_00dd5d4c(void);
 extern void FUN_00dde504(void);
@@ -82,7 +82,7 @@ void WlMac_Start(void)
 
     FUN_00dd5d4c();
     FUN_00dde504();
-    FUN_022c3768();
+    WlTx_InitBuffer();
     WlRx_InitBuffer();
 
     W_RXCNT = 0x8000;
