@@ -8,7 +8,7 @@
 void Comm_SetState(int state);
 u16 WM_GetAllowedChannel(void);
 void CommChannels_SetScanChannel(u16 channel);
-void FUN_0232a4fc(u16 channel);
+void CommLink_SetChannel(u16 channel);
 
 void Comm_SelectChannel(int room)
 {
@@ -37,7 +37,7 @@ void Comm_SelectChannel(int room)
             bit = channel & (CHANNEL_BITS - 1);
         } while (--room >= 0);
         CommChannels_SetScanChannel(channel);
-        FUN_0232a4fc(channel);
+        CommLink_SetChannel(channel);
     } else {
         Comm_SetState(14);
     }
