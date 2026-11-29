@@ -2,7 +2,7 @@
 extern int FUN_0232c520(int, int);
 extern void *FUN_0232c4d0(void);
 extern void FUN_0232c3bc(int, int);
-extern int FUN_0232c408(int, int, int);
+extern int WMi_SendCommand(int, int, int);
 
 int FUN_0232cbf4(int a, int b)
 {
@@ -12,7 +12,7 @@ int FUN_0232cbf4(int a, int b)
         *(short *)(p + 0x150) = 0;
         *(int *)(p + 0x14c) = 0;
         FUN_0232c3bc(8, a);
-        r = FUN_0232c408(8, 1, b);
+        r = WMi_SendCommand(8, 1, b);
         if (r == 0) r = 2;
     }
     return r;
