@@ -28,15 +28,15 @@ void DrawCanvas_UpdatePen(DrawCanvas *canvas)
     int dy;
 
     if (Input_IsTouching()) {
-        if (Input_GetTouchState() == TOUCH_STATE_PRESSED && FUN_02325c4c(Input_GetTouchX(), Input_GetTouchY())) {
+        if (Input_GetTouchState() == TOUCH_STATE_PRESSED && DrawCanvas_IsInDrawArea(Input_GetTouchX(), Input_GetTouchY())) {
             canvas->pen.down = TRUE;
             FUN_023278ac(canvas->pen.tool == PEN_TOOL_PEN ? PEN_SOUND_PEN : PEN_SOUND_ERASER);
             DrawCanvas_PlotBrush(canvas, Input_GetTouchX(), Input_GetTouchY());
         } else if (canvas->pen.down) {
-            if (FUN_02325c4c(Input_GetTouchX(), Input_GetTouchY())) {
-                FUN_023278f0(FUN_02325c88(canvas->lastX, canvas->lastY, Input_GetTouchX(), Input_GetTouchY()));
+            if (DrawCanvas_IsInDrawArea(Input_GetTouchX(), Input_GetTouchY())) {
+                FUN_023278f0(Math_Distance(canvas->lastX, canvas->lastY, Input_GetTouchX(), Input_GetTouchY()));
             } else {
-                FUN_023278f0(FUN_02325c88(0, 0, 0, 0));
+                FUN_023278f0(Math_Distance(0, 0, 0, 0));
             }
 
             y1 = Input_GetTouchY();
@@ -44,7 +44,7 @@ void DrawCanvas_UpdatePen(DrawCanvas *canvas)
             y0 = canvas->lastY;
             x0 = canvas->lastX;
 
-            if (FUN_02325c7c(x0, x1) > FUN_02325c7c(y0, y1)) {
+            if (DrawCanvas_AbsDiff(x0, x1) > DrawCanvas_AbsDiff(y0, y1)) {
                 /* mostly horizontal: one point per x */
                 if (x0 > x1) {
                     temp = x0; x0 = x1; x1 = temp;

@@ -83,7 +83,7 @@ typedef struct {
     TextLine lines[TEXT_LINE_COUNT]; /* 0x56 */
     u16 currentLine;        /* 0x56a */
     u16 textTop;            /* 0x56c: y of the first text line in the text layer */
-    u16 unk_56e;
+    u16 outsideFrames;      /* 0x56e: frames the pen has been held outside the draw area */
     u8 rainbowMode;         /* 0x570 */
     u8 rainbowCounter;      /* 0x571 */
     u8 unk_572[2];
@@ -92,6 +92,22 @@ typedef struct {
 #define CANVAS_BUFFER_SIZE 0x2800
 #define CANVAS_WIDTH_PX 0x100
 #define CANVAS_HEIGHT_PX 0x50
+
+/* Drawing area on the touch screen, in screen pixels. */
+#define DRAW_AREA_LEFT 0x18
+#define DRAW_AREA_RIGHT 0xfc
+#define DRAW_AREA_TOP 0x12
+#define DRAW_AREA_BOTTOM 0x62
+#define NAME_TAG_HEIGHT 0x10
+
+/* Special key codes from the keyboard. */
+enum {
+    KEY_CODE_SMALL_KANA = 7,
+    KEY_CODE_BACKSPACE = 8,
+    KEY_CODE_DAKUTEN = 9,
+    KEY_CODE_NEWLINE = 10,
+    KEY_CODE_HANDAKUTEN = 11
+};
 
 #define PEN_SOUND_PEN 0xd
 #define PEN_SOUND_ERASER 0xe
@@ -104,9 +120,9 @@ u16 Input_GetTouchY(void);
 void FUN_023278ac(int sound);
 void FUN_023278e0(void);
 void FUN_023278f0(int distance);
-int FUN_02325c4c(int x, int y);
-int FUN_02325c7c(int a, int b);
-int FUN_02325c88(int x0, int y0, int x1, int y1);
+int DrawCanvas_IsInDrawArea(int x, int y);
+int DrawCanvas_AbsDiff(int a, int b);
+int Math_Distance(int x0, int y0, int x1, int y1);
 Font *FUN_02321c60(void);
 void FUN_0232db10(GlyphTarget *target, u16 *pixels, u16 width, u16 height, int unk, Font *fonts);
 void FUN_0233746c(u32 value, void *dest, u32 size);
@@ -115,12 +131,16 @@ void FUN_02331504(void *start, u32 size);
 void FUN_02336c60(const void *src, u32 offset, u32 size);
 void FUN_02336a84(const void *src, u32 offset, u32 size);
 int FUN_02327990(void);
-void DrawCanvas_ResetText(DrawCanvas *canvas, int line, int unk);
+void DrawCanvas_ResetText(DrawCanvas *canvas, int firstLineX, int top);
 u32 FUN_0232de60(Font *font, u16 ch);
 u32 FUN_0232df14(Font *font, u16 ch);
 void FUN_0232dc5c(Font *font, GlyphTarget *target, int x, int y, u16 ch, int color);
 s32 Keyboard_GetPage(void);
 void TiledBitmap_FillRect(TiledBitmap *bitmap, int left, int top, int right, int bottom, u8 color);
+u16 DrawCanvas_GetLastChar(DrawCanvas *canvas);
+BOOL DrawCanvas_NewLine(DrawCanvas *canvas);
+void DrawCanvas_TypeChar(DrawCanvas *canvas, u16 ch);
+void FUN_02325834(DrawCanvas *canvas, BOOL backUpALine);
 void FUN_0232529c(u16 *pixels, int x, int y, int color);
 void DrawCanvas_PlotBrush(DrawCanvas *canvas, int x, int y);
 int DrawCanvas_GetCycleColor(DrawCanvas *canvas);
