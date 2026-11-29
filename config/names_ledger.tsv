@@ -142,3 +142,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02332660	FUN_02332660	CARDi_InitRomReadFunc	coined	
 2026-11-29	unk_autoload_0	0x023326f0	FUN_023326f0	CARD_TerminateForPulledOut	sdk	
 2026-11-29	unk_autoload_0	0x0233273c	FUN_0233273c	CARDi_SendPxiWord	coined	
+2026-11-29	unk_autoload_0	0x0233276c	FUN_0233276c	CTRDGi_IsInsertedAtBoot	coined	
+2026-11-29	unk_autoload_0	0x02332788	FUN_02332788	CTRDGi_InitCommon	sdk	
+2026-11-29	unk_autoload_0	0x023327b0	FUN_023327b0	CTRDG_IsPulledOut	sdk	
