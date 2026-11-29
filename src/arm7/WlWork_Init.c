@@ -63,7 +63,7 @@ extern void FUN_022d923c(void);
 extern void WlHw_Shutdown(void);
 extern void WlHw_InitRegisters(void);
 extern void WlHw_InitFromFirmware(void);
-extern void FUN_022d93e0(void);
+extern void WlHw_TestWRam(void);
 extern void FUN_022d956c(void);
 extern void WlHw_InitBbFromFirmware(void);
 extern void WlParam_LoadFromFirmware(void);
@@ -116,7 +116,7 @@ unsigned short WlWork_Init(Config *cfg)
         WlHw_Shutdown();
         WlHw_InitRegisters();
         WlHw_InitFromFirmware();
-        FUN_022d93e0();
+        WlHw_TestWRam();
         FUN_022d956c();
         WlHw_InitBbFromFirmware();
         WlParam_LoadFromFirmware();
