@@ -7,7 +7,7 @@
 #define RAND_INCREMENT  0x1b0cb173
 
 void FUN_02337584(const void *src, void *dest, u32 size);
-void FUN_0232c100(int unk, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
+void CommSendQueue_Add(int unk, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
 void FUN_0232a928(void *arg);
 
 void FUN_0232a8b8(void)
@@ -23,5 +23,5 @@ void FUN_0232a8b8(void)
     header.seed = G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;
     FUN_02337584(&header, G_023bd698.buf_3c, sizeof(header));
     FUN_02337584(G_023bd7b4, (u8 *)G_023bd698.buf_3c + sizeof(header), sizeof(G_023bd7b4));
-    FUN_0232c100(12, G_023bd698.buf_3c, sizeof(header) + sizeof(G_023bd7b4), 0xffff, FUN_0232a928);
+    CommSendQueue_Add(12, G_023bd698.buf_3c, sizeof(header) + sizeof(G_023bd7b4), 0xffff, FUN_0232a928);
 }

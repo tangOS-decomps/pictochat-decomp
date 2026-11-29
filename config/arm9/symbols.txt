@@ -443,12 +443,12 @@ name=FUN_0232bd8c module=unk_autoload_0 addr=0x0232bd8c size=0xe4
 name=FUN_0232be80 module=unk_autoload_0 addr=0x0232be80 size=0x40
 name=FUN_0232becc module=unk_autoload_0 addr=0x0232becc size=0xb0
 name=FUN_0232bf8c module=unk_autoload_0 addr=0x0232bf8c size=0xf8
-name=FUN_0232c098 module=unk_autoload_0 addr=0x0232c098 size=0x10
-name=FUN_0232c0b4 module=unk_autoload_0 addr=0x0232c0b4 size=0x6
-name=FUN_0232c0c4 module=unk_autoload_0 addr=0x0232c0c4 size=0xc
+name=CommSendQueue_Init module=unk_autoload_0 addr=0x0232c098 size=0x10
+name=CommSendQueue_Release module=unk_autoload_0 addr=0x0232c0b4 size=0x6
+name=CommSendQueue_Clear module=unk_autoload_0 addr=0x0232c0c4 size=0xc
 name=FUN_0232c0dc module=unk_autoload_0 addr=0x0232c0dc size=0x1c
-name=FUN_0232c100 module=unk_autoload_0 addr=0x0232c100 size=0x7a
-name=FUN_0232c184 module=unk_autoload_0 addr=0x0232c184 size=0x4e
+name=CommSendQueue_Add module=unk_autoload_0 addr=0x0232c100 size=0x7a
+name=CommSendQueue_Pump module=unk_autoload_0 addr=0x0232c184 size=0x4e
 name=FUN_0232c210 module=unk_autoload_0 addr=0x0232c210 size=0x18
 name=FUN_0232c22c module=unk_autoload_0 addr=0x0232c22c size=0x134
 name=FUN_0232c374 module=unk_autoload_0 addr=0x0232c374 size=0x44

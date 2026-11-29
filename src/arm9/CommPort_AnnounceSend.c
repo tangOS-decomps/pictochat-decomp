@@ -6,7 +6,7 @@
 u16 FUN_0232a4e8(void);
 u32 CommLink_NextRandom(void);
 void FUN_02337584(const void *src, void *dest, u32 size);
-void FUN_0232c100(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
+void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
 void FUN_0232bf8c(void *arg);
 BOOL FUN_0232b794(CommRing *ring, const void *src, u32 size);
 void Comm_DropLink(void);
@@ -26,7 +26,7 @@ void CommPort_AnnounceSend(void)
     G_023bd814.unk_4 = msg.serial;
     if (FUN_0232a4e8() != 0) {
         FUN_02337584(&msg, G_023bd814.buf_34, sizeof(msg));
-        FUN_0232c100(13, G_023bd814.buf_34, sizeof(msg), 1, FUN_0232bf8c);
+        CommSendQueue_Add(13, G_023bd814.buf_34, sizeof(msg), 1, FUN_0232bf8c);
     } else if (!FUN_0232b794(&G_023bd864, &msg, sizeof(msg))) {
         Comm_DropLink();
         FUN_02329bd8(12);

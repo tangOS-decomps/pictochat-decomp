@@ -265,6 +265,19 @@ extern CommPort G_023bd814;
 extern CommRing G_023bd854;
 extern CommRing G_023bd864;
 
+/* One queued port send (16 bytes), see CommSendQueue_Add. */
+typedef struct {
+    void *data;
+    void *arg;          /* handed back to the completion callback */
+    u16 unk_8;
+    u16 port;
+    u16 size;
+    u16 aidMask;
+} CommSendItem;
+
+extern BOOL G_023bd874;         /* a send is in flight */
+extern CommRing G_023bd878;     /* queue of CommSendItem */
+
 #ifdef __cplusplus
 }
 #endif

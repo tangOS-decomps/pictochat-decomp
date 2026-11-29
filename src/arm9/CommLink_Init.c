@@ -4,7 +4,7 @@
 #pragma thumb on
 
 void CommPort_Init(u32 size);
-void FUN_0232c098(void);
+void CommSendQueue_Init(void);
 void FUN_02331dd4(void *alarm);
 u32 FUN_02331ca8(void);
 void CommLink_Reset(void);
@@ -21,7 +21,7 @@ void CommLink_Init(void)
         G_023bd698.buf_44 = CommAlloc_023bd5fc(0xc0, 0x20);
         G_023bd698.buf_3c = CommAlloc_023bd5fc(0xc0, 0x20);
         CommPort_Init(0x4000);
-        FUN_0232c098();
+        CommSendQueue_Init();
     }
     FUN_02331dd4(G_023bd728);
     G_023bd698.unk_54 = 0;

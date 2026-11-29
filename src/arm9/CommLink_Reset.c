@@ -5,7 +5,7 @@
 
 void FUN_023374f0(void *dest, u8 value, u32 size);
 void CommPort_Reset(void);
-void FUN_0232c0c4(void);
+void CommSendQueue_Clear(void);
 
 void CommLink_Reset(void)
 {
@@ -35,5 +35,5 @@ void CommLink_Reset(void)
         G_023bd754[i] = none;
     }
     CommPort_Reset();
-    FUN_0232c0c4();
+    CommSendQueue_Clear();
 }

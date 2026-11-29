@@ -14,7 +14,7 @@ void FUN_0232c8c0(int state, void (*callback)(void), int unk);
 void Comm_OnLinkEvent(void);
 void Comm_SelectChannel(int room);
 void CommPort_Reset(void);
-void FUN_0232c0c4(void);
+void CommSendQueue_Clear(void);
 void CommLink_ClearPeerTable(void);
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
 void Comm_JoinHost(CommHost *host, int unk);
@@ -34,7 +34,7 @@ BOOL Comm_EnterRoom(int room, CommHost *host)
         FUN_0232c8c0(12, Comm_OnLinkEvent, 0);
         Comm_SelectChannel(room);
         CommPort_Reset();
-        FUN_0232c0c4();
+        CommSendQueue_Clear();
         G_023bd698.unk_10 = 0;
         G_023bd698.unk_20 = 0;
         G_023bd698.unk_24 = 0;

@@ -3,14 +3,14 @@
 
 #pragma thumb on
 
-void FUN_0232c0b4(void);
+void CommSendQueue_Release(void);
 void CommPort_Release(void);
 void FUN_0232c8c0(int state, int unk_1, int unk_2);
 
 void CommLink_Release(void)
 {
     if (CommFree_023bd5ec != NULL) {
-        FUN_0232c0b4();
+        CommSendQueue_Release();
         CommPort_Release();
         CommFree_023bd5ec(G_023bd698.buf_3c);
         CommFree_023bd5ec(G_023bd698.buf_44);

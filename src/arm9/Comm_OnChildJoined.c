@@ -5,7 +5,7 @@
 
 void FUN_0232aabc(void);
 void FUN_02329bd8(int state);
-void FUN_0232c0c4(void);
+void CommSendQueue_Clear(void);
 void CommLink_ClearPeerTable(void);
 void Comm_SetGameInfo(u16 tag, u8 unk_5);
 void FUN_0232b064(void);
@@ -20,7 +20,7 @@ void Comm_OnChildJoined(const CommParentEventArg *arg)
         FUN_02329bd8(8);
         G_023bd698.aid = 0;
         G_023bd698.unk_2c = 0;
-        FUN_0232c0c4();
+        CommSendQueue_Clear();
         CommLink_ClearPeerTable();
         G_023bd698.unk_1c = 1;
         Comm_SetGameInfo(COMM_TAG_JOIN_NOW, G_023bd698.memberCount);
