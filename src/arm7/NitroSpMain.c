@@ -84,7 +84,7 @@ extern void SVC_CpuSetFast(const void *src, void *dst, unsigned int ctrl);
 extern unsigned short Main_DisableIrq(void);
 extern void FUN_022c0a38(unsigned int mask);
 extern void Main_PatchBootEntry(void);
-extern void FUN_022c6f40(int dma);
+extern void MI_StopDma(int dma);
 extern void FUN_022c0a44(void);
 /* Callbacks are passed by their WRAM run addresses (this block runs at
    0x037f8000): Main_OnResetRequest, Main_OnPxiCommand, Main_VBlankIntr and
@@ -210,7 +210,7 @@ void NitroSpMain(void)
             zero1 = 0;
             SVC_CpuSetFast(&zero1, arenaLo, clearCtrl);
             for (dma = 0; dma <= 3; dma++)
-                FUN_022c6f40(dma);
+                MI_StopDma(dma);
             zero2 = 0;
             SVC_CpuSetFast(&zero2, (void *)0x040000b0, CPU_SET_FILL | 0x23);
             zero3 = 0;

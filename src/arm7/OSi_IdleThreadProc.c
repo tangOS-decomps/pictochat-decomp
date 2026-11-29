@@ -3,12 +3,12 @@
 
 // Idle thread body: enables interrupts and halts forever.
 
-extern int FUN_022c6d2c(void);
+extern int OS_EnableInterrupts(void);
 extern void FUN_022c5540(void);  /* veneer to SVC_Halt */
 
 void OSi_IdleThreadProc(void *arg)
 {
-    (void)FUN_022c6d2c();
+    (void)OS_EnableInterrupts();
     while (1)
         FUN_022c5540();
 }
