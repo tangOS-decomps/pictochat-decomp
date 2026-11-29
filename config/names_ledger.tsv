@@ -120,3 +120,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d0440	FUN_022d0440	WlReq_ParamSetAll	coined	Builds request code 0x200 with 0x48 params and sends it; the PARAM-SET-ALL request filled by WlParam_SendSetAll
 2026-11-29	arm7	0x022ce1d8	FUN_022ce1d8	WlReq_Send	coined	Queues a request to the firmware task (0x023180dc), waits for its confirm (0x02318134), and on result 0xe reports a fatal error indication; every WlReq_* builder ends with it
 2026-11-29	arm7	0x022ce3e8	WlMlme_SendJoinReq	WlParam_SendSetAll	coined	Copies the current parent's MAC, SSID, mode and rates into a PARAM-SET-ALL request (WlReq_ParamSetAll) and posts an error reply on a non-zero result
+2026-11-29	arm7	0x022cff88	FUN_022cff88	WlReq_MlmeAuth	coined	Builds request code 4 with peer MAC, algorithm and timeout (5 params), confirm length 6, sends it via WlReq_Send; MLME-AUTHENTICATE.request layout

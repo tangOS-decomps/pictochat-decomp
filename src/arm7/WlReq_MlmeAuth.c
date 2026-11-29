@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022cff88 name=FUN_022cff88
+// decomp: module=arm7 addr=0x022cff88 name=WlReq_MlmeAuth
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 
@@ -11,7 +11,7 @@ typedef struct WlAuthParam {
 extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 extern void WlReq_Send(WlRequest *req);
 
-WlConfirm *FUN_022cff88(WlRequest *req, const void *peerMacAddress, unsigned short algorithm,
+WlConfirm *WlReq_MlmeAuth(WlRequest *req, const void *peerMacAddress, unsigned short algorithm,
                         unsigned short timeout)
 {
     WlAuthParam *param = (WlAuthParam *)req->param;

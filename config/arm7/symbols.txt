@@ -202,7 +202,7 @@ name=FUN_022cfda4 module=arm7 addr=0x022cfda4 size=0x54
 name=WlReq_MlmePowerMgt module=arm7 addr=0x022cfdf8 size=0x60
 name=WlReq_MlmeScan module=arm7 addr=0x022cfe58 size=0xb8
 name=WlReq_MlmeJoin module=arm7 addr=0x022cff10 size=0x78
-name=FUN_022cff88 module=arm7 addr=0x022cff88 size=0x80
+name=WlReq_MlmeAuth module=arm7 addr=0x022cff88 size=0x80
 name=FUN_022d0008 module=arm7 addr=0x022d0008 size=0x78
 name=FUN_022d0080 module=arm7 addr=0x022d0080 size=0x7c
 name=FUN_022d00fc module=arm7 addr=0x022d00fc size=0xc0
