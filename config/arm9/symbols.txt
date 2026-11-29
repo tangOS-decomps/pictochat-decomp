@@ -769,10 +769,10 @@ name=OS_SetUserExceptionHandler module=unk_autoload_0 addr=0x02331a58 size=0x8
 name=OSi_GetAndDisplayContext module=unk_autoload_0 addr=0x02331ad8 size=0x14
 name=FUN_02331aec module=unk_autoload_0 addr=0x02331aec size=0x7c
 name=FUN_02331b6c module=unk_autoload_0 addr=0x02331b6c size=0x64
-name=FUN_02331be8 module=unk_autoload_0 addr=0x02331be8 size=0x10
-name=FUN_02331bfc module=unk_autoload_0 addr=0x02331bfc size=0x10
+name=OSi_SetTimerReserved module=unk_autoload_0 addr=0x02331be8 size=0x10
+name=OSi_UnsetTimerReserved module=unk_autoload_0 addr=0x02331bfc size=0x10
 name=FUN_02331c10 module=unk_autoload_0 addr=0x02331c10 size=0x3e
-name=FUN_02331c5c module=unk_autoload_0 addr=0x02331c5c size=0x6
+name=OS_IsTickAvailable module=unk_autoload_0 addr=0x02331c5c size=0x6
 name=FUN_02331ca8 module=unk_autoload_0 addr=0x02331ca8 size=0x64
 name=FUN_02331d1c module=unk_autoload_0 addr=0x02331d1c size=0x56
 name=FUN_02331d84 module=unk_autoload_0 addr=0x02331d84 size=0x22
