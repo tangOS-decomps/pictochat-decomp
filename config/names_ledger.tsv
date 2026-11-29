@@ -50,3 +50,16 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022c651c	FUN_022c651c	OS_SetAlarm	sdk	Rejects a null or busy alarm, clears the period, stores handler/arg and inserts it at now+tick; NitroSDK OS_SetAlarm
 2026-11-29	arm7	0x022c658c	FUN_022c658c	OS_SetPeriodicAlarm	sdk	Rejects a null or busy alarm, stores period (+0x1c), start (+0x24), handler and arg, inserts it with fire 0 so the start is used; NitroSDK OS_SetPeriodicAlarm
 2026-11-29	arm7	0x022c6600	FUN_022c6600	OS_CancelAlarm	sdk	Unlinks a queued alarm from the alarm queue, re-arms timer 1 if it was the head, clears handler and period; NitroSDK OS_CancelAlarm
+2026-11-29	arm7	0x022c6698	FUN_022c6698	OSi_ArrangeTimer	sdk	Timer-1 alarm service: masks TIMER1, pops every due alarm off the queue, re-inserts periodic ones, calls handlers, re-arms OSi_SetTimer for the new head; NitroSDK OSi_ArrangeTimer
+2026-11-29	arm7	0x022c678c	FUN_022c678c	OS_InitVAlarm	sdk	Once-only: clears the V-alarm list and frame counters at 0x0380520c and disables IRQ mask 4 (VCOUNT); NitroSDK OS_InitVAlarm
+2026-11-29	arm7	0x022c67e8	FUN_022c67e8	OSi_InsertVAlarm	sdk	Inserts a V-alarm into the list sorted by (frame, line) and reprograms the VCOUNT match when it lands at the head; NitroSDK os_valarm OSi_InsertVAlarm
+2026-11-29	arm7	0x022c688c	FUN_022c688c	OSi_DetachVAlarm	sdk	Unlinks a V-alarm from the V-alarm list by prev/next; used by OS_CancelVAlarm
+2026-11-29	arm7	0x022c68d8	FUN_022c68d8	OS_SetVAlarm	sdk	Rejects a null or busy V-alarm, computes the target frame from VCOUNT, sets period FALSE, stores handler/arg and inserts it; NitroSDK OS_SetVAlarm
+2026-11-29	arm7	0x022c6968	FUN_022c6968	OS_SetPeriodicVAlarm	sdk	Same as OS_SetVAlarm but marks the alarm periodic (+0x1c = 1); NitroSDK OS_SetPeriodicVAlarm
+2026-11-29	arm7	0x022c69f8	FUN_022c69f8	OSi_SetVCountTimer	coined	Installs the VCOUNT IRQ handler, writes the alarm's line into DISPSTAT's VCOUNT-match bits (0x04000004) with the match IRQ enabled and enables IRQ 4; called by OSi_InsertVAlarm
+2026-11-29	arm7	0x022c6a78	FUN_022c6a78	OS_CancelVAlarm	sdk	Marks the V-alarm cancelled (+0x24) and detaches it if it is queued, under interrupts off; NitroSDK OS_CancelVAlarm
+2026-11-29	arm7	0x022c6ac4	FUN_022c6ac4	OS_CancelVAlarms	sdk	Walks the V-alarm list and cancels every alarm whose tag matches (rejects tag 0); NitroSDK OS_CancelVAlarms
+2026-11-29	arm7	0x022c6b38	FUN_022c6b38	OSi_VAlarmHandler	sdk	VCOUNT IRQ service: fires every V-alarm due at this frame and line, re-inserts periodic ones and sets the next match line; NitroSDK os_valarm OSi_VAlarmHandler
+2026-11-29	arm7	0x022c6ce8	FUN_022c6ce8	OSi_UpdateVFrame	coined	Bumps the frame counter when VCOUNT wrapped below the last seen line, records the line and returns the frame count; used by OS_SetVAlarm
+2026-11-29	arm7	0x022c6e50	FUN_022c6e50	OS_InitReset	sdk	Once-only: registers the OS PXI receive callback on FIFO tag 0xc; NitroSDK OS_InitReset
+2026-11-29	arm7	0x022c6e94	FUN_022c6e94	OS_Terminate	sdk	Once runs a shutdown hook, then disables interrupts and halts forever; called when OS_SetAlarm gets a bad alarm; NitroSDK OS_Terminate

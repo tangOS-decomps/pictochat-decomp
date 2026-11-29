@@ -7,7 +7,7 @@
 // The 64-bit `tick` rides in r1:r2 (APCS does not even-align long long), and
 // OS_GetTick hands its 64-bit result back in r0:r1.
 //
-// NOTE: FUN_022c6e94 is called here with no argument set up; src/arm7/
+// NOTE: OS_Terminate is called here with no argument set up; src/arm7/
 // FUN_022c4914.c declares it as taking an unsigned short.  This call site only
 // reproduces with a (void) declaration.
 
@@ -19,7 +19,7 @@ typedef struct Alarm651c {
     int f20;
 } Alarm651c;
 
-extern void FUN_022c6e94(void);
+extern void OS_Terminate(void);
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
 extern long long OS_GetTick(void);
@@ -30,7 +30,7 @@ void OS_SetAlarm(Alarm651c *alarm, long long tick, void (*handler)(void *),
     int state;
 
     if (alarm == 0 || alarm->handler != 0) {
-        FUN_022c6e94();
+        OS_Terminate();
     }
 
     state = OS_DisableInterrupts();

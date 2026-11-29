@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c6ce8 name=FUN_022c6ce8
+// decomp: module=arm7 addr=0x022c6ce8 name=OSi_UpdateVFrame
 // flags: -O4,s -noThumb
 
 // Records a new value of the monotonically-increasing counter at +4; if it went
@@ -16,7 +16,7 @@ typedef struct Ctr {
 
 extern Ctr G_0380520c;
 
-int FUN_022c6ce8(int v)
+int OSi_UpdateVFrame(int v)
 {
     int state = OS_DisableInterrupts();
     if (v < G_0380520c.last) {

@@ -13,7 +13,7 @@ extern void OS_InitException(void);
 extern void OS_InitTick(void);
 extern void OS_InitAlarm(void);
 extern void OS_InitThread(void);
-extern void FUN_022c6e50(void);
+extern void OS_InitReset(void);
 extern void FUN_022c5a08(void);
 
 void OS_Init(void) {
@@ -25,6 +25,6 @@ void OS_Init(void) {
     OS_InitTick();
     OS_InitAlarm();
     OS_InitThread();
-    FUN_022c6e50();
+    OS_InitReset();
     FUN_022c5a08();
 }

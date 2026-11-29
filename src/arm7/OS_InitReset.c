@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c6e50 name=FUN_022c6e50
+// decomp: module=arm7 addr=0x022c6e50 name=OS_InitReset
 // flags: -O4,s -noThumb
 
 // One-shot registration: the first time the flag halfword at 0x03805220 is
@@ -13,7 +13,7 @@ extern void FUN_022c6e88(int slot, void *handler);
 
 extern unsigned short G_03805220;
 
-void FUN_022c6e50(void)
+void OS_InitReset(void)
 {
     if (G_03805220 == 0) {
         G_03805220 = 1;

@@ -14,7 +14,7 @@ typedef struct OSAlarm {
     OSTick start;                   /* +0x24 */
 } OSAlarm;
 
-extern void FUN_022c6e94(void);
+extern void OS_Terminate(void);
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
 extern void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);
@@ -24,7 +24,7 @@ void OS_SetPeriodicAlarm(OSAlarm *alarm, OSTick start, OSTick period, void (*han
     int enabled;
 
     if (alarm == 0 || alarm->handler != 0) {
-        FUN_022c6e94();
+        OS_Terminate();
     }
     enabled = OS_DisableInterrupts();
     alarm->period = period;

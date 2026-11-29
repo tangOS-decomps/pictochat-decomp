@@ -1,19 +1,19 @@
-// decomp: module=arm7 addr=0x022c6968 name=FUN_022c6968
+// decomp: module=arm7 addr=0x022c6968 name=OS_SetPeriodicVAlarm
 // flags: -O4,s -noThumb
 
 // Fills in an alarm descriptor and queues it.  Runs with interrupts masked.
-// The tick stamp comes from FUN_022c6ce8 fed with the live VCOUNT; if the
+// The tick stamp comes from OSi_UpdateVFrame fed with the live VCOUNT; if the
 // requested scanline has already gone past this frame the stamp is bumped to
 // the next one.  A null descriptor, or one that is still armed, trips
-// FUN_022c6e94.
+// OS_Terminate.
 // NOTE: verify with --size 0x90, not funcs.json's 0x8c - the stated size
 // excludes this function's own trailing pool word.
 
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
-extern void FUN_022c6e94(void);
-extern int FUN_022c6ce8(int vcount);
-extern void FUN_022c67e8(void *node);
+extern void OS_Terminate(void);
+extern int OSi_UpdateVFrame(int vcount);
+extern void OSi_InsertVAlarm(void *node);
 
 typedef struct Alarm {
     void *fn;      /* +0x00 */
@@ -28,18 +28,18 @@ typedef struct Alarm {
     int f24;       /* +0x24 */
 } Alarm;
 
-void FUN_022c6968(Alarm *n, int line, int f12, void *fn, void *arg)
+void OS_SetPeriodicVAlarm(Alarm *n, int line, int f12, void *fn, void *arg)
 {
     int state = OS_DisableInterrupts();
     int vcount;
     int tick;
 
     if (n == 0 || n->fn != 0) {
-        FUN_022c6e94();
+        OS_Terminate();
     }
 
     vcount = *(volatile unsigned short *)0x04000006;
-    tick = FUN_022c6ce8(vcount);
+    tick = OSi_UpdateVFrame(vcount);
 
     n->armed = 1;
     n->line = line;
@@ -52,6 +52,6 @@ void FUN_022c6968(Alarm *n, int line, int f12, void *fn, void *arg)
     n->arg = arg;
     n->f24 = 0;
 
-    FUN_022c67e8(n);
+    OSi_InsertVAlarm(n);
     OS_RestoreInterrupts(state);
 }

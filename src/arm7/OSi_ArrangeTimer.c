@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c6698 name=FUN_022c6698
+// decomp: module=arm7 addr=0x022c6698 name=OSi_ArrangeTimer
 // flags: -O4,s -noThumb
 // size: 0xf4 - the nominal 0xe8 excludes the three trailing pool words
 // (0x04000106, 0x0380fff8, 0x03805200).
@@ -37,7 +37,7 @@ extern void OSi_SetTimer(OSAlarm *alarm);
 // Third argument inferred from the r1/r2 pair set up at the call site.
 extern void OSi_InsertAlarm(OSAlarm *alarm, int a, int b);
 
-void FUN_022c6698(void)
+void OSi_ArrangeTimer(void)
 {
     OSAlarm *alarm;
     OSAlarm *next;

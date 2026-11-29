@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c69f8 name=FUN_022c69f8
+// decomp: module=arm7 addr=0x022c69f8 name=OSi_SetVCountTimer
 // flags: -noThumb
 
 // Installs the V-count-match IRQ handler at 0x037fe5c8, programs the 9-bit
@@ -15,7 +15,7 @@ typedef struct VCount {
     short line;
 } VCount;
 
-void FUN_022c69f8(VCount *v)
+void OSi_SetVCountTimer(VCount *v)
 {
     OS_SetIrqFunction(4, (void *)FUN_037fe5c8);
     *(volatile unsigned short *)0x04000004 =

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c6e94 name=FUN_022c6e94
+// decomp: module=arm7 addr=0x022c6e94 name=OS_Terminate
 // flags: -noThumb
 
 // Fatal-error entry: runs the one-time notify at 0x022c6ed0 the first time the
@@ -11,7 +11,7 @@ extern void FUN_022c5540(void);
 
 extern int G_03805224;
 
-void FUN_022c6e94(void)
+void OS_Terminate(void)
 {
     if (G_03805224 == 0) {
         G_03805224 = 1;

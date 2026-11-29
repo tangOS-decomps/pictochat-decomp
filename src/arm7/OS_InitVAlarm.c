@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c678c name=FUN_022c678c
+// decomp: module=arm7 addr=0x022c678c name=OS_InitVAlarm
 // flags: -O4,s -noThumb
 
 // One-shot bring-up of the block at 0x0380520c: marks it started, clears the
@@ -16,7 +16,7 @@ typedef struct {
 
 extern Block022c678c G_0380520c;
 
-void FUN_022c678c(void)
+void OS_InitVAlarm(void)
 {
     if (G_0380520c.started == 0) {
         G_0380520c.started = 1;

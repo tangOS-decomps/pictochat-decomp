@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c6b38 name=FUN_022c6b38
+// decomp: module=arm7 addr=0x022c6b38 name=OSi_VAlarmHandler
 // flags: -O4,s -noThumb
 // size: 0x1b0 - 0x1a0 of code plus the four trailing pool words (0x04000004,
 // 0x0380fff8, 0x04000006 and 0x0380520c).
@@ -19,7 +19,7 @@
 
 extern unsigned int OS_DisableIrqMask(unsigned int mask);
 extern void FUN_022c48e0(unsigned int mask);
-extern int FUN_022c6ce8(int line);
+extern int OSi_UpdateVFrame(int line);
 
 typedef struct Alarm {
     void (*fn)(void *); /* 0x00 */
@@ -45,11 +45,11 @@ typedef struct AlarmList {
 
 extern AlarmList G_0380520c;
 
-extern void FUN_022c69f8(Alarm *a);
-extern void FUN_022c688c(Alarm *a);
-extern void FUN_022c67e8(Alarm *a);
+extern void OSi_SetVCountTimer(Alarm *a);
+extern void OSi_DetachVAlarm(Alarm *a);
+extern void OSi_InsertVAlarm(Alarm *a);
 
-void FUN_022c6b38(void)
+void OSi_VAlarmHandler(void)
 {
     void (*fn)(void *);
     int st;
@@ -65,11 +65,11 @@ void FUN_022c6b38(void)
     *(unsigned int *)0x0380fff8 |= 4;
 
     st = *(volatile unsigned short *)0x04000004;
-    FUN_022c6ce8((((st >> 8) & 0xff) | ((st << 1) & 0x100)) - 1);
+    OSi_UpdateVFrame((((st >> 8) & 0xff) | ((st << 1) & 0x100)) - 1);
 
     while ((a = G_0380520c.head) != 0) {
         vc = *(volatile unsigned short *)0x04000006;
-        now = FUN_022c6ce8(vc);
+        now = OSi_UpdateVFrame(vc);
         diff = now - a->wraps;
         late = vc - a->line;
 
@@ -84,7 +84,7 @@ void FUN_022c6b38(void)
 
         switch (k) {
         case 0:
-            FUN_022c69f8(a);
+            OSi_SetVCountTimer(a);
             vc = *(volatile unsigned short *)0x04000006;
             if (a->line != vc || a->wraps != now) {
                 return;
@@ -95,7 +95,7 @@ void FUN_022c6b38(void)
             /* fall through */
         case 1:
             fn = a->fn;
-            FUN_022c688c(a);
+            OSi_DetachVAlarm(a);
             a->fn = 0;
             if (fn != 0) {
                 fn(a->arg);
@@ -103,13 +103,13 @@ void FUN_022c6b38(void)
             if (a->repeat != 0 && a->busy == 0) {
                 a->fn = fn;
                 a->wraps = G_0380520c.wraps + 1;
-                FUN_022c67e8(a);
+                OSi_InsertVAlarm(a);
             }
             break;
         case 2:
-            FUN_022c688c(a);
+            OSi_DetachVAlarm(a);
             a->wraps = G_0380520c.wraps + 1;
-            FUN_022c67e8(a);
+            OSi_InsertVAlarm(a);
             break;
         }
     }

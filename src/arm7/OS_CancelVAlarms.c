@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c6ac4 name=FUN_022c6ac4
+// decomp: module=arm7 addr=0x022c6ac4 name=OS_CancelVAlarms
 // flags: -O4,s -noThumb
 
 typedef struct Node {
@@ -17,10 +17,10 @@ extern List G_0380520c;
 
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
-extern void FUN_022c6e94(void);
-extern void FUN_022c6a78(Node *n);
+extern void OS_Terminate(void);
+extern void OS_CancelVAlarm(Node *n);
 
-void FUN_022c6ac4(int owner)
+void OS_CancelVAlarms(int owner)
 {
     Node *p;
     Node *next;
@@ -28,14 +28,14 @@ void FUN_022c6ac4(int owner)
 
     state = OS_DisableInterrupts();
     if (owner == 0) {
-        FUN_022c6e94();
+        OS_Terminate();
     }
 
     p = G_0380520c.head;
     next = p != 0 ? p->next : 0;
     while (p != 0) {
         if (p->owner == owner) {
-            FUN_022c6a78(p);
+            OS_CancelVAlarm(p);
         }
         p = next;
         next = p != 0 ? p->next : 0;
