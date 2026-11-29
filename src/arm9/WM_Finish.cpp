@@ -26,7 +26,7 @@ typedef struct {
 extern WMSystemState G_023bd8a0;
 
 int FUN_0232c4dc(void);
-int FUN_0232c520(int count, ...);
+int WMi_CheckStateEx(int count, ...);
 void FUN_0232c820(void);
 void FUN_023382ac(int tag, void *callback);
 
@@ -40,7 +40,7 @@ int WM_Finish(void)
         return WM_ERRCODE_ILLEGAL_STATE;
     }
     /* The SDK's WM_CHECK_RESULT returns here without restoring interrupts. */
-    result = FUN_0232c520(1, WM_STATE_READY);
+    result = WMi_CheckStateEx(1, WM_STATE_READY);
     if (result != WM_ERRCODE_SUCCESS) {
         return result;
     }

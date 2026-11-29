@@ -455,11 +455,11 @@ name=WM_Finish module=unk_autoload_0 addr=0x0232c374 size=0x44
 name=FUN_0232c3bc module=unk_autoload_0 addr=0x0232c3bc size=0xc
 name=WmGetCommandBuffer4Arm7 module=unk_autoload_0 addr=0x0232c3cc size=0x38
 name=WMi_SendCommand module=unk_autoload_0 addr=0x0232c408 size=0x76
-name=FUN_0232c484 module=unk_autoload_0 addr=0x0232c484 size=0x46
+name=WMi_SendCommandDirect module=unk_autoload_0 addr=0x0232c484 size=0x46
 name=FUN_0232c4d0 module=unk_autoload_0 addr=0x0232c4d0 size=0x6
 name=FUN_0232c4dc module=unk_autoload_0 addr=0x0232c4dc size=0x10
-name=FUN_0232c4f0 module=unk_autoload_0 addr=0x0232c4f0 size=0x2a
-name=FUN_0232c520 module=unk_autoload_0 addr=0x0232c520 size=0x4c
+name=WMi_CheckIdle module=unk_autoload_0 addr=0x0232c4f0 size=0x2a
+name=WMi_CheckStateEx module=unk_autoload_0 addr=0x0232c520 size=0x4c
 name=FUN_0232c820 module=unk_autoload_0 addr=0x0232c820 size=0x12
 name=FUN_0232c838 module=unk_autoload_0 addr=0x0232c838 size=0x20
 name=FUN_0232c85c module=unk_autoload_0 addr=0x0232c85c size=0x22
