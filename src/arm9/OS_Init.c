@@ -12,7 +12,7 @@ extern void OSi_InitResourceOwners(void);
 extern void OS_InitThread(void);
 extern void OS_InitReset(void);
 extern void FUN_023329cc(void);
-extern void FUN_023322a8(void);
+extern void CARD_Init(void);
 extern void FUN_023390dc(void);
 extern void OSi_WaitVCount0(void);
 
@@ -33,7 +33,7 @@ void OS_Init(void)
     OS_InitThread();
     OS_InitReset();
     FUN_023329cc();
-    FUN_023322a8();
+    CARD_Init();
     FUN_023390dc();
     OSi_WaitVCount0();
 }
