@@ -10,7 +10,7 @@
 #define COMM_EVENT_DISCONNECTED 9
 
 BOOL Comm_HandleRequest(void);
-void FUN_0232aabc(void);
+void CommLink_CancelTimer(void);
 void Comm_SetState(int state);
 void CommLink_ArmTimer(const CommParentEventArg *arg);
 void Comm_OnBeaconSent(const CommParentEventArg *arg);
@@ -20,7 +20,7 @@ void Comm_OnChildLeft(const CommParentEventArg *arg);
 void Comm_OnParentEvent(const CommParentEventArg *arg)
 {
     if (Comm_HandleRequest()) {
-        FUN_0232aabc();
+        CommLink_CancelTimer();
         return;
     }
     if (arg->result == 0 && arg->state == COMM_EVENT_DISCONNECTED && G_023bd698.leaveRequested != 0) {

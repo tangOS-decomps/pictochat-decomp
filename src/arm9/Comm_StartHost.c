@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void FUN_0232aabc(void);
+void CommLink_CancelTimer(void);
 void Comm_SetState(int state);
 void Comm_SetupParentParam(void);
 void FUN_0232ada8(void);
@@ -11,7 +11,7 @@ void FUN_0232ada8(void);
 void Comm_StartHost(u32 unk_2c)
 {
     if (Comm_GetState() == 1) {
-        FUN_0232aabc();
+        CommLink_CancelTimer();
         Comm_SetState(4);
         G_023bd698.unk_2c = unk_2c;
         Comm_SetupParentParam();

@@ -6,7 +6,7 @@
 #define COMM_TAG_LINK_UPDATE 0xe34d
 #define TICKS_PER_64MS       0x82ea   /* (ticks << 6) / this = milliseconds */
 
-void FUN_0232aabc(void);
+void CommLink_CancelTimer(void);
 u64 OS_GetTick(void);
 void Comm_SetState(int state);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
@@ -19,7 +19,7 @@ void Comm_OnBeaconSent(const CommParentEventArg *arg)
     if (G_023bd698.unk_58 == 0) {      /* host timeout in ms, set by CommLink_ArmTimer */
         return;
     }
-    FUN_0232aabc();
+    CommLink_CancelTimer();
     if (Comm_GetState() == 4) {
         u64 elapsedMs = ((OS_GetTick() - *(u64 *)&G_023bd698.tickLo) << 6) / TICKS_PER_64MS;
 

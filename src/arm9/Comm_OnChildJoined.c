@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void FUN_0232aabc(void);
+void CommLink_CancelTimer(void);
 void Comm_SetState(int state);
 void CommSendQueue_Clear(void);
 void CommLink_ClearPeerTable(void);
@@ -16,7 +16,7 @@ void Comm_OnChildJoined(const CommParentEventArg *arg)
     G_023bd698.memberCount++;
     G_023bd698.unk_38 = 1;
     if (Comm_GetState() == 4) {
-        FUN_0232aabc();
+        CommLink_CancelTimer();
         Comm_SetState(8);
         G_023bd698.aid = 0;
         G_023bd698.unk_2c = 0;
