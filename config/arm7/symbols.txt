@@ -401,7 +401,7 @@ name=FUN_022da1e4 module=arm7 addr=0x022da1e4 size=0xa4
 name=FUN_022da290 module=arm7 addr=0x022da290 size=0x1b0
 name=FUN_022da448 module=arm7 addr=0x022da448 size=0x44
 name=FUN_022da490 module=arm7 addr=0x022da490 size=0x90
-name=FUN_022da52c module=arm7 addr=0x022da52c size=0x80
+name=WlWork_ResetStations module=arm7 addr=0x022da52c size=0x80
 name=FUN_022da5b4 module=arm7 addr=0x022da5b4 size=0xdc
 name=FUN_022da6a0 module=arm7 addr=0x022da6a0 size=0x5c
 name=FUN_022da700 module=arm7 addr=0x022da700 size=0x18

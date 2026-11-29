@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022da52c name=FUN_022da52c
+// decomp: module=arm7 addr=0x022da52c name=WlWork_ResetStations
 // flags: -O4,s -noThumb
 //
 // Clears every station record except entry 0 (the parent) and puts the AID
@@ -33,7 +33,7 @@ typedef struct WlWork {
 
 extern void FUN_037cb774(int value, void *dst, unsigned int size);
 
-void FUN_022da52c(void)
+void WlWork_ResetStations(void)
 {
     WlWork *work = WL_WORK;
     WlStation *stations = work->stations;
