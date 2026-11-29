@@ -872,8 +872,8 @@ name=copysign module=unk_autoload_0 addr=0x023346cc size=0x1c
 name=fabs module=unk_autoload_0 addr=0x023346ec size=0x14
 name=frexp module=unk_autoload_0 addr=0x02334704 size=0x6a
 name=FUN_02334784 module=unk_autoload_0 addr=0x02334784 size=0x146
-name=FUN_023348fc module=unk_autoload_0 addr=0x023348fc size=0x4a
-name=FUN_02334948 module=unk_autoload_0 addr=0x02334948 size=0x32
+name=__must_round module=unk_autoload_0 addr=0x023348fc size=0x4a
+name=__dorounddecup module=unk_autoload_0 addr=0x02334948 size=0x32
 name=FUN_02334980 module=unk_autoload_0 addr=0x02334980 size=0x24
 name=FUN_023349a4 module=unk_autoload_0 addr=0x023349a4 size=0x72
 name=FUN_02334a18 module=unk_autoload_0 addr=0x02334a18 size=0x106
