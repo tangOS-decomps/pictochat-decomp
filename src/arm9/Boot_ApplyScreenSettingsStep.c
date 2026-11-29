@@ -27,7 +27,7 @@ extern int FUN_02339318(int, int, void (*callback)(int, int), int arg);
 extern void OS_EndAlarm(void);
 extern void OS_CancelAlarm(void *alarm);
 extern void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
-extern void FUN_023202a4(void *arg);
+extern void Boot_RetryScreenSettingsStep(void *arg);
 
 extern u8 G_0236a1a8[];
 extern u32 G_0236a1a0[];
@@ -65,6 +65,6 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
 
     if (retry) {
         OS_CancelAlarm(G_0236a1a8);
-        OS_SetAlarm(G_0236a1a8, 0x20B, FUN_023202a4, (void *)step);
+        OS_SetAlarm(G_0236a1a8, 0x20B, Boot_RetryScreenSettingsStep, (void *)step);
     }
 }
