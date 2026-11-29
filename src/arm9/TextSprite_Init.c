@@ -6,7 +6,7 @@
 #define STRING_ID_NONE 0xFFFF
 
 extern MessageEntry *FUN_0232dfa8(void *messages, int id);
-extern const u16 *FUN_02321d04(int stringId);
+extern const u16 *StringTable_GetString(int stringId);
 extern void FUN_0232e0ac(TextCanvas *canvas, TextSprite *sprite);
 extern void MessageTable_MeasureText(void *messages, int id, int *x, int *y, int *width, int *height, const u16 *string);
 extern u32 Oam_GetObjSizeForArea(int width, int height);
@@ -38,7 +38,7 @@ void TextSprite_Init(TextCanvas *canvas, TextSprite *sprite, void *messages, int
             text = placeholder;
         }
     } else {
-        text = FUN_02321d04(stringId);
+        text = StringTable_GetString(stringId);
         if (*text == 0) {
             text = placeholder;
         }

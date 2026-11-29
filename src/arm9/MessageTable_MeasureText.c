@@ -3,7 +3,7 @@
 #include "include/message_table.h"
 
 extern MessageEntry *FUN_0232dfa8(void *messages, int id);
-extern Font *FUN_02321c58(void);
+extern Font *Font_GetTable(void);
 extern int FUN_0232dec8(Font *font, const u16 *string, int spacing);
 extern int FUN_0232def4(Font *font, const u16 *string, int spacing);
 extern int FUN_0232df40(SpriteAnchor anchor, int width);
@@ -13,8 +13,8 @@ void MessageTable_MeasureText(void *messages, int id, int *x, int *y, int *width
 {
     MessageEntry *entry = FUN_0232dfa8(messages, id);
 
-    *width = FUN_0232dec8(&FUN_02321c58()[entry->font], string, entry->spacingX);
-    *height = FUN_0232def4(&FUN_02321c58()[entry->font], string, entry->spacingY);
+    *width = FUN_0232dec8(&Font_GetTable()[entry->font], string, entry->spacingX);
+    *height = FUN_0232def4(&Font_GetTable()[entry->font], string, entry->spacingY);
     *x = FUN_0232df40(entry->x, *width);
     *y = FUN_0232df74(entry->y, *height);
 }

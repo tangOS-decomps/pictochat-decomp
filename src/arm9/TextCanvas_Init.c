@@ -11,14 +11,14 @@ typedef struct {
 
 extern void FUN_0233746c(u32 value, void *dest, u32 size);
 extern void FUN_0232e084(TextCanvas *canvas, int);
-extern void FUN_02321cf8(int language);
+extern void StringTable_SetLanguage(int language);
 
 void TextCanvas_Init(TextCanvas *canvas, u32 charVramOffset)
 {
     u16 charBase;
 
     FUN_0232e084(canvas, 0);
-    FUN_02321cf8(USER_CONFIG->language);
+    StringTable_SetLanguage(USER_CONFIG->language);
     charBase = charVramOffset >> 7;
     canvas->charBase = charBase;
     canvas->charBase2 = charBase;

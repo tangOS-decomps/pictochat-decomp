@@ -9,7 +9,7 @@ typedef struct {
     u8 unk_0[0x10];
 } GlyphTarget;
 
-extern Font *FUN_02321c58(void);
+extern Font *Font_GetTable(void);
 extern MessageEntry *FUN_0232dfa8(void *messages, int id);
 extern void FUN_0233746c(u32 value, void *dest, u32 size);
 extern void FUN_0232db10(GlyphTarget *target, u8 *pixels, u16 width, u16 height, int unk, Font *fonts);
@@ -22,7 +22,7 @@ int TextCanvas_DrawMessage(TextCanvas *canvas, void *messages, int id, int origi
 {
     int tiles = (width / 8) * (height / 8);
     u32 offset = (charNo - canvas->charBase) << 7;
-    Font *fonts = FUN_02321c58();
+    Font *fonts = Font_GetTable();
     MessageEntry *entry;
     SpriteAnchor anchorX;
     SpriteAnchor anchorY;
