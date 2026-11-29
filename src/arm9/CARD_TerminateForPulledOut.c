@@ -9,7 +9,7 @@
 
 u32 FUN_023393e0(void);            // asks the ARM7 to power off (PM_ForceToPowerOff)
 void OS_SpinWaitSysCycles(u32 cycles);
-void FUN_0233273c(u32 a, u32 b);
+void CARDi_SendPxiWord(u32 data, s32 retryWait);
 void FUN_023373a8(void);
 void OSi_TerminateAfterExitHook(void);
 
@@ -28,7 +28,7 @@ void CARD_TerminateForPulledOut(void)
             fallback = 0;
     }
     if (fallback)
-        FUN_0233273c(1, 1);
+        CARDi_SendPxiWord(1, 1);    // tell the ARM7 to stop instead
     FUN_023373a8();
     OSi_TerminateAfterExitHook();
 }
