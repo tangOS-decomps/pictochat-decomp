@@ -50,3 +50,11 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02321684	FUN_02321684	TextSprite_SetString	coined	redraws an existing sprite (allocate=FALSE, its own canvas) with a string id
 2026-11-29	unk_autoload_0	0x023216b4	FUN_023216b4	TextSprite_SetMessage	coined	redraws an existing sprite (allocate=FALSE) with message entry id
 2026-11-29	unk_autoload_0	0x023216e0	FUN_023216e0	TextSprite_SetText	coined	redraws an existing sprite with its own message entry but an override UTF-16 string
+2026-11-29	unk_autoload_0	0x02321db4	FUN_02321db4	BgScreenBuffer_ResetSubBg3	coined	rewrites sub BG3CNT (0x0400100E) keeping bits 0,1,6, fills the shared screen buffer with tile pair 0x008E008E, flushes it and loads it to plane 8
+2026-11-29	unk_autoload_0	0x02321df4	FUN_02321df4	Dialog_Reset	coined	puts the dialog G_0238e028 off screen (y=0x90), stringId=-1, clears offsets and flags, resets its TouchButton
+2026-11-29	unk_autoload_0	0x02321e24	FUN_02321e24	Dialog_InitSprites	coined	creates the dialog's message sprite (string 0x50) and yes/no label sprites (messages 1,2, strings 0x2d/0x2e) on the given canvas
+2026-11-29	unk_autoload_0	0x02321e70	FUN_02321e70	Dialog_Draw	coined	when open: for yes/no dialogs draws the button frame, the two labels once y<=0x4c and yes/no frames tinted by button state; then the message text and the box frames at y+offsets
+2026-11-29	unk_autoload_0	0x02321f74	FUN_02321f74	Dialog_Open	coined	calls 02322524, Dialog_Reset, stores stringId and type; a yes/no dialog lifts the message by 14 and the box bottom by 8
+2026-11-29	unk_autoload_0	0x02321f9c	FUN_02321f9c	Dialog_ShowString	coined	Dialog_Open then draws string stringId into the message sprite
+2026-11-29	unk_autoload_0	0x02321fbc	FUN_02321fbc	Dialog_ShowText	coined	Dialog_Open then sets the message sprite to an override UTF-16 text; replaces a false match
+2026-11-29	unk_autoload_0	0x02321fec	FUN_02321fec	Dialog_IsOpen	coined	returns stringId != -1

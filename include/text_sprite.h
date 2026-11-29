@@ -20,6 +20,7 @@ typedef struct TextSprite {
     void *messages;         /* 0x20 */
     TextCanvas *canvas;     /* 0x24 */
     u8 loaded;              /* 0x28: characters are in VRAM */
+    u8 unk_29[0x17];        /* size 0x40: Dialog holds three back to back */
 } TextSprite;
 
 #endif
