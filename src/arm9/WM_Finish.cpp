@@ -25,9 +25,9 @@ typedef struct {
 
 extern WMSystemState G_023bd8a0;
 
-int FUN_0232c4dc(void);
+int WMi_CheckInitialized(void);
 int WMi_CheckStateEx(int count, ...);
-void FUN_0232c820(void);
+void WmClearFifoRecvFlag(void);
 void FUN_023382ac(int tag, void *callback);
 
 int WM_Finish(void)
@@ -35,7 +35,7 @@ int WM_Finish(void)
     u32 saved = IRQ::Disable();
     int result;
 
-    if (FUN_0232c4dc() != WM_ERRCODE_SUCCESS) {
+    if (WMi_CheckInitialized() != WM_ERRCODE_SUCCESS) {
         IRQ::Restore(saved);
         return WM_ERRCODE_ILLEGAL_STATE;
     }
@@ -44,7 +44,7 @@ int WM_Finish(void)
     if (result != WM_ERRCODE_SUCCESS) {
         return result;
     }
-    FUN_0232c820();
+    WmClearFifoRecvFlag();
     FUN_023382ac(PXI_FIFO_TAG_WM, NULL);
     G_023bd8a0.wm9buf = NULL;
     G_023bd8a0.initialized = 0;

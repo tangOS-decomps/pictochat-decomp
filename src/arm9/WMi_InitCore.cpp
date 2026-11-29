@@ -24,7 +24,7 @@ extern u16 G_023bd960[WM_ARM7_CMD_BUF_COUNT][WM_APIFIFO_BUF_SIZE / 2];
 void FUN_023381f8(void);
 BOOL FUN_023382f8(int tag, int proc);
 void FUN_023371e4(u16 dmaNo, void *dest, u32 data, u32 size, int unk);
-void FUN_0232c820(void);
+void WmClearFifoRecvFlag(void);
 void FUN_02331230(void *queue, void *msgArray, int count);
 void FUN_023382ac(int tag, void *callback);
 void FUN_0232c570(void);
@@ -66,7 +66,7 @@ u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize)
     G_023bd8a0.wm9buf->status = (WMStatus *)(G_023bd8a0.wm9buf->arm7buf + 0x300);
     G_023bd8a0.wm9buf->fifo9to7 = (u8 *)G_023bd8a0.wm9buf->status + 0x800;
     G_023bd8a0.wm9buf->fifo7to9 = G_023bd8a0.wm9buf->fifo9to7 + WM_APIFIFO_BUF_SIZE;
-    FUN_0232c820();
+    WmClearFifoRecvFlag();
 
     G_023bd8a0.wm9buf->dmaNo = dmaNo;
     G_023bd8a0.wm9buf->connectedAidBitmap = 0;

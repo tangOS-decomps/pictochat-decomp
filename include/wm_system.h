@@ -60,7 +60,7 @@ typedef char *va_list;
 #define va_arg(ap, type) (*(type *)(((ap) += 4) - 4))
 #define va_end(ap) ((void)0)
 
-int FUN_0232c4dc(void);
+int WMi_CheckInitialized(void);
 u16 *WmGetCommandBuffer4Arm7(void);
 int FUN_0233831c(int tag, u32 data, BOOL err);
 BOOL FUN_02331244(void *queue, void *message, int flags);

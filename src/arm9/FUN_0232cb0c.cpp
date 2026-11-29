@@ -7,13 +7,13 @@
 #pragma thumb on
 extern "C" {
 extern int WMi_CheckStateEx(int, int);
-extern void FUN_0232c3bc(int, int);
+extern void WMi_SetCallbackTable(int, int);
 extern int WMi_SendCommand(int, int);
 int FUN_0232cb0c(int a)
 {
     int r = WMi_CheckStateEx(1, 2);
     if (r == 0) {
-        FUN_0232c3bc(2, a);
+        WMi_SetCallbackTable(2, a);
         r = WMi_SendCommand(2, 0);
         if (r == 0) r = 2;
     }

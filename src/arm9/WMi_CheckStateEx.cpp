@@ -13,7 +13,7 @@ int WMi_CheckStateEx(s32 paramNum, ...)
     u32 state;
     va_list args;
 
-    result = FUN_0232c4dc();
+    result = WMi_CheckInitialized();
     if (result != WM_ERRCODE_SUCCESS) {
         return result;
     }

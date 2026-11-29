@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x0232c85c name=FUN_0232c85c
+// decomp: module=unk_autoload_0 addr=0x0232c85c name=WM_GetConnectedAIDs
 #include "include/wm_system.h"
 
 #pragma thumb on
@@ -11,7 +11,7 @@ void Restore(u32 saved);
 
 extern "C" {
 
-u16 FUN_0232c85c(void)
+u16 WM_GetConnectedAIDs(void)
 {
     u32 saved = IRQ::Disable();
     u32 value;
