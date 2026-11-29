@@ -39,7 +39,7 @@ extern void FUN_02322554(void);
 extern void System_CheckBootButtons(void);
 extern void SysSync_SetFlags(u32);
 extern void OS_CancelAlarm(void *alarm);
-extern void FUN_02322c18(void);
+extern void Boot_EmptyHookEarly(void);
 extern int SysSync_Update(void);
 extern void Sleep_Init(void);
 extern void Font_InitAll(void);
@@ -107,7 +107,7 @@ void NitroMain(void)
     System_CheckBootButtons();
     SysSync_SetFlags(0x10000);
     OS_CancelAlarm(G_0236a1a8);
-    FUN_02322c18();
+    Boot_EmptyHookEarly();
     SysSync_Update();
     Sleep_Init();
     Font_InitAll();
