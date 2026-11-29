@@ -75,7 +75,7 @@ typedef struct {
 } State;
 
 extern void FUN_00dd8cfc(void); /* placeholder - see CALLEE NOTE above */
-extern void FUN_022c2e40(void);
+extern void WlTx_FlushSlots(void);
 // Declared with an argument on purpose: the `2` stored to 0x048080b4 is still
 // live in r0 at this call, i.e. mwcc materialised it once as the call's
 // argument and reused it for the store. Declaring it void inverts the
@@ -109,7 +109,7 @@ void WlIntr_TxEnd(void)
     switch (kind) {
     case 0x300:
         if (c->f8c & 2) {
-            FUN_022c2e40();
+            WlTx_FlushSlots();
         }
         (*(State **)0x0380fff4)->f558++;
         WlTask_Add(0, 8);
