@@ -18,7 +18,7 @@ void FUN_02327d24(void)
     if (Input_GetTouchState() == 1) {
         int a = Input_GetTouchX();
         int b = Input_GetTouchY();
-        if (FUN_0232e004(G_0233b4d8, a, b) == 3) Sound_PlaySeq(0xf);
+        if (FUN_0232e004(G_0233b4d8, a, b) == 4) Sound_PlaySeq(0xf);
     }
 }
 }
