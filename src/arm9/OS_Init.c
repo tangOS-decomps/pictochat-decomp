@@ -7,7 +7,7 @@ extern void OS_InitIrqTable(void);
 extern void OS_SetIrqStackChecker(void);
 extern void OS_InitException(void);
 extern void FUN_023376bc(void);
-extern void FUN_02332044(void);
+extern void OS_InitVAlarm(void);
 extern void FUN_023321fc(void);
 extern void OS_InitThread(void);
 extern void FUN_02332134(void);
@@ -28,7 +28,7 @@ void OS_Init(void)
     OS_SetIrqStackChecker();
     OS_InitException();
     FUN_023376bc();
-    FUN_02332044();
+    OS_InitVAlarm();
     FUN_023321fc();
     OS_InitThread();
     FUN_02332134();

@@ -782,7 +782,7 @@ name=FUN_02331ddc module=unk_autoload_0 addr=0x02331ddc size=0xc6
 name=FUN_02331ea8 module=unk_autoload_0 addr=0x02331ea8 size=0x46
 name=FUN_02331ef0 module=unk_autoload_0 addr=0x02331ef0 size=0x4e
 name=FUN_02331f54 module=unk_autoload_0 addr=0x02331f54 size=0x92
-name=FUN_02331ff8 module=unk_autoload_0 addr=0x02331ff8 size=0x4
+name=OS_SetAlarmTag module=unk_autoload_0 addr=0x02331ff8 size=0x4
 name=FUN_02331ffc module=unk_autoload_0 addr=0x02331ffc size=0x42
 name=FUN_02332044 module=unk_autoload_0 addr=0x02332044 size=0x24
 name=OS_EnableInterrupts module=unk_autoload_0 addr=0x0233206c size=0x14
