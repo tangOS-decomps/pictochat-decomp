@@ -222,7 +222,7 @@ name=DrawCanvas_Init module=unk_autoload_0 addr=0x02325654 size=0xc4
 name=DrawCanvas_Clear module=unk_autoload_0 addr=0x0232571c size=0x3e
 name=FUN_0232575c module=unk_autoload_0 addr=0x0232575c size=0xc
 name=DrawCanvas_InitScreenMap module=unk_autoload_0 addr=0x02325774 size=0x3a
-name=FUN_023257b4 module=unk_autoload_0 addr=0x023257b4 size=0x50
+name=DrawCanvas_OverlayPixels module=unk_autoload_0 addr=0x023257b4 size=0x50
 name=FUN_02325804 module=unk_autoload_0 addr=0x02325804 size=0x2e
 name=FUN_02325834 module=unk_autoload_0 addr=0x02325834 size=0xce
 name=FUN_02325910 module=unk_autoload_0 addr=0x02325910 size=0x48
