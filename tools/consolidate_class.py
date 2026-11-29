@@ -1,3 +1,5 @@
+# RETIRED: this wrapped plain C in extern "C" inside .cpp class files. Nothing in src/ is C++
+# any more and check_decls.py rejects that layout; see notes/matching-style.md "File extensions".
 """consolidate_class.py — Consolidate single-function C++ files into unified class files.
 
 Reads all _ZN<Class>*.cpp files for a given class name, extracts external declarations,
