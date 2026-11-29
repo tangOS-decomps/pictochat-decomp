@@ -175,7 +175,7 @@ extern void DrawCanvas_OverlayPixels(void *, void *, int);
 extern void DrawCanvas_CycleLastKana(void *);
 extern void DrawCanvas_HandleKey(void *, int);
 extern void DrawCanvas_UpdateOutsideTimer(void *);
-extern void FUN_023260a4(void);
+extern void App_ClearVramUploaded(void);
 extern int FUN_023260b0(void);
 extern int *FUN_023260bc(void);
 extern int FUN_023260c4(void);
@@ -271,7 +271,7 @@ void FUN_02327e80(void)
             G2S_SetWndOutsidePlane(0x1f, 1);
             G2S_SetWndOBJInsidePlane(0x1f, 1);
             *(u16 *)0x04001050 = 0;
-            FUN_023260a4();
+            App_ClearVramUploaded();
             G_0239fe68.state = 7;
             break;
         case 3:
