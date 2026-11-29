@@ -68,7 +68,6 @@ void WMSP_SetMPData(u32 *args)
     u16 parentSize;
     WMSPStatus *status;
 
-
     status = G_023190dc.status;
     sendData = args[1];
     sendDataSize = (u16)args[2];

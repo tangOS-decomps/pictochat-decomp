@@ -1,11 +1,7 @@
-// decomp: module=arm7 addr=0x022d5a64 name=FUN_022d5a64
+// decomp: module=arm7 addr=0x022d5a64 name=WMSP_ParsePortPacket
 // flags: -O4,s -noThumb
-// Matches on the 2.0/* family (all 7 builds), NOT the dsi/* canonical.
-// Verify with the UNTRUNCATED size 0x204, not funcs.json's 0x1fc: Ghidra's
-// size stops at the last instruction and excludes this function's own two
-// literal-pool words (0x022d5c60 = &G_023190dc, 0x022d5c64 = 0xffff), which
-// the compiler emits as part of the function. See notes/mwccarm-codegen.md 3m.
-//   python tools/match.py --c src/arm7/FUN_022d5a64.c --func FUN_022d5a64 //     --addr 0x022d5a64 --size 0x204 --module arm7 --version 2.0/base
+// Splits one received MP payload into its port chunks and posts each to the
+// ARM9. Size is 0x204 with the two trailing pool words (table says 0x1fc).
 typedef struct ConnMgr5a64 {
     char pad[0x550];
     char *conn;
@@ -15,7 +11,7 @@ extern ConnMgr5a64 G_023190dc;
 extern void *func_037d14bc(void);
 extern void func_037d1464(void *pkt);
 
-void FUN_022d5a64(unsigned short index, unsigned int a1, unsigned short *chunk,
+void WMSP_ParsePortPacket(unsigned short index, unsigned int a1, unsigned short *chunk,
                    unsigned int len, void *ctx) {
     char *typeFlagBase;
     char *conn;

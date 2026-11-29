@@ -3,7 +3,7 @@
 
 // Installs the work area described by the init block: the context and its
 // buffer are published into the global manager, wired into each other, then the
-// remaining setup is handed to FUN_022d5e9c and a type-3 message is posted to
+// remaining setup is handed to WMSP_InitStatus and a type-3 message is posted to
 // the ARM9.
 
 typedef struct Ctx {
@@ -27,7 +27,7 @@ typedef struct Mgr {
 } Mgr;
 
 extern Mgr G_023190dc;
-extern void FUN_022d5e9c(int);
+extern void WMSP_InitStatus(int);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(void);
 
@@ -40,7 +40,7 @@ void WMSP_Enable(Init *init) {
     G_023190dc.f550 = buf;
     ctx->f0 = buf;
     ctx->f8 = init->fc;
-    FUN_022d5e9c(init->f10);
+    WMSP_InitStatus(init->f10);
     msg = FUN_037d14bc();
     msg[0] = 3;
     msg[1] = 0;

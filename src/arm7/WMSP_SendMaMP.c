@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d531c name=FUN_022d531c
+// decomp: module=arm7 addr=0x022d531c name=WMSP_SendMaMP
 // flags: -O4,s -noThumb
 
 // Builds and queues a beacon frame for the channels still enabled in `mask`.
@@ -18,7 +18,7 @@ extern void WlReq_MaMp(void *buf, int kind, int a, int b,
 
 extern void *G_023190dc[];
 
-void FUN_022d531c(int arg)
+void WMSP_SendMaMP(int arg)
 {
     unsigned char buf[0x200];
     int mask;

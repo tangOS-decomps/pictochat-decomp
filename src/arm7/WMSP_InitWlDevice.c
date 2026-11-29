@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6158 name=FUN_022d6158
+// decomp: module=arm7 addr=0x022d6158 name=WMSP_InitWlDevice
 // flags: -O4,s -noThumb
 
 // Runs the radio bring-up sequence against a 0x200-byte command buffer: each
@@ -37,7 +37,7 @@ extern unsigned short FUN_037d1510(unsigned int v);
 extern void FUN_037cb78c(void *src, void *dst, int n);
 extern void FUN_037cb8b4(void *src, void *dst, int n);
 
-int FUN_022d6158(unsigned short *stage, unsigned short *status)
+int WMSP_InitWlDevice(unsigned short *stage, unsigned short *status)
 {
     unsigned char buf[0x200];
     Rsp *r;

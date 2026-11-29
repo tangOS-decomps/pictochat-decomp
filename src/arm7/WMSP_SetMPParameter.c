@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d6414 name=FUN_022d6414
+// decomp: module=arm7 addr=0x022d6414 name=WMSP_SetMPParameter
 // flags: -noThumb
 
 // Builds and posts a type-0x23 report message: the 0x1c-byte payload is
@@ -18,7 +18,7 @@ typedef struct Report {
     char body[0x1c];
 } Report;
 
-void FUN_022d6414(int *ctx)
+void WMSP_SetMPParameter(int *ctx)
 {
     char buf[0x1c];
     int status = FUN_022d6470(ctx + 1, buf);

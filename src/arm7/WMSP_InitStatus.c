@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d5e9c name=FUN_022d5e9c
+// decomp: module=arm7 addr=0x022d5e9c name=WMSP_InitStatus
 // flags: -O4,s -noThumb
 //
 // (Re)initialises the work area published by WMSP_Enable: tears down a live
@@ -42,7 +42,7 @@ extern void FUN_022cfcd8(void);
 extern void WMSP_InitVAlarm(void);
 extern void FUN_022d0f8c(int arg);
 
-void FUN_022d5e9c(int flags) {
+void WMSP_InitStatus(int flags) {
     // Declaration order is load-bearing: it is what colours ctx/torndown/token
     // into r4/r5/r6 and leaves r7 for the work pointer.
     Ctx5e9c *ctx;
