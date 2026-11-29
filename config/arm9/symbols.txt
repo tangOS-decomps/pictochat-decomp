@@ -291,7 +291,7 @@ name=FUN_02328ce4 module=unk_autoload_0 addr=0x02328ce4 size=0x1e
 name=SubScreen_SetDimmed module=unk_autoload_0 addr=0x02328d08 size=0x4c
 name=G2S_SetWndOutsidePlane module=unk_autoload_0 addr=0x02328d60 size=0x1a
 name=G2S_SetWndOBJInsidePlane module=unk_autoload_0 addr=0x02328d80 size=0x1e
-name=FUN_02328da8 module=unk_autoload_0 addr=0x02328da8 size=0x4c
+name=SubScreen_LoadColorPalette module=unk_autoload_0 addr=0x02328da8 size=0x4c
 name=FUN_02328e04 module=unk_autoload_0 addr=0x02328e04 size=0xe
 name=FUN_02328e1c module=unk_autoload_0 addr=0x02328e1c size=0x3e
 name=FUN_02328e74 module=unk_autoload_0 addr=0x02328e74 size=0x2c
