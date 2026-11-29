@@ -1,7 +1,8 @@
 // decomp: module=arm7 addr=0x022c0524 name=Reset_ClearSystemWork
 // flags: -noThumb
 
-// HAND-ASM PRIMITIVE: zeroes the halfword system-work fields at 0x0380ffc0.\n(+0, +2, +0xa..+0x20).
+// HAND-ASM PRIMITIVE: zeroes the halfword system-work fields at 0x0380ffc0.
+// (+0, +2, +0xa..+0x20).
 
 asm void Reset_ClearSystemWork(void)
 {

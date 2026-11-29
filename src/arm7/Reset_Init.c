@@ -1,7 +1,8 @@
 // decomp: module=arm7 addr=0x022c02f0 name=Reset_Init
 // flags: -O4,s
 
-// Stores the reset callback, forces the boot type to 1 unless it is a\ndownload-play boot, and registers Reset_OnNotify (WRAM 0x0380f65c).
+// Stores the reset callback, forces the boot type to 1 unless it is a
+// download-play boot, and registers Reset_OnNotify (WRAM 0x0380f65c).
 
 #pragma thumb on
 extern void FUN_022af9c4(void);

@@ -1,7 +1,9 @@
 // decomp: module=arm7 addr=0x022c0324 name=Reset_ClearMemory
 // flags: -noThumb
 
-// HAND-ASM PRIMITIVE: clears the ARM7 main-RAM and WRAM areas and, unless this\nis a download-play boot, reloads the ARM7 image named in the ROM header\n(0x02fffe38/0x02fffe3c) to the address saved at 0x02fff860.
+// HAND-ASM PRIMITIVE: clears the ARM7 main-RAM and WRAM areas and, unless this
+// is a download-play boot, reloads the ARM7 image named in the ROM header
+// (0x02fffe38/0x02fffe3c) to the address saved at 0x02fff860.
 
 extern void Reset_ClearRange(void *start, void *end);
 /* One word before Boot_CopyWords: the zero word there runs as a no-op. */

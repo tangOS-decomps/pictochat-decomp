@@ -1,7 +1,9 @@
 // decomp: module=arm7 addr=0x022c03a4 name=Reset_InitSystemArea
 // flags: -noThumb
 
-// HAND-ASM PRIMITIVE: clears the shared system areas at 0x02fff000, copies\nthe 0x1000-byte block to 0x027ff000, rebuilds the IRQ/SVC/system stacks and\nclears the WRAM system work below 0x03810000.
+// HAND-ASM PRIMITIVE: clears the shared system areas at 0x02fff000, copies
+// the 0x1000-byte block to 0x027ff000, rebuilds the IRQ/SVC/system stacks and
+// clears the WRAM system work below 0x03810000.
 
 extern void Reset_ClearRange(void *start, void *end);
 /* One word before Boot_CopyWords: the zero word there runs as a no-op. */

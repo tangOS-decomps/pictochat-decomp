@@ -1,7 +1,8 @@
 // decomp: module=arm7 addr=0x022c04f4 name=Reset_ClearRange
 // flags: -noThumb
 
-// HAND-ASM PRIMITIVE: zeroes [start, end) 32 bytes at a time with r3-r10\n(no registers are saved; only the reset path calls it).
+// HAND-ASM PRIMITIVE: zeroes [start, end) 32 bytes at a time with r3-r10
+// (no registers are saved; only the reset path calls it).
 
 asm void Reset_ClearRange(void *start, void *end)
 {

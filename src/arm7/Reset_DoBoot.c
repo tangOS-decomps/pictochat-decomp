@@ -1,7 +1,9 @@
 // decomp: module=arm7 addr=0x022c0468 name=Reset_DoBoot
 // flags: -noThumb
 
-// HAND-ASM PRIMITIVE: the reset handshake. Steps the PXI sync value with the\nARM9 (2, 1, 0), clearing memory and system areas between steps, then\nclears r0-r10 and jumps to the ARM7 entry in the ROM header (0x02fffe34).
+// HAND-ASM PRIMITIVE: the reset handshake. Steps the PXI sync value with the
+// ARM9 (2, 1, 0), clearing memory and system areas between steps, then
+// clears r0-r10 and jumps to the ARM7 entry in the ROM header (0x02fffe34).
 
 extern void Reset_ClearMemory(void);
 extern void Reset_InitSystemArea(void);

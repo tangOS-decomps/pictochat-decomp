@@ -1,7 +1,9 @@
 // decomp: module=arm7 addr=0x022c024c name=Boot_CopyWords
 // flags: -noThumb
 
-// HAND-ASM PRIMITIVE: word copy of `size` bytes from src to dst. This block is\nautoloaded to 0x0380f600; Boot_CopyRegions reaches it through the veneer at\n0x022c029c.
+// HAND-ASM PRIMITIVE: word copy of `size` bytes from src to dst. This block is
+// autoloaded to 0x0380f600; Boot_CopyRegions reaches it through the veneer at
+// 0x022c029c.
 
 asm void Boot_CopyWords(void *src, void *dst, unsigned int size)
 {
