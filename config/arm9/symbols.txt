@@ -379,10 +379,10 @@ name=FUN_0232a7c4 module=unk_autoload_0 addr=0x0232a7c4 size=0x4e
 name=CommLink_SendPeerTable module=unk_autoload_0 addr=0x0232a824 size=0x64
 name=FUN_0232a8b8 module=unk_autoload_0 addr=0x0232a8b8 size=0x58
 name=FUN_0232a9f8 module=unk_autoload_0 addr=0x0232a9f8 size=0x10
-name=FUN_0232aa0c module=unk_autoload_0 addr=0x0232aa0c size=0x22
-name=FUN_0232aa3c module=unk_autoload_0 addr=0x0232aa3c size=0x4c
+name=CommLink_ClearPeerTable module=unk_autoload_0 addr=0x0232aa0c size=0x22
+name=Comm_OnLinkEvent module=unk_autoload_0 addr=0x0232aa3c size=0x4c
 name=FUN_0232aabc module=unk_autoload_0 addr=0x0232aabc size=0x18
-name=FUN_0232aadc module=unk_autoload_0 addr=0x0232aadc size=0x4a
+name=CommLink_ArmTimer module=unk_autoload_0 addr=0x0232aadc size=0x4a
 name=FUN_0232ab40 module=unk_autoload_0 addr=0x0232ab40 size=0x6e
 name=FUN_0232abc0 module=unk_autoload_0 addr=0x0232abc0 size=0x54
 name=FUN_0232ac1c module=unk_autoload_0 addr=0x0232ac1c size=0x3c

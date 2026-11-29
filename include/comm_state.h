@@ -70,6 +70,7 @@ typedef struct {
 typedef struct {
     u16 command;
     u16 result;         /* 0 on success */
+    u16 state;          /* indications only */
 } CommCallbackArg;
 
 typedef void (*CommCallback)(const CommCallbackArg *arg);
@@ -136,7 +137,7 @@ typedef struct {
     u16 unk_6;
     u16 tgid;           /* 0x08: bumped each time a room is opened */
     u16 bufSize_28;     /* 0x0a: size of buf_28 */
-    u16 unk_c;
+    volatile u16 unk_c;
     u8 pad_e[2];
     u32 unk_10;
     u32 unk_14;
@@ -157,8 +158,8 @@ typedef struct {
     CommParentParam *parentParam; /* 0x50 */
     u32 unk_54;
     u32 unk_58;
-    u32 unk_5c;
-    u32 unk_60;
+    u32 tickLo;         /* 0x5c: tick when the link timer was last armed */
+    u32 tickHi;
 } CommLink;
 
 extern CommLink G_023bd698;

@@ -25,8 +25,8 @@ void CommLink_Reset(void)
     G_023bd698.unk_20 = 0;
     G_023bd698.unk_24 = 0;
     G_023bd698.unk_0 = 8;
-    G_023bd698.unk_5c = 0;
-    G_023bd698.unk_60 = 0;
+    G_023bd698.tickLo = 0;
+    G_023bd698.tickHi = 0;
     G_023bd698.unk_58 = 0;
     FUN_023374f0(&zero, 0, sizeof(zero));
     for (i = 0; i < COMM_PEER_COUNT; i++) {
