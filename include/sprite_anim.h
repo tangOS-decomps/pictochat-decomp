@@ -34,4 +34,7 @@ typedef struct {
     u16 pad;
 } SpriteCell;
 
+BOOL OamBuffer_AddSprite(void *sprite, SpriteAnim *anim, OamBuffer *buf, int frameNo, int x, int y,
+                         int palette, int objMode, int priority);
+
 #endif

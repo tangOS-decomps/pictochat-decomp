@@ -1,0 +1,11 @@
+date	module	addr	old_name	new_name	kind	evidence
+2026-11-28	unk_autoload_0	0x02320e14	FUN_02320e14	OamBuffer_AddSpriteAt	coined	wrapper: OamBuffer_AddSprite at x,y with palette/objMode/priority left as is (-1)
+2026-11-28	unk_autoload_0	0x02320e3c	FUN_02320e3c	OamBuffer_AddSpriteWithPalette	coined	wrapper: OamBuffer_AddSprite with x=y=0 and a palette override
+2026-11-28	unk_autoload_0	0x02320e60	FUN_02320e60	OamBuffer_AddSpriteAtWithPalette	coined	wrapper: OamBuffer_AddSprite with x,y and a palette override
+2026-11-28	unk_autoload_0	0x02320e88	FUN_02320e88	OamBuffer_AddSpriteWithObjMode	coined	wrapper: OamBuffer_AddSprite with x=y=0 and an objMode override
+2026-11-28	unk_autoload_0	0x02320eac	FUN_02320eac	OamBuffer_AddSpriteAtWithObjMode	coined	wrapper: OamBuffer_AddSprite with x,y and an objMode override
+2026-11-28	unk_autoload_0	0x02320ed4	FUN_02320ed4	OamBuffer_AddSpriteAtWithPaletteAndObjMode	coined	wrapper: OamBuffer_AddSprite with x,y, palette and objMode overrides
+2026-11-28	unk_autoload_0	0x02320f00	FUN_02320f00	OamBuffer_AddSpriteWithPriority	coined	wrapper: OamBuffer_AddSprite with x=y=0 and a priority override
+2026-11-28	unk_autoload_0	0x02320f24	FUN_02320f24	OamBuffer_AddSpriteAtWithPriority	coined	wrapper: OamBuffer_AddSprite with x,y and a priority override
+2026-11-28	unk_autoload_0	0x02320f4c	FUN_02320f4c	OamBuffer_AddSpriteWithPaletteAndPriority	coined	wrapper: OamBuffer_AddSprite with x=y=0, palette and priority overrides
+2026-11-28	unk_autoload_0	0x02320f74	FUN_02320f74	OamBuffer_AddSpriteAtWithPaletteAndPriority	coined	wrapper: OamBuffer_AddSprite with x,y, palette and priority overrides
