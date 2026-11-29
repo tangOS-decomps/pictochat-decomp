@@ -6,12 +6,12 @@
 // bit 0x400 in the 0x048080d0 control register according to bit 0 of the
 // descriptor's first halfword.
 
-extern void FUN_022d811c(void *dst, void *src);
+extern void WlMem_CopyMac(void *dst, void *src);
 
 int FUN_022d75a8(unsigned short *key)
 {
-    FUN_022d811c((void *)(*(int *)0x0380fff4 + 0x3a8), key);
-    FUN_022d811c((void *)0x04808020, key);
+    WlMem_CopyMac((void *)(*(int *)0x0380fff4 + 0x3a8), key);
+    WlMem_CopyMac((void *)0x04808020, key);
     if (key[0] & 1) {
         *(volatile unsigned short *)0x048080d0 &= ~0x400;
     } else {

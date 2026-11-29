@@ -7,8 +7,8 @@
 // waits, then finishes according to the driver phase word at +0x5f8 of the ARM7
 // state block.  Phase 2 is the "still associated" case: it programs the power
 // register 0x04808158, runs the disassociate helper, and reports the raw and
-// masked association-ID halves of 0x0480815c through FUN_022d862c before a
-// longer wait and the common teardown FUN_022d87fc.  Phase 3 goes straight to
+// masked association-ID halves of 0x0480815c through WlHw_WriteBb before a
+// longer wait and the common teardown WlHw_InitFromFirmware.  Phase 3 goes straight to
 // the teardown; any other phase does nothing further.
 
 typedef unsigned short u16;
@@ -16,8 +16,8 @@ typedef volatile unsigned short vu16;
 
 extern void FUN_037c83b4(int cycles, void *arg);   // ARM<->Thumb veneer target
 extern void FUN_037c849c(void);                    // ARM<->Thumb veneer target
-extern void FUN_022d862c(int what, int value);
-extern void FUN_022d87fc(void);
+extern void WlHw_WriteBb(int what, int value);
+extern void WlHw_InitFromFirmware(void);
 
 void FUN_022d7db8(void)
 {
@@ -35,14 +35,14 @@ void FUN_022d7db8(void)
         *(vu16 *)0x04808158 = 0x6001;
         FUN_037c849c();
         aid = *(vu16 *)0x0480815c;
-        FUN_022d862c(1, aid & 0x7f);
-        FUN_022d862c(1, aid);
+        WlHw_WriteBb(1, aid & 0x7f);
+        WlHw_WriteBb(1, aid);
         FUN_037c83b4(0x9c40, (void *)0x0230bc88);
-        FUN_022d87fc();
+        WlHw_InitFromFirmware();
         break;
     }
     case 3:
-        FUN_022d87fc();
+        WlHw_InitFromFirmware();
         break;
     }
 }

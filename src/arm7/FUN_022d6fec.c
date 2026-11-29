@@ -2,9 +2,9 @@
 // flags: -O4,s -noThumb
 
 // Stores the requested mode (0..2) into the halfword at +0x330 of the ARM7
-// state block and kicks FUN_022d7c08; rejects anything above 2 with 5.
+// state block and kicks WlHw_LoadConfig140; rejects anything above 2 with 5.
 
-extern void FUN_022d7c08(void);
+extern void WlHw_LoadConfig140(void);
 
 typedef struct Blk6fec {
     char pad[0x30];
@@ -20,6 +20,6 @@ int FUN_022d6fec(unsigned int mode)
     }
     b = (Blk6fec *)(*(char **)0x0380fff4 + 0x300);
     b->f30 = (unsigned short)mode;
-    FUN_022d7c08();
+    WlHw_LoadConfig140();
     return 0;
 }

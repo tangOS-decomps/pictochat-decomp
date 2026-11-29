@@ -27,10 +27,10 @@ extern State *G_0380fff4;
 
 extern Msg *FUN_037c58fc(void *list, int size);
 extern void FUN_037c5de8(void *list, Msg *m);
-extern void FUN_022d9088(int code);
-extern void FUN_022d811c(void *dst, const void *src);
-extern unsigned char FUN_022d8d6c(const void *p);
-extern void FUN_022d8d40(void *p, int v);
+extern void WlWork_RaiseError(int code);
+extern void WlMem_CopyMac(void *dst, const void *src);
+extern unsigned char WlMem_ReadByte(const void *p);
+extern void WlMem_WriteByte(void *p, int v);
 
 int FUN_022dbd74(const void *addr, unsigned short b, const unsigned char *src)
 {
@@ -39,25 +39,25 @@ int FUN_022dbd74(const void *addr, unsigned short b, const unsigned char *src)
 
     m = FUN_037c58fc(&G_0380fff4->f188, 0x3a);
     if (m == 0) {
-        FUN_022d9088(1);
+        WlWork_RaiseError(1);
         return 0;
     }
 
     m->f0c = 0x87;
     m->f0e = 0x15;
-    FUN_022d811c(m->f10, addr);
+    WlMem_CopyMac(m->f10, addr);
     m->f16 = b;
-    m->f18 = FUN_022d8d6c(src + 1);
+    m->f18 = WlMem_ReadByte(src + 1);
 
     for (i = 0; i < m->f18; i++) {
         if (i >= 0x20) {
             break;
         }
-        FUN_022d8d40(&m->f1a[i], FUN_022d8d6c(src + 2 + i));
+        WlMem_WriteByte(&m->f1a[i], WlMem_ReadByte(src + 2 + i));
     }
 
     for (; i < 0x20; i++) {
-        FUN_022d8d40(&m->f1a[i], 0);
+        WlMem_WriteByte(&m->f1a[i], 0);
     }
 
     FUN_037c5de8(&G_0380fff4->f188, m);

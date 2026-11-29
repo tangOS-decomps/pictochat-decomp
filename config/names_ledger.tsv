@@ -1,0 +1,208 @@
+date	module	addr	old_name	new_name	kind	evidence
+2026-11-28	arm7	0x022c45b8	FUN_022c45b8	OSi_IrqCallback	sdk	clears OSi_IrqCallbackInfo[index].func, calls it with its arg, sets the IRQ check flag at 0x0380fff8 and disables the IRQ unless .enable (NitroSDK os_irqHandler)
+2026-11-28	arm7	0x022c4948	FUN_022c4948	OS_InitLock	sdk	once-only (static flag): waits for the ARM9 lock id 0x7f at 0x02fffff4, fills the lock-id flags at 0x02ffffb8, sets extension to the ARM7 id 0xbf (NitroSDK os_spinLock)
+2026-11-28	arm7	0x022c6d40	_ZN3IRQ7DisableEv	OS_DisableInterrupts	sdk	mrs/msr on cpsr I (and F) bits; NitroSDK os_interrupt
+2026-11-28	arm7	0x022c6d54	_ZN3IRQ7RestoreEj	OS_RestoreInterrupts	sdk	mrs/msr on cpsr I (and F) bits; NitroSDK os_interrupt
+2026-11-28	arm7	0x022c6d6c	_ZN3IRQ10DisableAllEv	OS_DisableInterrupts_IrqAndFiq	sdk	mrs/msr on cpsr I (and F) bits; NitroSDK os_interrupt
+2026-11-28	arm7	0x022c6d80	_ZN3IRQ10RestoreAllEj	OS_RestoreInterrupts_IrqAndFiq	sdk	mrs/msr on cpsr I (and F) bits; NitroSDK os_interrupt
+2026-11-28	arm7	0x022c4a10	FUN_022c4a10	OSi_DoUnlockByWord	sdk	returns -2 unless lockp->ownerID == lockID; with interrupts (and FIQ if asked) off clears ownerID, runs the control callback, clears lockFlag (NitroSDK os_spinLock)
+2026-11-28	arm7	0x022c4a9c	FUN_022c4a9c	OSi_DoTryLockByWord	sdk	with interrupts off swaps lockID into lockFlag (MI_SwapWord); on success runs the callback and sets ownerID; returns the old flag (NitroSDK os_spinLock)
+2026-11-28	arm7	0x022c7204	FUN_022c7204	MI_SwapWord	sdk	swp of a word: stores the new value and returns the old one; OSi_DoTryLockByWord uses it on lockFlag
+2026-11-28	arm7	0x022c4efc	FUN_022c4efc	OS_InitThread	sdk	once-only: makes the launcher thread (prio 0x10) current, sets its stack bounds and check words 0xd73bfdf7/0xfbdd37bb, publishes the thread info at 0x02ffffa4, creates the idle thread at prio 0x1f then 0x20 (NitroSDK os_thread)
+2026-11-28	arm7	0x022c52c8	FUN_022c52c8	OS_WakeupThread	sdk	Unlinks every thread from the queue, sets state READY, clears queue/link fields, then reschedules; NitroSDK OS_WakeupThread
+2026-11-28	arm7	0x022c5628	FUN_022c5628	OS_SaveContext	sdk	Stores cpsr, SVC sp and r0-lr into the context, sets saved r0=1 and returns 0; NitroSDK OS_SaveContext
+2026-11-28	arm7	0x022c565c	FUN_022c565c	OS_LoadContext	sdk	Restores spsr, sp, lr and r0-lr from the context with ldm ^ and returns into it; NitroSDK OS_LoadContext
+2026-11-28	arm7	0x022c55bc	FUN_022c55bc	OS_InitContext	sdk	Seeds an OSContext: pc+4 at +0x40, SVC sp at +0x44, aligned sp at +0x38, cpsr 0x1f/0x3f by Thumb bit, zeroes r0-r12/lr; NitroSDK OS_InitContext
+2026-11-28	arm7	0x022c4b10	FUN_022c4b10	OS_LockCartridge	sdk	Spins OSi_DoTryLockByWord on 0x02ffffe8 (HW_CTRDG_LOCK_BUF mirror) with the cartridge bus hook, waiting 0x400 between tries; NitroSDK OS_LockCartridge
+2026-11-28	arm7	0x022c4c84	FUN_022c4c84	OSi_InsertLinkToQueue	sdk	Inserts a thread into a priority-sorted thread queue via linkPrev/linkNext (+0x60/+0x64), skipping if already present; called by OS_SleepThread
+2026-11-28	arm7	0x022c4cfc	FUN_022c4cfc	OSi_RemoveSpecifiedLinkFromQueue	sdk	Finds and unlinks a given thread from a thread queue by linkPrev/linkNext, returns it
+2026-11-28	arm7	0x022c4d84	FUN_022c4d84	OSi_InsertThreadToList	sdk	Inserts a thread into the global thread list in priority order; used by OS_CreateThread
+2026-11-28	arm7	0x022c4e28	FUN_022c4e28	OSi_RescheduleThread	sdk	Skips when rescheduling is locked or in IRQ mode (sets pending), else picks the next thread, runs the switch hook and saves/loads context; called by OS_SleepThread and OS_WakeupThread
+2026-11-28	arm7	0x022c5274	FUN_022c5274	OS_SleepThread	sdk	Puts the current thread on the given queue, sets state WAITING (0) and reschedules; NitroSDK OS_SleepThread
+2026-11-28	arm7	0x022c56b0	FUN_022c56b0	OS_SendMessage	sdk	Ring-buffer post into an OSMessageQueue; blocks on the send queue if full and flag set, wakes the receive queue; NitroSDK OS_SendMessage
+2026-11-28	arm7	0x022c573c	FUN_022c573c	OS_ReceiveMessage	sdk	Waits on queueReceive while empty (if blocking), takes msgArray[firstIndex], advances firstIndex modulo msgCount, wakes queueSend; NitroSDK OS_ReceiveMessage
+2026-11-28	arm7	0x022c57d8	FUN_022c57d8	OS_ReadMessage	sdk	Same wait as receive but only copies msgArray[firstIndex] out, leaving the queue unchanged; NitroSDK OS_ReadMessage
+2026-11-28	arm7	0x022c5864	FUN_022c5864	OS_LockMutex	sdk	Takes the mutex if free (owner=current, count++, enqueue on thread), bumps count if already owned, else sleeps on mutex queue with thread->mutex set; NitroSDK OS_LockMutex
+2026-11-28	arm7	0x022c5980	FUN_022c5980	OSi_EnqueueTail	sdk	Appends a mutex to the thread's held-mutex list (+0x6c/+0x70) through mutex link fields +0x10/+0x14; called by OS_LockMutex
+2026-11-28	arm7	0x022c58e8	FUN_022c58e8	OS_UnlockMutex	sdk	If the current thread owns the mutex, drops count and at zero dequeues it from the thread, clears owner and wakes waiters; NitroSDK OS_UnlockMutex
+2026-11-28	arm7	0x022c59a4	FUN_022c59a4	OSi_DequeueItem	sdk	Unlinks a mutex from its owner thread's held-mutex list (+0x6c/+0x70); called by OS_UnlockMutex
+2026-11-28	arm7	0x022c59c8	FUN_022c59c8	OS_Init	sdk	Runs the OS init chain: arena, lock, irq table, tick, alarm, thread and others in order; NitroSDK OS_Init
+2026-11-28	arm7	0x022c5a14	FUN_022c5a14	OS_InitArena	sdk	Once-only guard flag, then sets up arenas 1, 7 and 8 (main subpriv, WRAM sub, WRAM subpriv); NitroSDK OS_InitArena
+2026-11-28	arm7	0x022c5a50	FUN_022c5a50	OSi_InitArenaRange	coined	Writes an arena's hi (0x02fffdc4[id]) and lo (0x02fffda0[id]) from the init-hi/init-lo getters; called by OS_InitArena for ids 1, 7, 8
+2026-11-28	arm7	0x022c5ab4	FUN_022c5ab4	OS_GetInitArenaHi	sdk	Per arena id returns the default upper bound: 0x027ff000 for main subpriv, 0x03800000 for WRAM sub, bottom of the system stack for WRAM subpriv; NitroSDK OS_GetInitArenaHi
+2026-11-28	arm7	0x022c5b30	FUN_022c5b30	OS_GetInitArenaLo	sdk	Per arena id returns the default lower bound (0x0231966c, end of static WRAM image clamped to 0x03800000); NitroSDK OS_GetInitArenaLo
+2026-11-28	arm7	0x022c5d90	FUN_022c5d90	OS_FreeToHeap	sdk	Moves the cell 0x20 before ptr from the heap's allocated list to its free list (current heap if negative) under interrupts off; NitroSDK OS_FreeToHeap
+2026-11-28	arm7	0x022c5bb0	FUN_022c5bb0	DLExtract	sdk	Unlinks a cell from a prev/next list and returns the new head; used by OS_FreeToHeap and OS_AllocFromHeap; NitroSDK os_alloc DLExtract
+2026-11-28	arm7	0x022c5bd8	FUN_022c5bd8	DLInsert	sdk	Inserts a cell into an address-sorted free list, merging with adjacent neighbours; used by OS_FreeToHeap; NitroSDK os_alloc DLInsert
+2026-11-28	arm7	0x022c5c80	FUN_022c5c80	OS_AllocFromHeap	sdk	Finds a first-fit free cell, splits it, moves it to the allocated list and returns cell+0x20; NitroSDK OS_AllocFromHeap
+2026-11-28	arm7	0x022c5dfc	FUN_022c5dfc	OS_SetCurrentHeap	sdk	Swaps heapInfo->currentHeap for arena id under interrupts off and returns the old value; NitroSDK OS_SetCurrentHeap
+2026-11-28	arm7	0x022c5e30	FUN_022c5e30	OS_InitAlloc	sdk	Places an OSHeapInfo at arena start, points heapArray after it, marks every HeapDesc unused (size -1) and returns the new arena start; NitroSDK OS_InitAlloc
+2026-11-28	arm7	0x022c5f78	FUN_022c5f78	OS_InitException	sdk	Keeps the debugger exception hook at 0x02fffd9c only if it points into main RAM, else installs the own handler into HW_EXCP_VECTOR_BUF 0x0380ffdc; called from OS_Init; NitroSDK OS_InitException
+2026-11-28	arm7	0x022c4714	FUN_022c4714	OS_InitIrqTable	sdk	Clears the IRQ thread queue at 0x03804eec and the IRQ check flag at 0x02fffc3c; second call in OS_Init after OS_InitLock; NitroSDK OS_InitIrqTable
+2026-11-28	arm7	0x022c4738	FUN_022c4738	OS_SetIrqFunction	sdk	For each set bit of the IRQ mask stores the handler, into the DMA/timer callback slots for those bits and into the IRQ table otherwise; NitroSDK OS_SetIrqFunction
+2026-11-28	arm7	0x022c47d4	FUN_022c47d4	OSi_EnterTimerCallback	sdk	Fills timer slot i (func, arg), enables IRQ bit 3+i (TIMER0<<i) and marks it live; NitroSDK OSi_EnterTimerCallback
+2026-11-28	arm7	0x022c614c	FUN_022c614c	OSi_SetTimerReserved	sdk	ORs 1<<timer into the reserved-timer mask and returns it; called by OS_InitTick (timer 0) and OS_InitAlarm (timer 1)
+2026-11-28	arm7	0x022c6168	FUN_022c6168	OS_InitTick	sdk	Once-only: reserves timer 0, clears tick count and callback, zeroes TM0CNT_H 0x04000102, sets the timer IRQ handler; NitroSDK OS_InitTick
+2026-11-28	arm7	0x022c638c	FUN_022c638c	OS_InitAlarm	sdk	Once-only: reserves timer 1, clears the alarm queue head/tail, disables IRQ mask 0x10 (TIMER1); NitroSDK OS_InitAlarm
+2026-11-28	arm7	0x022c625c	FUN_022c625c	OS_GetTick	sdk	Reads TM0CNT_L and the 48-bit overflow counter under interrupts off, adds one for a pending TIMER0 IF bit, returns (high<<16)|low; NitroSDK OS_GetTick
+2026-11-29	arm7	0x022c6300	FUN_022c6300	OSi_SetTimer	sdk	Stops timer 1, installs the alarm timer callback, loads ~(fire - now) clamped to 16 bits, starts it with IRQ and enables TIMER1; NitroSDK os_alarm OSi_SetTimer
+2026-11-29	arm7	0x022c63f0	FUN_022c63f0	OSi_InsertAlarm	sdk	Advances a periodic alarm's fire tick past now, inserts it into the fire-sorted alarm queue at 0x03805200 and re-arms timer 1 when it becomes the head; NitroSDK OSi_InsertAlarm
+2026-11-29	arm7	0x022c651c	FUN_022c651c	OS_SetAlarm	sdk	Rejects a null or busy alarm, clears the period, stores handler/arg and inserts it at now+tick; NitroSDK OS_SetAlarm
+2026-11-29	arm7	0x022c658c	FUN_022c658c	OS_SetPeriodicAlarm	sdk	Rejects a null or busy alarm, stores period (+0x1c), start (+0x24), handler and arg, inserts it with fire 0 so the start is used; NitroSDK OS_SetPeriodicAlarm
+2026-11-29	arm7	0x022c6600	FUN_022c6600	OS_CancelAlarm	sdk	Unlinks a queued alarm from the alarm queue, re-arms timer 1 if it was the head, clears handler and period; NitroSDK OS_CancelAlarm
+2026-11-29	arm7	0x022c6698	FUN_022c6698	OSi_ArrangeTimer	sdk	Timer-1 alarm service: masks TIMER1, pops every due alarm off the queue, re-inserts periodic ones, calls handlers, re-arms OSi_SetTimer for the new head; NitroSDK OSi_ArrangeTimer
+2026-11-29	arm7	0x022c678c	FUN_022c678c	OS_InitVAlarm	sdk	Once-only: clears the V-alarm list and frame counters at 0x0380520c and disables IRQ mask 4 (VCOUNT); NitroSDK OS_InitVAlarm
+2026-11-29	arm7	0x022c67e8	FUN_022c67e8	OSi_InsertVAlarm	sdk	Inserts a V-alarm into the list sorted by (frame, line) and reprograms the VCOUNT match when it lands at the head; NitroSDK os_valarm OSi_InsertVAlarm
+2026-11-29	arm7	0x022c688c	FUN_022c688c	OSi_DetachVAlarm	sdk	Unlinks a V-alarm from the V-alarm list by prev/next; used by OS_CancelVAlarm
+2026-11-29	arm7	0x022c68d8	FUN_022c68d8	OS_SetVAlarm	sdk	Rejects a null or busy V-alarm, computes the target frame from VCOUNT, sets period FALSE, stores handler/arg and inserts it; NitroSDK OS_SetVAlarm
+2026-11-29	arm7	0x022c6968	FUN_022c6968	OS_SetPeriodicVAlarm	sdk	Same as OS_SetVAlarm but marks the alarm periodic (+0x1c = 1); NitroSDK OS_SetPeriodicVAlarm
+2026-11-29	arm7	0x022c69f8	FUN_022c69f8	OSi_SetVCountTimer	coined	Installs the VCOUNT IRQ handler, writes the alarm's line into DISPSTAT's VCOUNT-match bits (0x04000004) with the match IRQ enabled and enables IRQ 4; called by OSi_InsertVAlarm
+2026-11-29	arm7	0x022c6a78	FUN_022c6a78	OS_CancelVAlarm	sdk	Marks the V-alarm cancelled (+0x24) and detaches it if it is queued, under interrupts off; NitroSDK OS_CancelVAlarm
+2026-11-29	arm7	0x022c6ac4	FUN_022c6ac4	OS_CancelVAlarms	sdk	Walks the V-alarm list and cancels every alarm whose tag matches (rejects tag 0); NitroSDK OS_CancelVAlarms
+2026-11-29	arm7	0x022c6b38	FUN_022c6b38	OSi_VAlarmHandler	sdk	VCOUNT IRQ service: fires every V-alarm due at this frame and line, re-inserts periodic ones and sets the next match line; NitroSDK os_valarm OSi_VAlarmHandler
+2026-11-29	arm7	0x022c6ce8	FUN_022c6ce8	OSi_UpdateVFrame	coined	Bumps the frame counter when VCOUNT wrapped below the last seen line, records the line and returns the frame count; used by OS_SetVAlarm
+2026-11-29	arm7	0x022c6e50	FUN_022c6e50	OS_InitReset	sdk	Once-only: registers the OS PXI receive callback on FIFO tag 0xc; NitroSDK OS_InitReset
+2026-11-29	arm7	0x022c6e94	FUN_022c6e94	OS_Terminate	sdk	Once runs a shutdown hook, then disables interrupts and halts forever; called when OS_SetAlarm gets a bad alarm; NitroSDK OS_Terminate
+2026-11-29	arm7	0x022c6d98	ARMProcessorMode	OS_GetProcMode	sdk	Returns cpsr & 0x1f; OSi_RescheduleThread compares it with 0x12 (IRQ mode); NitroSDK OS_GetProcMode
+2026-11-29	arm7	0x022c6fc8	MultiStore_Int	MIi_CpuClear32	sdk	Fills [dst, dst+size) with val one word at a time (stmltia loop); NitroSDK MIi_CpuClear32
+2026-11-29	arm7	0x022c73a0	FUN_022c73a0	PXI_SetFifoRecvCallback	sdk	Stores the callback in the per-tag table and sets/clears bit tag in the ARM7 PXI handle-checker word 0x02fffc00+0x38c; OS_InitReset registers tag 0xc through it; NitroSDK PXI_SetFifoRecvCallback
+2026-11-29	arm7	0x022c77a0	FUN_022c77a0	SND_StopChannel	sdk	Clears the start bit of SOUNDxCNT (0x04000400 + 16*ch) and sets the hold bit 0x8000 when flags bit 0 is set; NitroSDK SND_StopChannel
+2026-11-29	arm7	0x022c7af4	FUN_022c7af4	SND_CalcRandom	sdk	LCG u = u*0x19660d + 0x3c6ef35f, returns the top 16 bits; NitroSDK SND_CalcRandom
+2026-11-29	arm7	0x022c7b18	FUN_022c7b18	SND_CreateThread	sdk	Once-only: inits the sound system, creates the sound thread with a 0x400 stack at the given priority and wakes it; NitroSDK SND_CreateThread
+2026-11-29	arm7	0x022c7b60	FUN_022c7b60	SND_StartIntervalTimer	sdk	Starts a periodic alarm at now+0x10000 with period 0xaa8 (the sound frame interval); NitroSDK SND_StartIntervalTimer
+2026-11-29	arm7	0x022c8150	FUN_022c8150	SND_StartExChannelPcm	sdk	Sets channel type 0 (PCM), copies the 12-byte wave info to +0x38, data pointer to +0x44 and starts the channel; NitroSDK SND_StartExChannelPcm
+2026-11-29	arm7	0x022c8178	FUN_022c8178	SND_StartExChannelPsg	sdk	Accepts channels 8..13 only, sets type 1 (PSG), duty, timer 0x1f46 and starts the channel; NitroSDK SND_StartExChannelPsg
+2026-11-29	arm7	0x022c81a8	FUN_022c81a8	SND_StartExChannelNoise	sdk	Accepts channels 14..15 only, sets type 2 (noise), timer 0x1f46 and starts the channel; NitroSDK SND_StartExChannelNoise
+2026-11-29	arm7	0x022c8238	FUN_022c8238	SND_SetExChannelAttack	sdk	attack < 109 gives 255-attack, else a lookup in the attack table; stored at +0x1c; NitroSDK SND_SetExChannelAttack
+2026-11-29	arm7	0x022c8254	FUN_022c8254	SND_SetExChannelDecay	sdk	Stores the decay coefficient from the shared calc at +0x1e; NitroSDK SND_SetExChannelDecay
+2026-11-29	arm7	0x022c8268	FUN_022c8268	SND_SetExChannelSustain	sdk	Stores the sustain byte at +0x1d; NitroSDK SND_SetExChannelSustain
+2026-11-29	arm7	0x022c826c	FUN_022c826c	SND_SetExChannelRelease	sdk	Stores the release coefficient from the shared calc at +0x20; NitroSDK SND_SetExChannelRelease
+2026-11-29	arm7	0x022c8280	FUN_022c8280	SND_ReleaseExChannel	sdk	Sets the envelope state byte (+2) to 3 (release); NitroSDK SND_ReleaseExChannel
+2026-11-29	arm7	0x022c8288	FUN_022c8288	SND_IsExChannelActive	sdk	Returns the active bit of the flags byte at +3; NitroSDK SND_IsExChannelActive
+2026-11-29	arm7	0x022c8290	FUN_022c8290	SND_AllocExChannel	sdk	Picks the lowest-priority (then quietest) unlocked channel from the mask in allocation order, drops its old owner via callback and resets it for the new owner; NitroSDK SND_AllocExChannel
+2026-11-29	arm7	0x022c857c	FUN_022c857c	SND_InitLfoParam	sdk	Zeroes LFO target/depth, sets speed 16, range 1, delay 0; called by SND_AllocExChannel on chp->lfo; NitroSDK SND_InitLfoParam
+2026-11-29	arm7	0x022c4438	FUN_022c4438	__call_via_r3	sdk	Thumb interworking veneer (bx r3) that mwcc emits for calls through a function pointer in r3; SND_AllocExChannel's callback call resolves to it
+2026-11-29	arm7	0x022c83d0	FUN_022c83d0	SND_FreeExChannel	sdk	Clears a channel's owner callback and data (+0x48/+0x4c) when non-null; used by SND_StopUnlockedChannel and SND_LockChannel; NitroSDK SND_FreeExChannel
+2026-11-29	arm7	0x022c83dc	FUN_022c83dc	SND_StopUnlockedChannel	sdk	For each channel in the mask not hard-locked: drop callback, SND_StopChannel, prio 0, free, clear sync/active flags; NitroSDK SND_StopUnlockedChannel
+2026-11-29	arm7	0x022c8454	FUN_022c8454	SND_LockChannel	sdk	Stops the masked channels like SND_StopUnlockedChannel, then ORs the mask into the weak lock (flag bit 0) or hard lock word at 0x03805814; NitroSDK SND_LockChannel
+2026-11-29	arm7	0x022c8600	FUN_022c8600	SndEx_CalcDecayCoeff	coined	Maps 0..127 to the envelope rate: 127 -> 0xffff, 126 -> 0x3c00, <50 -> 2n+1, else 0x1e00/(126-n); used by SND_SetExChannelDecay and SND_SetExChannelRelease (NitroSDK static CalcDecayCoeff)
+2026-11-29	arm7	0x022c864c	FUN_022c864c	SndEx_StartChannel	coined	Sets envelope decay -92544, status 0, length, clears sweep counters, marks start and active flags; tail of the three SND_StartExChannel* calls (NitroSDK static StartExChannel)
+2026-11-29	arm7	0x022c8674	FUN_022c8674	SND_SeqInit	sdk	Clears the active bit and sets the index of the 16 sequence players (stride 0x24) and clears the 32 tracks (stride 0x40); NitroSDK SND_SeqInit
+2026-11-29	arm7	0x022c88bc	FUN_022c88bc	SndSeq_FetchByte	coined	Reads the byte at track->cur through the 16-byte sequence cache, refilling it when cur leaves the window, then advances cur (NitroSDK snd_seq static)
+2026-11-29	arm7	0x022c8bf0	FUN_022c8bf0	SndSeq_LoadCache	coined	Loads the 16-byte aligned window around an address into the sequence cache at 0x0380581c; called by SndSeq_FetchByte
+2026-11-29	arm7	0x022c8c14	FUN_022c8c14	SndSeq_Read24	coined	Reads three bytes little-endian through SndSeq_FetchByte
+2026-11-29	arm7	0x022c8c38	FUN_022c8c38	SndSeq_ReadArg	coined	Reads a command argument by type: byte, u16, variable length, random range (SND_CalcRandom) or a sequence variable (NitroSDK snd_seq static ReadArg)
+2026-11-29	arm7	0x022c8d80	FUN_022c8d80	SndSeq_StartTrack	coined	Sets track base (+0x24) and current pointer base+offset (+0x28) (NitroSDK snd_seq static StartTrack)
+2026-11-29	arm7	0x022c8d88	FUN_022c8d88	SndSeq_ReleaseTrackChannels	coined	Updates the track's channels, then releases every active one (optional release rate, prio 1) (NitroSDK snd_seq static ReleaseTrackChannels)
+2026-11-29	arm7	0x022c8dcc	FUN_022c8dcc	SndSeq_FreeTrackChannels	coined	SND_FreeExChannel on every channel in track->channelList (+0x3c), then empties the list
+2026-11-29	arm7	0x022c8dec	FUN_022c8dec	SndSeq_GetPlayerTrack	coined	Returns &tracks[player->tracks[i]] (0x03805fbc, stride 0x40) or NULL for i>15 or slot 0xff
+2026-11-29	arm7	0x022c8e0c	FUN_022c8e0c	SndSeq_ClosePlayerTrack	coined	Releases and frees a player's track i, clears the track's active bit and marks the slot 0xff
+2026-11-29	arm7	0x022c8ea8	FUN_022c8ea8	SndSeq_UpdateTrackChannels	coined	Combines track and player volume (dB table), fader, pitch bend, pan and LFO params and writes them to every channel of the track, releasing finished ones when asked (NitroSDK snd_seq static)
+2026-11-29	arm7	0x022c9828	FUN_022c9828	SND_ReadInstData	sdk	Looks up program prgNo in a bank: type in the low byte of instOffset, then copies the plain param, the drum-set entry for key, or the key-split entry; NitroSDK SND_ReadInstData
+2026-11-29	arm7	0x022c7bc4	FUN_022c7bc4	SNDi_LockMutex	sdk	Empty on this ARM7 build; brackets bank and wave-archive reads in SND_ReadInstData and SND_GetWaveDataAddress; NitroSDK SNDi_LockMutex
+2026-11-29	arm7	0x022c7bc8	FUN_022c7bc8	SNDi_UnlockMutex	sdk	Empty on this ARM7 build; pairs with SNDi_LockMutex; NitroSDK SNDi_UnlockMutex
+2026-11-29	arm7	0x022c9918	FUN_022c9918	SND_GetWaveDataAddress	sdk	Returns waveArc->waveOffset[index] (+0x3c), turning offsets below 0x02000000 into base-relative pointers, under the sound lock; NitroSDK SND_GetWaveDataAddress
+2026-11-29	arm7	0x022c9948	FUN_022c9948	SND_NoteOn	sdk	Starts a PCM/PSG/noise channel for the instrument type, then applies its attack, decay, sustain and release; NitroSDK SND_NoteOn
+2026-11-29	arm7	0x022c9764	FUN_022c9764	SndSeq_GetVariablePtr	coined	Returns &shared->player[p].localVar[i] for i<16 or &shared->globalVar[i-16] (shared work at 0x03805838), NULL when no shared work (NitroSDK snd_seq static)
+2026-11-29	arm7	0x022c9798	FUN_022c9798	SndSeq_AllocateTrack	coined	Claims the first of 32 tracks (0x03805fbc, stride 0x40) whose active bit is clear and returns its index, else -1
+2026-11-29	arm7	0x022c97cc	FUN_022c97cc	SndSeq_SetTrackMute	coined	Mute modes: 0 clears the mute bit, 1 sets it, 2 also releases channels, 3 releases fast and frees them
+2026-11-29	arm7	0x022c9a24	FUN_022c9a24	SND_SetPlayerLocalVariable	sdk	Writes player a's local variable b in the shared work (0x03805838 + a*0x24 + 0x20 + b*2); NitroSDK SNDi_SetPlayerLocalVariable
+2026-11-29	arm7	0x022c9c18	FUN_022c9c18	SND_CommandInit	sdk	Inits the sound command message queue (8 entries), registers the PXI sound FIFO callback (tag 7) and clears the shared-work pointer; NitroSDK SND_CommandInit
+2026-11-29	arm7	0x022ce324	FUN_022ce324	WlBeacon_SetGameInfo	coined	Copies ggid/tgid, packs entry/multiboot/KS flags into the attribute byte, sets magic 1 ver 1, caps child size at 8 for multiboot and copies the user game info; WMParentParam -> WMGameInfo layout; caller FUN_022d5d10 builds the beacon from it
+2026-11-29	arm7	0x022ce3e8	FUN_022ce3e8	WlMlme_SendJoinReq	coined	Fills an MLME request with the current parent's BSSID, SSID (or zeroes), mode and rate fields, sends it through FUN_022d0440 and on a non-zero status posts a reply (command, 0x200, status); FUN_022d1518 calls it for command 0xa
+2026-11-29	arm7	0x022ce538	FUN_022ce538	WlRssi_Push	coined	Stores an RSSI byte into the 32-entry ring at 0x02319630 (index at +0x574, wraps at 0x20) and stirs it into the random seed halfword at 0x02ffff98
+2026-11-29	arm7	0x022ce57c	FUN_022ce57c	WlRssi_Fill	coined	Sets all 32 entries of the RSSI ring to one value and resets the ring index
+2026-11-29	arm7	0x022ce5b4	FUN_022ce5b4	WlRssi_GetAverage	coined	Averages the 32 RSSI ring entries and passes the mean through the WRAM converter FUN_023018a0
+2026-11-29	arm7	0x022ce5f0	FUN_022ce5f0	WlRssi_ToLinkLevel	coined	Maps an RSSI to link level 0..3 with thresholds 8/14/20, or 22/28/34 when the mode byte is 8
+2026-11-29	arm7	0x022cfdf8	FUN_022cfdf8	WlReq_MlmePowerMgt	coined	Builds request code 1 with 3 params (power mode, wake-up, receive DTIMs), confirm length 1, sends it via WlReq_Send; matches the 802.11 MLME-POWERMGT.request parameter list
+2026-11-29	arm7	0x022cfe58	FUN_022cfe58	WlReq_MlmeScan	coined	Builds request code 2 with 31 params (BSSID, SSID length + 32-byte SSID, scan type, channel list, max channel time), confirm sized from the buffer, sends it; MLME-SCAN.request layout
+2026-11-29	arm7	0x022cff10	FUN_022cff10	WlReq_MlmeJoin	coined	Builds request code 3 with timeout and a 0x44-byte BSS description, confirm length 5, sends it; MLME-JOIN.request layout
+2026-11-29	arm7	0x022d0440	FUN_022d0440	WlReq_ParamSetAll	coined	Builds request code 0x200 with 0x48 params and sends it; the PARAM-SET-ALL request filled by WlParam_SendSetAll
+2026-11-29	arm7	0x022ce1d8	FUN_022ce1d8	WlReq_Send	coined	Queues a request to the firmware task (0x023180dc), waits for its confirm (0x02318134), and on result 0xe reports a fatal error indication; every WlReq_* builder ends with it
+2026-11-29	arm7	0x022ce3e8	WlMlme_SendJoinReq	WlParam_SendSetAll	coined	Copies the current parent's MAC, SSID, mode and rates into a PARAM-SET-ALL request (WlReq_ParamSetAll) and posts an error reply on a non-zero result
+2026-11-29	arm7	0x022cff88	FUN_022cff88	WlReq_MlmeAuth	coined	Builds request code 4 with peer MAC, algorithm and timeout (5 params), confirm length 6, sends it via WlReq_Send; MLME-AUTHENTICATE.request layout
+2026-11-29	arm7	0x022d0008	FUN_022d0008	WlReq_MlmeDeauth	coined	Request code 5 with peer MAC and reason (4 params); MLME-DEAUTHENTICATE.request layout, built and sent like the other WlReq_* builders
+2026-11-29	arm7	0x022d0080	FUN_022d0080	WlReq_MlmeAssoc	coined	Request code 6 with peer MAC, listen interval and timeout (5 params), confirm length 3; MLME-ASSOCIATE.request layout
+2026-11-29	arm7	0x022d00fc	FUN_022d00fc	WlReq_MlmeStart	coined	Request code 9: SSID, beacon period, DTIM period, channel, basic/supported rate sets and game info; MLME-START.request layout
+2026-11-29	arm7	0x022d01bc	FUN_022d01bc	WlReq_MlmeMeasChan	coined	Request code 0xa: CCA mode, ED threshold, measure time and an 8-entry channel list, confirm length 0x12; channel measurement request
+2026-11-29	arm7	0x022d023c	FUN_022d023c	WlReq_MaData	coined	Request code 0x100 with 0x18 params (frame header and data); MA-DATA.request
+2026-11-29	arm7	0x022d02e8	FUN_022d02e8	WlReq_MaKeyData	coined	Request code 0x101: length, header halfword and a key-data pointer; MA-KEYDATA.request
+2026-11-29	arm7	0x022d0350	FUN_022d0350	WlReq_MaMp	coined	Request code 0x102: eight MP settings and a frame pointer; MA-MP.request
+2026-11-29	arm7	0x022d03e8	FUN_022d03e8	WlReq_MaClrData	coined	Request code 0x104 with one param; MA-CLRDATA.request
+2026-11-29	arm7	0x022d0494	FUN_022d0494	WlReq_SetParam0207	coined	Parameter-set request code 0x0207 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d04f0	FUN_022d04f0	WlReq_SetParam020b	coined	Parameter-set request code 0x020b built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d054c	FUN_022d054c	WlReq_SetParam020d	coined	Parameter-set request code 0x020d built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d05c0	FUN_022d05c0	WlReq_SetParam020e	coined	Parameter-set request code 0x020e built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d061c	FUN_022d061c	WlReq_SetParam0211	coined	Parameter-set request code 0x0211 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d0684	FUN_022d0684	WlReq_SetParam0212	coined	Parameter-set request code 0x0212 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d06e0	FUN_022d06e0	WlReq_SetParam0215	coined	Parameter-set request code 0x0215 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d073c	FUN_022d073c	WlReq_SetParam0216	coined	Parameter-set request code 0x0216 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d0798	FUN_022d0798	WlReq_SetParam0242	coined	Parameter-set request code 0x0242 built and sent like the other WlReq_* builders; the parameter's meaning waits on the firmware request table
+2026-11-29	arm7	0x022d07f4	FUN_022d07f4	WlReq_SetGameInfo	coined	Request code 0x245: game-info length and the game info itself; FUN_022d5d10 sends the WlBeacon_SetGameInfo output through it
+2026-11-29	arm7	0x022d0974	FUN_022d0974	WlReq_Code0309	coined	Request code 0x309 with four halfword params, confirm length 1, sent via WlReq_Send; meaning of 0x309 waits on the firmware request table
+2026-11-29	arm7	0x022d0a2c	FUN_022d0a2c	WlCmd_Init	coined	Command 0 handler: records the shared-state and connection pointers from the message in the manager (+0x54c/+0x550), runs the init chain, replies {0,1,status,code} on failure or sets state 2 and replies {0,0}
+2026-11-29	arm7	0x022d1e04	FUN_022d1e04	WMSP_EndScan	sdk	WM API 11 (END_SCAN) handler: refuses unless state is 5 (scan), sends request 0x302, returns to state 2, sets preamble once via request 0x20e, replies {0xb, 0}; command 0xa/0x26 are START_SCAN/START_SCAN_EX in the same numbering
+2026-11-29	arm7	0x022d0a2c	WlCmd_Init	WMSP_Initialize	sdk	WM API 0 (INITIALIZE) handler: stores the shared work pointers from the request, runs the init chain, replies {0,1,status,code} on failure or sets state 2 and replies {0,0}
+2026-11-29	arm7	0x022d3244	FUN_022d3244	WMSP_StartDCF	sdk	Handler for WM API id 0x11 (START_DCF): every reply it allocates starts with command 0x11; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d0acc	FUN_022d0acc	WMSP_Reset	sdk	Handler for WM API id 1 (RESET): every reply it allocates starts with command 1; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d0edc	FUN_022d0edc	WMSP_End	sdk	Handler for WM API id 2 (END): every reply it allocates starts with command 2; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d0f98	FUN_022d0f98	WMSP_SetParentParam	sdk	Handler for WM API id 7 (SET_P_PARAM): every reply it allocates starts with command 7; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d1058	FUN_022d1058	WMSP_StartParent	sdk	Handler for WM API id 8 (START_PARENT): every reply it allocates starts with command 8; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d1320	FUN_022d1320	WMSP_EndParent	sdk	Handler for WM API id 9 (END_PARENT): every reply it allocates starts with command 9; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d1518	FUN_022d1518	WMSP_StartScan	sdk	Handler for WM API id 0xa (START_SCAN): every reply it allocates starts with command 0xa; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d18a8	FUN_022d18a8	WMSP_StartScanEx	sdk	Handler for WM API id 0x26 (START_SCAN_EX): every reply it allocates starts with command 0x26; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d1f0c	FUN_022d1f0c	WMSP_StartConnect	sdk	Handler for WM API id 0xc (START_CONNECT): every reply it allocates starts with command 0xc; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d2be0	FUN_022d2be0	WMSP_AutoDisconnect	sdk	Handler for WM API id 0x25 (AUTO_DISCONNECT): every reply it allocates starts with command 0x25; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d2c24	FUN_022d2c24	WMSP_StartMP	sdk	Handler for WM API id 0xe (START_MP): every reply it allocates starts with command 0xe; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d30f4	FUN_022d30f4	WMSP_EndMP	sdk	Handler for WM API id 0x10 (END_MP): every reply it allocates starts with command 0x10; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d33c8	FUN_022d33c8	WMSP_EndDCF	sdk	Handler for WM API id 0x13 (END_DCF): every reply it allocates starts with command 0x13; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d3484	FUN_022d3484	WMSP_SetWEPKey	sdk	Handler for WM API id 0x14 (SET_WEPKEY): every reply it allocates starts with command 0x14; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d378c	FUN_022d378c	WMSP_StartTestMode	sdk	Handler for WM API id 0x1a (START_TESTMODE): every reply it allocates starts with command 0x1a; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d37b0	FUN_022d37b0	WMSP_StopTestMode	sdk	Handler for WM API id 0x1b (STOP_TESTMODE): every reply it allocates starts with command 0x1b; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d38f8	FUN_022d38f8	WMSP_MeasureChannel	sdk	Handler for WM API id 0x1e (MEASURE_CHANNEL): every reply it allocates starts with command 0x1e; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d3ad4	FUN_022d3ad4	WMSP_InitWirelessCounter	sdk	Handler for WM API id 0x1f (INIT_W_COUNTER): every reply it allocates starts with command 0x1f; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d5d10	FUN_022d5d10	WMSP_SetEntry	sdk	Handler for WM API id 0x21 (SET_ENTRY): every reply it allocates starts with command 0x21; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d5e4c	FUN_022d5e4c	WMSP_Enable	sdk	Handler for WM API id 3 (ENABLE): every reply it allocates starts with command 3; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d6048	FUN_022d6048	WMSP_Disable	sdk	Handler for WM API id 4 (DISABLE): every reply it allocates starts with command 4; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d60b0	FUN_022d60b0	WMSP_PowerOn	sdk	Handler for WM API id 5 (POWER_ON): every reply it allocates starts with command 5; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d6368	FUN_022d6368	WMSP_PowerOff	sdk	Handler for WM API id 6 (POWER_OFF): every reply it allocates starts with command 6; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d69ac	FUN_022d69ac	WMSP_StopTestRxMode	sdk	Handler for WM API id 0x2a (STOP_TESTRXMODE): every reply it allocates starts with command 0x2a; ids line up with WMSP_Initialize (0) and WMSP_EndScan (0xb, scan state 5 -> 2)
+2026-11-29	arm7	0x022d32d0	FUN_022d32d0	WMSP_SetDCFData	sdk	Handler for WM API id 0x12 (SET_DCF_DATA): stores destination, data and size, builds a tx frame (rate 0x14 or 0xa by mode) and sends it with WlReq_MaData, replies {0x12, 0|1, 0x100, result}
+2026-11-29	arm7	0x022d37d4	FUN_022d37d4	WMSP_SetLifeTime	sdk	Handler for WM API id 0x1d (SET_LIFETIME): sends parameter request 0x211 with table/CAM/frame lifetimes, converts the MP lifetime (100 ms units, 0xffff = off) to ticks and restamps the 16 last-receive ticks, replies {0x1d, 0}
+2026-11-29	arm7	0x022d061c	WlReq_SetParam0211	WlReq_SetLifeTime	coined	Request code 0x211 with table number, CAM lifetime and frame lifetime; WMSP_SetLifeTime is its caller
+2026-11-29	arm7	0x022d677c	FUN_022d677c	WMSP_SetBeaconPeriod	sdk	replies with WM API id 0x24 after sending param 0x242 with msg+4 as the period
+2026-11-29	arm7	0x022d0798	WlReq_SetParam0242	WlReq_SetBeaconPeriod	coined	builds param-set request 0x242; WMSP_SetBeaconPeriod (WM id 0x24) sends its period through it
+2026-11-29	arm7	0x022d6c00	FUN_022d6c00	WlWork_ResetSlotLists	coined	sets the 4 index lists at *0x0380fff4 to 0xffff and the 24 slots at +0xbc to {0xffff, 0, table[i]}; called from the init chain FUN_022d69d0
+2026-11-29	arm7	0x022d6f6c	FUN_022d6f6c	WlHw_SetMacMode	coined	rejects mode > 3 with 5, stores it at work+0x32e/+0x350 and in the low 3 bits of W_MODE_WEP (0x04808006)
+2026-11-29	arm7	0x022d7c08	FUN_022d7c08	WlHw_LoadConfig140	coined	reads 2 firmware bytes at 0x58 (default 0xe2e2), adds 0x202, adjusts when FUN_022d85b4()==0x14, writes W reg 0x04808140
+2026-11-29	arm7	0x022d86ec	FUN_022d86ec	WlWork_LoadFwBytes40	coined	clears 16 bytes at work+0x5f8 and reads firmware bytes 0x40..0x43 into its first four halfwords via FUN_022e2e4c
+2026-11-29	arm7	0x022d87fc	FUN_022d87fc	WlHw_InitFromFirmware	coined	writes 16 W registers from firmware 0x44.. via the offset table G_02316418, sets W_RF_CNT from the RF bit count, then sends the RF init entries from firmware 0xce through FUN_022d865c (RF write)
+2026-11-29	arm7	0x022d86ec	WlWork_LoadFwBytes40	WlWork_LoadRfInfo	coined	reads firmware 0x40..0x43 (RF type, bits per entry, entry count) into work+0x5f8, which WlHw_InitFromFirmware consumes
+2026-11-29	arm7	0x022d865c	FUN_022d865c	WlHw_WriteRf	coined	writes the 32-bit value to W_RF_DATA2/W_RF_DATA1 (0x17e/0x17c) and waits on FUN_037fb780; WlHw_InitFromFirmware sends RF init entries through it
+2026-11-29	arm7	0x022d862c	FUN_022d862c	WlHw_WriteBb	coined	writes data to W_BB_WRITE (0x15a) then 0x5000|index to W_BB_CNT (0x158), returns -1 if the busy wait fails
+2026-11-29	arm7	0x022d8c1c	FUN_022d8c1c	WlHw_ReadRxBuf	coined	rounds length to halfwords and copies from W RAM, wrapping at 0x04805f60 back by work+0x3de (RX ring size)
+2026-11-29	arm7	0x022da52c	FUN_022da52c	WlWork_ResetStations	coined	clears stations[1..count) (0x1a bytes each, count at work+0x322) and sets the AID masks at work+0x52c to their idle values (assoc mask 0xfffe)
+2026-11-29	arm7	0x022decf0	FUN_022decf0	WlTx_ResetQueue	coined	writes the queue's bit from G_023169A8 to W_TXREQ_RESET (0x048080b4) under the IRQ lock and copies desc+4/+0x22 into the in-flight frame of tx queue [queue] at work+0x42c
+2026-11-29	arm7	0x022ded7c	FUN_022ded7c	WlTx_CancelAid	coined	walks the three TX lists at work+0x194 and cancels frames whose +2 AID matches; called with the AID from FUN_022da290 when a station times out
+2026-11-29	arm7	0x022df00c	FUN_022df00c	WlTx_FlushList	coined	walks TX list q at work+0x194, sets each frame result to 2 and unlinks it when the second argument is set
+2026-11-29	arm7	0x022e0078	FUN_022e0078	WlIe_WriteSsid	coined	writes element id 0, the SSID length at work+0x362 and the SSID bytes from work+0x364; returns length + 2
+2026-11-29	arm7	0x022e00ec	FUN_022e00ec	WlIe_WriteRates	coined	writes element id 1 with one rate byte per bit of work+0x3a6 from G_023165FC, 0x80 on bits of work+0x3a4; returns bytes written
+2026-11-29	arm7	0x022e2d50	FUN_022e2d50	WlWork_CheckConfigCrc	coined	range-checks the length at config+2 (0xa4..0x1d6), CRC-16s that many bytes through FUN_022d8e04 and compares with config+0; returns 2/1/0
+2026-11-29	arm7	0x022de130	FUN_022de130	WlTx_CopyFrameToMac	coined	copies frame header+body into the MAC TX buffer via FUN_022d8cfc/8c98/8cb8; for frame control bit 14 adds W_RANDOM-based IV and key id (work+0x336 << 14)
+2026-11-29	arm7	0x022de318	FUN_022de318	WlTx_CompleteList0	coined	updates TX counters at work+0x53c..0x554 from the frame, unlinks node (frame-0x10) from list 0 at work+0x194, clears work+0x42c, then FUN_022ddf10(0) if more frames are queued
+2026-11-29	arm7	0x022d0eac	FUN_022d0eac	WMSP_ReplyResetError	coined	sends the 4-halfword error reply {WM id 1, 1, code, result} that the matching WMSP handler uses when a firmware request fails
+2026-11-29	arm7	0x022d12e4	FUN_022d12e4	WMSP_ReplyStartParentError	coined	sends the 4-halfword error reply {WM id 8, 1, code, result} that the matching WMSP handler uses when a firmware request fails
+2026-11-29	arm7	0x022d14e4	FUN_022d14e4	WMSP_ReplyEndParentError	coined	sends the 4-halfword error reply {WM id 9, 1, code, result} that the matching WMSP handler uses when a firmware request fails
+2026-11-29	arm7	0x022d1ed8	FUN_022d1ed8	WMSP_ReplyEndScanError	coined	sends the 4-halfword error reply {WM id 0xb, 1, code, result} that the matching WMSP handler uses when a firmware request fails
+2026-11-29	arm7	0x022d24b8	FUN_022d24b8	WMSP_ReplyStartConnectError	coined	sends the 4-halfword error reply {WM id 0xc, 1, code, result} that the matching WMSP handler uses when a firmware request fails
+2026-11-29	arm7	0x022d2b9c	FUN_022d2b9c	WMSP_ReplyDisconnectError	coined	sends the 4-halfword error reply {WM id 0xd, 1, code, result} that the matching WMSP handler uses when a firmware request fails
+2026-11-29	arm7	0x022d3210	FUN_022d3210	WMSP_ReplyEndMPError	coined	sends the 4-halfword error reply {WM id 0x10, 1, code, result} that the matching WMSP handler uses when a firmware request fails
+2026-11-29	arm7	0x022d3aa0	FUN_022d3aa0	WMSP_ReplyMeasureChannelError	coined	sends the 4-halfword error reply {WM id 0x1e, 1, code, result} that the matching WMSP handler uses when a firmware request fails
+2026-11-29	arm7	0x022d8d40	FUN_022d8d40	WlMem_WriteByte	coined	writes one byte into halfword-only memory (W RAM) by read-modify-write of the containing halfword; WlIe_WriteSsid and WlIe_WriteRates write element bytes through it
+2026-11-29	arm7	0x022d8d6c	FUN_022d8d6c	WlMem_ReadByte	coined	reads one byte from halfword-only memory by loading the containing halfword and picking the high or low half by address bit 0
+2026-11-29	arm7	0x022d811c	FUN_022d811c	WlMem_CopyMac	coined	copies three halfwords (a 6-byte MAC address); FUN_022dbc7c copies the BSSID with it
+2026-11-29	arm7	0x022d8138	FUN_022d8138	WlMem_CopyMacPair	coined	copies two 3-halfword MAC addresses into one 6-halfword destination
+2026-11-29	arm7	0x022d84b0	FUN_022d84b0	WlMem_IsSameMac	coined	returns 1 when two 3-halfword MAC addresses are equal
+2026-11-29	arm7	0x022d8e04	FUN_022d8e04	WlMem_UpdateCrc16	coined	nibble-table CRC-16 update of one byte (table G_023163f8); WlWork_CheckConfigCrc runs the firmware config block through it
+2026-11-29	arm7	0x022d9088	FUN_022d9088	WlWork_RaiseError	coined	ORs the bits into work+0x3f4 under IRQ lock 0x01000000 and posts event (2, 0x15); FUN_022dbc7c calls it with 1 when an indication cannot be allocated
+2026-11-29	arm7	0x022d9ffc	FUN_022d9ffc	WlWork_GetStationState	coined	returns stations[aid].state (u16 at +0 of the 0x1c-byte record at work+0x31c); FUN_022da290 reads the old state with it before dropping a station

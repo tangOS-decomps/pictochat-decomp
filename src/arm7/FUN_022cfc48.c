@@ -2,7 +2,6 @@
 // NONMATCHING: same CSE floor as FUN_022cfb24; -O4,s fixed the epilogue-sharing half but not the base-caching half (div=999). Logic verified correct vs ROM; not
 // byte-matchable from C at mwccarm dsi/1.3 (see notes/matching-style.md).
 // Counts as decompiled, not matched.
-// decomp: module=arm7 addr=0x022cfc48 name=FUN_022cfc48
 // flags: -O4,s -noThumb
 // NONMATCHING: zeroes 3 connection fields (+0x5e/+0x60/+0x88), then (same
 // shape as FUN_022cfb24/FUN_022cfa90) allocates+enqueues a notification

@@ -44,7 +44,7 @@ typedef struct {
 
 extern State *G_0380fff4;
 
-extern unsigned char FUN_022d8d6c(const void *p);
+extern unsigned char WlMem_ReadByte(const void *p);
 extern int FUN_022d84e0(int ch);
 extern void FUN_022d75a8(void *key);
 extern void FUN_022d760c(int count, void *list);
@@ -80,7 +80,7 @@ int FUN_022da808(Req *req, Ctl *ctl)
         return 5;
     }
 
-    if (FUN_022d8d6c(req->f3a) == 0) {
+    if (WlMem_ReadByte(req->f3a) == 0) {
         return 5;
     }
 
@@ -97,7 +97,7 @@ int FUN_022da808(Req *req, Ctl *ctl)
     }
 
     for (i = 0; i < 0x10; i++) {
-        b = FUN_022d8d6c(&req->f3a[i]);
+        b = WlMem_ReadByte(&req->f3a[i]);
         if (b == 0) {
             break;
         }

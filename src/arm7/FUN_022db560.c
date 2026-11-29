@@ -49,9 +49,9 @@ extern char G_0230e8f4[];
 extern Desc *FUN_022dfe18(void *buf, int a, int b);
 extern void FUN_022df098(Desc *d);
 extern void FUN_022d8b1c(unsigned short id, char *tag);
-extern void FUN_022decf0(int chan);
+extern void WlTx_ResetQueue(int chan);
 extern void FUN_022dec8c(int chan);
-extern void FUN_022df00c(int chan, int flag);
+extern void WlTx_FlushList(int chan, int flag);
 extern void FUN_022dbb30(void);
 extern void func_037c5628(int a, int b);
 
@@ -80,9 +80,9 @@ void FUN_022db560(void)
         break;
 
     case 0x35:
-        FUN_022decf0(1);
+        WlTx_ResetQueue(1);
         FUN_022dec8c(1);
-        FUN_022df00c(1, 0);
+        WlTx_FlushList(1, 0);
         c->state = 0;
         FUN_022dbb30();
         break;

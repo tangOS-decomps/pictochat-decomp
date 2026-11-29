@@ -2,7 +2,7 @@
 // flags: -O4,s -noThumb
 
 // Copies n entries out of the table at +0x318, translating each one through
-// FUN_022d8d6c on the way in and FUN_022d8d40 on the way out. Does nothing
+// WlMem_ReadByte on the way in and WlMem_WriteByte on the way out. Does nothing
 // when the table has not been installed.
 
 typedef struct State {
@@ -10,17 +10,17 @@ typedef struct State {
     unsigned char *f318;
 } State;
 
-extern int FUN_022d8d6c(unsigned char *src);
-extern void FUN_022d8d40(unsigned char *dst, int v);
+extern int WlMem_ReadByte(unsigned char *src);
+extern void WlMem_WriteByte(unsigned char *dst, int v);
 
 void FUN_022e2e4c(int index, int n, unsigned char *dst) {
     unsigned char *src = (*(State **)0x0380fff4)->f318;
     if (src == 0) return;
     src = src + index - 0x2a;
     while (n != 0) {
-        int v = FUN_022d8d6c(src);
+        int v = WlMem_ReadByte(src);
         src++;
-        FUN_022d8d40(dst, v);
+        WlMem_WriteByte(dst, v);
         dst++;
         n--;
     }

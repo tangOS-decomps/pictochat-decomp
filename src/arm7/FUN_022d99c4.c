@@ -14,7 +14,7 @@
 // the MAC by FUN_022da5b4.
 //
 // The block base is re-read from the global at every use (it is reloaded after
-// the FUN_022d84b0 call), while the +0x31c table header is cached in a local -
+// the WlMem_IsSameMac call), while the +0x31c table header is cached in a local -
 // that split is what puts the header in r6 and keeps the base in r0.
 
 #define G_0380fff4 (*(unsigned char **)0x0380fff4)
@@ -35,7 +35,7 @@ typedef struct Tbl {
     unsigned short count; /* +0x322 */
 } Tbl;
 
-extern int FUN_022d84b0(const unsigned char *a, const unsigned char *b);
+extern int WlMem_IsSameMac(const unsigned char *a, const unsigned char *b);
 extern void FUN_022da5b4(unsigned int slot, const unsigned char *mac);
 
 int FUN_022d99c4(const unsigned char *mac)
@@ -61,7 +61,7 @@ int FUN_022d99c4(const unsigned char *mac)
         seen = 0;
         for (; slot < tbl->count; slot++, e++) {
             if (e->state != 0) {
-                if (FUN_022d84b0(e->mac, mac) != 0) {
+                if (WlMem_IsSameMac(e->mac, mac) != 0) {
                     return slot;
                 }
                 seen++;

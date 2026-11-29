@@ -8,10 +8,10 @@
 // stored length must not change (error 6), and if the mirror offset at +0x92 is
 // set the new bytes are also copied through to +0x26+offset of the descriptor
 // hanging off +0x4ac of the state block. Bytes go through the
-// FUN_022d8d6c/FUN_022d8d40 accessor pair rather than plain loads and stores.
+// WlMem_ReadByte/WlMem_WriteByte accessor pair rather than plain loads and stores.
 
-extern unsigned char FUN_022d8d6c(unsigned char *p);
-extern void FUN_022d8d40(unsigned char *p, unsigned char v);
+extern unsigned char WlMem_ReadByte(unsigned char *p);
+extern void WlMem_WriteByte(unsigned char *p, unsigned char v);
 
 typedef struct Blk {
     char pad00[8];
@@ -42,11 +42,11 @@ int FUN_022d760c(unsigned int len, unsigned char *src)
     }
 
     for (i = 0; i < len; i++) {
-        FUN_022d8d40(b->buf + i, FUN_022d8d6c(src));
+        WlMem_WriteByte(b->buf + i, WlMem_ReadByte(src));
         src++;
     }
     for (; i < 0x20; i++) {
-        FUN_022d8d40(b->buf + i, 0);
+        WlMem_WriteByte(b->buf + i, 0);
     }
 
     b->len = len;
@@ -54,7 +54,7 @@ int FUN_022d760c(unsigned int len, unsigned char *src)
     if (mirror != 0) {
         out = *(unsigned char **)(*(char **)0x0380fff4 + 0x4ac) + 0x26 + b->off;
         for (i = 0; i < len; i++) {
-            FUN_022d8d40(out + i, FUN_022d8d6c(b->buf + i));
+            WlMem_WriteByte(out + i, WlMem_ReadByte(b->buf + i));
         }
     }
     return 0;

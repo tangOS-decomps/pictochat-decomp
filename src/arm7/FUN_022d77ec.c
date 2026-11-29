@@ -14,7 +14,7 @@ extern void FUN_022e2e4c(int record, int len, void *out);
 extern void FUN_022d6e98(void *addr);
 extern void FUN_022d6ef8(int v);
 extern void FUN_022d6f2c(unsigned short channels);
-extern void FUN_022d6f6c(int v);
+extern void WlHw_SetMacMode(int v);
 extern void FUN_022d6fec(int v);
 extern void FUN_022d7020(int v);
 extern void FUN_022d70c0(int v);
@@ -50,7 +50,7 @@ void FUN_022d77ec(void)
     FUN_022d6e98(addr);
     FUN_022d6ef8(7);
     FUN_022d6f2c((unsigned short)(channels & 0x7ffe));
-    FUN_022d6f6c(2);
+    WlHw_SetMacMode(2);
     FUN_022d6fec(0);
     FUN_022d7020(0);
     FUN_022d70c0(0);

@@ -2,7 +2,7 @@
 // flags: -O4,s -noThumb
 //
 // Rewrites the trailer that sits `count` halfwords past the start of command
-// block `p` (the same overlay FUN_022d0684 builds): lifts the trailer's first
+// block `p` (the same overlay WlReq_SetParam0212 builds): lifts the trailer's first
 // halfword back into the block's opcode field, then stamps the trailer with
 // status 2, a zero, and the block's +0x18 halfword, before forwarding the
 // block to func_037c5de8.

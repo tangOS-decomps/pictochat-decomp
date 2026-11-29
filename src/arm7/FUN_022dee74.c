@@ -8,11 +8,11 @@
 //
 // AP side: kick every peer slot from 1 up to the live peer count at +0x322 of
 // the ARM7 state block (slot 0 is self).  The count is re-read from the state
-// block on every iteration, so FUN_022ded7c may shrink or grow the table.
+// block on every iteration, so WlTx_CancelAid may shrink or grow the table.
 //
 // Client side: find the peer we are talking to (FUN_022d991c, 0xff = none),
 // kick it, and if the link mode word at +0x32e says 1, re-check its status
-// (FUN_022d9ffc); a status of 0x40 means the peer has gone, so it is dropped
+// (WlWork_GetStationState); a status of 0x40 means the peer has gone, so it is dropped
 // with reason 0x20 and the link is torn down.
 //
 // FUN_022d991c taking the same flag word is INFERRED from register liveness:
@@ -28,9 +28,9 @@
 
 typedef unsigned short u16;
 
-extern int FUN_022ded7c(int slot);
+extern int WlTx_CancelAid(int slot);
 extern int FUN_022d991c(const u16 *flags);
-extern int FUN_022d9ffc(int peer);
+extern int WlWork_GetStationState(int peer);
 extern void FUN_022d9c60(u16 peer, int reason);
 extern void FUN_022deb1c(void);
 
@@ -45,7 +45,7 @@ void FUN_022dee74(const u16 *flags)
 
         if (*(u16 *)(state + 0x322) > 1) {
             while (slot < *(u16 *)(*(unsigned char **)0x0380fff4 + 0x322)) {
-                FUN_022ded7c(slot);
+                WlTx_CancelAid(slot);
                 slot++;
             }
         }
@@ -53,10 +53,10 @@ void FUN_022dee74(const u16 *flags)
         peer = FUN_022d991c(flags);
 
         if (peer != 0xff) {
-            FUN_022ded7c(peer);
+            WlTx_CancelAid(peer);
         }
         if (*(u16 *)(*(unsigned char **)0x0380fff4 + 0x32e) == 1) {
-            if (FUN_022d9ffc(peer) == 0x40) {
+            if (WlWork_GetStationState(peer) == 0x40) {
                 FUN_022d9c60((u16)peer, 0x20);
                 FUN_022deb1c();
             }

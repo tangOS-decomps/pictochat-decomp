@@ -2,7 +2,7 @@
 // flags: -O4,s -noThumb
 
 extern void FUN_022e2e4c(int index, int count, void *buf);
-extern int FUN_022d8e04(unsigned int byte, int acc);
+extern int WlMem_UpdateCrc16(unsigned int byte, int acc);
 
 int FUN_022d867c(void)
 {
@@ -18,7 +18,7 @@ int FUN_022d867c(void)
         if (i == 1) {
             buf &= 0x80;
         }
-        acc = FUN_022d8e04(buf & 0xff, acc);
+        acc = WlMem_UpdateCrc16(buf & 0xff, acc);
     }
     return acc;
 }

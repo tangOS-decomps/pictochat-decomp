@@ -4,7 +4,7 @@
 // Replays a 25-entry (offset, value) register script from G_02316488 into the
 // DSi-only I/O block based at 0x04808000 (the wifi/SDIO window).
 // The ROM re-derives base + i every iteration and keeps i as its own counter,
-// so strength reduction has to be turned off (same lever as FUN_022ce5b4).
+// so strength reduction has to be turned off (same lever as WlRssi_GetAverage).
 
 #pragma opt_strength_reduction off
 

@@ -5,10 +5,10 @@
 
 // Dispatches an incoming request (a0/a1) against the ARM7 state block. If
 // the sub-state flag at +0x1fc is already set, forwards straight to
-// FUN_022c1238 (passing the +0x1f4 sub-object) and raises event (2, 0x13).
-// Otherwise probes readiness via FUN_022c56b0 on the +0x304 field: if ready,
-// hands the request to FUN_022c105c; if not, falls back to the same
-// FUN_022c1238 forward as the first case.
+// BufList_Move (passing the +0x1f4 sub-object) and raises event (2, 0x13).
+// Otherwise probes readiness via OS_SendMessage on the +0x304 field: if ready,
+// hands the request to BufList_Remove; if not, falls back to the same
+// BufList_Move forward as the first case.
 
 typedef struct Ctx {
     unsigned char pad[0x1fc];
@@ -17,21 +17,21 @@ typedef struct Ctx {
     int field304;           /* +0x304 */
 } Ctx;
 
-extern void FUN_022c1238(void *a0, void *a1, void *a2);
-extern void FUN_022c0e48(int a, int b);
-extern int FUN_022c56b0(int a, void *b, int c);
-extern void FUN_022c105c(void *a0, void *a1);
+extern void BufList_Move(void *a0, void *a1, void *a2);
+extern void WlTask_Add(int a, int b);
+extern int OS_SendMessage(int a, void *b, int c);
+extern void BufList_Remove(void *a0, void *a1);
 
 void FUN_022c1608(void *a0, void *a1)
 {
     Ctx *ctx = *(Ctx **)0x0380fff4;
 
     if (ctx->state != 0) {
-        FUN_022c1238(a0, (char *)ctx + 0x1f4, a1);
-        FUN_022c0e48(2, 0x13);
-    } else if (FUN_022c56b0(ctx->field304, a1, 0) != 0) {
-        FUN_022c105c(a0, a1);
+        BufList_Move(a0, (char *)ctx + 0x1f4, a1);
+        WlTask_Add(2, 0x13);
+    } else if (OS_SendMessage(ctx->field304, a1, 0) != 0) {
+        BufList_Remove(a0, a1);
     } else {
-        FUN_022c1238(a0, (char *)*(Ctx **)0x0380fff4 + 0x1f4, a1);
+        BufList_Move(a0, (char *)*(Ctx **)0x0380fff4 + 0x1f4, a1);
     }
 }

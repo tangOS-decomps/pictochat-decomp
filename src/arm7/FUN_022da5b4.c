@@ -16,7 +16,7 @@
 
 extern void FUN_037cb774(int fill, void *dst, int len);
 extern void FUN_022d9d68(unsigned short slot, unsigned int val);
-extern void FUN_022d811c(unsigned short *dst, unsigned short *src);
+extern void WlMem_CopyMac(unsigned short *dst, unsigned short *src);
 extern void FUN_022d9c60(unsigned short slot, int reason);
 
 typedef struct Slot5b4 {
@@ -60,7 +60,7 @@ void FUN_022da5b4(int idx, unsigned short *desc)
     FUN_022d9d68(idx, 0);
 
     G_0380fff4->f530 |= 1 << idx;
-    FUN_022d811c(s->desc, desc);
+    WlMem_CopyMac(s->desc, desc);
 
     s->f14 = 0xffff;
     s->f10 = G_0380fff4->f3a6;

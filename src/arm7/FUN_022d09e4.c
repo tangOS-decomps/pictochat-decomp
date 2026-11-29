@@ -1,14 +1,14 @@
 // decomp: module=arm7 addr=0x022d09e4 name=FUN_022d09e4
 // flags: -O4,s -noThumb
 
-// Same frame-opening shape as FUN_022d03e8, but the type comes from the caller
+// Same frame-opening shape as WlReq_MaClrData, but the type comes from the caller
 // and the body starts empty (count = 0), so the first element lands at the
-// start of the body with `arg` as its length. FUN_022ce1d8 posts the frame and
+// start of the body with `arg` as its length. WlReq_Send posts the frame and
 // the element address is returned.
 //
 // p->type is reloaded rather than reused because the store narrowed an int to
 // a halfword. p->count is forwarded from the just-stored 0 (no reload, unlike
-// FUN_022d03e8, because nothing aliasing has been written yet) but it is still
+// WlReq_MaClrData, because nothing aliasing has been written yet) but it is still
 // a value in a register, which is why the ROM keeps the general
 // `add r4, r0, r3, lsl #1` with r3 == 0 instead of folding it away.
 
@@ -19,7 +19,7 @@ typedef struct Frame {
     unsigned short body[1]; /* +0x10 */
 } Frame;
 
-extern void FUN_022ce1d8(Frame *f);
+extern void WlReq_Send(Frame *f);
 
 unsigned short *FUN_022d09e4(Frame *p, int type, unsigned short arg)
 {
@@ -39,6 +39,6 @@ unsigned short *FUN_022d09e4(Frame *p, int type, unsigned short arg)
     q = (Frame *)((unsigned short *)p + n);
     q->body[0] = p->type;
     q->body[1] = arg;
-    FUN_022ce1d8(p);
+    WlReq_Send(p);
     return q->body;
 }

@@ -6,7 +6,7 @@
 // appended past the argument list and the block is submitted. Returns the
 // address of that terminator pair.
 
-extern void FUN_022ce1d8(void *blk);
+extern void WlReq_Send(void *blk);
 
 unsigned short *FUN_022cfda4(unsigned short *p, unsigned short a)
 {
@@ -26,6 +26,6 @@ unsigned short *FUN_022cfda4(unsigned short *p, unsigned short a)
     q[8] = p[6];
     q[9] = 1;
 
-    FUN_022ce1d8(p);
+    WlReq_Send(p);
     return q + 8;
 }

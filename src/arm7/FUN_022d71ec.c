@@ -23,7 +23,7 @@ typedef struct {
 } State;
 
 extern State *G_0380fff4;
-extern void FUN_022d8d40(void *p, int b);
+extern void WlMem_WriteByte(void *p, int b);
 
 int FUN_022d71ec(unsigned short v, int flag)
 {
@@ -43,11 +43,11 @@ int FUN_022d71ec(unsigned short v, int flag)
     if (s->f4a4 != 0) {
         p = s->f4ac + 0x24 + s->f3da;
         if (s->f352 == 1) {
-            FUN_022d8d40(p + 6, v & 0xff);
-            FUN_022d8d40(p + 7, (v >> 8) & 0xff);
+            WlMem_WriteByte(p + 6, v & 0xff);
+            WlMem_WriteByte(p + 7, (v >> 8) & 0xff);
         } else {
-            FUN_022d8d40(p + 6, 0xff);
-            FUN_022d8d40(p + 7, 0xff);
+            WlMem_WriteByte(p + 6, 0xff);
+            WlMem_WriteByte(p + 7, 0xff);
         }
     }
 
