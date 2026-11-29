@@ -1,17 +1,17 @@
-// decomp: module=unk_autoload_0 addr=0x02338a3c name=FUN_02338a3c
+// decomp: module=unk_autoload_0 addr=0x02338a3c name=FS_SeekFile
+
+#include "include/fs_command.h"
+
 #pragma thumb on
-typedef struct {
-    char pad[0x10];
-    int *f10;
-} Ctx02338a3c;
 
-extern int FUN_0233895c(Ctx02338a3c *, int, int);
+BOOL FSi_SendCommand(FSFile *file, FSCommandType command, BOOL blocking);
 
-int FUN_02338a3c(Ctx02338a3c *ctx, int a, int b)
+BOOL FS_SeekFile(FSFile *file, int offset, int from)
 {
-    int local[2];
-    ctx->f10 = local;
-    local[0] = a;
-    local[1] = b;
-    return FUN_0233895c(ctx, 0xe, 1);
+    FSArgumentForSeekFile arg[1];
+
+    file->argument = arg;
+    arg->offset = offset;
+    arg->from = from;
+    return FSi_SendCommand(file, FS_COMMAND_SEEKFILE, TRUE);
 }

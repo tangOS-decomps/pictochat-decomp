@@ -1,6 +1,6 @@
-// decomp: module=unk_autoload_0 addr=0x02338a20 name=FUN_02338a20
+// decomp: module=unk_autoload_0 addr=0x02338a20 name=FS_InitFile
 #pragma opt_propagation off
-void FUN_02338a20(int *p) {
+void FS_InitFile(int *p) {
     int z = 0;
     p[2] = z;
     p[1] = z;

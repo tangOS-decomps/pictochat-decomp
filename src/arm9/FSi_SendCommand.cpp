@@ -1,71 +1,69 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x0233895c name=FUN_0233895c
-// verify: python tools/match.py --c src/arm9/FUN_0233895c.cpp --func FUN_0233895c --addr 0x0233895c --size 0xc4 --module unk_autoload_0 --version 2.0/sp1
+// decomp: module=unk_autoload_0 addr=0x0233895c name=FSi_SendCommand
+// Queues `command` on `file` behind any commands already pending on its
+// archive. A blocking caller runs it to completion here; otherwise the queue
+// is kicked and the command finishes asynchronously.
+
+#include "include/fs_command.h"
 
 extern "C" {
+
 void OSi_TerminateAfterExitHook(void);
-int OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(int);
-void FUN_0233846c(void *, int);
-int FUN_0233879c(void *, int);
-void FUN_02338908(void *);
-void FUN_023388b4(void);
+FSFile *FSi_NextCommand(FSArchive *arc, BOOL owner);
+void FSi_ExecuteSyncCommand(FSFile *file);
+void FSi_ExecuteAsyncCommand(FSFile *file);
 
-struct Node_0233895c {
-    Node_0233895c *next;
-    int field04;
-    Node_0233895c *parent;
-    unsigned int flags;
-    int field10;
-    int state;
-};
+#define FS_ARCHIVE_FLAG_UNLOADING 0x80
+#define FS_RESULT_INVALID_PARAMETER 6
 
-int FUN_0233895c(Node_0233895c *self, int value, int activate)
+BOOL FSi_SendCommand(FSFile *file, FSCommandType command, BOOL blocking)
 {
-    Node_0233895c *parent = self->parent;
-    int result = 0;
-    int enabled = (self->flags & 1) ? 1 : result;
+    FSArchive *arc = file->arc;
+    BOOL result = FALSE;
+    BOOL busy = (file->stat & FS_FILE_STATUS_BUSY) ? TRUE : result;
 
-    if (enabled != 0) {
+    // Issuing a second command on a busy file is a fatal programming error.
+    if (busy) {
         OSi_TerminateAfterExitHook();
     }
-    if (parent == 0) {
-        self->state = 6;
-        return 0;
+    if (arc == NULL) {
+        file->error = FS_RESULT_INVALID_PARAMETER;
+        return FALSE;
     }
 
-    self->state = 2;
-    unsigned int *flags = &self->flags;
-    *flags = (*flags & 0xffff00ff) | (value << 8) | 1;
-    self->next = 0;
-    if (activate) {
-        *flags |= 4;
+    file->error = FS_RESULT_BUSY;
+    u32 *stat = &file->stat;
+    *stat = (*stat & ~(0xff << FS_FILE_STATUS_CMD_SHIFT)) | (command << FS_FILE_STATUS_CMD_SHIFT) | FS_FILE_STATUS_BUSY;
+    file->next = NULL;
+    if (blocking) {
+        *stat |= FS_FILE_STATUS_BLOCKING;
     }
 
-    int lock = OS_DisableInterrupts();
-    if (parent->state & 0x80) {
-        FUN_0233846c(self, 3);
+    u32 enabled = OS_DisableInterrupts();
+    if (arc->flag & FS_ARCHIVE_FLAG_UNLOADING) {
+        FSi_ReleaseCommand(file, FS_RESULT_CANCELED);
     } else {
-        Node_0233895c **link = &parent->parent;
-        while (*link != 0) {
+        FSFile **link = &arc->list;
+        while (*link != NULL) {
             link = &(*link)->next;
         }
-        *link = self;
+        *link = file;
     }
-    OS_RestoreInterrupts(lock);
+    OS_RestoreInterrupts(enabled);
 
-    if (self->state != 3) {
-        int found = FUN_0233879c(parent, 0);
-        if (activate) {
-            FUN_02338908(self);
-            result = self->state == 0;
+    if (file->error != FS_RESULT_CANCELED) {
+        FSFile *next = FSi_NextCommand(arc, FALSE);
+        if (blocking) {
+            FSi_ExecuteSyncCommand(file);
+            result = file->error == FS_RESULT_SUCCESS;
         } else {
-            if (found != 0) {
-                FUN_023388b4();
+            if (next != NULL) {
+                FSi_ExecuteAsyncCommand(next);
             }
-            result = 1;
+            result = TRUE;
         }
     }
     return result;
 }
+
 }

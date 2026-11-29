@@ -67,6 +67,7 @@ typedef enum FSCommandType {
 #define FS_FILE_STATUS_CANCEL        0x02
 #define FS_FILE_STATUS_BLOCKING      0x04
 #define FS_FILE_STATUS_ASYNC_DONE    0x08
+#define FS_FILE_STATUS_OPERATING     0x40
 #define FS_FILE_STATUS_RELEASE_MASK  0xcf   // flags cleared when a command ends
 #define FS_FILE_STATUS_CMD_SHIFT     8
 
@@ -80,12 +81,20 @@ typedef struct FSFile {
     void *argument;
     FSResult error;
     OSThreadQueue queue;
+    u8 unk_20[0x28];
 } FSFile;
+
+// FSArchive.flag
+#define FS_ARCHIVE_FLAG_SUSPEND    0x08
+#define FS_ARCHIVE_FLAG_RUNNING    0x10
+#define FS_ARCHIVE_FLAG_CANCELING  0x20
+#define FS_ARCHIVE_FLAG_SUSPENDING 0x40
 
 typedef struct FSArchive {
     u8 unk_00[8];
     FSFile *list;            // files with a command pending on this archive
-    u8 unk_0c[0x0c];
+    OSThreadQueue queue;     // threads waiting for a suspend to complete
+    u32 flag;
     u32 command;             // last non-event command and its result
     FSResult result;
     u8 unk_20[4];
@@ -162,6 +171,18 @@ FSResult FSi_WaitForArchiveCompletion(FSFile *file, FSResult result);
 void FSi_ReleaseCommand(FSFile *file, FSResult result);
 
 BOOL FSi_IsEventCommand(FSCommandType command);
+FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command);
+void FS_InitFile(FSFile *file);
+
+static inline FSCommandType FSi_GetCurrentCommand(FSFile *file)
+{
+    return (FSCommandType)((file->stat >> FS_FILE_STATUS_CMD_SHIFT) & 0xff);
+}
+
+static inline BOOL FS_IsCanceling(volatile const FSFile *file)
+{
+    return (file->stat & FS_FILE_STATUS_CANCEL) != 0;
+}
 
 #ifdef __cplusplus
 }
