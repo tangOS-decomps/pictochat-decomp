@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232be80 name=FUN_0232be80
+// decomp: module=unk_autoload_0 addr=0x0232be80 name=CommPort_SendDone
 #include "include/comm_state.h"
 
 #pragma thumb on
@@ -10,7 +10,7 @@ void FUN_02337584(const void *src, void *dest, u32 size);
 void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
 void CommPort_OnSendDone(void *arg);
 
-void FUN_0232be80(u8 status)
+void CommPort_SendDone(u8 status)
 {
     CommPortMsg msg;
 

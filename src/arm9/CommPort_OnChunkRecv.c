@@ -24,7 +24,7 @@ void CommPort_OnSendDone(void *arg);
 BOOL CommRing_Push(CommRing *ring, const void *src, u32 size);
 void Comm_DropLink(void);
 void Comm_SetState(int state);
-void FUN_0232be80(int unk);
+void CommPort_SendDone(int unk);
 
 void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
 {
@@ -62,7 +62,7 @@ void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
         if (G_023bd814.sending == 2) {
             G_023bd814.sending = 0;
         }
-        FUN_0232be80(1);
+        CommPort_SendDone(1);
     }
     if (G_023bd814.onReceive != NULL) {
         G_023bd814.onReceive(G_023bd814.peer, G_023bd814.buf_30, G_023bd814.unk_18);
