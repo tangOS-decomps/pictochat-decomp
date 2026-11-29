@@ -1,7 +1,8 @@
-// decomp: module=arm7 addr=0x022d531c name=WMSP_SendMaMP
+// decomp: module=arm7 addr=0x022d531c name=WMSP_ResumeMaMP
 // flags: -O4,s -noThumb
 
-// Builds and queues a beacon frame for the channels still enabled in `mask`.
+// Re-sends the parent's MP frame (no new send data) to the children still
+// enabled in `mask`; the full frame is built by WMSP_SendMaMP (0x022d4968).
 // If the remaining airtime at ctx+0x72 cannot cover the frame the attempt is
 // abandoned with error 2; otherwise the extra IE block is added when either
 // of the two mode words is 1 and the capability word gets bit 15 to match.
@@ -18,7 +19,7 @@ extern void WlReq_MaMp(void *buf, int kind, int a, int b,
 
 extern void *G_023190dc[];
 
-void WMSP_SendMaMP(int arg)
+void WMSP_ResumeMaMP(int arg)
 {
     unsigned char buf[0x200];
     int mask;
