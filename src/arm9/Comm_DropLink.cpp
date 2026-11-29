@@ -13,7 +13,7 @@ extern "C" {
 
 void OS_CancelAlarm(void *alarm);
 void CommChannels_SetHostFilter(int unk);
-void FUN_0232b1c0(void);
+void Comm_EndWMMP(void);
 int Comm_GetState(void);
 
 void Comm_DropLink(void)
@@ -29,7 +29,7 @@ void Comm_DropLink(void)
         G_023bd698.unk_2c = 0;
         IRQ::Restore(saved);
         G_023bd698.leaving = 1;
-        FUN_0232b1c0();
+        Comm_EndWMMP();
     }
 }
 
