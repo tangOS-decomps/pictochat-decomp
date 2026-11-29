@@ -11,7 +11,7 @@
 // Signature notes (declared to reproduce THIS call site's codegen):
 //  - FUN_037d1464 takes the indication block returned by FUN_037d14bc; the
 //    pointer is still live in r0 at the bl.
-//  - FUN_022d3210 takes the failing status as its second argument; that is
+//  - WMSP_ReplyEndMPError takes the failing status as its second argument; that is
 //    what loads it into r1 rather than reusing r0 at the compare.
 // NOTE: verify with --size 0x11c, not funcs.json's 0x110 - the stated size
 // excludes this function's own trailing pool words.
@@ -24,7 +24,7 @@ extern void FUN_022d3bd4(void);
 extern void FUN_022ce658(void);
 extern unsigned short *WlReq_SetParam0216(unsigned short *buf, unsigned short a);
 extern unsigned short *WlReq_MaClrData(unsigned short *buf, unsigned short a);
-extern void FUN_022d3210(unsigned short code, unsigned short status);
+extern void WMSP_ReplyEndMPError(unsigned short code, unsigned short status);
 extern void FUN_022d5870(unsigned short mask);
 
 typedef struct Blk30f4 {
@@ -74,13 +74,13 @@ void WMSP_EndMP(void)
 
     status = WlReq_SetParam0216(buf, 0)[2];
     if (status != 0) {
-        FUN_022d3210(0x216, status);
+        WMSP_ReplyEndMPError(0x216, status);
         return;
     }
 
     status = WlReq_MaClrData(buf, 7)[2];
     if (status != 0) {
-        FUN_022d3210(0x104, status);
+        WMSP_ReplyEndMPError(0x104, status);
         return;
     }
 

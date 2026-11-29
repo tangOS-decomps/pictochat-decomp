@@ -21,7 +21,7 @@ extern void *WlReq_MlmeDeauth(void *work, const void *mac, int reason);
 extern void *FUN_022cfda4(void *work, int mode);
 extern void *FUN_022d08d4(void *work);
 extern void FUN_022d2ad8(int what, unsigned short slot, const void *mac);
-extern void FUN_022d14e4(int code, unsigned short status);
+extern void WMSP_ReplyEndParentError(int code, unsigned short status);
 extern void FUN_022ce784(void);
 extern void FUN_037cb820(void *dst, int fill, unsigned int size);
 
@@ -116,7 +116,7 @@ void WMSP_EndParent(void)
     r = (Res *)FUN_022cfda4(work, 1);
     st = r->status;
     if (st != 0) {
-        FUN_022d14e4(0, st);
+        WMSP_ReplyEndParentError(0, st);
         return;
     }
 
@@ -126,7 +126,7 @@ void WMSP_EndParent(void)
     r = (Res *)FUN_022d08d4(work);
     st = r->status;
     if (st != 0) {
-        FUN_022d14e4(0x302, st);
+        WMSP_ReplyEndParentError(0x302, st);
         return;
     }
 

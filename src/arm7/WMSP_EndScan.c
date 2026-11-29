@@ -19,7 +19,7 @@ extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *reply);
 extern WlConfirm *FUN_022d08d4(WlRequest *req);
 extern WlConfirm *WlReq_SetParam020e(WlRequest *req, unsigned short value);
-extern void FUN_022d1ed8(unsigned short code, unsigned short result);
+extern void WMSP_ReplyEndScanError(unsigned short code, unsigned short result);
 
 void WMSP_EndScan(void)
 {
@@ -39,7 +39,7 @@ void WMSP_EndScan(void)
 
     result = FUN_022d08d4(req)->resultCode;
     if (result != 0) {
-        FUN_022d1ed8(0x302, result);
+        WMSP_ReplyEndScanError(0x302, result);
         return;
     }
     conn->state = 2;
@@ -47,7 +47,7 @@ void WMSP_EndScan(void)
     if (conn->preamble == 0) {
         result = WlReq_SetParam020e(req, 1)->resultCode;
         if (result != 0) {
-            FUN_022d1ed8(0x20e, result);
+            WMSP_ReplyEndScanError(0x20e, result);
             return;
         }
         conn->preamble = 1;
