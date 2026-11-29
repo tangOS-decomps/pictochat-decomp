@@ -81,7 +81,7 @@ extern void FUN_022c2e40(void);
 // argument and reused it for the store. Declaring it void inverts the
 // colouring of the whole surrounding block (see the batch lever notes).
 extern void FUN_022c29d4(int mode);
-extern void FUN_022c0e48(int a, int b);
+extern void WlTask_Add(int a, int b);
 
 void FUN_022c22b0(void)
 {
@@ -112,7 +112,7 @@ void FUN_022c22b0(void)
             FUN_022c2e40();
         }
         (*(State **)0x0380fff4)->f558++;
-        FUN_022c0e48(0, 8);
+        WlTask_Add(0, 8);
         break;
 
     case 0x800:
@@ -186,5 +186,5 @@ void FUN_022c22b0(void)
         }
     }
 
-    FUN_022c0e48(0, 0xe);
+    WlTask_Add(0, 0xe);
 }

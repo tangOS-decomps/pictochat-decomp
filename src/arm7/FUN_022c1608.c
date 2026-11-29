@@ -18,7 +18,7 @@ typedef struct Ctx {
 } Ctx;
 
 extern void FUN_022c1238(void *a0, void *a1, void *a2);
-extern void FUN_022c0e48(int a, int b);
+extern void WlTask_Add(int a, int b);
 extern int FUN_022c56b0(int a, void *b, int c);
 extern void BufList_Remove(void *a0, void *a1);
 
@@ -28,7 +28,7 @@ void FUN_022c1608(void *a0, void *a1)
 
     if (ctx->state != 0) {
         FUN_022c1238(a0, (char *)ctx + 0x1f4, a1);
-        FUN_022c0e48(2, 0x13);
+        WlTask_Add(2, 0x13);
     } else if (FUN_022c56b0(ctx->field304, a1, 0) != 0) {
         BufList_Remove(a0, a1);
     } else {

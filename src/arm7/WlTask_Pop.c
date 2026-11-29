@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c0f00 name=FUN_022c0f00
+// decomp: module=arm7 addr=0x022c0f00 name=WlTask_Pop
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x78, not the nominal 0x6c - the stated size
 // excludes this function's own trailing 3-word literal pool.
@@ -26,7 +26,7 @@ extern Ctx *G_0380fff4;
 extern unsigned int OS_DisableIrqMask(unsigned int mask);
 extern unsigned int OS_EnableIrqMask(unsigned int mask);
 
-unsigned short FUN_022c0f00(unsigned int q)
+unsigned short WlTask_Pop(unsigned int q)
 {
     Ctx *ctx = G_0380fff4;
     unsigned int save;

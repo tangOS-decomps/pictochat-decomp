@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c0f78 name=FUN_022c0f78
+// decomp: module=arm7 addr=0x022c0f78 name=WlTask_ReceiveRequest
 // flags: -O4,s -noThumb
 // Pulls one entry out of the queue hanging off the global context at +0x308
 // into a stack temporary, hands it to the handler, then signals completion
@@ -12,13 +12,13 @@ typedef struct Ctx {
 
 extern Ctx *G_0380fff4;
 extern void FUN_022c573c(void *queue, void *out, int flag);
-extern void FUN_022c0fb4(void *msg);
-extern void FUN_022c0e48(int a, int b);
+extern void WlTask_QueueRequest(void *msg);
+extern void WlTask_Add(int a, int b);
 
-void FUN_022c0f78(void) {
+void WlTask_ReceiveRequest(void) {
     void *msg;
 
     FUN_022c573c(G_0380fff4->queue, &msg, 1);
-    FUN_022c0fb4(&msg);
-    FUN_022c0e48(3, 0xc);
+    WlTask_QueueRequest(&msg);
+    WlTask_Add(3, 0xc);
 }

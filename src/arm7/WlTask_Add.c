@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c0e48 name=FUN_022c0e48
+// decomp: module=arm7 addr=0x022c0e48 name=WlTask_Add
 // flags: -O4,s -noThumb
 
 // Appends slot `id` to the singly-linked pending list for class `cls` inside
@@ -36,7 +36,7 @@ extern int FUN_022c56b0(void *q, void *msg, int flags);
 
 #define G_0380fff4 (*(PendBlock **)0x0380fff4)
 
-void FUN_022c0e48(int cls, int id)
+void WlTask_Add(int cls, int id)
 {
     PendBlock *b = G_0380fff4;
     Slot *slots = b->slots;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c0d90 name=FUN_022c0d90
+// decomp: module=arm7 addr=0x022c0d90 name=WlTask_MainLoop
 // flags: -O4,s -noThumb
 
 // ARM7 message-dispatch loop: pulls one queued OS message from the state
@@ -6,7 +6,7 @@
 // pending command slots (+0x00, read index +0x10, saved index +0x12,
 // active index +0x14) under an IRQ-masked critical section
 // (OS_DisableIrqMask / OS_EnableIrqMask), invoking the handler function-pointer
-// table at +0xc0 (8-byte stride) for the slot resolved by FUN_022c0f00.
+// table at +0xc0 (8-byte stride) for the slot resolved by WlTask_Pop.
 // Never returns - infinite dispatch loop, so there is no epilogue.
 // NOTE: verify with --size 0xb8, not the nominal 0xac - the stated size
 // excludes this function's own trailing 3-word literal pool.
@@ -28,12 +28,12 @@ typedef struct Ctx {
 } Ctx;
 
 extern int FUN_022c573c(void *queue, void *out, int flag);
-extern void FUN_022c0fb4(void *msg);
+extern void WlTask_QueueRequest(void *msg);
 extern unsigned int OS_DisableIrqMask(unsigned int mask);
 extern unsigned int OS_EnableIrqMask(unsigned int mask);
-extern unsigned short FUN_022c0f00(unsigned short idx);
+extern unsigned short WlTask_Pop(unsigned short idx);
 
-void FUN_022c0d90(void)
+void WlTask_MainLoop(void)
 {
     void *msg;
     Ctx *ctx = *(Ctx **)0x0380fff4;
@@ -46,7 +46,7 @@ void FUN_022c0d90(void)
         unsigned short entry;
 
         if (FUN_022c573c((*(Ctx **)0x0380fff4)->queue, &msg, 0) != 0) {
-            FUN_022c0fb4(&msg);
+            WlTask_QueueRequest(&msg);
         }
 
         unsigned short idx;
@@ -60,7 +60,7 @@ void FUN_022c0d90(void)
             OS_EnableIrqMask(state);
         } else {
             OS_EnableIrqMask(state);
-            ctx->activeIdx = FUN_022c0f00(ctx->savedIdx);
+            ctx->activeIdx = WlTask_Pop(ctx->savedIdx);
             ctx->handlers[ctx->activeIdx].fn();
             ctx->activeIdx = 0xffff;
         }
