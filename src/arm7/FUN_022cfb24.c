@@ -3,7 +3,6 @@
 // NONMATCHING: same CSE-steering floor as FUN_022ce658; tried 4 phrasings (div=999). Logic verified correct vs ROM; not
 // byte-matchable from C at mwccarm dsi/1.3 (see notes/matching-style.md).
 // Counts as decompiled, not matched.
-// decomp: module=arm7 addr=0x022cfb24 name=FUN_022cfb24
 // NONMATCHING: allocates a packet buffer (FUN_022ce718), fills type=0x2b and
 // the caller's param, enqueues it (func_037c9e90); on alloc failure OR a
 // zero enqueue result, checks a "connected" flag and sends a notification

@@ -3,9 +3,9 @@
 // HAND-ASM PRIMITIVE: crt0 autoload copier. Uses r4-r7 without saving them and
 // places its literal pool between the final branch and the return.
 
-extern unsigned int _start_ModuleParams[];
+extern unsigned int G_022c0234[];  /* crt0 module params (_start_ModuleParams) */
 
-// _start_ModuleParams[0..2]: autoload list start, list end, source data.
+// Module params [0..2]: autoload list start, list end, source data.
 // Each list entry is { dest, copy size, bss size }.
 asm void do_autoload(void)
 {
@@ -34,7 +34,7 @@ asm void do_autoload(void)
         beq     @next_entry
 @done:
         b       @return
-        DCD     _start_ModuleParams
+        DCD     G_022c0234
 @return:
         bx      lr
 }

@@ -5,9 +5,9 @@
 
 extern void do_autoload(void);
 extern void detect_main_memory_size(void);
-extern unsigned int _start_ModuleParams[];
-extern unsigned char SDK_STATIC_BSS_END[];
-extern void NitroSpMain(void);
+extern unsigned int G_022c0234[];  /* crt0 module params (_start_ModuleParams) */
+extern unsigned char G_022c024c[];  /* end of the static image (SDK_STATIC_BSS_END) */
+extern void FUN_037f800c(void);  /* main entry, Thumb, in WRAM */
 
 asm void _start(void)
 {
@@ -17,7 +17,7 @@ asm void _start(void)
 
         // Clear ARM7 WRAM from the end of the static image (or its base) up to
         // the stack area at 0x0380ff00.
-        ldr     r1, =SDK_STATIC_BSS_END
+        ldr     r1, =G_022c024c
         mov     r0, #0x03800000
         cmp     r0, r1
         movpl   r1, r0
@@ -45,7 +45,7 @@ asm void _start(void)
         bl      do_autoload
 
         // Clear the static BSS (module params fields 3 and 4: start, end).
-        ldr     r0, =_start_ModuleParams
+        ldr     r0, =G_022c0234
         ldr     r1, [r0, #12]
         ldr     r2, [r0, #16]
         mov     r0, #0
@@ -59,7 +59,7 @@ asm void _start(void)
         ldr     r1, =0x0380fffc
         ldr     r0, =0x037fbecc
         str     r0, [r1]
-        ldr     r1, =NitroSpMain
+        ldr     r1, =FUN_037f800c
         ldr     lr, =0
         bx      r1
 }

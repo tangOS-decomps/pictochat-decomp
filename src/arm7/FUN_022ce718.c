@@ -3,7 +3,6 @@
 // NONMATCHING: optimizer elides target's redundant loop-entry test branch; tried 5 phrasings (div=999). Logic verified correct vs ROM; not
 // byte-matchable from C at mwccarm dsi/1.3 (see notes/matching-style.md).
 // Counts as decompiled, not matched.
-// decomp: module=arm7 addr=0x022ce718 name=FUN_022ce718
 // NONMATCHING: scans a 32-entry, 16-byte-stride slot array (embedded at
 // +0xd0 in the connection struct) for the first entry with bit 0x8000 set in
 // its flags word, clears that bit, and returns a pointer to it (or NULL if

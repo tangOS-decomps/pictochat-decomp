@@ -3,7 +3,6 @@
 // NONMATCHING: 3 base-pointer registers live simultaneously -> spills to push/pop{r3,lr} the target doesn't need; tried 3 phrasings (div=999). Logic verified correct vs ROM; not
 // byte-matchable from C at mwccarm dsi/1.3 (see notes/matching-style.md).
 // Counts as decompiled, not matched.
-// decomp: module=arm7 addr=0x022ce538 name=FUN_022ce538
 // NONMATCHING: logs the low byte of `v` into a 32-entry ring buffer at a
 // wrapping index, then folds `v` into a running 16-bit checksum global
 // (v ^ (checksum<<1), then XOR-folded by 16). Logic-correct and same
