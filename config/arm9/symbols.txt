@@ -419,11 +419,11 @@ name=FUN_0232b690 module=unk_autoload_0 addr=0x0232b690 size=0x14
 name=FUN_0232b6a4 module=unk_autoload_0 addr=0x0232b6a4 size=0x8
 name=FUN_0232b6b0 module=unk_autoload_0 addr=0x0232b6b0 size=0x28
 name=FUN_0232b6d8 module=unk_autoload_0 addr=0x0232b6d8 size=0x6c
-name=FUN_0232b74c module=unk_autoload_0 addr=0x0232b74c size=0x26
+name=CommRing_Init module=unk_autoload_0 addr=0x0232b74c size=0x26
 name=FUN_0232b778 module=unk_autoload_0 addr=0x0232b778 size=0x16
 name=FUN_0232b794 module=unk_autoload_0 addr=0x0232b794 size=0x58
 name=FUN_0232b7ec module=unk_autoload_0 addr=0x0232b7ec size=0x46
-name=FUN_0232b834 module=unk_autoload_0 addr=0x0232b834 size=0x1e
+name=CommRing_IsEmpty module=unk_autoload_0 addr=0x0232b834 size=0x1e
 name=FUN_0232b854 module=unk_autoload_0 addr=0x0232b854 size=0x8
 name=FUN_0232b85c module=unk_autoload_0 addr=0x0232b85c size=0x82
 name=FUN_0232b8fc module=unk_autoload_0 addr=0x0232b8fc size=0x50

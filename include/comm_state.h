@@ -49,6 +49,15 @@ typedef struct {
 
 #define COMM_ALARM_SIZE 0x2c
 
+/* Ring of fixed-size items; count must be a power of two. */
+typedef struct {
+    u8 *data;
+    u32 itemSize;
+    u16 head;           /* next item to read */
+    u16 tail;           /* next slot to write */
+    u16 count;
+} CommRing;
+
 /* Scan request handed to the wireless driver (laid out like WMScanParam). */
 typedef struct {
     void *scanBuf;
