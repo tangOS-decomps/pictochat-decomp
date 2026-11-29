@@ -120,6 +120,7 @@ BOOL PMi_SetLCDPower(u32 sw, PMLEDStatus led, BOOL skip, BOOL isSync);
 void PMi_InsertList(PMGenCallbackInfo **listp, PMGenCallbackInfo *info, int priority, int method);
 void PMi_DeleteList(PMGenCallbackInfo **listp, PMGenCallbackInfo *info);
 void PMi_ExecuteList(PMGenCallbackInfo *p);
+void PMi_PrepareForPowerOff(void);
 void PMi_SaveAndStopDma(void);
 u32 PMi_SendSleepStart(u16 trigger, u16 keyIntrData);
 BOOL PM_GetLCDPower(void);

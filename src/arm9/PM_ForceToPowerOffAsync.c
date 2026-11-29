@@ -6,10 +6,9 @@
 
 #pragma thumb on
 
-void FUN_023398b0(void);
 
 u32 PM_ForceToPowerOffAsync(PMCallback callback, void *arg)
 {
-    FUN_023398b0();
+    PMi_PrepareForPowerOff();
     return PM_SendUtilityCommandAsync(PM_UTIL_FORCE_POWER_OFF, 0, NULL, callback, arg);
 }
