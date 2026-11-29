@@ -868,8 +868,8 @@ name=wcsncpy module=unk_autoload_0 addr=0x02334628 size=0x32
 name=wcscat module=unk_autoload_0 addr=0x0233465c size=0x22
 name=wcsncmp module=unk_autoload_0 addr=0x02334680 size=0x26
 name=wcschr module=unk_autoload_0 addr=0x023346a8 size=0x24
-name=FUN_023346cc module=unk_autoload_0 addr=0x023346cc size=0x1c
-name=FUN_023346ec module=unk_autoload_0 addr=0x023346ec size=0x14
+name=copysign module=unk_autoload_0 addr=0x023346cc size=0x1c
+name=fabs module=unk_autoload_0 addr=0x023346ec size=0x14
 name=FUN_02334704 module=unk_autoload_0 addr=0x02334704 size=0x6a
 name=FUN_02334784 module=unk_autoload_0 addr=0x02334784 size=0x146
 name=FUN_023348fc module=unk_autoload_0 addr=0x023348fc size=0x4a
