@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c2f08 name=FUN_022c2f08
+// decomp: module=arm7 addr=0x022c2f08 name=WlIntr_ForceMpEnd
 // flags: -O4,s -noThumb
 // size: 0x68 - includes the two trailing pool words.
 
@@ -20,7 +20,7 @@ extern unsigned int OS_DisableIrqMask(unsigned int mask);
 extern unsigned int OS_EnableIrqMask(unsigned int mask);
 extern void WlIntr_MpEnd(int mode);
 
-void FUN_022c2f08(void)
+void WlIntr_ForceMpEnd(void)
 {
     volatile unsigned short *p = (volatile unsigned short *)0x04808210;
     volatile unsigned short *q = (volatile unsigned short *)0x04808244;
