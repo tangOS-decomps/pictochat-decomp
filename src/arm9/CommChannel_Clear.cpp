@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x0232b6b0 name=FUN_0232b6b0
+// decomp: module=unk_autoload_0 addr=0x0232b6b0 name=CommChannel_Clear
 #pragma thumb on
 struct State_0232b6b0 {
     unsigned char first;
@@ -12,7 +12,7 @@ extern "C" {
 extern void CommChannel_CancelAlarms(State_0232b6b0 *);
 extern void FUN_0233746c(int, void *, unsigned int);
 extern void DC_StoreRange(void *, unsigned int);
-void FUN_0232b6b0(State_0232b6b0 *state)
+void CommChannel_Clear(State_0232b6b0 *state)
 {
     CommChannel_CancelAlarms(state);
     state->active = 0;
