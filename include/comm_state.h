@@ -223,6 +223,31 @@ extern u8 G_023bd728[0x2c];     /* OSAlarm */
 extern CommMacAddr G_023bd754[COMM_PEER_COUNT];
 extern CommMacAddr G_023bd7b4[COMM_PEER_COUNT];
 
+/* Data port block at 0x023bd814, set up by CommPort_Init. */
+typedef struct {
+    u16 unk_0;
+    u16 pad_2;
+    u32 unk_4;
+    u32 packetSize;     /* 0x08 */
+    void *buf_c;        /* 0xc0 bytes */
+    void *buf_10;       /* 0xc0 bytes */
+    u32 sending;        /* 0x14 */
+    u32 unk_18;
+    u32 unk_1c;
+    s32 unk_20;
+    u32 unk_24;
+    u32 sendSize;       /* 0x28 */
+    u32 unk_2c;
+    void *buf_30;
+    void *buf_34;       /* 0xc0 bytes */
+    u32 unk_38;
+    u32 unk_3c;
+} CommPort;
+
+extern CommPort G_023bd814;
+extern CommRing G_023bd854;
+extern CommRing G_023bd864;
+
 #ifdef __cplusplus
 }
 #endif
