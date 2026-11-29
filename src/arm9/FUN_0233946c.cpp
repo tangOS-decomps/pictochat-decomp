@@ -6,8 +6,8 @@ extern "C" {
 typedef unsigned int u32;
 
 extern u32 G_023c3580[];
-extern void FUN_0233731c(u32 channel);
-extern void FUN_02337358(u32 channel);
+extern void MI_WaitDma(u32 channel);
+extern void MI_StopDma(u32 channel);
 
 void FUN_0233946c(void)
 {
@@ -32,13 +32,13 @@ void FUN_0233946c(void)
             break;
         case 0x18000000:
         case 0x20000000:
-            FUN_0233731c(channel);
+            MI_WaitDma(channel);
             break;
         default:
             if ((*(volatile u32 *)reg & 0x02000000) == 0) {
-                FUN_0233731c(channel);
+                MI_WaitDma(channel);
             } else {
-                FUN_02337358(channel);
+                MI_StopDma(channel);
             }
             break;
         }

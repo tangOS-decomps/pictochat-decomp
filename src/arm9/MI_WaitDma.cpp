@@ -1,8 +1,8 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x0233731c name=FUN_0233731c
+// decomp: module=unk_autoload_0 addr=0x0233731c name=MI_WaitDma
 extern "C" unsigned int OS_DisableInterrupts();
 extern "C" void OS_RestoreInterrupts(unsigned int);
-extern "C" void FUN_0233731c(unsigned int channel) {
+extern "C" void MI_WaitDma(unsigned int channel) {
   unsigned int token = OS_DisableInterrupts();
   unsigned int offset = channel * 12;
   unsigned int mask = 0x80000000;
