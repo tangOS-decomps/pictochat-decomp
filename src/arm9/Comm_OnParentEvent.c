@@ -13,7 +13,7 @@ BOOL Comm_HandleRequest(void);
 void FUN_0232aabc(void);
 void FUN_02329bd8(int state);
 void CommLink_ArmTimer(const CommParentEventArg *arg);
-void FUN_0232ab40(const CommParentEventArg *arg);
+void Comm_OnBeaconSent(const CommParentEventArg *arg);
 void Comm_OnChildJoined(const CommParentEventArg *arg);
 void Comm_OnChildLeft(const CommParentEventArg *arg);
 
@@ -32,7 +32,7 @@ void Comm_OnParentEvent(const CommParentEventArg *arg)
             CommLink_ArmTimer(arg);
             break;
         case COMM_EVENT_BEACON_SENT:
-            FUN_0232ab40(arg);
+            Comm_OnBeaconSent(arg);
             break;
         case COMM_EVENT_CONNECTED:
             Comm_OnChildJoined(arg);

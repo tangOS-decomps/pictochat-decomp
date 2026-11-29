@@ -383,7 +383,7 @@ name=CommLink_ClearPeerTable module=unk_autoload_0 addr=0x0232aa0c size=0x22
 name=Comm_OnLinkEvent module=unk_autoload_0 addr=0x0232aa3c size=0x4c
 name=FUN_0232aabc module=unk_autoload_0 addr=0x0232aabc size=0x18
 name=CommLink_ArmTimer module=unk_autoload_0 addr=0x0232aadc size=0x4a
-name=FUN_0232ab40 module=unk_autoload_0 addr=0x0232ab40 size=0x6e
+name=Comm_OnBeaconSent module=unk_autoload_0 addr=0x0232ab40 size=0x6e
 name=Comm_OnChildJoined module=unk_autoload_0 addr=0x0232abc0 size=0x54
 name=Comm_OnChildLeft module=unk_autoload_0 addr=0x0232ac1c size=0x3c
 name=Comm_OnControlPacket module=unk_autoload_0 addr=0x0232ac60 size=0x30
