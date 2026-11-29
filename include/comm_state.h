@@ -4,11 +4,22 @@
 #include "include/game_common.h"
 
 /* Tag word in a scanned host's record: JOIN_NOW hosts are taken at once,
-   JOIN_LATER hosts only after a short timer (see FUN_02329ed0). */
+   JOIN_LATER hosts only after a short timer (see Comm_OnScanResult). */
 #define COMM_TAG_JOIN_NOW   0xbd8a
 #define COMM_TAG_JOIN_LATER 0x2348
 
 #define COMM_HOSTS_PER_CHANNEL 8
+
+/* Game info a host advertises in its beacon. */
+typedef struct {
+    volatile u16 tag;   /* COMM_TAG_* */
+    u16 unk_2;
+    u8 room;
+    u8 unk_5;
+    u16 version;
+} CommGameInfo;
+
+#define COMM_GAME_INFO_VERSION 4
 
 /* One scanned host, 0xe0 bytes, fetched with FUN_0232b690. */
 typedef struct {
@@ -46,8 +57,8 @@ typedef struct {
     u32 unk_28;
     u32 unk_2c;
     u8 *entries;        /* 0x30: count records of 16 bytes */
-    u8 queueA[0x2c];    /* 0x34 */
-    u8 queueB[0x2c];    /* 0x60 */
+    u8 joinAlarm[0x2c]; /* 0x34: OSAlarm, delays joining a JOIN_LATER host */
+    u8 alarm_60[0x2c];  /* 0x60: OSAlarm */
 } CommChannels;
 
 /* What the wireless driver hands each completion callback. */

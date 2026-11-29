@@ -6,7 +6,7 @@
 #define CHANNEL_ENTRY_SIZE 16
 
 void FUN_0232b380(u8 *entry, int index, int unk);
-void FUN_02331dd4(void *queue);
+void FUN_02331dd4(void *alarm);
 
 void CommChannels_Init(int count, int unk)
 {
@@ -26,6 +26,6 @@ void CommChannels_Init(int count, int unk)
     for (i = 0; i < G_023bd60c.count; i++) {
         FUN_0232b380(G_023bd60c.entries + i * CHANNEL_ENTRY_SIZE, i, G_023bd60c.unk_1);
     }
-    FUN_02331dd4(G_023bd60c.queueA);
-    FUN_02331dd4(G_023bd60c.queueB);
+    FUN_02331dd4(G_023bd60c.joinAlarm);
+    FUN_02331dd4(G_023bd60c.alarm_60);
 }

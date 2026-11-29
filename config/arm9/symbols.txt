@@ -352,7 +352,7 @@ name=Comm_OpenRoom module=unk_autoload_0 addr=0x02329db8 size=0x76
 name=Comm_RunPhase module=unk_autoload_0 addr=0x02329e4c size=0x30
 name=FUN_02329e80 module=unk_autoload_0 addr=0x02329e80 size=0x12
 name=Comm_SetupScanParam module=unk_autoload_0 addr=0x02329e9c size=0x30
-name=FUN_02329ed0 module=unk_autoload_0 addr=0x02329ed0 size=0xa0
+name=Comm_OnScanResult module=unk_autoload_0 addr=0x02329ed0 size=0xa0
 name=FUN_02329f90 module=unk_autoload_0 addr=0x02329f90 size=0x14
 name=Comm_JoinBestHost module=unk_autoload_0 addr=0x02329fac size=0x70
 name=Comm_AcceptHost module=unk_autoload_0 addr=0x0232a028 size=0x36

@@ -3,15 +3,6 @@
 
 #pragma thumb on
 
-typedef struct {
-    u8 unk_0[4];
-    u8 room;
-    u8 unk_5;
-    u16 version;
-} CommGameInfo;
-
-#define COMM_GAME_INFO_VERSION 4
-
 u8 FUN_02329dac(void);
 
 BOOL Comm_AcceptHost(void *bss, const CommGameInfo *info)

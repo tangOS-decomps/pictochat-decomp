@@ -11,7 +11,7 @@ void FUN_02329bd8(int state);
 void FUN_0232b6b0(u8 *entry);
 void FUN_0232b6d8(u8 *entry, int timeout);
 void FUN_02329d0c(int unk);
-void FUN_02331ef0(void *queue);
+void FUN_02331ef0(void *alarm);
 void FUN_0232a0b8(void);
 
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c)
@@ -29,7 +29,7 @@ BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c)
         G_023bd60c.phase = 0;
         G_023bd60c.unk_1c = unk_1c;
         G_023bd60c.unk_14 = 0;
-        FUN_02331ef0(G_023bd60c.queueA);
+        FUN_02331ef0(G_023bd60c.joinAlarm);
         G_023bd60c.unk_10 = 0;
         G_023bd60c.unk_8 = unk_8;
         G_023bd60c.unk_28 = 1;

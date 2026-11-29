@@ -6,7 +6,7 @@
 #define CHANNEL_ENTRY_SIZE 16
 
 void FUN_0232b3e4(u8 *entry);
-void FUN_02331ef0(void *queue);
+void FUN_02331ef0(void *alarm);
 
 void CommChannels_Release(void)
 {
@@ -23,8 +23,8 @@ void CommChannels_Release(void)
     G_023bd60c.hostFilter = NULL;
     G_023bd60c.unk_1c = 0;
     G_023bd60c.unk_14 = 0;
-    FUN_02331ef0(G_023bd60c.queueA);
+    FUN_02331ef0(G_023bd60c.joinAlarm);
     G_023bd60c.unk_8 = 0;
     G_023bd60c.unk_28 = 0;
-    FUN_02331ef0(G_023bd60c.queueB);
+    FUN_02331ef0(G_023bd60c.alarm_60);
 }
