@@ -59,7 +59,7 @@ extern void System_UpdateFrame(void);
 extern void SysSync_RequestHandOff(void);
 extern void SysSync_RequestFinish(void);
 extern void FUN_02320970(void);
-extern void FUN_02320190(void);
+extern void Boot_VBlankIntr(void);
 extern void FUN_023201a8(void *);
 
 extern u8 G_02339f1c[];
@@ -91,7 +91,7 @@ void NitroMain(void)
     FUN_0233746c(0xC0, (void *)0x07000000, 0x400);
     FUN_0233746c(0, (void *)0x05000000, 0x400);
 
-    OS_SetIrqFunction(1, FUN_02320190);
+    OS_SetIrqFunction(1, Boot_VBlankIntr);
     OS_EnableIrqMask(1);
     {
         u16 prev = REG_IME;
