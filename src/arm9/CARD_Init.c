@@ -10,7 +10,7 @@ u32 OS_GetBootType(void);
 void FUN_02337584(const void *src, void *dst, u32 size);    // MI_CpuCopy8
 void CARDi_ResetLockOwner(void);
 void CARDi_TaskThread(void *arg);
-void FUN_02332394(void);
+void CARDi_InitCommand(void);
 void CARDi_InitRomReadFunc(void);
 void CARD_InitPulledOutCallback(void);
 
@@ -48,7 +48,7 @@ void CARD_Init(void)
                     sizeof(cmn->common.threadStack), cmn->common.priority);
     OS_WakeupThreadDirect(&cmn->common.thread);
 
-    FUN_02332394();
+    CARDi_InitCommand();
     CARDi_InitRomReadFunc();
     if (OS_GetBootType() == OS_BOOTTYPE_ROM)
         CARD_Enable(TRUE);
