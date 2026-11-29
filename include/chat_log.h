@@ -23,7 +23,8 @@ typedef struct {
     u8 *images;         /* 0x0c: CHAT_LOG_SLOTS * CHAT_LOG_SLOT_BYTES */
     u8 *unk_10;
     s32 scroll;         /* 0x14 */
-    u8 unk_18[8];
+    s32 cursor;         /* 0x18: entry row the view is on */
+    u32 unk_1c;
     s32 head;           /* 0x20 */
     u32 unk_24;
     u32 unk_28;

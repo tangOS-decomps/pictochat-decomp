@@ -7,7 +7,7 @@
 
 #pragma thumb on
 extern "C" {
-extern int FUN_023271c0(int, int);
+extern int ChatLog_StepCursor(int, int);
 extern void Sound_PlaySeq(int);
 extern int Input_GetTouchState(void);
 extern int Input_GetTouchX(void);
@@ -16,7 +16,7 @@ extern int FUN_0232e004(int *, int, int);
 extern int G_0233b4d8[];
 void FUN_02327c9c(void)
 {
-    if (FUN_023271c0(-8, 0) != 0) { Sound_PlaySeq(0xc); return; }
+    if (ChatLog_StepCursor(-8, 0) != 0) { Sound_PlaySeq(0xc); return; }
     if (Input_GetTouchState() == 1) {
         int a = Input_GetTouchX();
         int b = Input_GetTouchY();
