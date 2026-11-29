@@ -3,10 +3,10 @@
 
 #pragma thumb on
 
-void FUN_0232b854(CommRing *ring);
+void CommRing_Clear(CommRing *ring);
 
 void CommSendQueue_Clear(void)
 {
     G_023bd874 = FALSE;
-    FUN_0232b854(&G_023bd878);
+    CommRing_Clear(&G_023bd878);
 }
