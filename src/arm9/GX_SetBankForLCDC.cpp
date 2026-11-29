@@ -5,10 +5,10 @@
 #pragma thumb on
 #include "include/gx_state.h"
 
-extern "C" void FUN_02336d70(int banks);
+extern "C" void GX_VRAMCNT_SetLCDC_(int banks);
 
 extern "C" void GX_SetBankForLCDC(int lcdc)
 {
     G_023c1914.lcdc |= lcdc;
-    FUN_02336d70(lcdc);
+    GX_VRAMCNT_SetLCDC_(lcdc);
 }

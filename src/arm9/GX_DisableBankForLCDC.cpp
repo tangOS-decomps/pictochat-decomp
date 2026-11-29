@@ -5,9 +5,9 @@
 #pragma thumb on
 #include "include/gx_state.h"
 
-extern "C" u32 FUN_023370e8(u16 *banks);
+extern "C" u32 GX_DisableBankForX_(u16 *banks);
 
 extern "C" u32 GX_DisableBankForLCDC(void)
 {
-    return FUN_023370e8(&G_023c1914.lcdc);
+    return GX_DisableBankForX_(&G_023c1914.lcdc);
 }

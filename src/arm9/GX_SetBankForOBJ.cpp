@@ -11,7 +11,7 @@
 #define VRAMCNT_F REG8(0x04000245)
 #define VRAMCNT_G REG8(0x04000246)
 
-extern "C" void FUN_02336d70(int banks);
+extern "C" void GX_VRAMCNT_SetLCDC_(int banks);
 
 extern "C" void GX_SetBankForOBJ(int obj)
 {
@@ -50,5 +50,5 @@ extern "C" void GX_SetBankForOBJ(int obj)
     default:
         break;
     }
-    FUN_02336d70(G_023c1914.lcdc);
+    GX_VRAMCNT_SetLCDC_(G_023c1914.lcdc);
 }
