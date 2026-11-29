@@ -12,7 +12,7 @@ extern void Dialog_Draw(void);
 extern void FUN_02328ea8(void);
 extern void FUN_02327e80(void);
 extern void FUN_02326c9c(void);
-extern BOOL FUN_0232797c(void);
+extern BOOL ChatScene_IsLeaving(void);
 extern u32 *FUN_023260bc(void);
 extern u16 *Owner_LoadNickname(void);
 extern int TextLayout_DrawGlyph(u16 *dest, u32 format, const u16 *name);
@@ -29,7 +29,7 @@ BOOL ChatScreen_Update(void)
     FUN_02328ea8();
     FUN_02327e80();
     FUN_02326c9c();
-    if (FUN_0232797c()) {
+    if (ChatScene_IsLeaving()) {
         u32 *format = FUN_023260bc();
 
         TextLayout_DrawGlyph(text, *format, Owner_LoadNickname());
