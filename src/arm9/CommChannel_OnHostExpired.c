@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232b66c name=FUN_0232b66c
+// decomp: module=unk_autoload_0 addr=0x0232b66c name=CommChannel_OnHostExpired
 #include "include/comm_state.h"
 
 #pragma thumb on
@@ -14,7 +14,7 @@ typedef struct {
     CommChannel *channel;   /* 0x14 */
 } CommHostOwner;
 
-void FUN_0232b66c(CommHost *host)
+void CommChannel_OnHostExpired(CommHost *host)
 {
     CommChannel *channel = ((CommHostOwner *)host)->channel;
 
