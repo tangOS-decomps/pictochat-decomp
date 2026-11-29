@@ -25,18 +25,26 @@ typedef struct {
     u8 queueB[0x2c];    /* 0x60 */
 } CommChannels;
 
+/* What the wireless driver hands each completion callback. */
+typedef struct {
+    u16 command;
+    u16 result;         /* 0 on success */
+} CommCallbackArg;
+
+typedef void (*CommCallback)(const CommCallbackArg *arg);
+
 /* Wireless session state at 0x023bd5e0; FUN_0232996c returns .state. */
 typedef struct {
     u16 unk_0;
     u16 pad_2;
     void *unk_4;
-    BOOL unk_8;
+    volatile BOOL unk_8;
     void (*free)(void *block); /* 0x0c */
     u32 unk_10;
     s32 state;          /* 0x14 */
     s32 request;        /* 0x18 */
     void *(*alloc)(u32 size, u32 align); /* 0x1c */
-    u32 unk_20;
+    volatile s32 retryCount;
     u8 macAddress[6];   /* 0x24: this console, see FUN_02329994 */
 } CommState;
 

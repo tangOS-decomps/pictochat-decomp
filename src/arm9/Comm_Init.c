@@ -18,7 +18,7 @@ BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, u32 align), void (*free)(void *
 {
     FUN_02331c10();
     FUN_02331d84();
-    G_023bd5e0.unk_20 = 0;
+    G_023bd5e0.retryCount = 0;
     if (FUN_0232996c() == 0) {
         G_023bd5e0.unk_0 = unk;
         G_023bd5e0.alloc = alloc;
