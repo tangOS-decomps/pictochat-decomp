@@ -17,7 +17,7 @@ u16 FUN_0232c85c(void)
     u32 value;
 
     if (G_023bd8a0.wm9buf != NULL) {
-        value = G_023bd8a0.wm9buf->unk_14c;
+        value = G_023bd8a0.wm9buf->connectedAidBitmap;
     } else {
         value = 0;
     }

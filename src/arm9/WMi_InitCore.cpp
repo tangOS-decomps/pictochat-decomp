@@ -69,11 +69,11 @@ u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize)
     FUN_0232c820();
 
     G_023bd8a0.wm9buf->dmaNo = dmaNo;
-    G_023bd8a0.wm9buf->unk_14c = 0;
-    G_023bd8a0.wm9buf->unk_150 = 0;
+    G_023bd8a0.wm9buf->connectedAidBitmap = 0;
+    G_023bd8a0.wm9buf->myAid = 0;
     for (port = 0; port < WM_SYSTEM_PORT_COUNT; port++) {
-        G_023bd8a0.wm9buf->callbackTable[port] = NULL;
-        G_023bd8a0.wm9buf->unk_10c[port] = NULL;
+        G_023bd8a0.wm9buf->portCallbackTable[port] = NULL;
+        G_023bd8a0.wm9buf->portCallbackArg[port] = NULL;
     }
 
     FUN_02331230(G_023bd8b8, G_023bd8d8, WM_ARM7_CMD_BUF_COUNT);

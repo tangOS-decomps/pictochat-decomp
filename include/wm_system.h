@@ -36,11 +36,11 @@ typedef struct {
     u8 *fifo7to9;       /* 0x10 */
     u16 dmaNo;          /* 0x14 */
     u16 scanOnly;       /* 0x16: cleared on a full init */
-    u8 unk_18[0xb4];
-    void *callbackTable[16];    /* 0xcc */
-    void *unk_10c[16];
-    u32 unk_14c;
-    u16 unk_150;
+    void *callbackTable[45];        /* 0x18: per-API completion callbacks */
+    void *portCallbackTable[16];    /* 0xcc */
+    void *portCallbackArg[16];      /* 0x10c */
+    u32 connectedAidBitmap;         /* 0x14c */
+    u16 myAid;                      /* 0x150 */
 } WMArm9Buf;
 
 typedef struct {

@@ -17,7 +17,7 @@ u16 FUN_0232c838(void)
     u16 value;
 
     if (G_023bd8a0.wm9buf != NULL) {
-        value = G_023bd8a0.wm9buf->unk_150;
+        value = G_023bd8a0.wm9buf->myAid;
     } else {
         value = 0;
     }
