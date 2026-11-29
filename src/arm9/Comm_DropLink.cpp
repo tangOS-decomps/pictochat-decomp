@@ -14,6 +14,7 @@ extern "C" {
 void OS_CancelAlarm(void *alarm);
 void FUN_02329d0c(int unk);
 void FUN_0232b1c0(void);
+int Comm_GetState(void);
 
 void Comm_DropLink(void)
 {

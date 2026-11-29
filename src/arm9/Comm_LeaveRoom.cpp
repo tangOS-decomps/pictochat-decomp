@@ -11,6 +11,7 @@ void Restore(u32 saved);
 
 extern "C" {
 
+int Comm_GetState(void);
 void OS_CancelAlarm(void *alarm);
 void FUN_02329d0c(int unk);
 void FUN_02329734(void);
