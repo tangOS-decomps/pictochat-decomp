@@ -3,7 +3,7 @@
 #pragma thumb on
 #include "include/wm_work.h"
 
-extern "C" u32 WM_GetMPReceiveBufferSize(void)
+extern "C" int WM_GetMPReceiveBufferSize(void)
 {
     int mtu;
     int isParent;

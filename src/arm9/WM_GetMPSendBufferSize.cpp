@@ -3,7 +3,7 @@
 #pragma thumb on
 #include "include/wm_work.h"
 
-extern "C" u32 WM_GetMPSendBufferSize(void)
+extern "C" int WM_GetMPSendBufferSize(void)
 {
     WMArm9Buf *p = FUN_0232c4d0();
 

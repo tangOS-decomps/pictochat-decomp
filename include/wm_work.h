@@ -58,6 +58,7 @@ enum {
     WM_APIID_END_SCAN = 11,
     WM_APIID_START_CONNECT = 12,
     WM_APIID_DISCONNECT = 13,
+    WM_APIID_START_MP = 14,
     WM_APIID_PORT_RECV = 0x82
 };
 
@@ -70,9 +71,13 @@ typedef struct WMStatus {
     u8 unk_010[0x2c];
     u16 mp_maxSendSize;     // 0x03c
     u16 mp_maxRecvSize;     // 0x03e
-    u8 unk_040[0x7c];
+    u8 unk_040[0x5c];
+    u16 mp_ignoreSizePrecheckMode;  // 0x09c
+    u8 unk_09e[0x1e];
     u16 linkLevel;          // 0x0bc
-    u8 unk_0be[0x3a];
+    u8 unk_0be[8];
+    u16 unk_0c6;
+    u8 unk_0c8[0x30];
     u16 maxEntry;           // 0x0f8
     u8 unk_0fa[0x88];
     u16 child_bitmap;       // 0x182
@@ -126,6 +131,29 @@ typedef struct WMScanParam {
     u8 bssid[6];                // 0x08
 } WMScanParam;
 
+// Per-call overrides of the MP parameters; mask says which fields apply.
+enum {
+    WM_MP_PARAM_MIN_FREQUENCY = 0x0001,
+    WM_MP_PARAM_FREQUENCY = 0x0002,
+    WM_MP_PARAM_MAX_FREQUENCY = 0x0004,
+    WM_MP_PARAM_DEFAULT_RETRY_COUNT = 0x0200,
+    WM_MP_PARAM_MIN_POLL_BMP_MODE = 0x0400,
+    WM_MP_PARAM_SINGLE_PACKET_MODE = 0x0800,
+    WM_MP_PARAM_IGNORE_FATAL_ERROR_MODE = 0x1000
+};
+
+typedef struct WMMPTmpParam {
+    u32 mask;
+    u16 minFrequency;
+    u16 frequency;
+    u16 maxFrequency;
+    u16 defaultRetryCount;
+    u8 minPollBmpMode;
+    u8 singlePacketMode;
+    u8 ignoreFatalErrorMode;
+    u8 padding;
+} WMMPTmpParam;
+
 // Requests posted straight into the ARM7 command FIFO.
 typedef struct WMStartScanReq {
     u16 apiid;
@@ -143,6 +171,16 @@ typedef struct WMStartConnectReq {
     u16 reserved;
     u16 authMode;
 } WMStartConnectReq;
+
+typedef struct WMStartMPReq {
+    u16 apiid;
+    u32 *recvBuf;
+    u32 recvBufSize;            // in halfwords
+    u32 *sendBuf;
+    u32 sendBufSize;
+    u8 param[0x1c];
+    WMMPTmpParam tmpParam;
+} WMStartMPReq;
 
 // Passed to a port callback when it is installed and on every receive.
 typedef struct WMPortRecvCallback {
@@ -177,11 +215,17 @@ int FUN_0232c484(void *req, u32 size);         // posts a request record to the 
 // Not matched yet: plain byte fill and copy.
 void FUN_023374f0(void *dst, int value, u32 size);
 void FUN_02337584(const void *src, void *dst, u32 size);
+void FUN_02337440(u32 value, void *dst, u32 size);
+void FUN_02337454(const void *src, void *dst, u32 size);
 
 // WM functions in this lane's range.
 int WMi_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo, u32 miscFlags);
 int WmCheckParentParameter(const WMParentParam *param);
 int WMi_StartParentEx(WMCallbackFunc callback, u32 powerSave);
+int WM_GetMPSendBufferSize(void);
+int WM_GetMPReceiveBufferSize(void);
+int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u16 *sendBuf,
+                  u16 sendBufSize, const WMMPTmpParam *tmpParam);
 
 void DC_InvalidateRange(void *start, u32 size);
 void DC_StoreRange(void *start, u32 size);
