@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02336764 name=FUN_02336764
+// decomp: module=unk_autoload_0 addr=0x02336764 name=G2S_GetBG2CharPtr
 
 // Sub-engine BG character base getter. Reads the display mode from the low 3
 // bits of sub DISPCNT (0x04001000) and the BG0 control word from sub BG0CNT
@@ -17,7 +17,7 @@
 
 #pragma thumb on
 extern "C" {
-void *FUN_02336764(void)
+void *G2S_GetBG2CharPtr(void)
 {
     int mode = *(volatile int *)0x04001000 & 7;
     unsigned int cnt = *(volatile unsigned short *)0x0400100c;

@@ -1,7 +1,7 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02336728 name=FUN_02336728
+// decomp: module=unk_autoload_0 addr=0x02336728 name=G2_GetBG2CharPtr
 #pragma thumb on
-extern "C" int FUN_02336728(void)
+extern "C" int G2_GetBG2CharPtr(void)
 {
     volatile int *disp = (volatile int *)0x04000000;
     volatile unsigned short *dispstat = (volatile unsigned short *)0x0400000c;
