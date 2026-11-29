@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-u16 FUN_0232a4e8(void);
+u16 CommLink_GetAid(void);
 u32 CommLink_NextRandom(void);
 void FUN_02337584(const void *src, void *dest, u32 size);
 void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
@@ -19,12 +19,12 @@ void CommPort_AnnounceSend(void)
 
     msg.kind = COMM_PORT_MSG_DATA;
     msg.length = sizeof(msg);
-    msg.sender = FUN_0232a4e8();
+    msg.sender = CommLink_GetAid();
     msg.target = 0xffff;
     msg.size = G_023bd814.sendSize;
     msg.serial = CommLink_NextRandom();
     G_023bd814.unk_4 = msg.serial;
-    if (FUN_0232a4e8() != 0) {
+    if (CommLink_GetAid() != 0) {
         FUN_02337584(&msg, G_023bd814.buf_34, sizeof(msg));
         CommSendQueue_Add(13, G_023bd814.buf_34, sizeof(msg), 1, FUN_0232bf8c);
     } else if (!FUN_0232b794(&G_023bd864, &msg, sizeof(msg))) {

@@ -49,7 +49,7 @@ extern int CommRing_IsEmpty(void *);
 extern void FUN_0232b7ec(void *, void *, int);
 extern void FUN_02337584(const void *src, void *dst, int len);
 extern void CommSendQueue_Add(int, void *, u16, int, void *);
-extern int FUN_0232a4e8(void);
+extern int CommLink_GetAid(void);
 extern void CommPort_HostNextAnnounce(void);
 extern void FUN_0232becc(void);
 
@@ -69,7 +69,7 @@ void FUN_0232bf8c(struct Msg *msg)
             return;
         }
         if (G_023bd814.end == G_023bd814.cursor && G_023bd814.end != 0 &&
-            FUN_0232a4e8() == 0 && G_023bd814.state == 2) {
+            CommLink_GetAid() == 0 && G_023bd814.state == 2) {
             if (G_023bd814.done != 0)
                 G_023bd814.done(0, G_02369d04, G_023bd814.end);
             if (G_023bd814.pending != 0)
@@ -83,7 +83,7 @@ void FUN_0232bf8c(struct Msg *msg)
             CommPort_HostNextAnnounce();
             return;
         }
-        if (FUN_0232a4e8() == 0) {
+        if (CommLink_GetAid() == 0) {
             FUN_02337584(msg->data, &hdr, 0xc);
             G_023bd814.base = hdr.cursor;
         }
@@ -98,7 +98,7 @@ void FUN_0232bf8c(struct Msg *msg)
     G_023bd814.pending = 0;
     if (G_023bd814.flag != 3)
         return;
-    if (FUN_0232a4e8() != 0)
+    if (CommLink_GetAid() != 0)
         return;
     G_023bd814.flag = 0;
     CommPort_HostNextAnnounce();

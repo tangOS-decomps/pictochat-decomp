@@ -17,7 +17,7 @@ typedef struct {
     u32 offset;         /* 0x08: payload position in the message */
 } CommChunkHeader;
 
-u16 FUN_0232a4e8(void);
+u16 CommLink_GetAid(void);
 void FUN_02337584(const void *src, void *dest, u32 size);
 void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
 void FUN_0232bf8c(void *arg);
@@ -36,7 +36,7 @@ void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
     FUN_02337584(arg->data, &header, sizeof(header));
     FUN_02337584((u8 *)arg->data + sizeof(header), G_023bd814.buf_30 + header.offset, header.size);
 
-    if (FUN_0232a4e8() == 0) {
+    if (CommLink_GetAid() == 0) {
         if (G_023bd814.unk_20 == header.offset) {
             return;
         }
@@ -58,7 +58,7 @@ void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
     if (header.last != 1 || G_023bd814.peer == COMM_PEER_NONE) {
         return;
     }
-    if (header.sender == FUN_0232a4e8()) {
+    if (header.sender == CommLink_GetAid()) {
         if (G_023bd814.sending == 2) {
             G_023bd814.sending = 0;
         }

@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-u16 FUN_0232a4e8(void);
+u16 CommLink_GetAid(void);
 void CommPort_HostNextAnnounce(void);
 
 void CommPort_OnTransferDone(void *unused, const CommPortMsg *msg)
@@ -17,7 +17,7 @@ void CommPort_OnTransferDone(void *unused, const CommPortMsg *msg)
     if (G_023bd814.onReceive != NULL && msg->unk_c != 0) {
         G_023bd814.onReceive(G_023bd814.peer, G_023bd814.buf_30, G_023bd814.unk_18);
     }
-    if (FUN_0232a4e8() == 0 && G_023bd814.sending == 2) {
+    if (CommLink_GetAid() == 0 && G_023bd814.sending == 2) {
         G_023bd814.sending = 0;
         G_023bd814.peer = 0xffff;
     }
