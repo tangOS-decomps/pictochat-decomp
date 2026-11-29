@@ -4,7 +4,7 @@
 #pragma optimize_for_size on
 
 extern void FUN_023279bc(void);
-extern void FUN_023292e4(void);
+extern void Greeting_Show(void);
 extern void FUN_02328ce4(void);
 extern void FUN_023272c8(void);
 extern void FUN_02326c9c(void);
@@ -20,7 +20,7 @@ void SubScreenBlend_Init(void)
     fadeIn = Math_RatioFx4(G_0239be50, TRANSITION_HALF);
     FUN_02336428(REG_DB_BLDCNT, BLEND_PLANE_BG0, BLEND_PLANE_BG3, fadeIn, fadeOut);
     FUN_023279bc();
-    FUN_023292e4();
+    Greeting_Show();
     FUN_02328ce4();
     FUN_023272c8();
     FUN_02326c9c();
