@@ -294,7 +294,7 @@ name=G2S_SetWndOBJInsidePlane module=unk_autoload_0 addr=0x02328d80 size=0x1e
 name=SubScreen_LoadColorPalette module=unk_autoload_0 addr=0x02328da8 size=0x4c
 name=FUN_02328e04 module=unk_autoload_0 addr=0x02328e04 size=0xe
 name=FUN_02328e1c module=unk_autoload_0 addr=0x02328e1c size=0x3e
-name=FUN_02328e74 module=unk_autoload_0 addr=0x02328e74 size=0x2c
+name=Comm_ResetPeers module=unk_autoload_0 addr=0x02328e74 size=0x2c
 name=FUN_02328ea8 module=unk_autoload_0 addr=0x02328ea8 size=0x26a
 name=FUN_02329124 module=unk_autoload_0 addr=0x02329124 size=0x20
 name=Comm_SendDrawing module=unk_autoload_0 addr=0x02329144 size=0xca

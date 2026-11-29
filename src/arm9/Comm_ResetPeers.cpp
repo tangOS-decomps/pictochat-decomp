@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02328e74 name=FUN_02328e74
+// decomp: module=unk_autoload_0 addr=0x02328e74 name=Comm_ResetPeers
 #include "include/comm_queue.h"
 
 #pragma thumb on
@@ -16,7 +16,7 @@ void Comm_LeaveRoom(void);
 void FUN_02329524(void);
 
 /* Clears the room flag, optionally leaves the room, then wipes the peer table. */
-void FUN_02328e74(BOOL leave)
+void Comm_ResetPeers(BOOL leave)
 {
     G_023a0f0c = FALSE;
     if (leave) {

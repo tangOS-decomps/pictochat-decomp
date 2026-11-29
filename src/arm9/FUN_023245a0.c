@@ -17,7 +17,7 @@ extern u32 *FUN_023260bc(void);
 extern u16 *Owner_LoadNickname(void);
 extern int TextLayout_DrawGlyph(u16 *dest, u32 format, const u16 *name);
 extern void FUN_02326488(const u16 *text, int unk);
-extern void FUN_02328e74(int unk);
+extern void Comm_ResetPeers(int unk);
 extern void Sound_PlaySeq(int seq);
 
 BOOL FUN_023245a0(void)
@@ -34,7 +34,7 @@ BOOL FUN_023245a0(void)
 
         TextLayout_DrawGlyph(text, *format, Owner_LoadNickname());
         FUN_02326488(text, 0x11);
-        FUN_02328e74(1);
+        Comm_ResetPeers(1);
         G_0239be50 = 0;
         Sound_PlaySeq(SEQ_DIALOG_CLOSE);
         return TRUE;
