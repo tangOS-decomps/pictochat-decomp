@@ -37,7 +37,7 @@ extern void FUN_037ca02c(void *p);
 extern void WMSP_CancelVAlarm(void);
 extern void FUN_022ce658(void);
 extern void FUN_022ce784(void);
-extern void FUN_022d5870(int mask);
+extern void WMSP_CleanSendQueue(int aidBitmap);
 extern void FUN_022cfcd8(void);
 extern void WMSP_InitVAlarm(void);
 extern void FUN_022d0f8c(int arg);
@@ -103,7 +103,7 @@ void WMSP_InitStatus(int flags) {
     FUN_037cb534(token);
 
     if (torndown != 0) {
-        FUN_022d5870(0xffff);
+        WMSP_CleanSendQueue(0xffff);
     }
 
     for (i = 0; i < 0x20; i++) {
