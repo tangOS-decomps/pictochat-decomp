@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022ce3e8 name=FUN_022ce3e8
+// decomp: module=arm7 addr=0x022ce3e8 name=WlMlme_SendJoinReq
 // flags: -O4,s -noThumb
 
 typedef unsigned short u16;
@@ -63,7 +63,7 @@ extern u16 *FUN_022d0440(WlJoinReq *req);
 extern WlReply *FUN_037d14bc(void);
 extern void FUN_037d1464(WlReply *reply);
 
-int FUN_022ce3e8(int command, WlJoinReq *req)
+int WlMlme_SendJoinReq(int command, WlJoinReq *req)
 {
     WlConn *conn = G_023190dc.conn;
     u16 *result;

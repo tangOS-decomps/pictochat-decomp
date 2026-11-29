@@ -6,7 +6,7 @@
 // Validates an incoming request against the channel state machine at
 // 0x023190DC+0x550, builds an error response (opcode 0xa) and sends it via
 // func_037d1464 on any rejection, otherwise walks a chain of parse/verify
-// helpers (FUN_022d0960/FUN_022ce3e8/FUN_022d08ec/FUN_022cfdf8/FUN_022cfe58)
+// helpers (FUN_022d0960/WlMlme_SendJoinReq/FUN_022d08ec/FUN_022cfdf8/FUN_022cfe58)
 // and finally assembles a success response into a freshly allocated buffer
 // and sends it.
 
@@ -17,7 +17,7 @@ extern void func_037cb774(int value, void *dst, int len);
 extern void func_037cb820(void *dst, int value, int len);
 extern void func_037cb78c(void *a, void *b, int len);
 extern void *FUN_022d0960(void *p);
-extern int FUN_022ce3e8(int a, void *p);
+extern int WlMlme_SendJoinReq(int a, void *p);
 extern void *FUN_022d08ec(void *p);
 extern void *FUN_022cfdf8(void *p, int a, int b, int c);
 extern void *FUN_022cfe58(void *a, int b, void *c, int d, void *e, int f, void *g, unsigned short h);
@@ -101,7 +101,7 @@ void FUN_022d1518(void *arg0)
         }
 
         if (*(unsigned short *)((char *)m + 6) == 0x10) {
-            if (!FUN_022ce3e8(0xa, r4))
+            if (!WlMlme_SendJoinReq(0xa, r4))
                 return;
 
             {
