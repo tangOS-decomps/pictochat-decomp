@@ -133,3 +133,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02332188	FUN_02332188	OS_GetMacAddress	sdk	
 2026-11-29	unk_autoload_0	0x023321f4	FUN_023321f4	MATH_CountLeadingZerosFunc	sdk	
 2026-11-29	unk_autoload_0	0x02332290	FUN_02332290	OS_Terminate	sdk	
+2026-11-29	unk_autoload_0	0x0233237c	FUN_0233237c	CARDi_ResetLockOwner	coined	
+2026-11-29	unk_autoload_0	0x02332370	FUN_02332370	CARD_Enable	sdk	
