@@ -5,10 +5,11 @@
 extern u16 G_0238e1e4[OWNER_NICKNAME_MAX + 1];
 extern void FUN_02337424(const void *src, void *dest, u32 size);
 
-void Owner_LoadNickname(void)
+u16 *Owner_LoadNickname(void)
 {
     OwnerNickname *nickname = OWNER_NICKNAME;
 
     FUN_02337424(nickname->text, G_0238e1e4, nickname->length * sizeof(u16));
     G_0238e1e4[nickname->length] = 0;
+    return G_0238e1e4;
 }
