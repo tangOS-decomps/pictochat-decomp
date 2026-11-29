@@ -80,6 +80,12 @@ typedef struct PMGenCallbackInfo {
     struct PMGenCallbackInfo *next;
 } PMGenCallbackInfo;
 
+// Sleep callback priorities and how equal priorities are ordered.
+#define PM_CALLBACK_PRIORITY_MIN  (-255)
+#define PM_CALLBACK_PRIORITY_MAX  255
+#define PMi_INSERT_AFTER_SAME     0
+#define PMi_INSERT_BEFORE_SAME    1
+
 // pm.c's statics, reached through one base address (0x023c3564).
 typedef struct PMWork {
     u16 initialized;
@@ -110,6 +116,12 @@ void PMi_DummyCallback(u32 result, void *arg);
 void PMi_CallCallbackAndUnlock(u32 result);
 void PMi_SendPxiData(u32 data);
 void PMi_CommonCallback(int tag, u32 data, BOOL err);
+BOOL PMi_SetLCDPower(u32 sw, PMLEDStatus led, BOOL skip, BOOL isSync);
+void PMi_InsertList(PMGenCallbackInfo **listp, PMGenCallbackInfo *info, int priority, int method);
+void PMi_DeleteList(PMGenCallbackInfo **listp, PMGenCallbackInfo *info);
+void PMi_ExecuteList(PMGenCallbackInfo *p);
+void FUN_023397a8(PMGenCallbackInfo **listp, PMGenCallbackInfo *info, int priority, int method);
+void FUN_02339800(PMGenCallbackInfo **listp, PMGenCallbackInfo *info);
 void PMi_SendPxiDataArray(u32 *data, int num);
 u32 PM_SendUtilityCommandAsync(u32 number, u32 parameter, u16 *retValue, PMCallback callback, void *arg);
 u32 PM_SendUtilityCommand(u32 number, u16 parameter, u16 *retValue);
