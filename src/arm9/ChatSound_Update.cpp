@@ -1,9 +1,9 @@
 //cpp
 extern "C" {
-// decomp: module=unk_autoload_0 addr=0x023278a0 name=FUN_023278a0
+// decomp: module=unk_autoload_0 addr=0x023278a0 name=ChatSound_Update
 extern void FUN_02320970(void);
 extern void Melody_Update(void);
-void FUN_023278a0(void) {
+void ChatSound_Update(void) {
     FUN_02320970();
     Melody_Update();
 }
