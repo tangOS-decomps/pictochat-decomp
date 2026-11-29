@@ -1,6 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02331c10 name=OS_InitTick
 #include "include/os_tick.h"
 
+void OSi_CountUpTick(void);
+
 // Claims timer 0 and counts its overflows from now on.
 void OS_InitTick(void)
 {
@@ -13,7 +15,7 @@ void OS_InitTick(void)
         reg_OS_TM0CNT_L = 0;
         reg_OS_TM0CNT_H = OSi_TICK_TIMER_CONTROL;
 
-        OS_SetIrqFunction(OS_IE_TIMER0, FUN_02331c68);
+        OS_SetIrqFunction(OS_IE_TIMER0, OSi_CountUpTick);
         (void)OS_EnableIrqMask(OS_IE_TIMER0);
 
         OSi_NeedResetTimer = FALSE;
