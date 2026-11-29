@@ -57,7 +57,7 @@ extern void WlWork_ResetSlotLists(void);
 extern void FUN_022da700(void);
 extern void WlWork_ClearPendingJob(void);
 extern void WlWork_InitStationTable(void);
-extern void FUN_022d8984(void);
+extern void WlWork_CreateAlarms(void);
 extern void WlWork_LoadRfInfo(void);
 extern void FUN_022d923c(void);
 extern void WlHw_Shutdown(void);
@@ -68,7 +68,7 @@ extern void FUN_022d956c(void);
 extern void WlHw_InitBbFromFirmware(void);
 extern void WlParam_LoadFromFirmware(void);
 extern void WlHw_StopRf(void);
-extern void FUN_022d98d8(void);
+extern void WlIntr_Enable(void);
 
 #define G_0380fff4 (*(Ctx **)0x0380fff4)
 
@@ -106,7 +106,7 @@ unsigned short WlWork_Init(Config *cfg)
     FUN_022da700();
     WlWork_ClearPendingJob();
     WlWork_InitStationTable();
-    FUN_022d8984();
+    WlWork_CreateAlarms();
 
     if (WlWork_CheckConfigCrc(&probe) != 0) {
         G_0380fff4->f33e |= 0x80;
@@ -126,7 +126,7 @@ unsigned short WlWork_Init(Config *cfg)
     FUN_037c9818(G_0380fff4->f18, (void *)0x037f8820, 0, cfg->f04, cfg->f08,
                  cfg->f0c);
     FUN_037c9b30(G_0380fff4->f18);
-    FUN_022d98d8();
+    WlIntr_Enable();
 
     return G_0380fff4->f33e;
 }
