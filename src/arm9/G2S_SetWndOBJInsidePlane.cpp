@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02328d80 name=FUN_02328d80
+// decomp: module=unk_autoload_0 addr=0x02328d80 name=G2S_SetWndOBJInsidePlane
 
 // Writes a 6-bit field into sub BG2CNT (0x0400104a) and optionally sets bit 13.
 //
@@ -9,7 +9,7 @@
 
 #pragma thumb on
 extern "C" {
-void FUN_02328d80(int a, int b)
+void G2S_SetWndOBJInsidePlane(int a, int b)
 {
     unsigned short *p = (unsigned short *)0x0400104a;
     int v = (~0x3f00 & *p) | (a << 8);
