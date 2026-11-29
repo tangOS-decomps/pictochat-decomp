@@ -842,9 +842,9 @@ name=SVC_FastCopy module=unk_autoload_0 addr=0x02332d32 size=0x4
 name=SVC_GetCRC16 module=unk_autoload_0 addr=0x02332d3a size=0x4
 name=SVC_IsDebuggerPresent module=unk_autoload_0 addr=0x02332d42 size=0x4
 name=SVC_CustomCall module=unk_autoload_0 addr=0x02332d4e size=0x4
-name=SafeStoreByte module=unk_autoload_0 addr=0x02332d84 size=0xe
-name=FUN_02332d94 module=unk_autoload_0 addr=0x02332d94 size=0xc
-name=FUN_02332da4 module=unk_autoload_0 addr=0x02332da4 size=0x50
+name=__wctomb_noconv module=unk_autoload_0 addr=0x02332d84 size=0xe
+name=wctomb module=unk_autoload_0 addr=0x02332d94 size=0xc
+name=wcstombs module=unk_autoload_0 addr=0x02332da4 size=0x50
 name=memcpy_bytes module=unk_autoload_0 addr=0x02332df4 size=0x1a
 name=FUN_02332e10 module=unk_autoload_0 addr=0x02332e10 size=0xc
 name=memchr module=unk_autoload_0 addr=0x02332e1c size=0x1c

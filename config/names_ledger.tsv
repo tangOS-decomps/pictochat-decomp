@@ -160,3 +160,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02332c04	FUN_02332c04	CTRDGi_InitTaskThread	sdk	
 2026-11-29	unk_autoload_0	0x02332c74	FUN_02332c74	CTRDGi_TaskThread	sdk	
 2026-11-29	unk_autoload_0	0x02332c68	InvokeSystemCallback	CTRDGi_InitTaskInfo	sdk	
+2026-11-29	unk_autoload_0	0x02332d84	SafeStoreByte	__wctomb_noconv	sdk	
+2026-11-29	unk_autoload_0	0x02332d94	FUN_02332d94	wctomb	sdk	
+2026-11-29	unk_autoload_0	0x02332da4	FUN_02332da4	wcstombs	sdk	

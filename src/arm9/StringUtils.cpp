@@ -163,11 +163,11 @@ int wcslen(const unsigned short *p) {
 
 }
 
-// --- SafeStoreByte.cpp ---
+// --- __wctomb_noconv.cpp ---
 //cpp
 extern "C" {
-// decomp: module=unk_autoload_0 addr=0x02332d84 name=SafeStoreByte
-int SafeStoreByte(char *ptr, char val) {
+// decomp: module=unk_autoload_0 addr=0x02332d84 name=__wctomb_noconv
+int __wctomb_noconv(char *ptr, char val) {
     if (ptr == 0) {
         return 0;
     }
