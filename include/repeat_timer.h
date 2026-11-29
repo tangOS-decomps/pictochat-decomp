@@ -35,9 +35,9 @@ u16 Palette_GetActiveColor(const RepeatTimer *timer);
 int Input_GetTrigger(int mask);
 int Input_GetHeld(int mask);
 
-void FUN_023251e8(u16 mask);
-void FUN_02325204(void);
-u16 FUN_02325250(void);
+void KeyRepeat_Init(u16 mask);
+void KeyRepeat_Update(void);
+u16 KeyRepeat_GetRepeated(void);
 u16 FUN_02325278(void);
 #ifdef __cplusplus
 }

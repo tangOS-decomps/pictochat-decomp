@@ -209,9 +209,9 @@ name=Palette_StepAnimation module=unk_autoload_0 addr=0x0232519c size=0x28
 name=Palette_ResetState module=unk_autoload_0 addr=0x023251c4 size=0x8
 name=FUN_023251cc module=unk_autoload_0 addr=0x023251cc size=0x16
 name=Palette_GetActiveColor module=unk_autoload_0 addr=0x023251e4 size=0x4
-name=FUN_023251e8 module=unk_autoload_0 addr=0x023251e8 size=0x14
-name=FUN_02325204 module=unk_autoload_0 addr=0x02325204 size=0x42
-name=FUN_02325250 module=unk_autoload_0 addr=0x02325250 size=0x1e
+name=KeyRepeat_Init module=unk_autoload_0 addr=0x023251e8 size=0x14
+name=KeyRepeat_Update module=unk_autoload_0 addr=0x02325204 size=0x42
+name=KeyRepeat_GetRepeated module=unk_autoload_0 addr=0x02325250 size=0x1e
 name=FUN_02325278 module=unk_autoload_0 addr=0x02325278 size=0x1e
 name=FUN_0232529c module=unk_autoload_0 addr=0x0232529c size=0x6c
 name=FUN_02325308 module=unk_autoload_0 addr=0x02325308 size=0xd4

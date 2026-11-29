@@ -127,3 +127,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02323de0	FUN_02323de0	Kana_ToggleSmall	coined	swaps a kana with its small form through the pair at 0x0233af04, first stripping a dakuten or handakuten (via FUN_02323e60 / Kana_ToggleHandakuten) when ch is in those tables; 0x3000 passes through
 2026-11-29	unk_autoload_0	0x02323eb0	FUN_02323eb0	Kana_ToggleHandakuten	coined	swaps a kana with its handakuten form through the pair at 0x0233aefc, first undoing a small form via Kana_ToggleSmall; 0x3000 passes through
 2026-11-29	unk_autoload_0	0x02323f00	FUN_02323f00	Kana_CycleVariant	coined	finds ch in one of the 4 variant strings at 0x0233af0c and returns the same index from the next string that has a real entry (not 0x3000), else ch
+2026-11-29	unk_autoload_0	0x023251e8	FUN_023251e8	KeyRepeat_Init	coined	resets the key repeat timer at 0x0239c108 to the default 40/45 frames, stores the button mask at +8 and clears the held keys at +0xa
+2026-11-29	unk_autoload_0	0x02325204	FUN_02325204	KeyRepeat_Update	coined	latches newly pressed mask buttons (Input_GetTrigger) as the held keys, steps the repeat timer while they stay held (Input_GetHeld) and resets it on release
+2026-11-29	unk_autoload_0	0x02325250	FUN_02325250	KeyRepeat_GetRepeated	coined	returns the held keys still down (Input_GetHeld) on the frames the repeat timer is due, else 0

@@ -10,5 +10,5 @@ u16 FUN_02325278(void)
 {
     if (Input_GetTrigger(PAD_ALL_KEYS))
         return (u16)Input_GetTrigger(PAD_ALL_KEYS);
-    return FUN_02325250();
+    return KeyRepeat_GetRepeated();
 }
