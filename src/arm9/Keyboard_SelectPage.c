@@ -15,6 +15,6 @@ void Keyboard_SelectPage(int index)
         pages[1] = KEYBOARD_PAGE_0;
         pages[2] = KEYBOARD_PAGE_2;
     }
-    FUN_023236cc(pages[index]);
+    Keyboard_LoadPage(pages[index]);
     FUN_02320978(0x14);
 }

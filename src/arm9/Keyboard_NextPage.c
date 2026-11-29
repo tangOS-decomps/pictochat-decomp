@@ -14,8 +14,8 @@ void Keyboard_NextPage(void)
     };
 
     if (OWNER_CONFIG->language == LANGUAGE_JAPANESE)
-        FUN_023236cc(nextPage[0][G_0238ef0c.panel.page]);
+        Keyboard_LoadPage(nextPage[0][G_0238ef0c.panel.page]);
     else
-        FUN_023236cc(nextPage[1][G_0238ef0c.panel.page]);
+        Keyboard_LoadPage(nextPage[1][G_0238ef0c.panel.page]);
     FUN_02320978(0x14);
 }

@@ -32,6 +32,14 @@ typedef struct {
     u16 count;
 } KeyLayout;
 
+/* Hold-to-repeat timer: fires at firstDelay, then every (repeatAt - firstDelay) frames. */
+typedef struct {
+    u16 count;
+    u16 firstDelay;
+    u16 repeatAt;
+    u16 fired;
+} RepeatTimer;
+
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -39,7 +47,7 @@ typedef struct {
     KeyboardCallback callback;
     void *callbackArg;
     const u16 *keyChars;
-    u8 unk_18[8];
+    RepeatTimer repeat;
     u16 action;
     u16 unk_22;
     u16 unk_24;
@@ -50,6 +58,12 @@ typedef struct {
     BOOL unk_34;
 } KeyboardPanel;
 
+/* A key character table: a count followed by the characters. */
+typedef struct {
+    u16 count;
+    u16 chars[1];
+} KeyCharTable;
+
 typedef struct {
     u32 unk_0;
     s32 x;
@@ -59,12 +73,22 @@ typedef struct {
 
 extern Keyboard G_0238ef0c;
 extern const KeyRect G_0233af1c[2];
+extern KeyLayout G_0233af2c[KEYBOARD_PAGE_COUNT];
+extern const KeyCharTable G_0233fc8c;
+extern const KeyCharTable G_0233fdb4;
+extern const KeyCharTable G_0233fd44;
+extern const KeyCharTable G_0233fef4;
+extern const KeyCharTable G_0233fe84;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 const KeyRect *Keyboard_FindKeyAt(KeyboardPanel *panel, int x, int y);
-void FUN_023236cc(s32 page);
+void Keyboard_LoadPage(s32 page);
+void FUN_0232518c(RepeatTimer *timer, int firstDelay, int period);
+void FUN_023231f4(KeyboardPanel *panel);
+void FUN_023232e8(KeyboardPanel *panel);
+void FUN_023240f4(KeyboardPanel *panel);
 #ifdef __cplusplus
 }
 #endif
