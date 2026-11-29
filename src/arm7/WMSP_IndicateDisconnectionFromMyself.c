@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d2ad8 name=FUN_022d2ad8
+// decomp: module=arm7 addr=0x022d2ad8 name=WMSP_IndicateDisconnectionFromMyself
 // flags: -O4,s -noThumb
 // size: 0xc4 - the nominal 0xbc excludes the two trailing pool words
 // (0x023190dc and 0x0000f001).
@@ -31,7 +31,7 @@ extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *msg);
 extern void FUN_037cb8b4(const void *src, void *dst, unsigned int len);
 
-void FUN_022d2ad8(int mode, unsigned short id, const void *mac)
+void WMSP_IndicateDisconnectionFromMyself(int mode, unsigned short id, const void *mac)
 {
     unsigned short *msg;
     Conn *conn;

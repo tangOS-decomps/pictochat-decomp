@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d24f4 name=FUN_022d24f4
+// decomp: module=arm7 addr=0x022d24f4 name=WMSP_Disconnect
 // flags: -O4,s -noThumb
 
 // Runs the type-0xd query for `req` and, when it comes back with status 1,
@@ -23,7 +23,7 @@ extern int FUN_022d254c(Req *req, int mode, unsigned short *out);
 extern void *func_037d14bc(void);
 extern void func_037d1464(void *msg);
 
-void FUN_022d24f4(Req *req)
+void WMSP_Disconnect(Req *req)
 {
     unsigned short out;
     unsigned short id = (unsigned short)req->f4;
