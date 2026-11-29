@@ -870,7 +870,7 @@ name=wcsncmp module=unk_autoload_0 addr=0x02334680 size=0x26
 name=wcschr module=unk_autoload_0 addr=0x023346a8 size=0x24
 name=copysign module=unk_autoload_0 addr=0x023346cc size=0x1c
 name=fabs module=unk_autoload_0 addr=0x023346ec size=0x14
-name=FUN_02334704 module=unk_autoload_0 addr=0x02334704 size=0x6a
+name=frexp module=unk_autoload_0 addr=0x02334704 size=0x6a
 name=FUN_02334784 module=unk_autoload_0 addr=0x02334784 size=0x146
 name=FUN_023348fc module=unk_autoload_0 addr=0x023348fc size=0x4a
 name=FUN_02334948 module=unk_autoload_0 addr=0x02334948 size=0x32
@@ -886,7 +886,7 @@ name=FUN_02334f88 module=unk_autoload_0 addr=0x02334f88 size=0xe
 name=FUN_02334f98 module=unk_autoload_0 addr=0x02334f98 size=0x46
 name=FUN_02334fe8 module=unk_autoload_0 addr=0x02334fe8 size=0x304
 name=FUN_02335300 module=unk_autoload_0 addr=0x02335300 size=0x88
-name=FUN_0233538c module=unk_autoload_0 addr=0x0233538c size=0x360
+name=_dmul module=unk_autoload_0 addr=0x0233538c size=0x360
 name=FUN_02335708 module=unk_autoload_0 addr=0x02335708 size=0x3b0
 name=FUN_02335abc module=unk_autoload_0 addr=0x02335abc size=0x9c
 name=FUN_02335b58 module=unk_autoload_0 addr=0x02335b58 size=0x8c

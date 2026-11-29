@@ -173,3 +173,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x023346a8	FUN_023346a8	wcschr	sdk	
 2026-11-29	unk_autoload_0	0x023346cc	FUN_023346cc	copysign	sdk	
 2026-11-29	unk_autoload_0	0x023346ec	FUN_023346ec	fabs	sdk	
+2026-11-29	unk_autoload_0	0x0233538c	FUN_0233538c	_dmul	sdk	
+2026-11-29	unk_autoload_0	0x02334704	FUN_02334704	frexp	sdk	
