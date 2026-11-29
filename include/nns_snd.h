@@ -226,7 +226,13 @@ void NNSi_SndStrmShutdown(NNSSndStrm *stream);
 // or an effect that feeds captured blocks to a callback.
 enum {
     NNS_SND_CAPTURE_TYPE_REVERB = 0,
-    NNS_SND_CAPTURE_TYPE_EFFECT = 1
+    NNS_SND_CAPTURE_TYPE_EFFECT = 1,
+    NNS_SND_CAPTURE_TYPE_SAMPLING = 2
+};
+
+enum {
+    NNS_SND_CAPTURE_FORMAT_PCM16 = 0,
+    NNS_SND_CAPTURE_FORMAT_PCM8 = 1
 };
 
 typedef void (*NNSSndCaptureCallback)(void *bufferL, void *bufferR, u32 len, int format, void *arg);
@@ -267,10 +273,9 @@ extern u8 G_023beedc[];             // OSMessageQueue for the effect callbacks
 
 void NNSi_SndCaptureStop(void);
 void NNS_SndCaptureStopEffect(void);
-BOOL FUN_0232f0d0(int type, void *bufL, void *bufR, u32 bufSize, int format, int repeat,
-                  int loopStart, int pan, int sampleRate, int volume, int unk_a,
-                  int unk_b, int interval, void (*callback)(void *, void *, u32, int, void *),
-                  void *arg);   // StartCapture
+BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int format, int capIn,
+                  int capOut, BOOL repeat, int sampleRate, int volume, int panL, int panR,
+                  int numBlocks, NNSSndCaptureCallback callback, void *arg);  // StartCapture
 void FUN_02331504(void *start, u32 size);                   // DC_FlushRange
 
 int FUN_023312a0(void *mq, void **msg, int flags);  // OS_ReceiveMessage
