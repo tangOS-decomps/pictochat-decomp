@@ -186,7 +186,7 @@ extern void DrawCanvas_Send(void *);
 extern void DrawCanvas_CopyFromLog(void *);
 extern void DrawCanvas_ClearWithSound(void *);
 extern void ChatLog_CursorUp(void);
-extern void FUN_02327ce0(void);
+extern void ChatLog_ScrollUp(void);
 extern void FUN_02327d24(void);
 extern void FUN_02327d68(void);
 extern void NameTag_DrawFrame(void);
@@ -487,7 +487,7 @@ void FUN_02327e80(void)
                     G_0239fe68.dir = 4;
                     G_0239fe68.repeat = (G_0239fe68.repeat + 1) % 10;
                     if (G_0239fe68.repeat == 0) {
-                        FUN_02327ce0();
+                        ChatLog_ScrollUp();
                     }
                 }
                 if (!(held & 0x100)) {
