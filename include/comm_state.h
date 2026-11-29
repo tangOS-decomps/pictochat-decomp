@@ -75,6 +75,39 @@ typedef struct {
 
 typedef void (*CommCallback)(const CommCallbackArg *arg);
 
+/* Host-side events: a child joined or left (laid out like WMStartParentCallback). */
+typedef struct {
+    u16 command;
+    u16 result;
+    u16 wlCmdID;
+    u16 wlResult;
+    u16 state;
+    u8 macAddress[6];   /* 0x0a */
+    u16 aid;            /* 0x10 */
+} CommParentEventArg;
+
+/* Child-side connect result (laid out like WMStartConnectCallback). */
+typedef struct {
+    u16 command;
+    u16 result;
+    u16 wlCmdID;
+    u16 wlResult;
+    u16 state;
+    u16 aid;            /* 0x0a: our association id */
+} CommConnectArg;
+
+/* Data received on the control port (laid out like WMPortRecvCallback). */
+typedef struct {
+    u16 command;
+    u16 result;
+    u16 state;
+    u16 port;
+    void *recvBuf;
+    void *data;         /* 0x0c */
+    u16 length;         /* 0x10 */
+    u16 aid;            /* 0x12 */
+} CommPortRecvArg;
+
 /* Wireless session state at 0x023bd5e0; FUN_0232996c returns .state. */
 typedef struct {
     u16 unk_0;
@@ -134,10 +167,10 @@ typedef struct {
     u16 unk_0;
     u16 bufSize_18;     /* 0x02: size of buf_18 */
     u16 gameInfoLength; /* 0x04 */
-    u16 unk_6;
+    u16 memberCount;    /* 0x06: including ourselves */
     u16 tgid;           /* 0x08: bumped each time a room is opened */
     u16 bufSize_28;     /* 0x0a: size of buf_28 */
-    volatile u16 unk_c;
+    volatile u16 aid;   /* 0x0c: 0 when hosting, 0xffff when not linked */
     u8 pad_e[2];
     u32 unk_10;
     u32 unk_14;

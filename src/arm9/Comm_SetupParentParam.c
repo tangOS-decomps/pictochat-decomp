@@ -12,8 +12,8 @@ u32 CommLink_NextRandom(void);
 
 void Comm_SetupParentParam(void)
 {
-    G_023bd698.unk_6 = 1;
-    Comm_SetGameInfo(COMM_TAG_JOIN_LATER, G_023bd698.unk_6);
+    G_023bd698.memberCount = 1;
+    Comm_SetGameInfo(COMM_TAG_JOIN_LATER, G_023bd698.memberCount);
     G_023bd698.gameInfoLength = sizeof(CommGameInfo);
     FUN_0233746c(0, G_023bd698.parentParam, sizeof(CommParentParam));
     G_023bd698.parentParam->ggid = 0;

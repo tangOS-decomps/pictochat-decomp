@@ -13,7 +13,7 @@ void CommLink_Reset(void)
     CommMacAddr none;
     int i;
 
-    G_023bd698.unk_c = 0xffff;
+    G_023bd698.aid = 0xffff;
     G_023bd698.unk_38 = 0;
     G_023bd698.unk_30 = 0;
     G_023bd698.unk_40 = 0;

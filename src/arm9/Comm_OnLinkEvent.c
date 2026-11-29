@@ -8,7 +8,7 @@
 BOOL Comm_HandleRequest(void);
 BOOL FUN_0232ad80(void);
 void FUN_0232ad10(const CommCallbackArg *arg);
-void FUN_0232ac60(const CommCallbackArg *arg);
+void Comm_OnControlPacket(const CommCallbackArg *arg);
 
 void Comm_OnLinkEvent(const CommCallbackArg *arg)
 {
@@ -22,10 +22,10 @@ void Comm_OnLinkEvent(const CommCallbackArg *arg)
         return;
     }
     if (arg->state == COMM_IND_STATE_PEER_CHANGED) {
-        if (G_023bd698.unk_c != 0 && G_023bd698.unk_c < COMM_PEER_COUNT) {
+        if (G_023bd698.aid != 0 && G_023bd698.aid < COMM_PEER_COUNT) {
             FUN_0232ad10(arg);
         } else {
-            FUN_0232ac60(arg);
+            Comm_OnControlPacket(arg);
         }
     }
 }
