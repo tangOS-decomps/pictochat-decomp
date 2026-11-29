@@ -40,7 +40,7 @@ typedef struct WlWork {
 
 #define WL_WORK (*(WlWork **)0x0380fff4)
 
-extern int FUN_022da108(void);
+extern unsigned short FUN_022da108(unsigned int aid);
 extern WlTxNode *FUN_037c5b10(WlTxNode *node);
 extern void FUN_022d9bf0(WlTxFrame *frame);
 extern void FUN_022d9b60(WlTxFrame *frame);
@@ -54,7 +54,7 @@ void WlTx_CancelAid(unsigned short aid)
     int removed = 0;
     unsigned int q;
 
-    if (!FUN_022da108()) {
+    if (!FUN_022da108(aid)) {
         return;
     }
     for (q = 0; q < 3; q++) {
