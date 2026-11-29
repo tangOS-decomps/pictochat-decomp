@@ -1,6 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232e754 name=NNS_SndInit
 #include "include/nns_snd.h"
 
+void NNSi_SndBeginSleep(void *arg);
+void NNSi_SndEndSleep(void *arg);
+
 void NNS_SndInit(void)
 {
     if (sSndMain.initialized)
@@ -9,9 +12,9 @@ void NNS_SndInit(void)
 
     FUN_02337958();
 
-    sSndMain.preSleepCallback.callback = FUN_0232e7d4;
+    sSndMain.preSleepCallback.callback = NNSi_SndBeginSleep;
     sSndMain.preSleepCallback.arg = NULL;
-    sSndMain.postSleepCallback.callback = FUN_0232e7fc;
+    sSndMain.postSleepCallback.callback = NNSi_SndEndSleep;
     sSndMain.postSleepCallback.arg = NULL;
     FUN_0233984c(&sSndMain.preSleepCallback);
     FUN_02339864(&sSndMain.postSleepCallback);
