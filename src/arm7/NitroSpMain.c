@@ -75,12 +75,12 @@ extern void FUN_022c09f8(unsigned int mask);
 extern void FUN_022c0a04(void);
 extern void FUN_022c0a10(int heap);
 extern void FUN_022c0a20(void *thread);
-extern void FUN_022c3d42(void);
+extern void SVC_Halt(void);
 extern void Main_SetSyncFlags(unsigned int bits);
-extern void FUN_022c3d28(unsigned int count);
+extern void SVC_WaitByLoop(unsigned int count);
 extern void FUN_022c0a2c(int clear, unsigned int mask);
 extern unsigned int Main_GetBootState(void);
-extern void FUN_022c3d6c(const void *src, void *dst, unsigned int ctrl);
+extern void SVC_CpuSetFast(const void *src, void *dst, unsigned int ctrl);
 extern unsigned short Main_DisableIrq(void);
 extern void FUN_022c0a38(unsigned int mask);
 extern void Main_PatchBootEntry(void);
@@ -169,12 +169,12 @@ void NitroSpMain(void)
     SP_MAIN_WORK->busy = 1;
     FUN_022c0a20(G_03804a48);
     while (SP_MAIN_WORK->busy != 0)
-        FUN_022c3d42();
+        SVC_Halt();
     SP_BOOT_INFO->unk08 = G_03804a20.unk20 << 3;
 
     Main_SetSyncFlags(0x4000);
     while ((SP_BOOT_INFO->syncFlags & 0x8000) == 0)
-        FUN_022c3d28(0x1000);
+        SVC_WaitByLoop(0x1000);
 
     SP_MAIN_WORK->copyDest = 0x02000000;
     SP_MAIN_WORK->copyRemain = 0x2a0000;
@@ -191,7 +191,7 @@ void NitroSpMain(void)
                 if (SP_MAIN_WORK->copyRemain < 0x30000)
                     chunk = SP_MAIN_WORK->copyRemain;
                 zero0 = 0;
-                FUN_022c3d6c(&zero0, (void *)SP_MAIN_WORK->copyDest, CPU_SET_FILL | ((chunk / 4) & 0x1fffff));
+                SVC_CpuSetFast(&zero0, (void *)SP_MAIN_WORK->copyDest, CPU_SET_FILL | ((chunk / 4) & 0x1fffff));
                 SP_MAIN_WORK->copyDest += chunk;
                 SP_MAIN_WORK->copyRemain -= chunk;
             }
@@ -208,15 +208,15 @@ void NitroSpMain(void)
             FUN_022c0a38(0);
             Main_PatchBootEntry();
             zero1 = 0;
-            FUN_022c3d6c(&zero1, arenaLo, clearCtrl);
+            SVC_CpuSetFast(&zero1, arenaLo, clearCtrl);
             for (dma = 0; dma <= 3; dma++)
                 FUN_022c6f40(dma);
             zero2 = 0;
-            FUN_022c3d6c(&zero2, (void *)0x040000b0, CPU_SET_FILL | 0x23);
+            SVC_CpuSetFast(&zero2, (void *)0x040000b0, CPU_SET_FILL | 0x23);
             zero3 = 0;
-            FUN_022c3d6c(&zero3, (void *)0x04000400, CPU_SET_FILL | 0x41);
+            SVC_CpuSetFast(&zero3, (void *)0x04000400, CPU_SET_FILL | 0x41);
             zero4 = 0;
-            FUN_022c3d6c(&zero4, (void *)0x04000508, CPU_SET_FILL | 5);
+            SVC_CpuSetFast(&zero4, (void *)0x04000508, CPU_SET_FILL | 5);
             REG_DISPSTAT = 0;
             REG_SPICNT = 0;
             REG_IPCFIFOCNT = 0x4008;

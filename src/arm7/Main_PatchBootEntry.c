@@ -13,7 +13,7 @@ extern const unsigned int G_03804324[];
 extern const unsigned int G_03804338[];
 extern const unsigned int G_0380434c[];
 extern const unsigned int G_03804384[];
-extern void FUN_022c3d6c(const void *src, void *dst, unsigned int ctrl);
+extern void SVC_CpuSetFast(const void *src, void *dst, unsigned int ctrl);
 void Main_PatchBootEntry(void)
 {
     unsigned int *hit;
@@ -54,7 +54,7 @@ done:
         return;
 
     if (*(unsigned char *)0x02fff87a == 1) {
-        FUN_022c3d6c(patch, hit, 5);
+        SVC_CpuSetFast(patch, hit, 5);
         return;
     }
     if (*(unsigned short *)0x02fffc40 == 2)
