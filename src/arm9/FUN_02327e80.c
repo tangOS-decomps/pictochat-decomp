@@ -161,7 +161,7 @@ extern void Keyboard_NextPage(void);
 extern int Keyboard_GetPage(void);
 extern void FUN_02323840(void);
 extern int Keyboard_GetEnteredKey(void);
-extern int FUN_02323d14(void);
+extern int Keyboard_IsKeyPressed(void);
 extern void Keyboard_GetTouchedKeyCorners(void *);
 extern void FUN_02323f74(void);
 extern void RepeatTimer_Step(void *);
@@ -730,7 +730,7 @@ void FUN_02327e80(void)
     OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x1c, 0);
     OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x1d, 0);
     if ((G_0239fe68.state == 0 || G_0239fe68.state == 7) && G_0239fe68.sel == -1 &&
-        FUN_02323d14() == 0) {
+        Keyboard_IsKeyPressed() == 0) {
         DrawCanvas_UpdatePen(app, 0);
     }
     if (G_0239fe68.state == 0 || G_0239fe68.state == 7) {
