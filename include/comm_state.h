@@ -121,6 +121,13 @@ typedef struct {
     u8 pad_38[8];
 } CommParentParam;
 
+/* Header in front of each control packet a host sends. */
+typedef struct {
+    u16 kind;
+    u16 size;           /* header plus payload */
+    u32 seed;           /* fresh CommLink random value */
+} CommPacketHeader;
+
 /* Link state block at 0x023bd698. */
 typedef struct {
     u16 unk_0;
