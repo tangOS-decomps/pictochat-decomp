@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232b270 name=FUN_0232b270
+// decomp: module=unk_autoload_0 addr=0x0232b270 name=Comm_ReopenRoom
 #include "include/comm_state.h"
 
 #pragma thumb on
@@ -18,7 +18,7 @@ BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
 void OS_CancelAlarm(void *alarm);
 void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *arg), void *arg);
 
-void FUN_0232b270(const CommCallbackArg *arg)
+void Comm_ReopenRoom(const CommCallbackArg *arg)
 {
     Comm_ClearBusy();
     if (arg->result == 0) {

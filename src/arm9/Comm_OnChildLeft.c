@@ -8,7 +8,7 @@ void CommLink_SendPeerTable(void);
 void Comm_SetState(int state);
 void CommPort_Reset(void);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
-void FUN_0232b270(const CommCallbackArg *arg);
+void Comm_ReopenRoom(const CommCallbackArg *arg);
 
 void Comm_OnChildLeft(const CommParentEventArg *arg)
 {
@@ -20,7 +20,7 @@ void Comm_OnChildLeft(const CommParentEventArg *arg)
         Comm_SetState(2);
         if (G_023bd698.leaveRequested == 0) {
             CommPort_Reset();
-            Comm_BeginRequest(FUN_0232b270, FALSE);
+            Comm_BeginRequest(Comm_ReopenRoom, FALSE);
         }
     }
 }

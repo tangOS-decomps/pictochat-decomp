@@ -6,7 +6,7 @@
 void CommPort_Reset(void);
 void FUN_0232a648(u16 aid, const u8 *macAddress);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
-void FUN_0232b270(const CommCallbackArg *arg);
+void Comm_ReopenRoom(const CommCallbackArg *arg);
 
 void Comm_OnDisconnected(void)
 {
@@ -16,6 +16,6 @@ void Comm_OnDisconnected(void)
         if (Comm_GetState() == 6) {
             G_023bd698.unk_14 = 1;
         }
-        Comm_BeginRequest(FUN_0232b270, FALSE);
+        Comm_BeginRequest(Comm_ReopenRoom, FALSE);
     }
 }
