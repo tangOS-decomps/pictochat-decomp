@@ -401,11 +401,11 @@ name=Comm_OnParentEvent module=unk_autoload_0 addr=0x0232ae14 size=0x70
 name=FUN_0232ae88 module=unk_autoload_0 addr=0x0232ae88 size=0x14
 name=Comm_OnLinkClosed module=unk_autoload_0 addr=0x0232aea0 size=0x76
 name=FUN_0232af28 module=unk_autoload_0 addr=0x0232af28 size=0x2a
-name=FUN_0232af58 module=unk_autoload_0 addr=0x0232af58 size=0x96
+name=Comm_OnChildEvent module=unk_autoload_0 addr=0x0232af58 size=0x96
 name=FUN_0232b00c module=unk_autoload_0 addr=0x0232b00c size=0x20
-name=FUN_0232b030 module=unk_autoload_0 addr=0x0232b030 size=0x2e
+name=Comm_OnDisconnectDone module=unk_autoload_0 addr=0x0232b030 size=0x2e
 name=FUN_0232b064 module=unk_autoload_0 addr=0x0232b064 size=0x30
-name=FUN_0232b09c module=unk_autoload_0 addr=0x0232b09c size=0x30
+name=Comm_OnGameInfoSet module=unk_autoload_0 addr=0x0232b09c size=0x30
 name=FUN_0232b0d0 module=unk_autoload_0 addr=0x0232b0d0 size=0x4c
 name=FUN_0232b124 module=unk_autoload_0 addr=0x0232b124 size=0x90
 name=FUN_0232b1c0 module=unk_autoload_0 addr=0x0232b1c0 size=0x1c
