@@ -158,3 +158,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02332964	FUN_02332964	CTRDG_Enable	sdk	
 2026-11-29	unk_autoload_0	0x02332be8	FUN_02332be8	CTRDG_TerminateForPulledOut	sdk	
 2026-11-29	unk_autoload_0	0x02332c04	FUN_02332c04	CTRDGi_InitTaskThread	sdk	
+2026-11-29	unk_autoload_0	0x02332c74	FUN_02332c74	CTRDGi_TaskThread	sdk	
+2026-11-29	unk_autoload_0	0x02332c68	InvokeSystemCallback	CTRDGi_InitTaskInfo	sdk	

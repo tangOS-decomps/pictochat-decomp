@@ -11,15 +11,14 @@ int GetContextField14(int *p)
     return p[14];
 }
 
-// --- InvokeSystemCallback.cpp ---
-// decomp: module=unk_autoload_0 addr=0x02332c68 name=InvokeSystemCallback
-// Ghidra's cached size (8) excludes this function's trailing literal-pool
-// word (the FUN_023374f0 callee pointer, physically right after `bx r3`) -
-// same undercounting bug documented in notes/tooling.md; true size is 0xc.
+// --- CTRDGi_InitTaskInfo ---
+// decomp: module=unk_autoload_0 addr=0x02332c68 name=CTRDGi_InitTaskInfo
+// Clears one Game Pak task request (sizeof(CTRDGTaskInfo) = 0x24) with
+// MI_CpuFill8 (FUN_023374f0). Ghidra's size (8) leaves out the pool word.
 extern int FUN_023374f0(int, int, int);
 
-int InvokeSystemCallback(int a) {
-    return FUN_023374f0(a, 0, 0x24);
+int CTRDGi_InitTaskInfo(int info) {
+    return FUN_023374f0(info, 0, 0x24);
 }
 
 

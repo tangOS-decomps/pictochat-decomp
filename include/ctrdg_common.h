@@ -4,13 +4,14 @@
 // Game Pak (slot-2 cartridge) state shared by the CTRDG functions.
 
 #include "include/nds/types.h"
+#include "include/os_thread.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#ifndef TRUE
 typedef int BOOL;
+#ifndef TRUE
 #define TRUE 1
 #define FALSE 0
 #endif
@@ -46,6 +47,25 @@ typedef struct CTRDGWork {
 } CTRDGWork;
 
 extern CTRDGWork G_023c130c;
+
+struct CTRDGTaskInfo;
+typedef u32 (*CTRDGTaskFunc)(struct CTRDGTaskInfo *info);
+
+// One request for the Game Pak task thread.
+typedef struct CTRDGTaskInfo {
+    CTRDGTaskFunc task;         // 0x00 runs on the task thread
+    CTRDGTaskFunc callback;     // 0x04 runs after it, interrupts off
+    u32 result;                 // 0x08
+    u8 unk_0c[0x18];
+} CTRDGTaskInfo;
+
+typedef struct CTRDGiTaskWork {
+    OSThread thread;            // 0x00
+    CTRDGTaskInfo *volatile task;   // 0xc0 queued task, or NULL
+    CTRDGTaskInfo endTask;      // 0xc4
+} CTRDGiTaskWork;
+
+extern CTRDGiTaskWork *G_023c14e8;     // task work area once the thread is running
 
 int CTRDGi_IsInsertedAtBoot(void);
 int CTRDG_IsExisting(void);

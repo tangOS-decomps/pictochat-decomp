@@ -834,8 +834,8 @@ name=FUN_023329cc module=unk_autoload_0 addr=0x023329cc size=0x64
 name=FUN_02332a44 module=unk_autoload_0 addr=0x02332a44 size=0x120
 name=CTRDG_TerminateForPulledOut module=unk_autoload_0 addr=0x02332be8 size=0xe
 name=CTRDGi_InitTaskThread module=unk_autoload_0 addr=0x02332c04 size=0x52
-name=InvokeSystemCallback module=unk_autoload_0 addr=0x02332c68 size=0x8
-name=FUN_02332c74 module=unk_autoload_0 addr=0x02332c74 size=0x90
+name=CTRDGi_InitTaskInfo module=unk_autoload_0 addr=0x02332c68 size=0x8
+name=CTRDGi_TaskThread module=unk_autoload_0 addr=0x02332c74 size=0x90
 name=SVC_WaitByLoop module=unk_autoload_0 addr=0x02332d10 size=0x4
 name=SVC_CpuSet module=unk_autoload_0 addr=0x02332d2e size=0x4
 name=SVC_FastCopy module=unk_autoload_0 addr=0x02332d32 size=0x4
