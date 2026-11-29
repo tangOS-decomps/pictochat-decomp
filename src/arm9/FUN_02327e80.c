@@ -176,7 +176,7 @@ extern void DrawCanvas_CycleLastKana(void *);
 extern void DrawCanvas_HandleKey(void *, int);
 extern void DrawCanvas_UpdateOutsideTimer(void *);
 extern void App_ClearVramUploaded(void);
-extern int FUN_023260b0(void);
+extern int App_IsVramUploaded(void);
 extern int *FUN_023260bc(void);
 extern int FUN_023260c4(void);
 extern void SubTextSlot_DrawAll(void);
@@ -275,7 +275,7 @@ void FUN_02327e80(void)
             G_0239fe68.state = 7;
             break;
         case 3:
-            if (FUN_023260b0() != 0) {
+            if (App_IsVramUploaded() != 0) {
                 G_0239fe68.state = 0;
             }
             break;
