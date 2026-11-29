@@ -46,7 +46,7 @@ extern char G_023bd854[];       /* pool 0x0232c088 */
 extern char *G_02369d04;        /* pool 0x0232c094 */
 
 extern int CommRing_IsEmpty(void *);
-extern void FUN_0232b7ec(void *, void *, int);
+extern void CommRing_Pop(void *, void *, int);
 extern void FUN_02337584(const void *src, void *dst, int len);
 extern void CommSendQueue_Add(int, void *, u16, int, void *);
 extern int CommLink_GetAid(void);
@@ -63,7 +63,7 @@ void CommPort_OnSendDone(struct Msg *msg)
             if (CommRing_IsEmpty(G_023bd854) != 0)
                 return;
             G_023bd814.resend = 1;
-            FUN_0232b7ec(G_023bd854, G_023bd814.buf, 0xac);
+            CommRing_Pop(G_023bd854, G_023bd814.buf, 0xac);
             FUN_02337584(G_023bd814.buf, &hdr, 0xc);
             CommSendQueue_Add(0xe, G_023bd814.buf, 0xac, 0xffff, (void *)CommPort_OnSendDone);
             return;

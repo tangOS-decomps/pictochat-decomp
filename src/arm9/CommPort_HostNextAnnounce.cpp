@@ -22,7 +22,7 @@ typedef struct {
 
 BOOL CommRing_IsEmpty(CommRing *ring);
 void OSi_TerminateAfterExitHook(void);
-BOOL FUN_0232b7ec(CommRing *ring, void *dest, u32 size);
+BOOL CommRing_Pop(CommRing *ring, void *dest, u32 size);
 CommStatus *Comm_GetStatusBuffer(void);
 void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
 void CommPort_OnSendDone(void *arg);
@@ -41,7 +41,7 @@ void CommPort_HostNextAnnounce(void)
             OSi_TerminateAfterExitHook();
         }
         G_023bd814.unk_2c = 1;
-        FUN_0232b7ec(&G_023bd864, G_023bd814.buf_c, sizeof(CommPortMsg));
+        CommRing_Pop(&G_023bd864, G_023bd814.buf_c, sizeof(CommPortMsg));
         IRQ::Restore(saved);
 
         ((CommPortMsg *)G_023bd814.buf_c)->kind = COMM_PORT_MSG_ACK;

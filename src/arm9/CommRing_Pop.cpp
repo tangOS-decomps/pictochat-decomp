@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x0232b7ec name=FUN_0232b7ec
+// decomp: module=unk_autoload_0 addr=0x0232b7ec name=CommRing_Pop
 #include "include/comm_ring.h"
 
 #pragma thumb on
@@ -10,7 +10,7 @@ u32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(u32 saved);
 void FUN_02337584(const void *src, void *dest, u32 size);
 
-BOOL FUN_0232b7ec(CommIrqRing *ring, void *dest, u32 size)
+BOOL CommRing_Pop(CommIrqRing *ring, void *dest, u32 size)
 {
     u32 saved = OS_DisableInterrupts();
 
