@@ -164,3 +164,8 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02325b00	FUN_02325b00	DrawCanvas_DropChar	coined	Centres a glyph on the drop point, and if it lies in the text area (draw area less one glyph, not on the name tag) stamps the text layer into layer 0 with DrawCanvas_OverlayPixels, starts a new text block there with DrawCanvas_ResetText, types the char and plays sound 0x19
 2026-11-29	unk_autoload_0	0x02325b74	FUN_02325b74	DrawCanvas_FindUsedBands	coined	Skips leading and trailing blank 0x800-byte bands (16-pixel strips) of the 5-band canvas with DrawCanvas_IsBlank, returns the first used band and the count via *bandCount, NULL when all blank; optional name-tag clearing first
 2026-11-29	unk_autoload_0	0x02325d28	FUN_02325d28	ChatScene_TickClock	coined	Reads the clock with Clock_GetTime and sets G_0239c914.clockTick (+8) once every 20 frames of System_GetState()->frameCount
+2026-11-29	unk_autoload_0	0x02326718	FUN_02326718	ChatLog_UnwrapIndex	coined	Adds 0x400 to a ring index below the oldest entry (head once count reaches 0x380, else 0) so later entries compare greater
+2026-11-29	unk_autoload_0	0x0232673c	FUN_0232673c	ChatLog_WrapIndex	coined	Loops adding or subtracting 0x400 until a ring index is in [0,0x400)
+2026-11-29	unk_autoload_0	0x02326764	FUN_02326764	ChatLog_NextIndex	coined	index+1 wrapped at 0x400; FUN_02326bac steps image slots with it
+2026-11-29	unk_autoload_0	0x02326774	FUN_02326774	ChatLog_PrevIndex	coined	index-1 wrapped below 0 to 0x3ff; FUN_02326bac uses it to step back from the scroll entry
+2026-11-29	unk_autoload_0	0x02326780	FUN_02326780	ChatLog_IndexToPosition	coined	Returns count - ((head - index) mod 0x400), the entry's position counted from the oldest

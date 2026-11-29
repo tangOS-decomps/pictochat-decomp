@@ -246,11 +246,11 @@ name=FUN_02326140 module=unk_autoload_0 addr=0x02326140 size=0x2d8
 name=FUN_02326470 module=unk_autoload_0 addr=0x02326470 size=0x8
 name=FUN_0232647c module=unk_autoload_0 addr=0x0232647c size=0x8
 name=FUN_02326488 module=unk_autoload_0 addr=0x02326488 size=0x272
-name=FUN_02326718 module=unk_autoload_0 addr=0x02326718 size=0x1e
-name=FUN_0232673c module=unk_autoload_0 addr=0x0232673c size=0x26
-name=FUN_02326764 module=unk_autoload_0 addr=0x02326764 size=0xe
-name=FUN_02326774 module=unk_autoload_0 addr=0x02326774 size=0xc
-name=FUN_02326780 module=unk_autoload_0 addr=0x02326780 size=0x16
+name=ChatLog_UnwrapIndex module=unk_autoload_0 addr=0x02326718 size=0x1e
+name=ChatLog_WrapIndex module=unk_autoload_0 addr=0x0232673c size=0x26
+name=ChatLog_NextIndex module=unk_autoload_0 addr=0x02326764 size=0xe
+name=ChatLog_PrevIndex module=unk_autoload_0 addr=0x02326774 size=0xc
+name=ChatLog_IndexToPosition module=unk_autoload_0 addr=0x02326780 size=0x16
 name=FUN_0232679c module=unk_autoload_0 addr=0x0232679c size=0x3f0
 name=FUN_02326bac module=unk_autoload_0 addr=0x02326bac size=0x7a
 name=FUN_02326c2c module=unk_autoload_0 addr=0x02326c2c size=0x64
