@@ -63,7 +63,7 @@ extern const KeyRect G_0233af1c[2];
 #ifdef __cplusplus
 extern "C" {
 #endif
-const KeyRect *FUN_0232310c(KeyboardPanel *panel, int x, int y);
+const KeyRect *Keyboard_FindKeyAt(KeyboardPanel *panel, int x, int y);
 void FUN_023236cc(s32 page);
 #ifdef __cplusplus
 }

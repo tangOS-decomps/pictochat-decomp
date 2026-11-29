@@ -111,3 +111,8 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232308c	FUN_0232308c	Heap_Init	coined	creates the expanded heap over 0x02004000..+0x17c000 via FUN_0232e5a0 (rounds to 4, needs 0x4c header bytes) once, storing the handle at 0x0238ef04+4
 2026-11-29	unk_autoload_0	0x023230cc	FUN_023230cc	Heap_Alloc	coined	allocates size bytes, 4-aligned, from the heap handle at 0x0238ef04+4 via FUN_0232e5c8
 2026-11-29	unk_autoload_0	0x023230b0	FUN_023230b0	Heap_Destroy	coined	destroys the heap at 0x0238ef04+4 via FUN_0232e5c0 if one exists and clears the handle
+2026-11-29	unk_autoload_0	0x0232310c	FUN_0232310c	Keyboard_FindKeyAt	coined	returns the key whose rect (x,y,w,h bytes relative to the keyboard origin at 0x0238ef0c+4/+8) contains the touch point, skipping type-2 keys when flag +0x40 is set, then checks the two extra keys at 0x0233af1c; NULL if none
+2026-11-29	unk_autoload_0	0x02323798	FUN_02323798	Keyboard_SelectPage	coined	maps a tab index to a page through {0,2,1,3,4} (Japanese: {1,0,2,...}), loads it with FUN_023236cc and plays sound 0x14; FUN_02327e80 calls it with 0..4
+2026-11-29	unk_autoload_0	0x023237e4	FUN_023237e4	Keyboard_NextPage	coined	loads the next page after the current one (0x0238ef0c+0x34) from a per-language order table and plays sound 0x14
+2026-11-29	unk_autoload_0	0x02323834	FUN_02323834	Keyboard_GetPage	coined	returns the current keyboard page at 0x0238ef0c+0x34, which FUN_023236cc stores
+2026-11-29	unk_autoload_0	0x02323458	FUN_02323458	Keyboard_SetCallback	coined	stores a code pointer and its argument at 0x0238ef0c+0x18/+0x1c; FUN_02327b54 passes 0x02325b01 and 0x023a0098 while setting the keyboard up
