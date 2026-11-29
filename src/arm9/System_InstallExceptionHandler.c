@@ -9,12 +9,12 @@ extern void DC_FlushAll(void);
 extern void DC_WaitWriteBufferEmpty(void);
 
 /* Empty handler that sits just before this function (0x02322d88). */
-extern void FUN_02322d88(u32 context, void *arg);
+extern void System_ExceptionHandler(u32 context, void *arg);
 
 void System_InstallExceptionHandler(void)
 {
     OS_EnableUserExceptionHandlerOnDebugger();
-    OS_SetUserExceptionHandler(FUN_02322d88, NULL);
+    OS_SetUserExceptionHandler(System_ExceptionHandler, NULL);
     DC_FlushAll();
     DC_WaitWriteBufferEmpty();
 }
