@@ -26,13 +26,13 @@ typedef struct {
 } State;
 
 extern State *G_0380fff4;
-extern unsigned short FUN_022d991c(void *p);
-extern void FUN_022d9b60(Entry *e);
+extern unsigned short WlWork_FindStation(void *p);
+extern void WlWork_AddStationRef(Entry *e);
 extern void FUN_037c5a18(void *dst, void *src, void *e);
 
 void FUN_022df0b0(Entry *e)
 {
-    e->f02 = FUN_022d991c(e->f18);
+    e->f02 = WlWork_FindStation(e->f18);
     if (e->f02 == 0xff) {
         e->f02 = 0;
     }
@@ -43,6 +43,6 @@ void FUN_022df0b0(Entry *e)
         e->f12 += 8;
     }
 
-    FUN_022d9b60(e);
+    WlWork_AddStationRef(e);
     FUN_037c5a18(&G_0380fff4->f188, &G_0380fff4->f1a0, (char *)e - 0x10);
 }

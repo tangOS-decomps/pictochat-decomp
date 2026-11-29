@@ -2,7 +2,7 @@
 // flags: -O4,s -noThumb
 //
 // Completes every frame on TX list `q` with result 2 (lists other than 2 also
-// pass through FUN_022d9bf0 first) and, when `unlink` is set, unlinks it.
+// pass through WlWork_ReleaseStationRef first) and, when `unlink` is set, unlinks it.
 
 #define WL_LIST_END ((WlTxNode *)-1)
 
@@ -39,7 +39,7 @@ typedef struct WlWork {
 #define WL_WORK (*(WlWork **)0x0380fff4)
 
 extern WlTxNode *FUN_037c5b10(WlTxNode *node);
-extern void FUN_022d9bf0(WlTxFrame *frame);
+extern void WlWork_ReleaseStationRef(WlTxFrame *frame);
 extern void FUN_022dded8(WlTxList *list, WlTxNode *node);
 
 void WlTx_FlushList(unsigned int q, int unlink)
@@ -54,7 +54,7 @@ void WlTx_FlushList(unsigned int q, int unlink)
     do {
         next = FUN_037c5b10(node);
         if (q != 2) {
-            FUN_022d9bf0(&node->frame);
+            WlWork_ReleaseStationRef(&node->frame);
         }
         node->frame.result = 2;
         if (unlink) {

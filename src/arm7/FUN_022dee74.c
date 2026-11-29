@@ -10,15 +10,15 @@
 // the ARM7 state block (slot 0 is self).  The count is re-read from the state
 // block on every iteration, so WlTx_CancelAid may shrink or grow the table.
 //
-// Client side: find the peer we are talking to (FUN_022d991c, 0xff = none),
+// Client side: find the peer we are talking to (WlWork_FindStation, 0xff = none),
 // kick it, and if the link mode word at +0x32e says 1, re-check its status
 // (WlWork_GetStationState); a status of 0x40 means the peer has gone, so it is dropped
 // with reason 0x20 and the link is torn down.
 //
-// FUN_022d991c taking the same flag word is INFERRED from register liveness:
+// WlWork_FindStation taking the same flag word is INFERRED from register liveness:
 // r0 is untouched between the function entry and that bl, and spelling it
-// FUN_022d991c(void) frees r0 so every scratch register in the prologue shifts
-// down by one against the ROM.  If FUN_022d991c is declared void() elsewhere in
+// WlWork_FindStation(void) frees r0 so every scratch register in the prologue shifts
+// down by one against the ROM.  If WlWork_FindStation is declared void() elsewhere in
 // src/, that declaration and this one disagree - reloc slots are wildcarded, so
 // only this site's register pressure is evidence either way.
 //
@@ -29,10 +29,10 @@
 typedef unsigned short u16;
 
 extern int WlTx_CancelAid(int slot);
-extern int FUN_022d991c(const u16 *flags);
+extern int WlWork_FindStation(const u16 *flags);
 extern int WlWork_GetStationState(int peer);
 extern void FUN_022d9c60(u16 peer, int reason);
-extern void FUN_022deb1c(void);
+extern void WlTx_ResetHw(void);
 
 void FUN_022dee74(const u16 *flags)
 {
@@ -50,7 +50,7 @@ void FUN_022dee74(const u16 *flags)
             }
         }
     } else {
-        peer = FUN_022d991c(flags);
+        peer = WlWork_FindStation(flags);
 
         if (peer != 0xff) {
             WlTx_CancelAid(peer);
@@ -58,7 +58,7 @@ void FUN_022dee74(const u16 *flags)
         if (*(u16 *)(*(unsigned char **)0x0380fff4 + 0x32e) == 1) {
             if (WlWork_GetStationState(peer) == 0x40) {
                 FUN_022d9c60((u16)peer, 0x20);
-                FUN_022deb1c();
+                WlTx_ResetHw();
             }
         }
     }

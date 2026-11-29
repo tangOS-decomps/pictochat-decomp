@@ -42,8 +42,8 @@ typedef struct WlWork {
 
 extern unsigned short FUN_022da108(unsigned int aid);
 extern WlTxNode *FUN_037c5b10(WlTxNode *node);
-extern void FUN_022d9bf0(WlTxFrame *frame);
-extern void FUN_022d9b60(WlTxFrame *frame);
+extern void WlWork_ReleaseStationRef(WlTxFrame *frame);
+extern void WlWork_AddStationRef(WlTxFrame *frame);
 extern void FUN_022dded8(WlTxList *list, WlTxNode *node);
 
 void WlTx_CancelAid(unsigned short aid)
@@ -67,12 +67,12 @@ void WlTx_CancelAid(unsigned short aid)
             frame = &node->frame;
             if (frame->aid == aid) {
                 if (q == 1 || frame == WL_WORK->txQueue[q].frame) {
-                    FUN_022d9bf0(frame);
+                    WlWork_ReleaseStationRef(frame);
                     frame->aid = 0;
-                    FUN_022d9b60(frame);
+                    WlWork_AddStationRef(frame);
                 } else {
                     frame->result = 2;
-                    FUN_022d9bf0(frame);
+                    WlWork_ReleaseStationRef(frame);
                     FUN_022dded8(&WL_WORK->txList[q], node);
                     if (!removed) {
                         removed = 1;

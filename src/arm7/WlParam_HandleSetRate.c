@@ -1,0 +1,19 @@
+// decomp: module=arm7 addr=0x022dc2c8 name=WlParam_HandleSetRate
+// flags: -O4,s -noThumb
+
+// Parameter request handler: stamps 1 into the reply's length halfword and
+// hands the request's value to WlParam_SetRate. The ROM reaches it through
+// 0x0230a29c, the copy of that routine 0x332b0 bytes higher.
+
+typedef struct Req {
+    char pad0[0x10];
+    unsigned short value;           /* +0x10 */
+} Req;
+
+extern int FUN_0230a29c(unsigned int value); /* WlParam_SetRate */
+
+int WlParam_HandleSetRate(Req *req, unsigned short *status)
+{
+    status[1] = 1;
+    return FUN_0230a29c(req->value);
+}

@@ -20,12 +20,12 @@ extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *ind);
 extern int FUN_037cb520(void);
 extern void FUN_037cb534(int state);
-extern void FUN_022d3bd4(void);
+extern void WMSP_CancelVAlarm(void);
 extern void FUN_022ce658(void);
 extern unsigned short *WlReq_SetParam0216(unsigned short *buf, unsigned short a);
 extern unsigned short *WlReq_MaClrData(unsigned short *buf, unsigned short a);
 extern void WMSP_ReplyEndMPError(unsigned short code, unsigned short status);
-extern void FUN_022d5870(unsigned short mask);
+extern void WMSP_CleanSendQueue(unsigned short aidBitmap);
 
 typedef struct Blk30f4 {
     unsigned short state; /* +0x00 */
@@ -61,7 +61,7 @@ void WMSP_EndMP(void)
         notify = 1;
     }
     b->f0c = 0;
-    FUN_022d3bd4();
+    WMSP_CancelVAlarm();
     FUN_022ce658();
 
     st = b->state;
@@ -86,7 +86,7 @@ void WMSP_EndMP(void)
 
     b->f8a = 0;
     if (notify != 0) {
-        FUN_022d5870(0xffff);
+        WMSP_CleanSendQueue(0xffff);
     }
 
     ind = FUN_037d14bc();

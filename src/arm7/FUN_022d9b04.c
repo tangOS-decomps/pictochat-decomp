@@ -8,7 +8,7 @@
 
 extern int FUN_037c9084(int lock);
 extern void FUN_037c904c(int token);
-extern void FUN_022da128(int arg);
+extern void WlHw_SetStationBit(int arg);
 extern void FUN_037c5a18(void *req, void *desc, int arg);
 
 void FUN_022d9b04(void *req, int arg)
@@ -17,7 +17,7 @@ void FUN_022d9b04(void *req, int arg)
     int token = FUN_037c9084(0x01000000);
 
     if (desc[4] == 0) {
-        FUN_022da128(0);
+        WlHw_SetStationBit(0);
     }
     FUN_037c5a18(req, desc, arg);
     FUN_037c904c(token);

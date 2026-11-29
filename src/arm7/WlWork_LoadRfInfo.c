@@ -12,15 +12,15 @@ typedef struct WlWork {
 #define WL_WORK (*(WlWork **)0x0380fff4)
 
 extern void FUN_037cb774(int value, void *dst, unsigned int size);
-extern void FUN_022e2e4c(int offset, int length, void *dst);
+extern void WlWork_ReadFirmwareData(int offset, int length, void *dst);
 
 void WlWork_LoadRfInfo(void)
 {
     unsigned short *dst = WL_WORK->fwBytes40;
 
     FUN_037cb774(0, dst, sizeof(WL_WORK->fwBytes40));
-    FUN_022e2e4c(0x40, 1, &dst[0]);
-    FUN_022e2e4c(0x41, 1, &dst[1]);
-    FUN_022e2e4c(0x42, 1, &dst[2]);
-    FUN_022e2e4c(0x43, 1, &dst[3]);
+    WlWork_ReadFirmwareData(0x40, 1, &dst[0]);
+    WlWork_ReadFirmwareData(0x41, 1, &dst[1]);
+    WlWork_ReadFirmwareData(0x42, 1, &dst[2]);
+    WlWork_ReadFirmwareData(0x43, 1, &dst[3]);
 }

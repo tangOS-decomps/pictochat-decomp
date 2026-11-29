@@ -26,7 +26,7 @@ typedef struct Req {
     unsigned short level;   /* +0x14 */
 } Req;
 
-extern void FUN_022d7e6c(int level);
+extern void WlParam_SetLifeTime(int level);
 
 int FUN_022dc448(Req *req, unsigned short *out)
 {
@@ -57,7 +57,7 @@ int FUN_022dc448(Req *req, unsigned short *out)
     }
 
     if (req->level != 0) {
-        FUN_022d7e6c(req->level);
+        WlParam_SetLifeTime(req->level);
     }
     return 0;
 }

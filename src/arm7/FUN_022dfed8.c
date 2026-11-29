@@ -13,7 +13,7 @@ extern void *G_0380fff4;
 extern int FUN_022df690(int dest);
 extern void *FUN_037c58fc(void *heap, int size);
 extern void WlWork_RaiseError(int code);
-extern void FUN_022dffc4(void *body, int dest);
+extern void WlTx_InitFrameHeader(void *body, int dest);
 
 void *FUN_022dfed8(int dest, unsigned short a1, int check) {
     char *p;
@@ -31,7 +31,7 @@ void *FUN_022dfed8(int dest, unsigned short a1, int check) {
     }
 
     *(unsigned short *)(p + 0xc) = 0xffff;
-    FUN_022dffc4(p + 0x10, dest);
+    WlTx_InitFrameHeader(p + 0x10, dest);
     *(unsigned short *)(p + 0x3c) = a1;
     *(unsigned short *)(p + 0x16) = 2;
     *(unsigned short *)(p + 0x22) = *(unsigned short *)(p + 0x16) + 0x1c;
