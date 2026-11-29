@@ -1,8 +1,8 @@
-// decomp: module=itcm addr=0x01ff824c name=FUN_01ff824c
-extern int FUN_02339250(int, int, int, int, int);
+// decomp: module=itcm addr=0x01ff824c name=Power_TryForceOff
+extern int FUN_02339250(int, int, int, int, int); /* PM utility command send, busy -> 1 */
 extern void OS_DisableInterrupts(void);
 
-int FUN_01ff824c(void)
+int Power_TryForceOff(void)
 {
     int zero = 0;
 
