@@ -3,7 +3,7 @@
 
 #pragma optimize_for_size on
 
-extern void FUN_023279bc(void);
+extern void ChatScene_Init(void);
 extern void Greeting_Show(void);
 extern void FUN_02328ce4(void);
 extern void ChatLog_LoadVisibleRows(void);
@@ -19,7 +19,7 @@ void SubScreenBlend_Init(void)
     fadeOut = Math_RemainingRatioFx4(G_0239be50, TRANSITION_HALF);
     fadeIn = Math_RatioFx4(G_0239be50, TRANSITION_HALF);
     FUN_02336428(REG_DB_BLDCNT, BLEND_PLANE_BG0, BLEND_PLANE_BG3, fadeIn, fadeOut);
-    FUN_023279bc();
+    ChatScene_Init();
     Greeting_Show();
     FUN_02328ce4();
     ChatLog_LoadVisibleRows();

@@ -1,9 +1,6 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x02327c9c name=FUN_02327c9c
-
-// Advances the -8 state machine, reporting fault 0xc on failure; when the mode
-// is 1 it feeds the two current coordinates to HitBoxTable_FindAt and reports fault
-// 0xf if that returns 3.
+// Move the chat log cursor one message older; a bump sound when the up button is held at the top.
 
 #pragma thumb on
 extern "C" {
@@ -18,9 +15,9 @@ void FUN_02327c9c(void)
 {
     if (ChatLog_StepCursor(-8, 0) != 0) { Sound_PlaySeq(0xc); return; }
     if (Input_GetTouchState() == 1) {
-        int a = Input_GetTouchX();
-        int b = Input_GetTouchY();
-        if (HitBoxTable_FindAt(G_0233b4d8, a, b) == 3) Sound_PlaySeq(0xf);
+        int x = Input_GetTouchX();
+        int y = Input_GetTouchY();
+        if (HitBoxTable_FindAt(G_0233b4d8, x, y) == 3) Sound_PlaySeq(0xf);
     }
 }
 }

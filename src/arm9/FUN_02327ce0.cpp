@@ -16,9 +16,9 @@ void FUN_02327ce0(void)
         return;
     }
     if (Input_GetTouchState() == 1) {
-        int a = Input_GetTouchX();
-        int b = Input_GetTouchY();
-        if (HitBoxTable_FindAt(G_0233b4d8, a, b) == 3) {
+        int x = Input_GetTouchX();
+        int y = Input_GetTouchY();
+        if (HitBoxTable_FindAt(G_0233b4d8, x, y) == 3) {
             Sound_PlaySeq(0xf);
         }
     }

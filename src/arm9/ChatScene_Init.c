@@ -1,9 +1,7 @@
-// decomp: module=unk_autoload_0 addr=0x023279bc name=FUN_023279bc
+// decomp: module=unk_autoload_0 addr=0x023279bc name=ChatScene_Init
 
-// One-shot boot of the chat screen: clears the shared state block, wipes the
-// three VRAM regions it draws into, programs the capture/blend register, then
-// registers the four screen handlers and their per-screen data before handing
-// control to the first one.
+// Sub-screen setup for the chat scene: palettes, BG0, OBJ characters, the
+// nickname/label text sprites, sub-text slots, the draw canvas and dialogs.
 
 typedef unsigned short u16;
 
@@ -35,8 +33,8 @@ struct State {
 
 extern struct State G_0239fe68;
 
-#define REG_DISPCAPCNT (*(volatile u16 *)0x04001008)
-#define REG_04001010   (*(volatile int *)0x04001010)
+#define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
+#define REG_DB_BG0OFS  (*(volatile int *)0x04001010)
 
 extern void FUN_0233746c(int, void *, int);
 extern void Keyboard_CancelPress(void);
@@ -62,7 +60,7 @@ extern void DrawCanvas_Clear(void *);
 extern void Dialog_Reset(void);
 extern void Dialog_InitSprites(void *);
 
-void FUN_023279bc(void)
+void ChatScene_Init(void)
 {
     FUN_0233746c(0, G_0239fe78, 0x20);
     Keyboard_CancelPress();
@@ -76,9 +74,9 @@ void FUN_023279bc(void)
     FUN_02336800(G_0233b4ac, 0, 2);
     FUN_02336800(G_02348704, 5 << 6, 0x16);
     FUN_02336800(&G_02348ae4[Owner_GetFavoriteColor() * 16] + 6, 0x156, 0xa);
-    REG_DISPCAPCNT = (u16)((REG_DISPCAPCNT & 0x43) | 4);
+    REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & 0x43) | 4);
     FUN_023369fc(G_023464e4, 0, G_02346ce4 - G_023464e4);
-    REG_04001010 = 0;
+    REG_DB_BG0OFS = 0;
     OamBuffer_Reset(Oam_GetSubBuffer());
     OamBuffer_LoadCharacters(Oam_GetSubBuffer(), G_0235ed70);
     OamBuffer_LoadCharacters(Oam_GetSubBuffer(), G_02349a1c);
