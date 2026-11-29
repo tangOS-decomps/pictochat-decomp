@@ -9,7 +9,7 @@
 
 extern int FUN_022c614c(unsigned int bit);
 extern void FUN_022c4738(int mask, void *handler);
-extern void FUN_022c486c(int mask);
+extern void OS_EnableIrqMask(int mask);
 extern void FUN_037fdc84(void);
 
 typedef struct Spi {
@@ -39,7 +39,7 @@ void FUN_022c6168(void)
     *(volatile unsigned short *)0x04000102 = 0xc1;
 
     FUN_022c4738(8, (void *)FUN_037fdc84);
-    FUN_022c486c(8);
+    OS_EnableIrqMask(8);
 
     G_038051f0.state = 0;
 }

@@ -6,7 +6,7 @@
 // Pops the head entry off one of the four intrusive u16 queues that live at
 // the front of the ARM7 state block. The queue nodes are the 8-byte records
 // at +0xbc, chained through their first halfword; 0xffff is the end/NIL
-// marker. Runs with IRQs masked (FUN_022c48a4 / FUN_022c486c) and returns
+// marker. Runs with IRQs masked (OS_DisableIrqMask / OS_EnableIrqMask) and returns
 // the index of the entry that was unlinked, or 0xffff if the queue is empty.
 
 typedef struct Node {
@@ -23,8 +23,8 @@ typedef struct Ctx {
 } Ctx;
 
 extern Ctx *G_0380fff4;
-extern unsigned int FUN_022c48a4(unsigned int mask);
-extern unsigned int FUN_022c486c(unsigned int mask);
+extern unsigned int OS_DisableIrqMask(unsigned int mask);
+extern unsigned int OS_EnableIrqMask(unsigned int mask);
 
 unsigned short FUN_022c0f00(unsigned int q)
 {
@@ -32,7 +32,7 @@ unsigned short FUN_022c0f00(unsigned int q)
     unsigned int save;
     unsigned short e;
 
-    save = FUN_022c48a4(0x01000010);
+    save = OS_DisableIrqMask(0x01000010);
     e = ctx->head[q];
     if (e != 0xffff) {
         Node *nodes = ctx->nodes;
@@ -48,6 +48,6 @@ unsigned short FUN_022c0f00(unsigned int q)
             nodes[e].next = 0xffff;
         }
     }
-    FUN_022c486c(save);
+    OS_EnableIrqMask(save);
     return e;
 }

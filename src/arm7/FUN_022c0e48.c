@@ -2,9 +2,9 @@
 // flags: -O4,s -noThumb
 
 // Appends slot `id` to the singly-linked pending list for class `cls` inside
-// the global block at *0x0380fff4, under the FUN_022c48a4/FUN_022c486c mask
+// the global block at *0x0380fff4, under the OS_DisableIrqMask/OS_EnableIrqMask mask
 // critical section (the mask token rides in r0 across the whole body, which is
-// why FUN_022c48a4 has to be declared as returning it and FUN_022c486c as
+// why OS_DisableIrqMask has to be declared as returning it and OS_EnableIrqMask as
 // taking it).  Already-linked slots (marker != 0) are skipped.  Finally, if
 // this was not class 3 and the block's class-3 flag is set, an empty message
 // is posted to the queue at +0x308 - and that read of the global is a fresh
@@ -30,8 +30,8 @@ typedef struct PendBlock {
     void *queue;
 } PendBlock;
 
-extern int FUN_022c48a4(unsigned int mask);
-extern void FUN_022c486c(int token);
+extern int OS_DisableIrqMask(unsigned int mask);
+extern void OS_EnableIrqMask(int token);
 extern int FUN_022c56b0(void *q, void *msg, int flags);
 
 #define G_0380fff4 (*(PendBlock **)0x0380fff4)
@@ -40,7 +40,7 @@ void FUN_022c0e48(int cls, int id)
 {
     PendBlock *b = G_0380fff4;
     Slot *slots = b->slots;
-    int token = FUN_022c48a4(0x01000010);
+    int token = OS_DisableIrqMask(0x01000010);
 
     if (slots[id].linked == 0) {
         unsigned short prev;
@@ -61,7 +61,7 @@ void FUN_022c0e48(int cls, int id)
         }
     }
 
-    FUN_022c486c(token);
+    OS_EnableIrqMask(token);
 
     if (cls != 3 && b->f12 == 3) {
         FUN_022c56b0(G_0380fff4->queue, 0, 0);

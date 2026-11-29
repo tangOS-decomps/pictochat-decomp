@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c48a4 name=FUN_022c48a4
+// decomp: module=arm7 addr=0x022c48a4 name=OS_DisableIrqMask
 // flags: -O4,s -noThumb
 // Same family as FUN_022c4820 / FUN_022c48e0, but the read-modify-write form:
 // clears `mask` in REG_IE (0x04000210) and returns the previous REG_IE, with
@@ -9,7 +9,7 @@
 // this function's own trailing pool word.
 extern unsigned short FUN_022c4854(void);
 
-unsigned int FUN_022c48a4(unsigned int mask) {
+unsigned int OS_DisableIrqMask(unsigned int mask) {
     volatile unsigned int *ie = (volatile unsigned int *)0x04000210;
     volatile unsigned short *ime = (volatile unsigned short *)0x04000208;
     unsigned short saved = FUN_022c4854();

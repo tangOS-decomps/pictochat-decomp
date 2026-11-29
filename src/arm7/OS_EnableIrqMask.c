@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c486c name=FUN_022c486c
+// decomp: module=arm7 addr=0x022c486c name=OS_EnableIrqMask
 // flags: -noThumb
 
 // OS_EnableIrqMask: disables interrupts, ORs the requested bits into REG_IE
@@ -8,7 +8,7 @@
 
 extern unsigned short FUN_022c4854(void);
 
-unsigned int FUN_022c486c(unsigned int mask)
+unsigned int OS_EnableIrqMask(unsigned int mask)
 {
     volatile unsigned int *ie = (volatile unsigned int *)0x04000210;
     volatile unsigned short *ime = (volatile unsigned short *)0x04000208;

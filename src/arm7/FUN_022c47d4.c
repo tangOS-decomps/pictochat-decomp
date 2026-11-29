@@ -14,7 +14,7 @@
 // the shift, the constant 1 needs a third scratch register and both column
 // bases come out one register higher.
 
-extern void FUN_022c486c(unsigned int mask);
+extern void OS_EnableIrqMask(unsigned int mask);
 
 typedef struct {
     volatile int v;
@@ -29,6 +29,6 @@ void FUN_022c47d4(int i, int handler, int arg)
 {
     G_03804f24[i].v = handler;
     G_03804f2c[i].v = arg;
-    FUN_022c486c(1 << (i + 3));
+    OS_EnableIrqMask(1 << (i + 3));
     G_03804f28[i].v = 1;
 }

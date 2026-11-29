@@ -16,8 +16,8 @@
 // just the value being stored. Declared `void FUN_022c29d4(void)` the colouring
 // comes out inverted and nothing else fixes it.
 
-extern unsigned int FUN_022c48a4(unsigned int mask);
-extern unsigned int FUN_022c486c(unsigned int mask);
+extern unsigned int OS_DisableIrqMask(unsigned int mask);
+extern unsigned int OS_EnableIrqMask(unsigned int mask);
 extern void FUN_022c29d4(int mode);
 
 void FUN_022c2f08(void)
@@ -28,7 +28,7 @@ void FUN_022c2f08(void)
     unsigned short v;
     int i;
 
-    saved = FUN_022c48a4(0x1000000);
+    saved = OS_DisableIrqMask(0x1000000);
     v = p[0];
     p[0x1a] = 0x1000;
     i = 0x64;
@@ -38,5 +38,5 @@ void FUN_022c2f08(void)
     }
     *q = 0;
     FUN_022c29d4(0);
-    FUN_022c486c(saved);
+    OS_EnableIrqMask(saved);
 }

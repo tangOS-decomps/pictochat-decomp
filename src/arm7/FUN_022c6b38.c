@@ -17,7 +17,7 @@
 // as a symbol (a literal lets the compiler fold the +8 field offset into the
 // pool word and load 0x03805214 instead).
 
-extern unsigned int FUN_022c48a4(unsigned int mask);
+extern unsigned int OS_DisableIrqMask(unsigned int mask);
 extern void FUN_022c48e0(unsigned int mask);
 extern int FUN_022c6ce8(int line);
 
@@ -60,7 +60,7 @@ void FUN_022c6b38(void)
     int k;
     Alarm *a;
 
-    FUN_022c48a4(4);
+    OS_DisableIrqMask(4);
     *(volatile unsigned short *)0x04000004 &= ~0x20;
     *(unsigned int *)0x0380fff8 |= 4;
 
@@ -89,7 +89,7 @@ void FUN_022c6b38(void)
             if (a->line != vc || a->wraps != now) {
                 return;
             }
-            FUN_022c48a4(4);
+            OS_DisableIrqMask(4);
             *(volatile unsigned short *)0x04000004 &= ~0x20;
             FUN_022c48e0(4);
             /* fall through */

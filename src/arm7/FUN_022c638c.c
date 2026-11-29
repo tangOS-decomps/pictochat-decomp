@@ -11,7 +11,7 @@
 // under any `,p` level mwcc inlines a `popne`/`bxne` return instead.
 
 extern void FUN_022c614c(void);
-extern void FUN_022c48a4(unsigned int mask);
+extern void OS_DisableIrqMask(unsigned int mask);
 
 typedef struct {
     unsigned short started; /* +0x00 */
@@ -28,6 +28,6 @@ void FUN_022c638c(void)
         FUN_022c614c();
         p->a = 0;
         p->b = 0;
-        FUN_022c48a4(0x10);
+        OS_DisableIrqMask(0x10);
     }
 }

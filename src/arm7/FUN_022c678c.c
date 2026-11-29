@@ -4,7 +4,7 @@
 // One-shot bring-up of the block at 0x0380520c: marks it started, clears the
 // two tail counters, allocates IRQ line 4 and clears the two head counters.
 
-extern void FUN_022c48a4(unsigned int mask);
+extern void OS_DisableIrqMask(unsigned int mask);
 
 typedef struct {
     unsigned short started; /* +0x00 */
@@ -22,7 +22,7 @@ void FUN_022c678c(void)
         G_0380520c.started = 1;
         G_0380520c.c = 0;
         G_0380520c.d = 0;
-        FUN_022c48a4(4);
+        OS_DisableIrqMask(4);
         G_0380520c.b = 0;
         G_0380520c.a = 0;
     }

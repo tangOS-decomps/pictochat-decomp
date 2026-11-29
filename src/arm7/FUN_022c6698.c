@@ -31,7 +31,7 @@ typedef struct AlarmQueue {
 
 extern AlarmQueue G_03805200;
 
-extern void FUN_022c48a4(unsigned int mask);
+extern void OS_DisableIrqMask(unsigned int mask);
 extern unsigned long long FUN_022c625c(void);
 extern void FUN_022c6300(OSAlarm *alarm);
 // Third argument inferred from the r1/r2 pair set up at the call site.
@@ -45,7 +45,7 @@ void FUN_022c6698(void)
     unsigned long long tick;
 
     *(volatile unsigned short *)0x04000106 = 0;
-    FUN_022c48a4(0x10);
+    OS_DisableIrqMask(0x10);
     *(unsigned int *)0x0380fff8 |= 0x10;
     tick = FUN_022c625c();
 
