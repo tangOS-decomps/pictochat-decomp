@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x023242fc name=FUN_023242fc
+// decomp: module=unk_autoload_0 addr=0x023242fc name=Keyboard_ApplyModeKeyPage0
 #pragma optimize_for_size on
 #include "include/keyboard.h"
 
@@ -9,7 +9,7 @@ typedef struct {
 
 extern const KeyCharSets G_0233a044;
 
-void FUN_023242fc(KeyboardPanel *panel)
+void Keyboard_ApplyModeKeyPage0(KeyboardPanel *panel)
 {
     KeyCharSets charSets = G_0233a044;
 
