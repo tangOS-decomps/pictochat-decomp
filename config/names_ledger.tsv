@@ -185,3 +185,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022decf0	FUN_022decf0	WlTx_ResetQueue	coined	writes the queue's bit from G_023169A8 to W_TXREQ_RESET (0x048080b4) under the IRQ lock and copies desc+4/+0x22 into the in-flight frame of tx queue [queue] at work+0x42c
 2026-11-29	arm7	0x022ded7c	FUN_022ded7c	WlTx_CancelAid	coined	walks the three TX lists at work+0x194 and cancels frames whose +2 AID matches; called with the AID from FUN_022da290 when a station times out
 2026-11-29	arm7	0x022df00c	FUN_022df00c	WlTx_FlushList	coined	walks TX list q at work+0x194, sets each frame result to 2 and unlinks it when the second argument is set
+2026-11-29	arm7	0x022e0078	FUN_022e0078	WlIe_WriteSsid	coined	writes element id 0, the SSID length at work+0x362 and the SSID bytes from work+0x364; returns length + 2
+2026-11-29	arm7	0x022e00ec	FUN_022e00ec	WlIe_WriteRates	coined	writes element id 1 with one rate byte per bit of work+0x3a6 from G_023165FC, 0x80 on bits of work+0x3a4; returns bytes written

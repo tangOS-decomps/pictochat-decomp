@@ -13,8 +13,8 @@ extern void *G_0380fff4;
 extern void *FUN_037c58fc(void *heap, int size);
 extern void FUN_022d9088(int code);
 extern void FUN_022dffc4(void *body, int dest);
-extern int FUN_022e0078(void *dst);
-extern int FUN_022e00ec(void *dst);
+extern int WlIe_WriteSsid(void *dst);
+extern int WlIe_WriteRates(void *dst);
 
 void *FUN_022df73c(int dest) {
     char *base = (char *)G_0380fff4;
@@ -33,8 +33,8 @@ void *FUN_022df73c(int dest) {
     FUN_022dffc4(p + 0x10, dest);
     *(unsigned short *)(p + 0x3c) = *(unsigned short *)(chan + 0x7c);
     *(unsigned short *)(p + 0x3e) = *(unsigned short *)(chan + 0x70);
-    n = FUN_022e0078(p + 0x40);
-    *(unsigned short *)(p + 0x16) = n + FUN_022e00ec(p + 0x40 + n) + 4;
+    n = WlIe_WriteSsid(p + 0x40);
+    *(unsigned short *)(p + 0x16) = n + WlIe_WriteRates(p + 0x40 + n) + 4;
     *(unsigned short *)(p + 0x22) = *(unsigned short *)(p + 0x16) + 0x1c;
     *(unsigned short *)(p + 0x24) = 0;
     return p + 0x10;

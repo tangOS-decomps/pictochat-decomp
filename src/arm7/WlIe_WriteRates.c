@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022e00ec name=FUN_022e00ec
+// decomp: module=arm7 addr=0x022e00ec name=WlIe_WriteRates
 // flags: -O4,s -noThumb
 //
 // Writes the supported-rates element (id 1) of the current BSS to dst: one
@@ -25,7 +25,7 @@ extern unsigned int FUN_022d8d6c(const unsigned char *addr);
 
 extern const unsigned short G_023165FC[16];
 
-unsigned int FUN_022e00ec(unsigned char *dst)
+unsigned int WlIe_WriteRates(unsigned char *dst)
 {
     WlBssInfo *bss = &WL_WORK->bss;
     unsigned int pos = 0;

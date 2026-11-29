@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022e0078 name=FUN_022e0078
+// decomp: module=arm7 addr=0x022e0078 name=WlIe_WriteSsid
 // flags: -O4,s -noThumb
 //
 // Writes the SSID element (id 0, length, SSID bytes) of the current BSS to
@@ -22,7 +22,7 @@ typedef struct WlWork {
 extern void FUN_022d8d40(unsigned char *addr, unsigned int value);
 extern unsigned int FUN_022d8d6c(const unsigned char *addr);
 
-unsigned int FUN_022e0078(unsigned char *dst)
+unsigned int WlIe_WriteSsid(unsigned char *dst)
 {
     WlBssInfo *bss = &WL_WORK->bss;
     unsigned int pos = 0;
