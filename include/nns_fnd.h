@@ -104,6 +104,10 @@ typedef struct NNSiMemRegion {
 #define NNS_FND_EXPHEAP_ALLOC_DIR_FRONT 0
 #define NNS_FND_EXPHEAP_ALLOC_DIR_REAR 1
 
+#define NNS_FND_FRMHEAP_FREE_HEAD 1
+#define NNS_FND_FRMHEAP_FREE_TAIL 2
+#define NNS_FND_FRMHEAP_FREE_ALL (NNS_FND_FRMHEAP_FREE_HEAD | NNS_FND_FRMHEAP_FREE_TAIL)
+
 #define NNSI_FRMHEAP_SIGNATURE 0x46524D48   // 'FRMH'
 #define NNSI_EXPHEAP_SIGNATURE 0x45585048   // 'EXPH'
 #define NNSI_EXPHEAP_FREE_SIGNATURE 0x4652  // 'FR'
@@ -134,6 +138,11 @@ void *NNSi_FndAllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndEx
 void *NNSi_FndAllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment);
 void *NNSi_FndAllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment);
 BOOL NNSi_FndRecycleRegion(NNSiFndExpHeapHead *expHeap, const NNSiMemRegion *region);
+NNSiFndHeapHead *NNSi_FndInitFrameHeap(void *startAddress, void *endAddress, u16 optFlag);
+void *NNSi_FndFrmAllocFromHead(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
+void *NNSi_FndFrmAllocFromTail(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
+void NNSi_FndFrmFreeHead(NNSiFndHeapHead *heap);
+void NNSi_FndFrmFreeTail(NNSiFndHeapHead *heap);
 NNSiFndHeapHead *NNSi_FndInitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
 
 void FUN_02337440(u32 value, void *dst, u32 size);    // MIi_CpuClear32, not matched yet
@@ -161,6 +170,7 @@ static inline int ComparePtr(const void *a, const void *b)
 }
 
 #define NNSi_FndRoundUpPtr(ptr, alignment)     ((void *)((((alignment) - 1) + (u32)(ptr)) & ~((alignment) - 1)))
+#define NNSi_FndRoundUp(value, alignment) (((value) + ((alignment) - 1)) & ~((alignment) - 1))
 #define NNSi_FndRoundDownPtr(ptr, alignment)     ((void *)((u32)(ptr) & ~((alignment) - 1)))
 
 static inline NNSiFndExpHeapHead *GetExpHeapHeadPtrFromHeapHead(NNSiFndHeapHead *heap)
