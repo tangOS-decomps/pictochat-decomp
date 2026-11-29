@@ -4,6 +4,8 @@
 #include "include/game_common.h"
 #include "include/input.h"
 #include "include/message_table.h"
+#include "include/tiled_bitmap.h"
+#include "include/kana.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -43,13 +45,23 @@ typedef struct {
 
 /* Target for glyph drawing, set up by FUN_0232db10. */
 typedef struct {
-    u16 *pixels;
-    u16 width;
-    u16 height;
+    TiledBitmap bitmap;
     u16 unk_8;
     u16 unk_a;
     Font *fonts;
 } GlyphTarget;
+
+#define TEXT_LINE_COUNT 5
+#define TEXT_LINE_CHARS 0x80
+#define TEXT_LINE_HEIGHT 16
+#define TEXT_LINE_INDENT 3
+
+/* One line of text typed into the drawing; x is where the next glyph goes. */
+typedef struct {
+    u16 chars[TEXT_LINE_CHARS];
+    u16 length;
+    u16 x;
+} TextLine;
 
 typedef struct {
     GlyphTarget target;
@@ -66,7 +78,12 @@ typedef struct {
     u16 lastX;              /* 0x4c */
     u16 lastY;              /* 0x4e */
     u16 wasTouching;        /* 0x50 */
-    u8 unk_52[0x51e];
+    u16 unk_52;
+    u16 unk_54;
+    TextLine lines[TEXT_LINE_COUNT]; /* 0x56 */
+    u16 currentLine;        /* 0x56a */
+    u16 textTop;            /* 0x56c: y of the first text line in the text layer */
+    u16 unk_56e;
     u8 rainbowMode;         /* 0x570 */
     u8 rainbowCounter;      /* 0x571 */
     u8 unk_572[2];
@@ -98,7 +115,12 @@ void FUN_02331504(void *start, u32 size);
 void FUN_02336c60(const void *src, u32 offset, u32 size);
 void FUN_02336a84(const void *src, u32 offset, u32 size);
 int FUN_02327990(void);
-void FUN_02325910(DrawCanvas *canvas, int line, int unk);
+void DrawCanvas_ResetText(DrawCanvas *canvas, int line, int unk);
+u32 FUN_0232de60(Font *font, u16 ch);
+u32 FUN_0232df14(Font *font, u16 ch);
+void FUN_0232dc5c(Font *font, GlyphTarget *target, int x, int y, u16 ch, int color);
+s32 Keyboard_GetPage(void);
+void TiledBitmap_FillRect(TiledBitmap *bitmap, int left, int top, int right, int bottom, u8 color);
 void FUN_0232529c(u16 *pixels, int x, int y, int color);
 void DrawCanvas_PlotBrush(DrawCanvas *canvas, int x, int y);
 int DrawCanvas_GetCycleColor(DrawCanvas *canvas);

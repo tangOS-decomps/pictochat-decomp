@@ -10,5 +10,5 @@ void DrawCanvas_Clear(DrawCanvas *canvas)
     FUN_0233746c(0, canvas->unk_3c, canvas->bufferSize);
     FUN_0233746c(0, canvas->displayPixels, canvas->bufferSize);
     FUN_0233746c(0, canvas->layers[2].pixels, canvas->bufferSize);
-    FUN_02325910(canvas, FUN_02327990() + 5, 1);
+    DrawCanvas_ResetText(canvas, FUN_02327990() + 5, 1);
 }
