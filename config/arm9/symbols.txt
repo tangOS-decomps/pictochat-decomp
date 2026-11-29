@@ -407,9 +407,9 @@ name=Comm_OnDisconnectDone module=unk_autoload_0 addr=0x0232b030 size=0x2e
 name=FUN_0232b064 module=unk_autoload_0 addr=0x0232b064 size=0x30
 name=Comm_OnGameInfoSet module=unk_autoload_0 addr=0x0232b09c size=0x30
 name=FUN_0232b0d0 module=unk_autoload_0 addr=0x0232b0d0 size=0x4c
-name=FUN_0232b124 module=unk_autoload_0 addr=0x0232b124 size=0x90
+name=Comm_OnDataEvent module=unk_autoload_0 addr=0x0232b124 size=0x90
 name=FUN_0232b1c0 module=unk_autoload_0 addr=0x0232b1c0 size=0x1c
-name=FUN_0232b1e0 module=unk_autoload_0 addr=0x0232b1e0 size=0x3c
+name=Comm_OnDataSharingEnded module=unk_autoload_0 addr=0x0232b1e0 size=0x3c
 name=FUN_0232b220 module=unk_autoload_0 addr=0x0232b220 size=0x3e
 name=FUN_0232b380 module=unk_autoload_0 addr=0x0232b380 size=0x60
 name=FUN_0232b3e4 module=unk_autoload_0 addr=0x0232b3e4 size=0x28

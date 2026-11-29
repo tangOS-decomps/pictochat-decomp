@@ -1,0 +1,27 @@
+// decomp: module=unk_autoload_0 addr=0x0232b1e0 name=Comm_OnDataSharingEnded
+#include "include/comm_state.h"
+
+#pragma thumb on
+
+BOOL Comm_HandleRequest(void);
+void FUN_02329bd8(int state);
+void FUN_0232ae88(void);
+void FUN_0232b00c(int unk);
+
+void Comm_OnDataSharingEnded(const CommCallbackArg *arg)
+{
+    if (Comm_HandleRequest()) {
+        return;
+    }
+    if (arg->result == 0) {
+        if (G_023bd698.leaveRequested != 0) {
+            if (G_023bd698.aid == 0) {
+                FUN_0232ae88();
+            } else if (G_023bd698.aid != 0) {
+                FUN_0232b00c(0);
+            }
+        }
+    } else {
+        FUN_02329bd8(12);
+    }
+}

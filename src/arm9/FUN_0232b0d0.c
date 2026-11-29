@@ -2,7 +2,7 @@
 extern int FUN_02329c00(void);
 extern void FUN_0232b9e4(void);
 extern void FUN_0232c0c4(void);
-extern void FUN_0232b124(void);
+extern void Comm_OnDataEvent(void);
 extern int FUN_0232cf20(void (*)(void), int, unsigned short, int, unsigned short, int, int, int, int, int, int);
 extern void FUN_02329bd8(int);
 extern int G_023bd698[];
@@ -18,7 +18,7 @@ void FUN_0232b0d0(void)
         G_023bd698[8] = 0;
         G_023bd698[9] = 0;
 
-        if (FUN_0232cf20(FUN_0232b124,
+        if (FUN_0232cf20(Comm_OnDataEvent,
                          G_023bd698[6],
                          ((unsigned short *)G_023bd698)[1],
                          G_023bd698[10],
