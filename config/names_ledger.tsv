@@ -61,3 +61,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02321fd4	FUN_02321fd4	Dialog_RequestClose	coined	sets Dialog.closeRequested; Dialog_Update closes WAIT and YES_NO dialogs once it is set
 2026-11-29	unk_autoload_0	0x02321fe0	FUN_02321fe0	Dialog_IsCloseRequested	coined	returns Dialog.closeRequested
 2026-11-29	unk_autoload_0	0x02322004	FUN_02322004	Dialog_Update	coined	slides x toward the target table entry 16px a frame; slides the open dialog in over 15 frames, holds it (TIMED: 180 frames, WAIT/YES_NO: until closeRequested after 30), slides it out and resets
+2026-11-29	unk_autoload_0	0x02322104	FUN_02322104	Dialog_HandleYesNoInput	coined	for a shown yes/no dialog: updates the TouchButton, moves the cursor with left/right (plays seq 0x1d), returns the choice on A or a tap, 0 on B, else -1
+2026-11-29	unk_autoload_0	0x023221b0	FUN_023221b0	Dialog_RefreshLabels	coined	sets the yes and no label sprites back to strings 0x2d and 0x2e
