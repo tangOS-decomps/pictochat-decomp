@@ -47,7 +47,7 @@ typedef struct Base {
 extern Base *G_0380fff4;
 
 extern void func_037c62c0(int n);
-extern void FUN_022d811c(void *dst, void *src);
+extern void WlMem_CopyMac(void *dst, void *src);
 extern void FUN_022db560(void);
 
 int FUN_022dab00(Req *req, Rep *rep)
@@ -81,7 +81,7 @@ int FUN_022dab00(Req *req, Rep *rep)
     cmd->rep = rep;
     cmd->cmd = 0x30;
     rep->fe = cmd->req->f16;
-    FUN_022d811c(rep->buf, &cmd->req->f10);
+    WlMem_CopyMac(rep->buf, &cmd->req->f10);
     FUN_022db560();
     return 0x80;
 }

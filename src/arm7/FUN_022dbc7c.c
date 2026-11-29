@@ -24,10 +24,10 @@ typedef struct WlWork {
 
 extern void *FUN_037c58fc(void *pool, int size);
 extern void FUN_037c5de8(void *pool, void *msg);
-extern void FUN_022d9088(int bits);
-extern void FUN_022d811c(unsigned short *dst, const unsigned short *src);
-extern unsigned int FUN_022d8d6c(const unsigned char *addr);
-extern void FUN_022d8d40(unsigned char *addr, unsigned int value);
+extern void WlWork_RaiseError(int bits);
+extern void WlMem_CopyMac(unsigned short *dst, const unsigned short *src);
+extern unsigned int WlMem_ReadByte(const unsigned char *addr);
+extern void WlMem_WriteByte(unsigned char *addr, unsigned int value);
 
 int FUN_022dbc7c(const unsigned short *bssid, unsigned int seq, const unsigned char *ssidIe)
 {
@@ -36,23 +36,23 @@ int FUN_022dbc7c(const unsigned short *bssid, unsigned int seq, const unsigned c
 
     ind = FUN_037c58fc(WL_WORK->indQueue, sizeof(WlSsidInd));
     if (ind == 0) {
-        FUN_022d9088(1);
+        WlWork_RaiseError(1);
         return 0;
     }
     ind->code = 0x86;
     ind->length = 0x15;
-    FUN_022d811c(ind->bssid, bssid);
+    WlMem_CopyMac(ind->bssid, bssid);
     ind->seq = seq & 0xfff;
-    ind->ssidLength = FUN_022d8d6c(ssidIe + 1);
+    ind->ssidLength = WlMem_ReadByte(ssidIe + 1);
 
     for (i = 0; i < ind->ssidLength; i++) {
         if (i >= 0x20) {
             break;
         }
-        FUN_022d8d40(ind->ssid + i, FUN_022d8d6c(ssidIe + 2 + i));
+        WlMem_WriteByte(ind->ssid + i, WlMem_ReadByte(ssidIe + 2 + i));
     }
     for (; i < 0x20; i++) {
-        FUN_022d8d40(ind->ssid + i, 0);
+        WlMem_WriteByte(ind->ssid + i, 0);
     }
     FUN_037c5de8(WL_WORK->indQueue, ind);
     return 1;

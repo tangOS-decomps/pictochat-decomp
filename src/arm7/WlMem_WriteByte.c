@@ -1,7 +1,7 @@
-// decomp: module=arm7 addr=0x022d8d40 name=FUN_022d8d40
+// decomp: module=arm7 addr=0x022d8d40 name=WlMem_WriteByte
 // flags: -O4,s -noThumb
 
-void FUN_022d8d40(unsigned short *dst, unsigned short value)
+void WlMem_WriteByte(unsigned short *dst, unsigned short value)
 {
     if ((unsigned int)dst & 1) {
         *(unsigned short *)((char *)dst - 1) =

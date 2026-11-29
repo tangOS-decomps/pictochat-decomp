@@ -198,3 +198,10 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022d2b9c	FUN_022d2b9c	WMSP_ReplyDisconnectError	coined	sends the 4-halfword error reply {WM id 0xd, 1, code, result} that the matching WMSP handler uses when a firmware request fails
 2026-11-29	arm7	0x022d3210	FUN_022d3210	WMSP_ReplyEndMPError	coined	sends the 4-halfword error reply {WM id 0x10, 1, code, result} that the matching WMSP handler uses when a firmware request fails
 2026-11-29	arm7	0x022d3aa0	FUN_022d3aa0	WMSP_ReplyMeasureChannelError	coined	sends the 4-halfword error reply {WM id 0x1e, 1, code, result} that the matching WMSP handler uses when a firmware request fails
+2026-11-29	arm7	0x022d8d40	FUN_022d8d40	WlMem_WriteByte	coined	writes one byte into halfword-only memory (W RAM) by read-modify-write of the containing halfword; WlIe_WriteSsid and WlIe_WriteRates write element bytes through it
+2026-11-29	arm7	0x022d8d6c	FUN_022d8d6c	WlMem_ReadByte	coined	reads one byte from halfword-only memory by loading the containing halfword and picking the high or low half by address bit 0
+2026-11-29	arm7	0x022d811c	FUN_022d811c	WlMem_CopyMac	coined	copies three halfwords (a 6-byte MAC address); FUN_022dbc7c copies the BSSID with it
+2026-11-29	arm7	0x022d8138	FUN_022d8138	WlMem_CopyMacPair	coined	copies two 3-halfword MAC addresses into one 6-halfword destination
+2026-11-29	arm7	0x022d84b0	FUN_022d84b0	WlMem_IsSameMac	coined	returns 1 when two 3-halfword MAC addresses are equal
+2026-11-29	arm7	0x022d8e04	FUN_022d8e04	WlMem_UpdateCrc16	coined	nibble-table CRC-16 update of one byte (table G_023163f8); WlWork_CheckConfigCrc runs the firmware config block through it
+2026-11-29	arm7	0x022d9088	FUN_022d9088	WlWork_RaiseError	coined	ORs the bits into work+0x3f4 under IRQ lock 0x01000000 and posts event (2, 0x15); FUN_022dbc7c calls it with 1 when an indication cannot be allocated

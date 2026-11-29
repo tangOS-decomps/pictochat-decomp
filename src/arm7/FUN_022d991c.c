@@ -15,7 +15,7 @@ typedef struct Peer {
 
 extern unsigned char *G_0380fff4;
 
-extern int FUN_022d84b0(const unsigned char *a, const unsigned short *b);
+extern int WlMem_IsSameMac(const unsigned char *a, const unsigned short *b);
 
 int FUN_022d991c(unsigned short *mac)
 {
@@ -31,7 +31,7 @@ int FUN_022d991c(unsigned short *mac)
         seen = 0;
         for (i = 1; i < *(unsigned short *)(G_0380fff4 + 0x322); i++, p++) {
             if (p->used != 0) {
-                if (FUN_022d84b0(p->addr, mac) != 0) {
+                if (WlMem_IsSameMac(p->addr, mac) != 0) {
                     return i;
                 }
                 seen++;

@@ -19,8 +19,8 @@ typedef struct WlWork {
 
 #define WL_WORK (*(WlWork **)0x0380fff4)
 
-extern void FUN_022d8d40(unsigned char *addr, unsigned int value);
-extern unsigned int FUN_022d8d6c(const unsigned char *addr);
+extern void WlMem_WriteByte(unsigned char *addr, unsigned int value);
+extern unsigned int WlMem_ReadByte(const unsigned char *addr);
 
 unsigned int WlIe_WriteSsid(unsigned char *dst)
 {
@@ -29,11 +29,11 @@ unsigned int WlIe_WriteSsid(unsigned char *dst)
     unsigned int length = bss->ssidLength;
     unsigned int i;
 
-    FUN_022d8d40(dst, pos);
-    FUN_022d8d40(dst + 1, length & 0xff);
+    WlMem_WriteByte(dst, pos);
+    WlMem_WriteByte(dst + 1, length & 0xff);
     pos += 2;
     for (i = 0; i < length; i++) {
-        FUN_022d8d40(dst + pos, FUN_022d8d6c(bss->ssid + i));
+        WlMem_WriteByte(dst + pos, WlMem_ReadByte(bss->ssid + i));
         pos++;
     }
     return pos;

@@ -20,8 +20,8 @@ typedef struct WlWork {
 
 #define WL_WORK (*(WlWork **)0x0380fff4)
 
-extern void FUN_022d8d40(unsigned char *addr, unsigned int value);
-extern unsigned int FUN_022d8d6c(const unsigned char *addr);
+extern void WlMem_WriteByte(unsigned char *addr, unsigned int value);
+extern unsigned int WlMem_ReadByte(const unsigned char *addr);
 
 extern const unsigned short G_023165FC[16];
 
@@ -31,18 +31,18 @@ unsigned int WlIe_WriteRates(unsigned char *dst)
     unsigned int pos = 0;
     unsigned int i;
 
-    FUN_022d8d40(dst, 1);
+    WlMem_WriteByte(dst, 1);
     pos += 2;
     for (i = 0; i < 16; i++) {
         if (bss->supportedRates & (1 << i)) {
             if (bss->basicRates & (1 << i)) {
-                FUN_022d8d40(dst + pos, (G_023165FC[i] | 0x80) & 0xff);
+                WlMem_WriteByte(dst + pos, (G_023165FC[i] | 0x80) & 0xff);
             } else {
-                FUN_022d8d40(dst + pos, G_023165FC[i] & 0xff);
+                WlMem_WriteByte(dst + pos, G_023165FC[i] & 0xff);
             }
             pos++;
         }
     }
-    FUN_022d8d40(dst + 1, (pos - 2) & 0xff);
+    WlMem_WriteByte(dst + 1, (pos - 2) & 0xff);
     return pos;
 }

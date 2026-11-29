@@ -17,8 +17,8 @@ typedef struct WlWork {
 
 #define WL_WORK (*(WlWork **)0x0380fff4)
 
-extern unsigned int FUN_022d8d6c(const unsigned char *addr);
-extern unsigned int FUN_022d8e04(unsigned int data, unsigned short crc);
+extern unsigned int WlMem_ReadByte(const unsigned char *addr);
+extern unsigned int WlMem_UpdateCrc16(unsigned int data, unsigned short crc);
 
 int WlWork_CheckConfigCrc(unsigned int *result)
 {
@@ -34,7 +34,7 @@ int WlWork_CheckConfigCrc(unsigned int *result)
     src = (const unsigned char *)&config->length;
     crc = 0;
     while (length != 0) {
-        crc = FUN_022d8e04(FUN_022d8d6c(src++) & 0xff, crc);
+        crc = WlMem_UpdateCrc16(WlMem_ReadByte(src++) & 0xff, crc);
         length--;
     }
     stored = WL_WORK->fwConfig->crc;

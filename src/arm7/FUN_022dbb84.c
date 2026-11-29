@@ -7,8 +7,8 @@
 
 extern void *FUN_037c58fc(void *heap, int size);   // alloc from block pool
 extern void FUN_037c5de8(void *heap, void *block); // enqueue block
-extern void FUN_022d9088(int bits);
-extern void FUN_022d811c(unsigned short *dst, const unsigned short *src);
+extern void WlWork_RaiseError(int bits);
+extern void WlMem_CopyMac(unsigned short *dst, const unsigned short *src);
 
 typedef struct Cmd {
     char pad[0xc];
@@ -23,13 +23,13 @@ int FUN_022dbb84(const unsigned short *mac, unsigned short arg)
     Cmd *c = (Cmd *)FUN_037c58fc((char *)*(void **)0x0380fff4 + 0x188, 0x18);
 
     if (c == 0) {
-        FUN_022d9088(1);
+        WlWork_RaiseError(1);
         return 0;
     }
 
     c->type = 0x84;
     c->len = 4;
-    FUN_022d811c(c->mac, mac);
+    WlMem_CopyMac(c->mac, mac);
     c->arg = arg;
     FUN_037c5de8((char *)*(void **)0x0380fff4 + 0x188, c);
     return 1;

@@ -8,7 +8,7 @@
 // Both accesses go through the byte read/write helpers while the
 // FUN_037c9084/FUN_037c904c critical section is held.
 //
-// NOTE ON SIGNATURES: FUN_022d8d40's value argument is declared unsigned char
+// NOTE ON SIGNATURES: WlMem_WriteByte's value argument is declared unsigned char
 // here (elsewhere in src/ it is int) because this call site narrows to 8 bits;
 // the bl reloc is wildcarded so the two declarations do not have to agree.
 
@@ -16,8 +16,8 @@ extern int FUN_022d9ffc(int sel);
 extern unsigned int FUN_022da0e8(int sel);
 extern int FUN_037c9084(int lock);
 extern void FUN_037c904c(int token);
-extern int FUN_022d8d6c(unsigned char *src);
-extern void FUN_022d8d40(unsigned char *dst, unsigned char v);
+extern int WlMem_ReadByte(unsigned char *src);
+extern void WlMem_WriteByte(unsigned char *dst, unsigned char v);
 
 extern int G_0380fff4;
 
@@ -36,11 +36,11 @@ void FUN_022da1e4(int sel)
     token = FUN_037c9084(0x01000000);
 
     if (sel == 0) {
-        FUN_022d8d40(reg + 4, (unsigned char)(FUN_022d8d6c(reg + 4) & 0xfe));
+        WlMem_WriteByte(reg + 4, (unsigned char)(WlMem_ReadByte(reg + 4) & 0xfe));
     } else {
         bit = FUN_022da0e8(sel);
         reg = reg + 5 + (bit >> 3);
-        FUN_022d8d40(reg, (unsigned char)(FUN_022d8d6c(reg) & ~(1 << (bit & 7))));
+        WlMem_WriteByte(reg, (unsigned char)(WlMem_ReadByte(reg) & ~(1 << (bit & 7))));
     }
 
     FUN_037c904c(token);

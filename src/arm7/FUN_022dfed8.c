@@ -12,7 +12,7 @@ extern void *G_0380fff4;
 
 extern int FUN_022df690(int dest);
 extern void *FUN_037c58fc(void *heap, int size);
-extern void FUN_022d9088(int code);
+extern void WlWork_RaiseError(int code);
 extern void FUN_022dffc4(void *body, int dest);
 
 void *FUN_022dfed8(int dest, unsigned short a1, int check) {
@@ -26,7 +26,7 @@ void *FUN_022dfed8(int dest, unsigned short a1, int check) {
 
     p = (char *)FUN_037c58fc((char *)G_0380fff4 + 0x188, 0x36);
     if (p == 0) {
-        FUN_022d9088(2);
+        WlWork_RaiseError(2);
         return p;
     }
 

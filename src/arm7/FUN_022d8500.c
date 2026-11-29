@@ -10,7 +10,7 @@
 // NOTE: verify with --size 0xb4, not funcs.json's 0xb0 - the stated size
 // excludes this function's own trailing pool word.
 
-extern unsigned int FUN_022d8d6c(unsigned char *addr);
+extern unsigned int WlMem_ReadByte(unsigned char *addr);
 
 extern unsigned short G_023164ec[];
 
@@ -23,11 +23,11 @@ void FUN_022d8500(unsigned char *report, unsigned short *out)
     out[0] = 0;
     out[1] = 0;
 
-    n = FUN_022d8d6c(report + 1);
+    n = WlMem_ReadByte(report + 1);
     items = report + 2;
 
     for (i = 0; i < n; i++) {
-        unsigned int item = FUN_022d8d6c(items + i);
+        unsigned int item = WlMem_ReadByte(items + i);
         unsigned int idx = (item & 0x7f) - 1;
         unsigned int bit;
 

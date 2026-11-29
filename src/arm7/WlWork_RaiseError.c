@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d9088 name=FUN_022d9088
+// decomp: module=arm7 addr=0x022d9088 name=WlWork_RaiseError
 // flags: -O4,s -noThumb
 
 // ORs `bits` into the halfword at +0x3f4 of the ARM7 state block while holding
@@ -18,7 +18,7 @@ typedef struct Blk9088 {
     Sub9088 sub;
 } Blk9088;
 
-void FUN_022d9088(int bits)
+void WlWork_RaiseError(int bits)
 {
     int token = FUN_037c9084(0x01000000);
     Blk9088 *b = *(Blk9088 **)0x0380fff4;

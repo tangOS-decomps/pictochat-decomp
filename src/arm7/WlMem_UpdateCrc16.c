@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d8e04 name=FUN_022d8e04
+// decomp: module=arm7 addr=0x022d8e04 name=WlMem_UpdateCrc16
 // flags: -O4,s -noThumb
 
 // Folds one byte of data into a 16-bit CRC, a nibble at a time, using the
@@ -8,7 +8,7 @@
 
 extern const unsigned short G_023163f8[];
 
-unsigned short FUN_022d8e04(int data, int crc)
+unsigned short WlMem_UpdateCrc16(int data, int crc)
 {
     unsigned short hi;
     unsigned short c;

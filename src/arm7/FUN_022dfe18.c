@@ -8,9 +8,9 @@
 
 extern int FUN_022df690(int id, unsigned short len, int extra);
 extern void *FUN_037c58fc(void *heap, int size);
-extern void FUN_022d9088(int code);
+extern void WlWork_RaiseError(int code);
 extern void FUN_022dffc4(void *body, int id);
-extern void FUN_022d8d40(unsigned char *p, unsigned char v);
+extern void WlMem_WriteByte(unsigned char *p, unsigned char v);
 
 extern char *G_0380fff4;
 
@@ -25,14 +25,14 @@ void *FUN_022dfe18(int id, unsigned short len, int extra)
     }
     blk = (unsigned char *)FUN_037c58fc(G_0380fff4 + 0x188, len + 0x3d);
     if (blk == 0) {
-        FUN_022d9088(2);
+        WlWork_RaiseError(2);
         return blk;
     }
     *(unsigned short *)(blk + 0xc) = 0xffff;
     FUN_022dffc4(blk + 0x10, id);
     if (len != 0) {
-        FUN_022d8d40(blk + 0x42, 0x10);
-        FUN_022d8d40(blk + 0x43, (unsigned char)len);
+        WlMem_WriteByte(blk + 0x42, 0x10);
+        WlMem_WriteByte(blk + 0x43, (unsigned char)len);
         len = len + 2;
     }
     *(unsigned short *)(blk + 0x16) = len + 6;

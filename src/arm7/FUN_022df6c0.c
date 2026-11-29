@@ -3,7 +3,7 @@
 
 extern void *G_0380fff4;
 extern void *FUN_037c58fc(void *dst, int n);
-extern void FUN_022d9088(int n);
+extern void WlWork_RaiseError(int n);
 extern void FUN_022dffc4(void *dst, int a0);
 
 void *FUN_022df6c0(int a0, int a1)
@@ -12,7 +12,7 @@ void *FUN_022df6c0(int a0, int a1)
     char *node = (char *)FUN_037c58fc(heap + 0x188, 0x36);
 
     if (node == 0) {
-        FUN_022d9088(2);
+        WlWork_RaiseError(2);
         return node;
     }
 

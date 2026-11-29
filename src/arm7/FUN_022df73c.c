@@ -11,7 +11,7 @@
 extern void *G_0380fff4;
 
 extern void *FUN_037c58fc(void *heap, int size);
-extern void FUN_022d9088(int code);
+extern void WlWork_RaiseError(int code);
 extern void FUN_022dffc4(void *body, int dest);
 extern int WlIe_WriteSsid(void *dst);
 extern int WlIe_WriteRates(void *dst);
@@ -25,7 +25,7 @@ void *FUN_022df73c(int dest) {
     chan = base + 0x344;
     p = (char *)FUN_037c58fc(base + 0x188, 0x5e);
     if (p == 0) {
-        FUN_022d9088(2);
+        WlWork_RaiseError(2);
         return p;
     }
 

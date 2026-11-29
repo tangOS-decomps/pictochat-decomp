@@ -1,10 +1,10 @@
-// decomp: module=arm7 addr=0x022d8d6c name=FUN_022d8d6c
+// decomp: module=arm7 addr=0x022d8d6c name=WlMem_ReadByte
 // flags: -noThumb
 
 typedef unsigned int uint;
 typedef unsigned short ushort;
 
-uint FUN_022d8d6c(ushort *param_1)
+uint WlMem_ReadByte(ushort *param_1)
 {
     unsigned char uVar1;
     if ((uint)param_1 & 1) {
