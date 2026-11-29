@@ -9,12 +9,12 @@ struct State_0232b6b0 {
     void *buffer;
 };
 extern "C" {
-extern void FUN_0232b6a4(State_0232b6b0 *);
+extern void CommChannel_CancelAlarms(State_0232b6b0 *);
 extern void FUN_0233746c(int, void *, unsigned int);
 extern void DC_StoreRange(void *, unsigned int);
 void FUN_0232b6b0(State_0232b6b0 *state)
 {
-    FUN_0232b6a4(state);
+    CommChannel_CancelAlarms(state);
     state->active = 0;
     unsigned int size = state->count * 0xe0;
     FUN_0233746c(0, state->buffer, size);
