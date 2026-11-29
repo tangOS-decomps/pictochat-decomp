@@ -635,13 +635,13 @@ name=FUN_0232f6a8 module=unk_autoload_0 addr=0x0232f6a8 size=0x9e
 name=NNS_SndArcGetFileAddress module=unk_autoload_0 addr=0x0232f74c size=0x1a
 name=NNSi_SndArcSetFileAddress module=unk_autoload_0 addr=0x0232f76c size=0x10
 name=FUN_0232f780 module=unk_autoload_0 addr=0x0232f780 size=0x4a
-name=FUN_0232f7cc module=unk_autoload_0 addr=0x0232f7cc size=0x10
+name=NNS_SndHeapDestroy module=unk_autoload_0 addr=0x0232f7cc size=0x10
 name=FUN_0232f7dc module=unk_autoload_0 addr=0x0232f7dc size=0x70
 name=FUN_0232f84c module=unk_autoload_0 addr=0x0232f84c size=0x42
-name=FUN_0232f890 module=unk_autoload_0 addr=0x0232f890 size=0x6
+name=NNSi_SndHeapInitSection module=unk_autoload_0 addr=0x0232f890 size=0x6
 name=FUN_0232f89c module=unk_autoload_0 addr=0x0232f89c size=0x22
 name=FUN_0232f8c0 module=unk_autoload_0 addr=0x0232f8c0 size=0x26
-name=FUN_0232f8e8 module=unk_autoload_0 addr=0x0232f8e8 size=0x16
+name=NNSi_SndHeapFlushCommand module=unk_autoload_0 addr=0x0232f8e8 size=0x16
 name=FUN_0232f900 module=unk_autoload_0 addr=0x0232f900 size=0xc4
 name=FUN_0232f9c8 module=unk_autoload_0 addr=0x0232f9c8 size=0x5c
 name=FUN_0232fa24 module=unk_autoload_0 addr=0x0232fa24 size=0x62

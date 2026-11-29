@@ -107,6 +107,10 @@ typedef struct NNSiMemRegion {
 #define NNS_FND_EXPHEAP_ALLOC_DIR_FRONT 0
 #define NNS_FND_EXPHEAP_ALLOC_DIR_REAR 1
 
+#ifndef offsetof
+#define offsetof(type, member) ((u32)&((type *)0)->member)
+#endif
+
 #define NNS_FND_FRMHEAP_FREE_HEAD 1
 #define NNS_FND_FRMHEAP_FREE_TAIL 2
 #define NNS_FND_FRMHEAP_FREE_ALL (NNS_FND_FRMHEAP_FREE_HEAD | NNS_FND_FRMHEAP_FREE_TAIL)
@@ -147,6 +151,11 @@ void *NNSi_FndFrmAllocFromTail(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignm
 void NNSi_FndFrmFreeHead(NNSiFndHeapHead *heap);
 void NNSi_FndFrmFreeTail(NNSiFndHeapHead *heap);
 NNSiFndHeapHead *NNSi_FndInitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
+NNSiFndHeapHead *NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFlag);
+void NNS_FndFreeToExpHeap(NNSiFndHeapHead *heap, void *memBlock);
+NNSiFndHeapHead *NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
+void *NNS_FndAllocFromFrmHeapEx(NNSiFndHeapHead *heap, u32 size, int alignment);
+void NNS_FndFreeToFrmHeap(NNSiFndHeapHead *heap, int mode);
 
 void FUN_02337440(u32 value, void *dst, u32 size);    // MIi_CpuClear32, not matched yet
 

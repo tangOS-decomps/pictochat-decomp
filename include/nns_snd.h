@@ -72,9 +72,19 @@ typedef struct NNSSndHandle {
 
 // A block reserved for one player number; a sequence playing under that number
 // borrows it for its data.
+// Sound heap (snd heap.c); the layout is in include/nns_sndheap.h.
+typedef struct NNSSndHeap *NNSSndHeapHandle;
+typedef void (*NNSSndHeapDisposeCallback)(void *mem, u32 size, u32 data1, u32 data2);
+
+NNSSndHeapHandle NNS_SndHeapCreate(void *startAddress, u32 size);
+void NNS_SndHeapDestroy(NNSSndHeapHandle heap);
+void NNS_SndHeapClear(NNSSndHeapHandle heap);
+void *NNS_SndHeapAlloc(NNSSndHeapHandle heap, u32 size, NNSSndHeapDisposeCallback callback,
+                   u32 data1, u32 data2);
+
 typedef struct NNSSndPlayerHeap {
     NNSFndLink link;                // 0x00: in NNSiSndPlayer.heapList
-    void *handle;                   // 0x08: frame heap inside the block
+    NNSSndHeapHandle handle;        // 0x08: sound heap inside the block
     NNSSndSeqPlayer *player;        // 0x0c: borrower
     int playerNo;                   // 0x10
 } NNSSndPlayerHeap;
@@ -138,8 +148,6 @@ static inline s16 SND_CalcDecibelSquare(int scale)
 void FUN_023376e0(int playerNo);                             // SND_ (prepare seq)
 void FUN_02337750(int playerNo, u32 trackBitMask, u32 chBitMask);  // SND_SetTrackAllocatableChannel
 u32 FUN_02337cac(void);                                      // SND_GetCurrentCommandTag
-void *FUN_0232f7dc(void *heapHandle);                        // player heap clear
-void FUN_0232f7cc(void *heapHandle);                         // player heap destroy
 void FUN_02337710(int playerNo, int volume);                 // SND_SetPlayerVolume
 void FUN_023376cc(int playerNo);                             // SND_StopSeq
 

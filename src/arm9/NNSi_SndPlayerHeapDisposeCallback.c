@@ -9,7 +9,7 @@ void NNSi_SndPlayerHeapDisposeCallback(void *mem, u32 size, u32 data1, u32 data2
     if (heap->handle == NULL)
         return;
 
-    FUN_0232f7cc(heap->handle);
+    NNS_SndHeapDestroy(heap->handle);
     if (heap->player != NULL)
         heap->player->heap = NULL;
     else

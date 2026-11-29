@@ -60,3 +60,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232f688	FUN_0232f688	NNS_SndArcGetFileSize	sdk	sndarc.c: bounds-checked read of FAT entry fileId's size field (fat->files[i].size) of the current archive; 0 when out of range.
 2026-11-29	unk_autoload_0	0x0232f74c	FUN_0232f74c	NNS_SndArcGetFileAddress	sdk	sndarc.c: bounds-checked read of FAT entry fileId's in-memory address (files[i].mem), the field NNS_SndArcInitOnMemory fills; NULL when out of range.
 2026-11-29	unk_autoload_0	0x0232f76c	FUN_0232f76c	NNSi_SndArcSetFileAddress	sdk	sndarc.c: stores a loaded file's address into FAT entry fileId's mem field.
+2026-11-29	unk_autoload_0	0x0232f7cc	FUN_0232f7cc	NNS_SndHeapDestroy	sdk	snd heap.c: clears the sound heap (runs every dispose callback) and then destroys the frame heap under it; NNSi_SndPlayerHeapDisposeCallback calls it on a player heap's handle.
+2026-11-29	unk_autoload_0	0x0232f890	FUN_0232f890	NNSi_SndHeapInitSection	sdk	snd heap.c static InitHeapSection: initialises a section's block list with the link at offset 0; called by NNSi_SndHeapNewSection.
+2026-11-29	unk_autoload_0	0x0232f8e8	FUN_0232f8e8	NNSi_SndHeapFlushCommand	coined	snd heap.c: takes the current SND command tag, flushes the command queue blocking and waits for the ARM7 to process up to that tag; NNS_SndHeapClear calls it after any dispose callback ran.

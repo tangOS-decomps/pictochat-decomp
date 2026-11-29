@@ -11,6 +11,6 @@ void *NNSi_SndAllocPlayerHeap(int playerNo, NNSSndSeqPlayer *seqPlayer)
     NNS_FndRemoveListObject(&sPlayer[playerNo].heapList, heap);
     heap->player = seqPlayer;
     seqPlayer->heap = heap;
-    FUN_0232f7dc(heap->handle);
+    NNS_SndHeapClear(heap->handle);
     return heap->handle;
 }
