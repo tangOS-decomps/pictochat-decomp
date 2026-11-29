@@ -163,7 +163,7 @@ extern void FUN_02323840(void);
 extern int Keyboard_GetEnteredKey(void);
 extern int Keyboard_IsKeyPressed(void);
 extern void Keyboard_GetTouchedKeyCorners(void *);
-extern void FUN_02323f74(void);
+extern void Keyboard_SetKeyTouched(void);
 extern void RepeatTimer_Step(void *);
 extern void RepeatTimer_Reset(void *);
 extern int RepeatTimer_IsDue(void *);
@@ -446,7 +446,7 @@ void FUN_02327e80(void)
         keys = Input_GetPressedOrRepeated();
         held = (u16)Input_GetHeld(0x300);
         if (keys & 1) {
-            FUN_02323f74();
+            Keyboard_SetKeyTouched();
         } else if (!(KeyRepeat_GetRepeated() & 2) && Input_GetTrigger(2) != 0 && app->page == 0 &&
                    ((struct Slot *)((u8 *)app + app->page * 0x104))->f156 == 0 &&
                    Input_IsTouching() == 0) {
