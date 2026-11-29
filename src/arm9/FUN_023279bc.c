@@ -57,7 +57,7 @@ extern void TextSprite_SetText(void *, int);
 extern void TextSprite_CreateFromString(void *, void *, void *, int);
 extern int StringTable_GetString(int);
 extern void FUN_023274b4(void);
-extern void FUN_0232575c(void);
+extern void SubScreen_ResetBgOffsets(void);
 extern void DrawCanvas_Clear(void *);
 extern void Dialog_Reset(void);
 extern void Dialog_InitSprites(void *);
@@ -90,7 +90,7 @@ void FUN_023279bc(void)
     TextSprite_CreateFromString(TextCanvas_GetSub(), G_023a068c, G_0233b904, 3);
     TextSprite_Create(TextCanvas_GetSub(), G_023a06cc, G_0233b904, 5);
     FUN_023274b4();
-    FUN_0232575c();
+    SubScreen_ResetBgOffsets();
     DrawCanvas_Clear(G_023a0098);
     Dialog_Reset();
     Dialog_InitSprites(TextCanvas_GetSub());
