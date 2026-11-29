@@ -677,7 +677,7 @@ name=FUN_023305a8 module=unk_autoload_0 addr=0x023305a8 size=0x1e
 name=NNSi_SndFaderUpdate module=unk_autoload_0 addr=0x023305c8 size=0xe
 name=NNSi_SndFaderIsFinished module=unk_autoload_0 addr=0x023305d8 size=0x10
 name=FUN_023305e8 module=unk_autoload_0 addr=0x023305e8 size=0x6c
-name=FUN_02330718 module=unk_autoload_0 addr=0x02330718 size=0xa
+name=OS_InitIrqTable module=unk_autoload_0 addr=0x02330718 size=0xa
 name=FUN_02330728 module=unk_autoload_0 addr=0x02330728 size=0x54
 name=FUN_02330784 module=unk_autoload_0 addr=0x02330784 size=0x24
 name=FUN_023307b4 module=unk_autoload_0 addr=0x023307b4 size=0x1c

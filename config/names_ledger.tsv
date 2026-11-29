@@ -75,3 +75,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x023305c8	Wireless_IncrementSequenceNumber	NNSi_SndFaderUpdate	sdk	NitroSystem snd fader: advances counter toward frame by one; called every frame by NNSi_SndPlayerMain and NNSi_SndCaptureMain.
 2026-11-29	unk_autoload_0	0x023305d8	Wireless_IsSequenceComplete	NNSi_SndFaderIsFinished	sdk	NitroSystem snd fader: TRUE once counter has reached frame; the player and capture main loops use it to end fades.
 2026-11-29	unk_autoload_0	0x023301a0	FUN_023301a0	SndEffect_Stop	coined	Stops the capture-effect: turns surround decay back off when the type-1 effect is on, then NNS_SndCaptureStopEffect; the stop half of SndEffect_Start.
+2026-11-29	unk_autoload_0	0x02330718	FUN_02330718	OS_InitIrqTable	coined	

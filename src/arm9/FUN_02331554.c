@@ -3,7 +3,7 @@ extern void FUN_023381f8(void);
 extern void FUN_02331598(void);
 extern void FUN_0233088c(void);
 extern void FUN_02331648(void);
-extern void FUN_02330718(void);
+extern void OS_InitIrqTable(void);
 extern void FUN_0233083c(void);
 extern void FUN_023318fc(void);
 extern void FUN_023376bc(void);
@@ -21,7 +21,7 @@ void FUN_02331554(void) {
     FUN_02331598();
     FUN_0233088c();
     FUN_02331648();
-    FUN_02330718();
+    OS_InitIrqTable();
     FUN_0233083c();
     FUN_023318fc();
     FUN_023376bc();
