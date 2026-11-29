@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022da75c name=FUN_022da75c
+// decomp: module=arm7 addr=0x022da75c name=WlMlme_PowerMgt
 // flags: -O4,s -noThumb
 
 // Handler for the "set power-save mode" request: stamps result code 9 into the
@@ -22,7 +22,7 @@ typedef struct Reply {
     unsigned short code;    /* 0x02 */
 } Reply;
 
-int FUN_022da75c(PsReq *req, Reply *reply)
+int WlMlme_PowerMgt(PsReq *req, Reply *reply)
 {
     reply->code = 9;
 

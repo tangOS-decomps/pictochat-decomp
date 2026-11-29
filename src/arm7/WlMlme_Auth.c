@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022dab00 name=FUN_022dab00
+// decomp: module=arm7 addr=0x022dab00 name=WlMlme_Auth
 // flags: -O4,s -noThumb
 //
 // Request validator/launcher: sanity-checks a request block, and on success
@@ -48,9 +48,9 @@ extern Base *G_0380fff4;
 
 extern void func_037c62c0(int n);
 extern void WlMem_CopyMac(void *dst, void *src);
-extern void FUN_022db560(void);
+extern void WlMlme_StepAuth(void);
 
-int FUN_022dab00(Req *req, Rep *rep)
+int WlMlme_Auth(Req *req, Rep *rep)
 {
     Base *g = G_0380fff4;
     Pool *pool = &g->pool;
@@ -82,6 +82,6 @@ int FUN_022dab00(Req *req, Rep *rep)
     cmd->cmd = 0x30;
     rep->fe = cmd->req->f16;
     WlMem_CopyMac(rep->buf, &cmd->req->f10);
-    FUN_022db560();
+    WlMlme_StepAuth();
     return 0x80;
 }

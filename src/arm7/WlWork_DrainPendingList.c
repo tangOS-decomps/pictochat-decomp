@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022da6a0 name=FUN_022da6a0
+// decomp: module=arm7 addr=0x022da6a0 name=WlWork_DrainPendingList
 // flags: -O4,s -noThumb
 
 // Drains the pending-entry list at +0x1f4 of the ARM7 state block: each entry
@@ -8,7 +8,7 @@
 extern int FUN_037c9e90(void *q, int item, int block);
 extern void FUN_037c583c(void *list, int item);
 
-void FUN_022da6a0(void)
+void WlWork_DrainPendingList(void)
 {
     char *base = *(char **)0x0380fff4;
     int item = *(int *)(base + 0x1f4);

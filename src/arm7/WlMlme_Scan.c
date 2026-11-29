@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022da808 name=FUN_022da808
+// decomp: module=arm7 addr=0x022da808 name=WlMlme_Scan
 // flags: -O4,s -noThumb
 // size: 0x140 - the stated 0x13c excludes the trailing pool word (0x0380fff4).
 //
@@ -50,7 +50,7 @@ extern void WlParam_SetBssid(void *key);
 extern void WlParam_SetSsid(int count, void *list);
 extern void FUN_037c5628(int a, int b);
 
-int FUN_022da808(Req *req, Ctl *ctl)
+int WlMlme_Scan(Req *req, Ctl *ctl)
 {
     State *g;
     Job *job;

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022db560 name=FUN_022db560
+// decomp: module=arm7 addr=0x022db560 name=WlMlme_StepAuth
 // flags: -O4,s -noThumb
 //
 // Per-frame step for channel 1 of the block at 0x0380fff4. In state 0x30 it
@@ -55,7 +55,7 @@ extern void WlTx_FlushList(int chan, int flag);
 extern void FUN_022dbb30(void);
 extern void func_037c5628(int a, int b);
 
-void FUN_022db560(void)
+void WlMlme_StepAuth(void)
 {
     Root *root = *(Root **)0x0380fff4;
     unsigned short st = root->chan[1].state;

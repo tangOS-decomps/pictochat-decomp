@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022da5b4 name=FUN_022da5b4
+// decomp: module=arm7 addr=0x022da5b4 name=WlWork_OpenStation
 // flags: -O4,s -noThumb
 
 // (Re)opens slot `idx` of the 0x1c-byte connection table at +0x31c: bumps the
@@ -46,7 +46,7 @@ typedef struct Blk5b4 {
 
 extern Blk5b4 *G_0380fff4;
 
-void FUN_022da5b4(int idx, unsigned short *desc)
+void WlWork_OpenStation(int idx, unsigned short *desc)
 {
     Blk5b4 *b = G_0380fff4;
     Slot5b4 *s = &b->slots[idx];

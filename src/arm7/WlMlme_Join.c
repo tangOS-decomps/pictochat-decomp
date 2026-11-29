@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022da948 name=FUN_022da948
+// decomp: module=arm7 addr=0x022da948 name=WlMlme_Join
 // flags: -O4,s -noThumb
 //
 // Validates a beacon/configuration block before arming channel 1 of the block
@@ -65,7 +65,7 @@ extern void WlParam_SetBeaconPeriod(unsigned short n);
 extern void FUN_022d793c(unsigned short n, int flag);
 extern void WlParam_SetRateSet(unsigned short *p);
 
-int FUN_022da948(Cfg *cfg, Req *req)
+int WlMlme_Join(Cfg *cfg, Req *req)
 {
     Root *root = *(Root **)0x0380fff4;
     Chan *c = &root->chan[1];

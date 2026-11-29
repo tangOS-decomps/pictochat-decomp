@@ -11,7 +11,7 @@
 // table's high-water mark at +0x322 the table is instead scanned for the
 // weakest reclaimable entry (state < 0x30, +0x16 clear, smallest +0x18), and
 // 0xff is returned when nothing can be reclaimed. The winning slot is bound to
-// the MAC by FUN_022da5b4.
+// the MAC by WlWork_OpenStation.
 //
 // The block base is re-read from the global at every use (it is reloaded after
 // the WlMem_IsSameMac call), while the +0x31c table header is cached in a local -
@@ -36,7 +36,7 @@ typedef struct Tbl {
 } Tbl;
 
 extern int WlMem_IsSameMac(const unsigned char *a, const unsigned char *b);
-extern void FUN_022da5b4(unsigned int slot, const unsigned char *mac);
+extern void WlWork_OpenStation(unsigned int slot, const unsigned char *mac);
 
 int WlWork_AllocStation(const unsigned char *mac)
 {
@@ -98,6 +98,6 @@ int WlWork_AllocStation(const unsigned char *mac)
         }
     }
 
-    FUN_022da5b4(slot, mac);
+    WlWork_OpenStation(slot, mac);
     return slot;
 }

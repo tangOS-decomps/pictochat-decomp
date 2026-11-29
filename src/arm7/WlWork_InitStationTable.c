@@ -18,7 +18,7 @@ typedef struct Peer {
 extern unsigned char *G_0380fff4;
 
 extern void func_037cb774(int value, void *dst, int size);
-extern void FUN_022da5b4(int port, void *fn);
+extern void WlWork_OpenStation(int port, void *fn);
 extern void FUN_022d9c60(int port, int state);
 
 void WlWork_InitStationTable(void)
@@ -37,6 +37,6 @@ void WlWork_InitStationTable(void)
         tbl[i].id = 0xffff;
     }
 
-    FUN_022da5b4(0, (void *)0x023165dc);
+    WlWork_OpenStation(0, (void *)0x023165dc);
     FUN_022d9c60(0, 0x40);
 }
