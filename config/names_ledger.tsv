@@ -10,3 +10,11 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	unk_autoload_0	0x02332080	FUN_02332080	OS_DisableInterrupts	coined-callers	
 2026-11-28	unk_autoload_0	0x02332094	FUN_02332094	OS_RestoreInterrupts	coined-callers	
 2026-11-28	unk_autoload_0	0x023314e8	FUN_023314e8	DC_StoreRange	coined-callers	
+2026-11-29	unk_autoload_0	0x0232dc4c	FUN_0232dc4c	FontCanvas_DrawPixel	coined	Calls the raw 4bpp tile pixel write FUN_0232dbd0 unless canvas->locked (+8) is set; the glyph drawer FUN_0232dc8c calls it per set bit.
+2026-11-29	unk_autoload_0	0x0232dc5c	FUN_0232dc5c	Font_DrawChar	coined	Maps a character code to a glyph index (FUN_0232db60) and draws that glyph with FUN_0232dc8c at x,y in a colour; the string drawer FUN_0232dd40 does the same per character.
+2026-11-29	unk_autoload_0	0x0232dd18	FUN_0232dd18	Font_GetJustifyOffset	coined	Top 2 bits of the align word pick 0, half or all of a line width; FUN_0232dd40 adds it for the widest line and subtracts it for each line to centre or right-justify.
+2026-11-29	unk_autoload_0	0x0232de60	FUN_0232de60	Font_GetCharAdvance	coined	High byte of the glyph's widths entry; the line measurer FUN_0232de74 and FUN_0232dd40 add it plus letter spacing to step x.
+2026-11-29	unk_autoload_0	0x0232def4	FUN_0232def4	Font_GetTextHeight	coined	Starts at the font's 5-bit line height and adds height+line spacing per newline in the string; FUN_0232dd40 anchors the block vertically with it.
+2026-11-29	unk_autoload_0	0x0232df14	FUN_0232df14	Font_GetCharLeft	coined	Low byte of the glyph's widths entry, same table as Font_GetCharAdvance; FUN_0232dd40 subtracts the same byte from x before drawing (left bearing).
+2026-11-29	unk_autoload_0	0x0232df40	FUN_0232df40	Font_GetStartX	coined	Signed 12-bit position minus 0, half or all of a size by the 2-bit anchor; FUN_0232dd40 passes the horizontal align word and the widest line width.
+2026-11-29	unk_autoload_0	0x0232df74	FUN_0232df74	Font_GetStartY	coined	Same body as Font_GetStartX; FUN_0232dd40 passes the vertical align word and the text height from Font_GetTextHeight.

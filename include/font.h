@@ -54,6 +54,42 @@ typedef struct Font {
     FontFlags flags;            // 0x1c
 } Font;
 
+// 4bpp tiled bitmap the glyphs are drawn into (8x8 tiles, 32 bytes each).
+typedef struct FontCanvas {
+    u16 *pixels;                // 0x00
+    u16 width;                  // 0x04
+    u16 height;                 // 0x06
+    u16 locked;                 // 0x08: nonzero blocks drawing
+} FontCanvas;
+
+// Text placement word, passed by value: a signed position, where that point
+// sits on the text block (anchor), and how each line sits inside the block
+// (justify). Both 2-bit fields use 0 = start, 1 = centre, 2 = end.
+typedef struct FontAlign {
+    s16 pos : 12;
+    u16 anchor : 2;
+    u16 justify : 2;
+} FontAlign;
+
+enum {
+    FONT_ALIGN_START = 0,
+    FONT_ALIGN_CENTER = 1,
+    FONT_ALIGN_END = 2
+};
+
+int Font_FindCode(u16 code, int lo, int hi, const u16 *table, u16 base, u16 notFound);
+int FUN_0232db60(const Font *font, u16 code);   // code to glyph index (not matched yet)
+void FUN_0232dbd0(FontCanvas *canvas, int x, int y, int color);    // raw pixel write
+void FUN_0232dc8c(const Font *font, FontCanvas *canvas, int x, int y, u16 glyph, int color);
+void FontCanvas_DrawPixel(FontCanvas *canvas, int x, int y, int color);
+void Font_DrawChar(const Font *font, FontCanvas *canvas, int x, int y, u16 code, int color);
+int Font_GetJustifyOffset(FontAlign align, int width);
+u32 Font_GetCharAdvance(const Font *font, u16 code);
+u32 Font_GetCharLeft(const Font *font, u16 code);
+int Font_GetTextHeight(const Font *font, const u16 *str, int lineSpacing);
+int Font_GetStartX(FontAlign align, int width);
+int Font_GetStartY(FontAlign align, int height);
+
 #ifdef __cplusplus
 }
 #endif
