@@ -36,7 +36,7 @@ extern void FUN_02339908(void);
 extern void System_InitState(void);
 extern void FUN_0232d3c8(void);
 extern void FUN_02322554(void);
-extern void FUN_0232270c(void);
+extern void System_CheckBootButtons(void);
 extern void FUN_0232d260(u32);
 extern void FUN_02331ef0(void *alarm);
 extern void FUN_02322c18(void);
@@ -104,7 +104,7 @@ void NitroMain(void)
     System_InitState();
     FUN_0232d3c8();
     FUN_02322554();
-    FUN_0232270c();
+    System_CheckBootButtons();
     FUN_0232d260(0x10000);
     FUN_02331ef0(G_0236a1a8);
     FUN_02322c18();

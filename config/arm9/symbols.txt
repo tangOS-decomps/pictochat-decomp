@@ -120,7 +120,7 @@ name=System_InitState module=unk_autoload_0 addr=0x02322530 size=0x16
 name=System_GetState module=unk_autoload_0 addr=0x0232254c size=0x4
 name=FUN_02322554 module=unk_autoload_0 addr=0x02322554 size=0x16c
 name=Input_ReadPad module=unk_autoload_0 addr=0x023226d4 size=0x2e
-name=FUN_0232270c module=unk_autoload_0 addr=0x0232270c size=0x90
+name=System_CheckBootButtons module=unk_autoload_0 addr=0x0232270c size=0x90
 name=String_FormatTwoDigits module=unk_autoload_0 addr=0x023227a8 size=0x34
 name=String_FormatNumber module=unk_autoload_0 addr=0x023227e0 size=0x1c
 name=FUN_02322800 module=unk_autoload_0 addr=0x02322800 size=0x20
