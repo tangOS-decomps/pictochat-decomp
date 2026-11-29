@@ -129,6 +129,16 @@ extern NNSFndList G_023be578;
 extern NNSSndSeqPlayer G_023be584[NNS_SND_SEQ_PLAYER_NUM];
 #define sSeqPlayer G_023be584
 
+// snd player.c entry points the sound archive player uses.
+NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, int playerNo, int prio);
+NNSSndHeapHandle NNSi_SndAllocPlayerHeap(int playerNo, NNSSndSeqPlayer *seqPlayer);
+void FUN_0232ec24(NNSSndSeqPlayer *seqPlayer);      // NNSi_SndPlayerFreeSeqPlayer (no symbol row)
+void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seqPlayer, const void *seqBase, u32 seqOffset,
+                            const void *bank);
+void NNS_SndPlayerSetVolume(NNSSndHandle *handle, int volume);
+void NNS_SndPlayerSetChannelPriority(NNSSndHandle *handle, int prio);
+void NNSi_SndPlayerSetSeqArcNo(NNSSndHandle *handle, int seqArcNo, int index);
+
 // snd fader.c: a linear ramp from origin to target over frame updates.
 void NNSi_SndFaderInit(NNSSndFader *fader);
 void NNSi_SndFaderSet(NNSSndFader *fader, int target, int frame);

@@ -2,7 +2,7 @@
 #include "include/nns_snd.h"
 
 // Lends the first free heap of a player number to a sequence player.
-void *NNSi_SndAllocPlayerHeap(int playerNo, NNSSndSeqPlayer *seqPlayer)
+NNSSndHeapHandle NNSi_SndAllocPlayerHeap(int playerNo, NNSSndSeqPlayer *seqPlayer)
 {
     NNSSndPlayerHeap *heap = (NNSSndPlayerHeap *)NNS_FndGetNextListObject(&sPlayer[playerNo].heapList, NULL);
 

@@ -209,6 +209,12 @@ void *NNS_SndArcGetFileAddress(u32 fileId);
 void NNSi_SndArcSetFileAddress(u32 fileId, void *address);
 
 BOOL NNS_SndArcPlayerSetup(NNSSndHeapHandle heap);
+BOOL NNSi_SndArcPlayerStartSeqArc(NNSSndHandle *handle, int playerNo, int bankNo, int playerPrio,
+                                  const NNSSndSeqArcSeqInfo *info, const NNSSndSeqArc *seqArc,
+                                  int seqArcNo, int index);
+BOOL NNS_SndArcPlayerStartSeqArc(NNSSndHandle *handle, int seqArcNo, int index);
+BOOL NNS_SndArcPlayerStartSeqArcEx(NNSSndHandle *handle, int playerNo, int bankNo, int playerPrio,
+                                   int seqArcNo, int index);
 
 // sndarc_loader.c
 int NNSi_SndArcLoadBank(int bankNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,
