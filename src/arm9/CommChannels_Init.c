@@ -15,7 +15,7 @@ void CommChannels_Init(int count, int unk)
     G_023bd60c.unk_1 = unk;
     G_023bd60c.count = count;
     G_023bd60c.unk_4 = 8;
-    G_023bd60c.unk_2 = 0;
+    G_023bd60c.room = 0;
     if (CommAlloc_023bd5fc == NULL) {
         return;
     }

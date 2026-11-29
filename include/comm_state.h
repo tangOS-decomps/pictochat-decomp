@@ -6,7 +6,7 @@
 typedef struct {
     u8 count;
     u8 unk_1;
-    u8 unk_2;
+    u8 room;            /* chat room index, 0-3 */
     u8 pad_3;
     u16 unk_4;
     u16 pad_6;

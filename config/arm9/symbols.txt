@@ -346,9 +346,9 @@ name=CommChannels_Init module=unk_autoload_0 addr=0x02329c14 size=0x70
 name=CommChannels_Release module=unk_autoload_0 addr=0x02329c94 size=0x68
 name=FUN_02329d0c module=unk_autoload_0 addr=0x02329d0c size=0x12
 name=FUN_02329d24 module=unk_autoload_0 addr=0x02329d24 size=0x1a
-name=FUN_02329d44 module=unk_autoload_0 addr=0x02329d44 size=0x62
+name=Comm_SelectChannel module=unk_autoload_0 addr=0x02329d44 size=0x62
 name=FUN_02329dac module=unk_autoload_0 addr=0x02329dac size=0x6
-name=FUN_02329db8 module=unk_autoload_0 addr=0x02329db8 size=0x76
+name=Comm_OpenRoom module=unk_autoload_0 addr=0x02329db8 size=0x76
 name=FUN_02329e4c module=unk_autoload_0 addr=0x02329e4c size=0x30
 name=FUN_02329e80 module=unk_autoload_0 addr=0x02329e80 size=0x12
 name=FUN_02329e9c module=unk_autoload_0 addr=0x02329e9c size=0x30
