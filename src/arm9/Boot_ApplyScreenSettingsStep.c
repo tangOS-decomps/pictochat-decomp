@@ -22,7 +22,7 @@ static inline u32 UserConfig_GetBacklight(void)
 }
 
 extern int FUN_02322800(int, u16, void (*callback)(int, int), int arg);
-extern UnkStatus *FUN_0232254c(void);
+extern UnkStatus *System_GetState(void);
 extern int FUN_02339318(int, int, void (*callback)(int, int), int arg);
 extern void FUN_02331dac(void);
 extern void FUN_02331ef0(void *alarm);
@@ -45,7 +45,7 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
             break;
         case 1: {
             int screen = 2;
-            if (FUN_0232254c()->unk_4) {
+            if (System_GetState()->unk_4) {
                 screen = USER_CONFIG->gbaScreen;
             }
             if (FUN_02339318(screen, 1, Boot_ApplyScreenSettingsStep, 2)) {

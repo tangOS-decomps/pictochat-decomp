@@ -11,7 +11,7 @@ typedef struct {
 #ifdef __cplusplus
 extern "C" {
 #endif
-SystemState *FUN_0232254c(void);
+SystemState *System_GetState(void);
 #ifdef __cplusplus
 }
 #endif

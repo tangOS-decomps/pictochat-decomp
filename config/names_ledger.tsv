@@ -88,3 +88,8 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02322940	FUN_02322940	Clock_ResetAlarms	coined	see names.tsv
 2026-11-29	unk_autoload_0	0x02322be8	FUN_02322be8	Clock_GetTime	coined	see names.tsv
 2026-11-29	unk_autoload_0	0x02322c00	FUN_02322c00	Clock_GetDate	coined	see names.tsv
+2026-11-29	unk_autoload_0	0x02322940	Clock_ResetAlarms	Sleep_Init	coined	zeroes the lid-sleep state block 0x0238eda0 (flags, RTC alarm status, sleep/wake callbacks) and turns both RTC alarms off via FUN_02339ac0; called once from NitroMain at boot
+2026-11-29	unk_autoload_0	0x02322b78	FUN_02322b78	Sleep_SetSleepCallback	coined	stores its argument at 0x0238eda0+8, the pointer FUN_02322968 calls when the lid closes before powering down; FUN_02325d28 passes a code address
+2026-11-29	unk_autoload_0	0x02322b84	FUN_02322b84	Sleep_SetWakeCallback	coined	stores its argument at 0x0238eda0+0xc, the pointer FUN_02322968 calls after waking before clearing the sleeping flag
+2026-11-29	unk_autoload_0	0x0232254c	FUN_0232254c	System_GetState	coined	returns the 0x0238e1dc block: boot flag bits at +0 (set by FUN_02322554, read by Boot_ApplyScreenSettingsStep and the lid handler) and the frame counter at +4
+2026-11-29	unk_autoload_0	0x02322b90	FUN_02322b90	System_UpdateFrame	coined	per-frame housekeeping called from the NitroMain loop: lid/sleep check FUN_02322968, Sound_Update, then frameCount++

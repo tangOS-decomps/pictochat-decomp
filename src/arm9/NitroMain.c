@@ -55,7 +55,7 @@ extern void Oam_FinishFrame(void);
 extern void TextCanvas_GetMain(void);
 extern void TextCanvas_LoadPendingSprites(void);
 extern void TextCanvas_GetSub(void);
-extern void FUN_02322b90(void);
+extern void System_UpdateFrame(void);
 extern void FUN_0232d250(void);
 extern void FUN_0232d238(void);
 extern void FUN_02320970(void);
@@ -133,7 +133,7 @@ void NitroMain(void)
         TextCanvas_LoadPendingSprites();
         TextCanvas_GetSub();
         TextCanvas_LoadPendingSprites();
-        FUN_02322b90();
+        System_UpdateFrame();
 
         result = FUN_0232d168();
         if (result == 1) {
