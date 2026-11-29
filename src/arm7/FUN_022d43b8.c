@@ -8,7 +8,7 @@
 
 extern void FUN_037ca044(void *cs);
 extern void FUN_037ca0c8(void *cs);
-extern void MIi_CpuClear16(unsigned short data, void *dest, unsigned int size);
+extern void FUN_037cb774(unsigned short data, void *dest, unsigned int size);
 
 typedef struct TxEntry {
     unsigned short next;   /* 0x00 */
@@ -41,7 +41,7 @@ void FUN_022d43b8(void)
     unsigned short j;
 
     FUN_037ca044(&p->cs);
-    MIi_CpuClear16(0, p->entries, 0x400);
+    FUN_037cb774(0, p->entries, 0x400);
 
     i = 0;
     do {

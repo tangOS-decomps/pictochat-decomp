@@ -17,9 +17,9 @@ typedef struct Pkt {
 } Pkt;
 
 extern Src *FUN_022d0948(void *work);
-extern Pkt *AllocReply(void);
-extern void SendReply(Pkt *);
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
+extern Pkt *FUN_037d14bc(void);
+extern void FUN_037d1464(Pkt *);
+extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 
 void FUN_022d3b3c(void)
 {
@@ -31,17 +31,17 @@ void FUN_022d3b3c(void)
     stat = src->stat;
 
     if (stat != 0) {
-        Pkt *p = AllocReply();
+        Pkt *p = FUN_037d14bc();
         p->kind = 0x20;
         p->ok = 1;
         p->code = 0x307;
         p->err = stat;
-        SendReply(p);
+        FUN_037d1464(p);
     } else {
-        Pkt *p = AllocReply();
+        Pkt *p = FUN_037d14bc();
         p->kind = 0x20;
         p->ok = 0;
-        MI_CpuCopy8(src->body, p->body, 0xb4);
-        SendReply(p);
+        FUN_037cb78c(src->body, p->body, 0xb4);
+        FUN_037d1464(p);
     }
 }

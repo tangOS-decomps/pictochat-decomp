@@ -3,7 +3,7 @@
 
 typedef unsigned short u16;
 
-extern void func_0x037c6220(u16 val);
+extern void FUN_037c6220(u16 val);
 extern void FUN_022d81b8(void);
 
 int FUN_022da71c(void *param_1, void *param_2)
@@ -13,7 +13,7 @@ int FUN_022da71c(void *param_1, void *param_2)
     if (val > 1) {
         return 5;
     }
-    func_0x037c6220(val);
+    FUN_037c6220(val);
     if (*(u16 *)((char *)param_1 + 0x10) == 1) {
         FUN_022d81b8();
     }

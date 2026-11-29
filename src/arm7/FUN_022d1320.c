@@ -11,7 +11,7 @@
 
 extern void *FUN_037d14bc(void);     // allocate notification
 extern void FUN_037d1464(void *msg); // post notification
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
+extern void FUN_037cb8b4(const void *src, void *dst, unsigned int size);
 // The lock hands back a token in r0 that the unlock takes straight back: the
 // ROM never touches r0 between the two calls, which is why every temporary in
 // the slot-clearing block is coloured one register higher.
@@ -86,7 +86,7 @@ void FUN_022d1320(void)
 
     for (i = 1; i < 0x10; i++) {
         if (b->slots & (1 << i)) {
-            MI_CpuCopy8(b->macs[i - 1].b, mac, 6);
+            FUN_037cb8b4(b->macs[i - 1].b, mac, 6);
 
             n = 0;
             while (n < 2) {

@@ -22,18 +22,18 @@ typedef struct St {
     Sub *sub;                /* +0x420 */
 } St;
 
-extern void StopSubsystem(void);
+extern void FUN_037c6220(void);
 extern void FUN_022dbb30(void);
 extern void FUN_022d7d30(void);
-extern unsigned int Poll(int chan);
-extern void Notify(int chan, int what);
+extern unsigned int FUN_037c56e0(int chan);
+extern void FUN_037c5628(int chan, int what);
 
 void FUN_022d914c(void)
 {
     (*(St **)0x0380fff4)->flags |= 0x8000;
 
     if ((*(St **)0x0380fff4)->live != 0) {
-        StopSubsystem();
+        FUN_037c6220();
         if ((*(St **)0x0380fff4)->pending != 0) {
             (*(St **)0x0380fff4)->pending = 0;
             (*(St **)0x0380fff4)->sub->state = 6;
@@ -42,9 +42,9 @@ void FUN_022d914c(void)
         FUN_022d7d30();
     }
 
-    while (Poll(3) != 0xffff) {
+    while (FUN_037c56e0(3) != 0xffff) {
         ;
     }
 
-    Notify(3, 0x17);
+    FUN_037c5628(3, 0x17);
 }
