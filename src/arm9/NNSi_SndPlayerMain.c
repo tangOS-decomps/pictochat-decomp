@@ -24,11 +24,11 @@ void NNSi_SndPlayerMain(void)
             int volume;
             int extDecibel, seqDecibel, playerDecibel, fadeDecibel;
 
-            Wireless_IncrementSequenceNumber(&seqPlayer->fader);
+            NNSi_SndFaderUpdate(&seqPlayer->fader);
             extDecibel = SND_CalcDecibelSquare(seqPlayer->extVolume);
             seqDecibel = SND_CalcDecibelSquare(seqPlayer->volume);
             playerDecibel = SND_CalcDecibelSquare(seqPlayer->player->volume);
-            fadeDecibel = SND_CalcDecibelSquare(FUN_023305a8(&seqPlayer->fader) >> 8);
+            fadeDecibel = SND_CalcDecibelSquare(NNSi_SndFaderGet(&seqPlayer->fader) >> 8);
             volume = seqDecibel + extDecibel + playerDecibel + fadeDecibel;
             if (volume < SND_VOLUME_MIN)
                 volume = SND_VOLUME_MIN;
@@ -41,7 +41,7 @@ void NNSi_SndPlayerMain(void)
             }
 
             if (seqPlayer->status == NNS_SND_SEQ_PLAYER_STATUS_FADEOUT
-                && Wireless_IsSequenceComplete(&seqPlayer->fader))
+                && NNSi_SndFaderIsFinished(&seqPlayer->fader))
                 NNSi_SndForceStopSeq(seqPlayer);
 
             if (seqPlayer->startFlag) {

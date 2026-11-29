@@ -10,6 +10,6 @@ void NNSi_SndInitPlayer(NNSSndSeqPlayer *seqPlayer)
     seqPlayer->outVolume = 0;
     seqPlayer->volume = 127;
     seqPlayer->extVolume = 127;
-    Wireless_ResetState(&seqPlayer->fader);
-    FUN_02330590(&seqPlayer->fader, 127 << 8, 1);
+    NNSi_SndFaderInit(&seqPlayer->fader);
+    NNSi_SndFaderSet(&seqPlayer->fader, 127 << 8, 1);
 }

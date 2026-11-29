@@ -670,12 +670,12 @@ name=FUN_0233016c module=unk_autoload_0 addr=0x0233016c size=0x2c
 name=FUN_023301a0 module=unk_autoload_0 addr=0x023301a0 size=0x16
 name=FUN_023301bc module=unk_autoload_0 addr=0x023301bc size=0x6c
 name=FUN_0233029c module=unk_autoload_0 addr=0x0233029c size=0x128
-name=Wireless_GetActivePeerSlot module=unk_autoload_0 addr=0x02330558 size=0x2a
-name=Wireless_ResetState module=unk_autoload_0 addr=0x02330584 size=0xc
+name=NNS_SndSeqArcGetSeqInfo module=unk_autoload_0 addr=0x02330558 size=0x2a
+name=NNSi_SndFaderInit module=unk_autoload_0 addr=0x02330584 size=0xc
 name=FUN_02330590 module=unk_autoload_0 addr=0x02330590 size=0x18
 name=FUN_023305a8 module=unk_autoload_0 addr=0x023305a8 size=0x1e
-name=Wireless_IncrementSequenceNumber module=unk_autoload_0 addr=0x023305c8 size=0xe
-name=Wireless_IsSequenceComplete module=unk_autoload_0 addr=0x023305d8 size=0x10
+name=NNSi_SndFaderUpdate module=unk_autoload_0 addr=0x023305c8 size=0xe
+name=NNSi_SndFaderIsFinished module=unk_autoload_0 addr=0x023305d8 size=0x10
 name=FUN_023305e8 module=unk_autoload_0 addr=0x023305e8 size=0x6c
 name=FUN_02330718 module=unk_autoload_0 addr=0x02330718 size=0xa
 name=FUN_02330728 module=unk_autoload_0 addr=0x02330728 size=0x54

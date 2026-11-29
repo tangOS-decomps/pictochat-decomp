@@ -14,13 +14,13 @@ void NNSi_SndCaptureMain(void)
         return;
 
     fader = &info->fader;
-    Wireless_IncrementSequenceNumber(fader);
-    if (info->stopFlag && Wireless_IsSequenceComplete(fader)) {
+    NNSi_SndFaderUpdate(fader);
+    if (info->stopFlag && NNSi_SndFaderIsFinished(fader)) {
         NNSi_SndCaptureStop();
         return;
     }
 
-    volume = FUN_023305a8(fader) >> 8;
+    volume = NNSi_SndFaderGet(fader) >> 8;
     if (volume != info->volume) {
         FUN_02337848(info->chBitMask, volume, 0);
         info->volume = volume;

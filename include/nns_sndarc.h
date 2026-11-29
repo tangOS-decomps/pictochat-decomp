@@ -138,6 +138,27 @@ typedef struct SNDWaveArc {
 
 typedef struct SNDBankData SNDBankData;
 
+// Sequence archive file: a table of sequences sharing one data block.
+typedef struct NNSSndSeqArcSeqInfo {
+    u32 offset;                 // 0x00: from baseOffset, -1 = empty slot
+    u16 bankNo;                 // 0x04
+    u8 volume;                  // 0x06
+    u8 channelPrio;             // 0x07
+    u8 playerPrio;              // 0x08
+    u8 playerNo;                // 0x09
+    u16 reserved;
+} NNSSndSeqArcSeqInfo;
+
+typedef struct NNSSndSeqArc {
+    SNDBinaryFileHeader fileHeader;     // 0x00
+    u8 blockHeader[8];                  // 0x10
+    u32 baseOffset;                     // 0x18: sequence data, from the file start
+    u32 count;                          // 0x1c
+    NNSSndSeqArcSeqInfo info[1];        // 0x20
+} NNSSndSeqArc;
+
+const NNSSndSeqArcSeqInfo *NNS_SndSeqArcGetSeqInfo(const NNSSndSeqArc *seqArc, int index);
+
 typedef struct SNDInstPos {
     u32 prgNo;
     u32 index;

@@ -129,13 +129,12 @@ extern NNSFndList G_023be578;
 extern NNSSndSeqPlayer G_023be584[NNS_SND_SEQ_PLAYER_NUM];
 #define sSeqPlayer G_023be584
 
-// Fader helpers (their file still carries placeholder Wireless_ names).
-void Wireless_ResetState(NNSSndFader *fader);                // NNSi_SndFaderInit
-void FUN_02330590(NNSSndFader *fader, int target, int frames);  // NNSi_SndFaderSet
-
-int FUN_023305a8(const NNSSndFader *fader);                  // NNSi_SndFaderGet
-void Wireless_IncrementSequenceNumber(NNSSndFader *fader);   // NNSi_SndFaderUpdate
-BOOL Wireless_IsSequenceComplete(const NNSSndFader *fader);  // NNSi_SndFaderIsFinished
+// snd fader.c: a linear ramp from origin to target over frame updates.
+void NNSi_SndFaderInit(NNSSndFader *fader);
+void NNSi_SndFaderSet(NNSSndFader *fader, int target, int frame);
+int NNSi_SndFaderGet(const NNSSndFader *fader);
+void NNSi_SndFaderUpdate(NNSSndFader *fader);
+BOOL NNSi_SndFaderIsFinished(const NNSSndFader *fader);
 u32 FUN_02337eb4(void);                                      // SND_GetPlayerStatus
 BOOL FUN_02337ccc(u32 commandTag);                           // SND_IsFinishedCommandTag
 void FUN_023376fc(int playerNo);                             // SND_StartPreparedSeq

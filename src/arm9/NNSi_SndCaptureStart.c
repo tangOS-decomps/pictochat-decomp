@@ -105,8 +105,8 @@ BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int for
     info->callback = callback;
     info->callbackArg = arg;
     info->volume = volume;
-    Wireless_ResetState(&info->fader);
-    FUN_02330590(&info->fader, volume << 8, 1);
+    NNSi_SndFaderInit(&info->fader);
+    NNSi_SndFaderSet(&info->fader, volume << 8, 1);
     info->stopFlag = FALSE;
 
     return TRUE;

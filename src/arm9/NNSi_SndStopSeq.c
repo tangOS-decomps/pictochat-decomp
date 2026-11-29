@@ -13,7 +13,7 @@ void NNSi_SndStopSeq(NNSSndSeqPlayer *seqPlayer, int fadeFrame)
         NNSi_SndForceStopSeq(seqPlayer);
         return;
     }
-    FUN_02330590(&seqPlayer->fader, 0, fadeFrame);
+    NNSi_SndFaderSet(&seqPlayer->fader, 0, fadeFrame);
     NNSi_SndSetPlayerPriority(seqPlayer, 0);
     seqPlayer->status = NNS_SND_SEQ_PLAYER_STATUS_FADEOUT;
 }

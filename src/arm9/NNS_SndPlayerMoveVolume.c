@@ -8,5 +8,5 @@ void NNS_SndPlayerMoveVolume(NNSSndHandle *handle, int targetVolume, int frames)
         return;
     if (handle->player->status == NNS_SND_SEQ_PLAYER_STATUS_FADEOUT)
         return;
-    FUN_02330590(&handle->player->fader, targetVolume << 8, frames);
+    NNSi_SndFaderSet(&handle->player->fader, targetVolume << 8, frames);
 }
