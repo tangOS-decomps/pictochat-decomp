@@ -11,14 +11,14 @@ typedef struct Tbl {
     char pad[0x3c];
     int slot[1];
 } Tbl;
-extern void FUN_02337980(Tbl *);
-extern void FUN_02337990(void);
+extern void SNDi_LockMutex(Tbl *);
+extern void SNDi_UnlockMutex(void);
 extern void DC_StoreRange(void *, int);
 void FUN_023381ac(Tbl *t, int i, int v)
 {
-    FUN_02337980(t);
+    SNDi_LockMutex(t);
     t->slot[i] = v;
     DC_StoreRange(&t->slot[i], 4);
-    FUN_02337990();
+    SNDi_UnlockMutex();
 }
 }

@@ -1,10 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x023381cc name=FUN_023381cc
-extern void FUN_02337980(void);
-extern void FUN_02337990(void);
+extern void SNDi_LockMutex(void);
+extern void SNDi_UnlockMutex(void);
 
 void *FUN_023381cc(char *base, int index)
 {
-    FUN_02337980();
+    SNDi_LockMutex();
     unsigned int v = *(unsigned int *)(base + index * 4 + 0x3c);
     void *result;
 
@@ -18,6 +18,6 @@ void *FUN_023381cc(char *base, int index)
         result = 0;
     }
 
-    FUN_02337990();
+    SNDi_UnlockMutex();
     return result;
 }

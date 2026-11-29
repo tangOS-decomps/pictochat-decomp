@@ -6,15 +6,15 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-extern void FUN_02337980(void);
-extern void FUN_02337990(void);
+extern void SNDi_LockMutex(void);
+extern void SNDi_UnlockMutex(void);
 extern void DC_StoreRange(void *, int);
 
 void FUN_02338074(Node **self)
 {
     Node *n;
 
-    FUN_02337980();
+    SNDi_LockMutex();
     n = self[6];
     while (n != 0) {
         Node *next = n->next;
@@ -23,5 +23,5 @@ void FUN_02338074(Node **self)
         DC_StoreRange(n, 8);
         n = next;
     }
-    FUN_02337990();
+    SNDi_UnlockMutex();
 }
