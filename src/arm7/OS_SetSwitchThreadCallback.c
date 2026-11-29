@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5504 name=FUN_022c5504
+// decomp: module=arm7 addr=0x022c5504 name=OS_SetSwitchThreadCallback
 // flags: -O4,s -noThumb
 
 // Installs `p` into slot 10 of the table at G_03804f68 under the usual
@@ -12,7 +12,7 @@ extern void OS_RestoreInterrupts(int state);
 
 extern void *G_03804f68[];
 
-void *FUN_022c5504(void *p)
+void *OS_SetSwitchThreadCallback(void *p)
 {
     int state = OS_DisableInterrupts();
     void *old = G_03804f68[10];

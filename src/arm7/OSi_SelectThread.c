@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c537c name=FUN_022c537c
+// decomp: module=arm7 addr=0x022c537c name=OSi_SelectThread
 // flags: -noThumb
 
 typedef struct Node {
@@ -9,7 +9,7 @@ typedef struct Node {
 
 extern char G_03804f68[];
 
-Node *FUN_022c537c(void)
+Node *OSi_SelectThread(void)
 {
     Node *node = (Node *)G_03804f68;
 
