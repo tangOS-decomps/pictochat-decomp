@@ -140,6 +140,7 @@ void TiledBitmap_FillRect(TiledBitmap *bitmap, int left, int top, int right, int
 u16 DrawCanvas_GetLastChar(DrawCanvas *canvas);
 BOOL DrawCanvas_NewLine(DrawCanvas *canvas);
 void DrawCanvas_TypeChar(DrawCanvas *canvas, u16 ch);
+BOOL DrawCanvas_IsBlank(const u32 *buffer, int size);
 void DrawCanvas_OverlayPixels(u8 *dest, const u8 *src, int size);
 void FUN_02325834(DrawCanvas *canvas, BOOL backUpALine);
 void FUN_0232529c(u16 *pixels, int x, int y, int color);
