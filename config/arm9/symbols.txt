@@ -727,12 +727,12 @@ name=FUN_02331148 module=unk_autoload_0 addr=0x02331148 size=0x48
 name=OS_LoadContext module=unk_autoload_0 addr=0x02331194 size=0x40
 name=FUN_023311d8 module=unk_autoload_0 addr=0x023311d8 size=0x24
 name=FUN_02331204 module=unk_autoload_0 addr=0x02331204 size=0xe
-name=FUN_02331218 module=unk_autoload_0 addr=0x02331218 size=0x16
-name=FUN_02331230 module=unk_autoload_0 addr=0x02331230 size=0x14
+name=OS_IsRunOnDebugger module=unk_autoload_0 addr=0x02331218 size=0x16
+name=OS_InitMessageQueue module=unk_autoload_0 addr=0x02331230 size=0x14
 name=FUN_02331244 module=unk_autoload_0 addr=0x02331244 size=0x5c
 name=FUN_023312a0 module=unk_autoload_0 addr=0x023312a0 size=0x66
 name=FUN_02331308 module=unk_autoload_0 addr=0x02331308 size=0x60
-name=FUN_02331368 module=unk_autoload_0 addr=0x02331368 size=0xc
+name=OS_InitMutex module=unk_autoload_0 addr=0x02331368 size=0xc
 name=FUN_02331374 module=unk_autoload_0 addr=0x02331374 size=0x50
 name=FUN_023313c8 module=unk_autoload_0 addr=0x023313c8 size=0x34
 name=FUN_02331400 module=unk_autoload_0 addr=0x02331400 size=0x2c

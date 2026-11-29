@@ -94,3 +94,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x023310b0	FUN_023310b0	OS_EnableScheduler	coined	
 2026-11-29	unk_autoload_0	0x023310d4	FUN_023310d4	OS_SetThreadDestructor	coined	
 2026-11-29	unk_autoload_0	0x02331194	FUN_02331194	OS_LoadContext	coined	
+2026-11-29	unk_autoload_0	0x02331218	FUN_02331218	OS_IsRunOnDebugger	coined	
+2026-11-29	unk_autoload_0	0x02331230	FUN_02331230	OS_InitMessageQueue	coined	
+2026-11-29	unk_autoload_0	0x02331368	FUN_02331368	OS_InitMutex	coined	

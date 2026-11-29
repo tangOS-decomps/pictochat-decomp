@@ -296,7 +296,7 @@ BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int for
                   int numBlocks, NNSSndCaptureCallback callback, void *arg);  // StartCapture
 void FUN_02331504(void *start, u32 size);                   // DC_FlushRange
 
-int FUN_023312a0(void *mq, void **msg, int flags);  // OS_ReceiveMessage
+int OS_ReceiveMessage(void *mq, void **msg, int flags);
 void FUN_023378c4(int left, int right, int ch1, int ch3);  // SND_SetOutputSelector
 
 extern NNSiSndMainWork G_023be530;

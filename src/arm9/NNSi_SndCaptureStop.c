@@ -18,7 +18,7 @@ void NNSi_SndCaptureStop(void)
         FUN_02337b54(SND_COMMAND_BLOCK);
         FUN_02337c68(commandTag);
         // Drop callbacks still queued for the effect thread.
-        while (FUN_023312a0(sCaptureMesgQ, NULL, 0)) {
+        while (OS_ReceiveMessage(sCaptureMesgQ, NULL, 0)) {
         }
     }
 
