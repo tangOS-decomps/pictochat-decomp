@@ -101,7 +101,7 @@ void PMi_CallCallbackAndUnlock(u32 result);
 void PMi_SendPxiData(u32 data);
 void FUN_02339454(u32 data);
 void PMi_SendPxiDataArray(u32 *data, int num);
-u32 PM_SendUtilityCommandAsync(u32 number, u16 parameter, u16 *retValue, PMCallback callback, void *arg);
+u32 PM_SendUtilityCommandAsync(u32 number, u32 parameter, u16 *retValue, PMCallback callback, void *arg);
 u32 PM_SendUtilityCommand(u32 number, u16 parameter, u16 *retValue);
 
 #ifdef __cplusplus
