@@ -154,7 +154,7 @@ extern void ColorCycle_Step(void);
 extern void ColorCycle_Apply(void);
 extern void FUN_02322d68(void);
 extern void ColorCycle_Init(int);
-extern int FUN_023234b4(void);
+extern int Keyboard_GetDragChar(void);
 extern void FUN_023234c0(void);
 extern void Keyboard_SelectPage(int);
 extern void Keyboard_NextPage(void);
@@ -619,8 +619,8 @@ void FUN_02327e80(void)
         SubTextSlot_DrawAll();
     }
     Keyboard_GetTouchedKeyCorners(view.pt);
-    if (FUN_023234b4() != 0) {
-        view.w = (s16)FUN_023234b4();
+    if (Keyboard_GetDragChar() != 0) {
+        view.w = (s16)Keyboard_GetDragChar();
         view.h = 0;
         TextSprite_SetText(G_023a06cc, &view.w);
         FUN_023210c8(G_023a06cc, Input_GetTouchX(), Input_GetTouchY(), 0, 0);
