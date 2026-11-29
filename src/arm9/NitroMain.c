@@ -44,7 +44,7 @@ extern int FUN_0232d168(void);
 extern void FUN_02322940(void);
 extern void FUN_02321be0(void);
 extern void FUN_02321c70(void);
-extern void FUN_02320938(void);
+extern void Sound_Init(void);
 extern void FUN_023202b0(int mode);
 extern void FUN_0233219c(void *);
 extern void FUN_02322c1c(void);
@@ -112,7 +112,7 @@ void NitroMain(void)
     FUN_02322940();
     FUN_02321be0();
     FUN_02321c70();
-    FUN_02320938();
+    Sound_Init();
     FUN_023202b0(0);
     gUnk_0236a1a0[1] = 0;
 

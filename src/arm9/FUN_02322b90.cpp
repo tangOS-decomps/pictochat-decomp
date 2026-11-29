@@ -4,7 +4,7 @@
 #pragma thumb on
 extern "C" {
 extern void FUN_02322968(void);
-extern void FUN_02320a0c(void);
+extern void Sound_Update(void);
 extern int* FUN_0232254c(void);
-void FUN_02322b90(void) { FUN_02322968(); FUN_02320a0c(); FUN_0232254c()[1]++; }
+void FUN_02322b90(void) { FUN_02322968(); Sound_Update(); FUN_0232254c()[1]++; }
 }
