@@ -2,12 +2,12 @@
 #pragma optimize_for_size on
 #include "include/dialog.h"
 
-extern void FUN_02322524(void);
+extern void ButtonBar_Deactivate(void);
 extern void Dialog_Reset(void);
 
 void Dialog_Open(int stringId, DialogType type)
 {
-    FUN_02322524();
+    ButtonBar_Deactivate();
     Dialog_Reset();
     G_0238e028.stringId = stringId;
     G_0238e028.type = type;

@@ -21,7 +21,7 @@ extern OamBuffer *Oam_GetSubBuffer(void);
 extern void OamBuffer_AddSpriteAt(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y);
 extern void OamBuffer_AddSpriteAtWithPalette(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y, int palette);
 extern void FUN_023210c8(TextSprite *sprite, int x, int y, int priority, int objMode);
-extern int FUN_023213e8(const TouchButton *button, int id);
+extern int TouchButton_GetPalette(const TouchButton *button, int id);
 
 void Dialog_Draw(void)
 {
@@ -39,10 +39,10 @@ void Dialog_Draw(void)
         if (G_0238e028.y <= DIALOG_LABELS_VISIBLE_Y) {
             FUN_023210c8(&G_0238e028.noLabel, 0, G_0238e028.y, 0, 0);
         }
-        palette = FUN_023213e8(&G_0238e028.button, 1);
+        palette = TouchButton_GetPalette(&G_0238e028.button, 1);
         OamBuffer_AddSpriteAtWithPalette(Oam_GetSubBuffer(), G_02349a1c, &G_0233b59c, DIALOG_FRAME_YES,
                                          0, G_0238e028.y, palette);
-        palette = FUN_023213e8(&G_0238e028.button, 0);
+        palette = TouchButton_GetPalette(&G_0238e028.button, 0);
         OamBuffer_AddSpriteAtWithPalette(Oam_GetSubBuffer(), G_02349a1c, &G_0233b59c, DIALOG_FRAME_NO,
                                          0, G_0238e028.y, palette);
     }

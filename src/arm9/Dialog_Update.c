@@ -11,8 +11,8 @@
 
 extern const u16 G_0233a000[];
 
-extern void FUN_02322518(void);
-extern void FUN_02322524(void);
+extern void ButtonBar_Activate(void);
+extern void ButtonBar_Deactivate(void);
 extern void Dialog_Reset(void);
 
 void Dialog_Update(void)
@@ -40,7 +40,7 @@ void Dialog_Update(void)
             G_0238e028.y = height * (DIALOG_SLIDE_FRAMES - G_0238e028.timer) / DIALOG_SLIDE_FRAMES;
         } else {
             if (G_0238e028.type == DIALOG_TYPE_WAIT) {
-                FUN_02322518();
+                ButtonBar_Activate();
             }
             G_0238e028.timer = 0;
             G_0238e028.phase = DIALOG_PHASE_SHOWN;
@@ -55,7 +55,7 @@ void Dialog_Update(void)
         } else if (G_0238e028.type == DIALOG_TYPE_WAIT) {
             G_0238e028.timer++;
             if (G_0238e028.closeRequested) {
-                FUN_02322524();
+                ButtonBar_Deactivate();
                 if (G_0238e028.timer > DIALOG_MIN_SHOWN_FRAMES) {
                     G_0238e028.timer = 0;
                     G_0238e028.phase = DIALOG_PHASE_CLOSING;
@@ -72,7 +72,7 @@ void Dialog_Update(void)
         if (++G_0238e028.timer <= DIALOG_SLIDE_FRAMES) {
             G_0238e028.y = height - height * (DIALOG_SLIDE_FRAMES - G_0238e028.timer) / DIALOG_SLIDE_FRAMES;
         } else {
-            FUN_02322518();
+            ButtonBar_Activate();
             Dialog_Reset();
         }
         break;

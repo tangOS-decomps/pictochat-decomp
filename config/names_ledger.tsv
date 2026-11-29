@@ -63,3 +63,17 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02322004	FUN_02322004	Dialog_Update	coined	slides x toward the target table entry 16px a frame; slides the open dialog in over 15 frames, holds it (TIMED: 180 frames, WAIT/YES_NO: until closeRequested after 30), slides it out and resets
 2026-11-29	unk_autoload_0	0x02322104	FUN_02322104	Dialog_HandleYesNoInput	coined	for a shown yes/no dialog: updates the TouchButton, moves the cursor with left/right (plays seq 0x1d), returns the choice on A or a tap, 0 on B, else -1
 2026-11-29	unk_autoload_0	0x023221b0	FUN_023221b0	Dialog_RefreshLabels	coined	sets the yes and no label sprites back to strings 0x2d and 0x2e
+2026-11-29	unk_autoload_0	0x023221d4	FUN_023221d4	ButtonBar_Init	coined	sets both items' strings, enabled state and slide from the flag word (bit0 bar shown, bits 1/2 items), activates the buttons and resets the bar's TouchButton
+2026-11-29	unk_autoload_0	0x0232228c	FUN_0232228c	ButtonBar_Draw	coined	draws each enabled, not fully hidden item: its label (TextSprite) and its button frame tinted by TouchButton_GetPalette (2 when inactive), then the bar top/bottom frames at -offset/+offset
+2026-11-29	unk_autoload_0	0x0232234c	FUN_0232234c	ButtonBar_Update	coined	slides the bar in or out by bit0, slides changing items out, swaps in their pending label and enabled state, slides them back, then updates the TouchButton
+2026-11-29	unk_autoload_0	0x023223f0	FUN_023223f0	ButtonBar_SetItemString	coined	queues a new label string for item index unless it is already showing with nothing pending; marks the item changing
+2026-11-29	unk_autoload_0	0x02322420	FUN_02322420	ButtonBar_ItemHasString	coined	returns whether item index currently shows stringId
+2026-11-29	unk_autoload_0	0x02322438	FUN_02322438	ButtonBar_IsItemPressed	coined	TRUE when the buttons are active, the item is enabled and fully shown, and it was tapped or its pad key triggered
+2026-11-29	unk_autoload_0	0x023224a4	FUN_023224a4	ButtonBar_Show	coined	sets flag bit0; ButtonBar_Update then slides the bar in
+2026-11-29	unk_autoload_0	0x023224b4	FUN_023224b4	ButtonBar_Hide	coined	clears flag bit0
+2026-11-29	unk_autoload_0	0x023224c4	FUN_023224c4	ButtonBar_EnableItem0	coined	sets flag bit1 if clear and marks item 0 changing so it slides back in
+2026-11-29	unk_autoload_0	0x023224e0	FUN_023224e0	ButtonBar_EnableItem1	coined	sets flag bit2 if clear and marks item 1 changing
+2026-11-29	unk_autoload_0	0x023224fc	FUN_023224fc	ButtonBar_DisableItem1	coined	clears flag bit2 if set and marks item 1 changing
+2026-11-29	unk_autoload_0	0x02322518	FUN_02322518	ButtonBar_Activate	coined	sets buttonsActive; Dialog_Update calls it when a dialog closes
+2026-11-29	unk_autoload_0	0x02322524	FUN_02322524	ButtonBar_Deactivate	coined	clears buttonsActive; Dialog_Open calls it
+2026-11-29	unk_autoload_0	0x023213e8	FUN_023213e8	TouchButton_GetPalette	coined	maps TouchButton_GetState to OBJ palette 3 (pressed), 0xF (dragged off), 2 (idle); Dialog_Draw and ButtonBar_Draw pass it as the button frame palette
