@@ -7,7 +7,7 @@
 // 0x03803f50 (see lever 5 - the reloc resolves to the veneer, not the entry).
 extern void FUN_022c59fc(void);
 extern void FUN_022c5a14(void);
-extern void FUN_022c4948(void);
+extern void OS_InitLock(void);
 extern void FUN_022c4714(void);
 extern void FUN_022c5f78(void);
 extern void FUN_022c6168(void);
@@ -19,7 +19,7 @@ extern void FUN_022c5a08(void);
 void FUN_022c59c8(void) {
     FUN_022c59fc();
     FUN_022c5a14();
-    FUN_022c4948();
+    OS_InitLock();
     FUN_022c4714();
     FUN_022c5f78();
     FUN_022c6168();
