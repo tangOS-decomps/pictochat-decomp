@@ -41,7 +41,7 @@ extern void FUN_0232d260(u32);
 extern void FUN_02331ef0(void *alarm);
 extern void FUN_02322c18(void);
 extern int FUN_0232d168(void);
-extern void FUN_02322940(void);
+extern void Clock_ResetAlarms(void);
 extern void Font_InitAll(void);
 extern void FUN_02321c70(void);
 extern void Sound_Init(void);
@@ -109,7 +109,7 @@ void NitroMain(void)
     FUN_02331ef0(G_0236a1a8);
     FUN_02322c18();
     FUN_0232d168();
-    FUN_02322940();
+    Clock_ResetAlarms();
     Font_InitAll();
     FUN_02321c70();
     Sound_Init();

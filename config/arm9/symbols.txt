@@ -130,14 +130,14 @@ name=Owner_GetFavoriteColor module=unk_autoload_0 addr=0x02322870 size=0x10
 name=Math_RatioFx4 module=unk_autoload_0 addr=0x02322884 size=0xe
 name=Math_RemainingRatioFx4 module=unk_autoload_0 addr=0x02322894 size=0x10
 name=FUN_023228a4 module=unk_autoload_0 addr=0x023228a4 size=0x88
-name=FUN_02322940 module=unk_autoload_0 addr=0x02322940 size=0x1e
+name=Clock_ResetAlarms module=unk_autoload_0 addr=0x02322940 size=0x1e
 name=FUN_02322968 module=unk_autoload_0 addr=0x02322968 size=0x1f4
 name=FUN_02322b78 module=unk_autoload_0 addr=0x02322b78 size=0x6
 name=FUN_02322b84 module=unk_autoload_0 addr=0x02322b84 size=0x6
 name=FUN_02322b90 module=unk_autoload_0 addr=0x02322b90 size=0x16
 name=FUN_02322ba8 module=unk_autoload_0 addr=0x02322ba8 size=0x34
-name=FUN_02322be8 module=unk_autoload_0 addr=0x02322be8 size=0x14
-name=FUN_02322c00 module=unk_autoload_0 addr=0x02322c00 size=0x14
+name=Clock_GetTime module=unk_autoload_0 addr=0x02322be8 size=0x14
+name=Clock_GetDate module=unk_autoload_0 addr=0x02322c00 size=0x14
 name=FUN_02322c18 module=unk_autoload_0 addr=0x02322c18 size=0x2
 name=FUN_02322c1c module=unk_autoload_0 addr=0x02322c1c size=0x2
 name=FUN_02322c20 module=unk_autoload_0 addr=0x02322c20 size=0xc

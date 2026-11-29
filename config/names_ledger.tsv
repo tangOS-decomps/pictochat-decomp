@@ -85,3 +85,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02322870	FUN_02322870	Owner_GetFavoriteColor	coined	low nibble of 0x02FFFC82 (user settings favourite colour), 1 when out of range
 2026-11-29	unk_autoload_0	0x02322884	FUN_02322884	Math_RatioFx4	coined	returns (u16)((numerator << 4) / denominator), a 4-bit fraction ratio
 2026-11-29	unk_autoload_0	0x02322894	FUN_02322894	Math_RemainingRatioFx4	coined	returns (u16)(((to - from) << 4) / to)
+2026-11-29	unk_autoload_0	0x02322940	FUN_02322940	Clock_ResetAlarms	coined	see names.tsv
+2026-11-29	unk_autoload_0	0x02322be8	FUN_02322be8	Clock_GetTime	coined	see names.tsv
+2026-11-29	unk_autoload_0	0x02322c00	FUN_02322c00	Clock_GetDate	coined	see names.tsv
