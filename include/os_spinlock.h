@@ -49,11 +49,16 @@ s32 OSi_DoTryLockForWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void),
 s32 OS_UnlockCard(u16 lockID);
 s32 OS_TryLockCard(u16 lockID);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
+s32 OS_UnlockCartridge(u16 lockID);
+s32 OS_TryLockCartridge(u16 lockID);
+s32 OS_GetLockID(void);
 
 // Functions in this module with no symbols.txt row yet.
 s32 FUN_023309f0(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));  // OS_TryLockByWord
 void FUN_02330a7c(void);    // OSi_AllocateCardBus
 void FUN_02330a90(void);    // OSi_FreeCardBus
+void FUN_02330a34(void);    // OSi_AllocateCartridgeBus
+void FUN_02330a44(void);    // OSi_FreeCartridgeBus
 
 // ARM routines further up the module, still placeholder names.
 u32 FUN_023376b4(u32 value, vu32 *addr);                // MI_SwapWord
