@@ -1,14 +1,20 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232b9cc name=CommPort_SetReceiveCallback
+#include "include/comm_state.h"
+
 #pragma thumb on
+
 extern "C" {
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int);
-extern int G_023bd814[];
-void CommPort_SetReceiveCallback(int v)
+
+int OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(int saved);
+
+void CommPort_SetReceiveCallback(void (*callback)(u16 sender, void *data, u32 size))
 {
-    int c = OS_DisableInterrupts();
-    G_023bd814[15] = v;
-    OS_RestoreInterrupts(c);
+    int saved = OS_DisableInterrupts();
+
+    G_023bd814.onReceive = callback;
+    OS_RestoreInterrupts(saved);
 }
+
 }
