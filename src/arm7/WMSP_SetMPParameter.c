@@ -1,12 +1,10 @@
 // decomp: module=arm7 addr=0x022d6414 name=WMSP_SetMPParameter
 // flags: -noThumb
 
-// Builds and posts a type-0x23 report message: the 0x1c-byte payload is
-// gathered into a stack scratch buffer by FUN_022d6470 (which also returns the
-// status halfword), the message header records the caller's handle, and the
-// payload is copied into the message body before it is queued.
+// API 0x23: applies the MP parameter block that follows the request word and
+// replies with the result code and the parameters as they were before.
 
-extern int FUN_022d6470(void *src, void *out);
+extern int WMSP_SetMPParameterCore(void *src, void *out);
 extern void *FUN_037d14bc(void);
 extern void FUN_037d1464(void *msg);
 extern void FUN_037cb8b4(const void *src, void *dst, unsigned int len);
@@ -21,7 +19,7 @@ typedef struct Report {
 void WMSP_SetMPParameter(int *ctx)
 {
     char buf[0x1c];
-    int status = FUN_022d6470(ctx + 1, buf);
+    int status = WMSP_SetMPParameterCore(ctx + 1, buf);
     Report *msg = (Report *)FUN_037d14bc();
 
     msg->cmd = 0x23;
