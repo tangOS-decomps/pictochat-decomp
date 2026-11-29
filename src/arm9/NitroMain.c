@@ -60,7 +60,7 @@ extern void SysSync_RequestHandOff(void);
 extern void SysSync_RequestFinish(void);
 extern void FUN_02320970(void);
 extern void Boot_VBlankIntr(void);
-extern void FUN_023201a8(void *);
+extern void Boot_WaitAndApplyScreenSettings(void *);
 
 extern u8 G_02339f1c[];
 extern u8 G_0236a1a8[];
@@ -82,7 +82,7 @@ void NitroMain(void)
     System_InstallExceptionHandler();
     OS_CreateAlarm(G_0236a1a8);
     FUN_02336234();
-    OS_SetAlarm(G_0236a1a8, 0x2CBEF, FUN_023201a8, 0);
+    OS_SetAlarm(G_0236a1a8, 0x2CBEF, Boot_WaitAndApplyScreenSettings, 0);
     FUN_02338c74();
 
     FUN_0233702c(0x1FF);

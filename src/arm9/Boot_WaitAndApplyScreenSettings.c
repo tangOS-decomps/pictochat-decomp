@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x023201a8 name=FUN_023201a8
+// decomp: module=unk_autoload_0 addr=0x023201a8 name=Boot_WaitAndApplyScreenSettings
 #include "include/game_common.h"
 
 extern void Boot_ApplyScreenSettingsStep(int result, int step);
@@ -6,7 +6,7 @@ extern void OS_CancelAlarm(void *alarm);
 extern void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
 extern u8 G_0236a1a8[];
 
-void FUN_023201a8(void *arg)
+void Boot_WaitAndApplyScreenSettings(void *arg)
 {
     vu32 *flags = (vu32 *)0x02FFF890;
 
@@ -19,5 +19,5 @@ void FUN_023201a8(void *arg)
         return;
     }
     OS_CancelAlarm(G_0236a1a8);
-    OS_SetAlarm(G_0236a1a8, 0x20B, FUN_023201a8, NULL);
+    OS_SetAlarm(G_0236a1a8, 0x20B, Boot_WaitAndApplyScreenSettings, NULL);
 }
