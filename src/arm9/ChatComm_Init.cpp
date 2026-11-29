@@ -20,14 +20,14 @@ void *Heap_AllocAligned(u32 size);
 void Heap_Free(void *block);
 void ChatComm_OnReceive(void);
 void Comm_Init(int unk, void *(*alloc)(u32), void (*free)(void *));
-void FUN_0232b9cc(void (*callback)(void));
+void CommPort_SetReceiveCallback(void (*callback)(void));
 void FUN_0233746c(u32 value, void *dest, u32 size);
 void FUN_02329524(void);
 
 void ChatComm_Init(void)
 {
     Comm_Init(2, Heap_AllocAligned, Heap_Free);
-    FUN_0232b9cc(ChatComm_OnReceive);
+    CommPort_SetReceiveCallback(ChatComm_OnReceive);
     FUN_0233746c(0, G_023a1500, sizeof(G_023a1500));
     G_023a0f0c = 0;
     FUN_0233746c(0, G_023a0f70, sizeof(G_023a0f70));
