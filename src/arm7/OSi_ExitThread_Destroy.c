@@ -10,7 +10,7 @@ extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
 extern unsigned int OS_DisableScheduler(void);
 extern unsigned int OS_EnableScheduler(void);
-extern void FUN_022c5948(OSThread *thread);
+extern void OSi_UnlockAllMutex(OSThread *thread);
 extern void *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
 extern void OSi_RemoveThreadFromList(OSThread *thread);
 extern void OS_WakeupThread(OSThreadQueue *queue);
@@ -23,7 +23,7 @@ void OSi_ExitThread_Destroy(void)
     int e;
 
     (void)OS_DisableScheduler();
-    FUN_022c5948(thread);
+    OSi_UnlockAllMutex(thread);
     if (thread->queue != 0)
         (void)OSi_RemoveSpecifiedLinkFromQueue(thread->queue, thread);
     OSi_RemoveThreadFromList(thread);
