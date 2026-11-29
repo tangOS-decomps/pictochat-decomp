@@ -776,8 +776,8 @@ name=OS_IsTickAvailable module=unk_autoload_0 addr=0x02331c5c size=0x6
 name=FUN_02331ca8 module=unk_autoload_0 addr=0x02331ca8 size=0x64
 name=FUN_02331d1c module=unk_autoload_0 addr=0x02331d1c size=0x56
 name=FUN_02331d84 module=unk_autoload_0 addr=0x02331d84 size=0x22
-name=FUN_02331dac module=unk_autoload_0 addr=0x02331dac size=0x24
-name=FUN_02331dd4 module=unk_autoload_0 addr=0x02331dd4 size=0x8
+name=OS_EndAlarm module=unk_autoload_0 addr=0x02331dac size=0x24
+name=OS_CreateAlarm module=unk_autoload_0 addr=0x02331dd4 size=0x8
 name=FUN_02331ddc module=unk_autoload_0 addr=0x02331ddc size=0xc6
 name=FUN_02331ea8 module=unk_autoload_0 addr=0x02331ea8 size=0x46
 name=FUN_02331ef0 module=unk_autoload_0 addr=0x02331ef0 size=0x4e

@@ -25,7 +25,7 @@ typedef struct OSTickStatics {
     u16 useTick;            // 0x00
     u16 unk_02;
     u32 needResetTimer;     // 0x04
-    OSTick tickCounter;     // 0x08: timer 0 overflows so far
+    vu64 tickCounter;       // 0x08: timer 0 overflows so far
 } OSTickStatics;
 
 extern OSTickStatics G_023c0ae0;
@@ -43,6 +43,10 @@ void OSi_SetTimerReserved(int timerNum);
 void OSi_UnsetTimerReserved(int timerNum);
 void OS_InitTick(void);
 int OS_IsTickAvailable(void);
+OSTick OS_GetTick(void);
+u16 OS_GetTickLo(void);
+u32 OS_DisableInterrupts(void);
+u32 OS_RestoreInterrupts(u32 state);
 
 #ifdef __cplusplus
 }

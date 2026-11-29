@@ -115,3 +115,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02331be8	FUN_02331be8	OSi_SetTimerReserved	coined	
 2026-11-29	unk_autoload_0	0x02331bfc	FUN_02331bfc	OSi_UnsetTimerReserved	coined	
 2026-11-29	unk_autoload_0	0x02331c5c	FUN_02331c5c	OS_IsTickAvailable	coined	
+2026-11-29	unk_autoload_0	0x02331dac	FUN_02331dac	OS_EndAlarm	coined	
+2026-11-29	unk_autoload_0	0x02331dd4	FUN_02331dd4	OS_CreateAlarm	coined	
