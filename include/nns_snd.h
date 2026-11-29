@@ -294,7 +294,7 @@ void NNS_SndCaptureStopEffect(void);
 BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int format, int capIn,
                   int capOut, BOOL repeat, int sampleRate, int volume, int panL, int panR,
                   int numBlocks, NNSSndCaptureCallback callback, void *arg);  // StartCapture
-void FUN_02331504(void *start, u32 size);                   // DC_FlushRange
+void DC_FlushRange(void *start, u32 size);
 
 int OS_ReceiveMessage(void *mq, void **msg, int flags);
 void FUN_023378c4(int left, int right, int ch1, int ch3);  // SND_SetOutputSelector

@@ -14,7 +14,7 @@ extern void FUN_02332134(void);
 extern void FUN_023329cc(void);
 extern void FUN_023322a8(void);
 extern void FUN_023390dc(void);
-extern void FUN_02331534(void);
+extern void OSi_WaitVCount0(void);
 
 void FUN_02331554(void) {
     FUN_023381f8();
@@ -32,5 +32,5 @@ void FUN_02331554(void) {
     FUN_023329cc();
     FUN_023322a8();
     FUN_023390dc();
-    FUN_02331534();
+    OSi_WaitVCount0();
 }

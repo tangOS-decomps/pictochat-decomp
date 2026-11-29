@@ -29,8 +29,8 @@ BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int for
     int capFormat;
     u32 len;
 
-    FUN_02331504(bufL, bufSize);
-    FUN_02331504(bufR, bufSize);
+    DC_FlushRange(bufL, bufSize);
+    DC_FlushRange(bufR, bufSize);
 
     pcm8 = (format == NNS_SND_CAPTURE_FORMAT_PCM8) ? TRUE : FALSE;
 
