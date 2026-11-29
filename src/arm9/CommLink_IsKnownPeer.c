@@ -1,9 +1,9 @@
-// decomp: module=unk_autoload_0 addr=0x0232a934 name=FUN_0232a934
+// decomp: module=unk_autoload_0 addr=0x0232a934 name=CommLink_IsKnownPeer
 #include "include/comm_scan.h"
 
 #pragma thumb on
 
-BOOL FUN_0232a934(const CommScanArg *scan)
+BOOL CommLink_IsKnownPeer(const CommScanArg *scan)
 {
     const u8 *src = scan->macAddress;
     volatile CommMacAddr mac;
