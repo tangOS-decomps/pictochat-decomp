@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02328e1c name=FUN_02328e1c
+// decomp: module=unk_autoload_0 addr=0x02328e1c name=ChatComm_Init
 #include "include/game_common.h"
 
 #pragma thumb on
@@ -24,7 +24,7 @@ void FUN_0232b9cc(void (*callback)(void));
 void FUN_0233746c(u32 value, void *dest, u32 size);
 void FUN_02329524(void);
 
-void FUN_02328e1c(void)
+void ChatComm_Init(void)
 {
     Comm_Init(2, FUN_023230e0, FUN_023230f8);
     FUN_0232b9cc(FUN_023293d0);
