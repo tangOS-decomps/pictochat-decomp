@@ -36,7 +36,17 @@ typedef void (*OSIrqFunction)(void);
 extern OSIrqFunction G_03000000[];
 #define OS_IRQTable G_03000000
 #define HW_DTCM ((u32)G_03000000)
-#define OS_IRQ_CHECK_FLAG (*(volatile OSIrqMask *)(0x03000000 + 0x3ff8))
+// The IRQ handler ORs each serviced interrupt's bit into this word.
+#define OS_IRQ_CHECK_FLAG (*(volatile OSIrqMask *)(HW_DTCM + 0x3ff8))
+
+typedef struct OSThreadQueue {
+    void *head;
+    void *tail;
+} OSThreadQueue;
+
+// Threads sleeping in OS_WaitIrq until an IRQ wakes them (DTCM).
+extern OSThreadQueue G_03000060;
+#define OSi_IrqThreadQueue G_03000060
 
 typedef struct OSIrqCallbackInfo {
     void (*func)(void *arg);    // 0x00
@@ -67,6 +77,8 @@ OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 void OS_SetIrqStackChecker(void);
+void OS_InitIrqTable(void);
+void OS_WaitIrq(int clear, OSIrqMask irqFlags);
 void OS_SetIrqFunction(OSIrqMask intrBit, OSIrqFunction function);
 void OSi_EnterTimerCallback(u32 timerNo, void (*callback)(void *), void *arg);
 
