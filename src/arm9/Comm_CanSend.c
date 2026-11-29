@@ -5,12 +5,12 @@
 #pragma optimize_for_size on
 
 int Comm_GetState(void);
-BOOL FUN_0232b95c(void);
+BOOL CommPort_CanSend(void);
 
 BOOL Comm_CanSend(void)
 {
     if (Comm_GetState() == 6 || Comm_GetState() == 7) {
-        return FUN_0232b95c();
+        return CommPort_CanSend();
     }
     if (Comm_GetState() == 3 || Comm_GetState() == 4 || Comm_GetState() == 5 ||
         Comm_GetState() == 8 || Comm_GetState() == 2) {
