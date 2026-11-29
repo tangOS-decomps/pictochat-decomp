@@ -10,7 +10,7 @@ extern s32 G_0239be50;
 extern void Dialog_Update(void);
 extern void Dialog_Draw(void);
 extern void FUN_02328ea8(void);
-extern void FUN_02327e80(void);
+extern void ChatScene_Update(void);
 extern void FUN_02326c9c(void);
 extern BOOL ChatScene_IsLeaving(void);
 extern u32 *FUN_023260bc(void);
@@ -27,7 +27,7 @@ BOOL ChatScreen_Update(void)
     Dialog_Update();
     Dialog_Draw();
     FUN_02328ea8();
-    FUN_02327e80();
+    ChatScene_Update();
     FUN_02326c9c();
     if (ChatScene_IsLeaving()) {
         u32 *format = FUN_023260bc();

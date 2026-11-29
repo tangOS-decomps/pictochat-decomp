@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x02327e80 name=FUN_02327e80
+// decomp: module=unk_autoload_0 addr=0x02327e80 name=ChatScene_Update
 #pragma thumb on
 #pragma optimize_for_size on
 
@@ -211,7 +211,7 @@ extern void FUN_023374b8(void *, void *, int);
 extern void FUN_02336880(void *, int, int);
 extern void FUN_023393e0(void);
 
-void FUN_02327e80(void)
+void ChatScene_Update(void)
 {
     u16 line0[14];
     u16 names[27];

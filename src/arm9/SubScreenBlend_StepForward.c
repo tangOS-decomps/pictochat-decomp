@@ -4,7 +4,7 @@
 #pragma optimize_for_size on
 
 extern void FUN_02326470(void);
-extern void FUN_02327e80(void);
+extern void ChatScene_Update(void);
 extern void FUN_02326c9c(void);
 
 BOOL SubScreenBlend_StepForward(void)
@@ -27,7 +27,7 @@ BOOL SubScreenBlend_StepForward(void)
         FUN_02336428(REG_DB_BLDCNT, BLEND_PLANE_BG1_BG2_OBJ, BLEND_PLANE_BG0, fadeIn, fadeOut);
     }
     FUN_02326470();
-    FUN_02327e80();
+    ChatScene_Update();
     FUN_02326c9c();
     return G_0239be50 == TRANSITION_STEPS;
 }
