@@ -20,7 +20,7 @@ void Comm_OnConnected(const CommConnectArg *arg);
 void Comm_OnBeaconRecv(const CommConnectArg *arg);
 void Comm_OnDisconnected(const CommConnectArg *arg);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
-void FUN_0232b320(const CommCallbackArg *arg);
+void Comm_RetryOpenRoom(const CommCallbackArg *arg);
 
 void Comm_OnChildEvent(const CommConnectArg *arg)
 {
@@ -51,7 +51,7 @@ void Comm_OnChildEvent(const CommConnectArg *arg)
         }
     } else if (arg->result == COMM_RESULT_FAILED) {
         if (G_023bd698.unk_48 != 0) {
-            Comm_BeginRequest(FUN_0232b320, FALSE);
+            Comm_BeginRequest(Comm_RetryOpenRoom, FALSE);
         } else {
             Comm_SetState(1);
         }
