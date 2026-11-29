@@ -27,7 +27,7 @@ typedef struct Ctx {
     void *queue;                         /* +0x308 */
 } Ctx;
 
-extern int FUN_022c573c(void *queue, void *out, int flag);
+extern int OS_ReceiveMessage(void *queue, void *out, int flag);
 extern void WlTask_QueueRequest(void *msg);
 extern unsigned int OS_DisableIrqMask(unsigned int mask);
 extern unsigned int OS_EnableIrqMask(unsigned int mask);
@@ -45,7 +45,7 @@ void WlTask_MainLoop(void)
         unsigned int state;
         unsigned short entry;
 
-        if (FUN_022c573c((*(Ctx **)0x0380fff4)->queue, &msg, 0) != 0) {
+        if (OS_ReceiveMessage((*(Ctx **)0x0380fff4)->queue, &msg, 0) != 0) {
             WlTask_QueueRequest(&msg);
         }
 

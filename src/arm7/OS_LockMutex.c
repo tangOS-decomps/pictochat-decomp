@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5864 name=FUN_022c5864
+// decomp: module=arm7 addr=0x022c5864 name=OS_LockMutex
 // flags: -O4,s -noThumb
 #include "include/os_thread_arm7.h"
 
@@ -7,9 +7,9 @@ extern OSThreadInfo G_03804f84;
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
 extern void OS_SleepThread(OSThreadQueue *queue);
-extern void FUN_022c5980(OSThread *thread, OSMutex *mutex);
+extern void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
 
-void FUN_022c5864(OSMutex *mutex)
+void OS_LockMutex(OSMutex *mutex)
 {
     int enabled = OS_DisableInterrupts();
     OSThread *current = G_03804f84.current;
@@ -20,7 +20,7 @@ void FUN_022c5864(OSMutex *mutex)
         if (owner == 0) {
             mutex->thread = current;
             mutex->count++;
-            FUN_022c5980(current, mutex);
+            OSi_EnqueueTail(current, mutex);
             break;
         } else if (owner == current) {
             mutex->count++;

@@ -11,14 +11,14 @@ typedef struct Ctx {
 } Ctx;
 
 extern Ctx *G_0380fff4;
-extern void FUN_022c573c(void *queue, void *out, int flag);
+extern void OS_ReceiveMessage(void *queue, void *out, int flag);
 extern void WlTask_QueueRequest(void *msg);
 extern void WlTask_Add(int a, int b);
 
 void WlTask_ReceiveRequest(void) {
     void *msg;
 
-    FUN_022c573c(G_0380fff4->queue, &msg, 1);
+    OS_ReceiveMessage(G_0380fff4->queue, &msg, 1);
     WlTask_QueueRequest(&msg);
     WlTask_Add(3, 0xc);
 }

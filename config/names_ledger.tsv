@@ -20,3 +20,7 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	arm7	0x022c4e28	FUN_022c4e28	OSi_RescheduleThread	sdk	Skips when rescheduling is locked or in IRQ mode (sets pending), else picks the next thread, runs the switch hook and saves/loads context; called by OS_SleepThread and OS_WakeupThread
 2026-11-28	arm7	0x022c5274	FUN_022c5274	OS_SleepThread	sdk	Puts the current thread on the given queue, sets state WAITING (0) and reschedules; NitroSDK OS_SleepThread
 2026-11-28	arm7	0x022c56b0	FUN_022c56b0	OS_SendMessage	sdk	Ring-buffer post into an OSMessageQueue; blocks on the send queue if full and flag set, wakes the receive queue; NitroSDK OS_SendMessage
+2026-11-28	arm7	0x022c573c	FUN_022c573c	OS_ReceiveMessage	sdk	Waits on queueReceive while empty (if blocking), takes msgArray[firstIndex], advances firstIndex modulo msgCount, wakes queueSend; NitroSDK OS_ReceiveMessage
+2026-11-28	arm7	0x022c57d8	FUN_022c57d8	OS_ReadMessage	sdk	Same wait as receive but only copies msgArray[firstIndex] out, leaving the queue unchanged; NitroSDK OS_ReadMessage
+2026-11-28	arm7	0x022c5864	FUN_022c5864	OS_LockMutex	sdk	Takes the mutex if free (owner=current, count++, enqueue on thread), bumps count if already owned, else sleeps on mutex queue with thread->mutex set; NitroSDK OS_LockMutex
+2026-11-28	arm7	0x022c5980	FUN_022c5980	OSi_EnqueueTail	sdk	Appends a mutex to the thread's held-mutex list (+0x6c/+0x70) through mutex link fields +0x10/+0x14; called by OS_LockMutex

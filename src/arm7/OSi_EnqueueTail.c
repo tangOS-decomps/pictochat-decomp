@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c5980 name=FUN_022c5980
+// decomp: module=arm7 addr=0x022c5980 name=OSi_EnqueueTail
 // flags: -noThumb
 
 struct Node {
@@ -13,7 +13,7 @@ struct List {
     struct Node *tail;
 };
 
-void FUN_022c5980(struct List *list, struct Node *node)
+void OSi_EnqueueTail(struct List *list, struct Node *node)
 {
     struct Node *tail = list->tail;
 
