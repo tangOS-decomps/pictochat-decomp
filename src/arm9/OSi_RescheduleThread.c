@@ -17,7 +17,7 @@ void OSi_RescheduleThread(void)
             if (currentThread == nextThread || nextThread == NULL)
                 return;
 
-            if (currentThread->state != OS_THREAD_STATE_TERMINATED && FUN_02331148(&currentThread->context))
+            if (currentThread->state != OS_THREAD_STATE_TERMINATED && OS_SaveContext(&currentThread->context))
                 return;
 
             if (OSi_SystemCallbackInSwitchThread)

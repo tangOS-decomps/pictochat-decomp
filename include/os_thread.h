@@ -119,9 +119,9 @@ enum {
 #define OSi_STACK_CHECKNUM_TOP 0x7bf9dd5b
 
 u32 ARMProcessorMode(void);     // OS_GetProcMode
-int FUN_02331148(OSContext *context);   // OS_SaveContext
+int OS_SaveContext(OSContext *context);
 void OS_LoadContext(OSContext *context);
-void FUN_023310dc(OSContext *context, void (*newpc)(void *), void *newsp);   // OS_InitContext
+void OS_InitContext(OSContext *context, void (*newpc)(void *), void *newsp);
 u32 OS_DisableScheduler(void);
 u32 OS_EnableScheduler(void);
 void FUN_02331400(OSThread *thread);    // OSi_UnlockAllMutex

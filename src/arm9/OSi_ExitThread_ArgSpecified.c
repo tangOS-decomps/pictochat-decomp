@@ -6,7 +6,7 @@
 void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg)
 {
     if (OSi_StackForDestructor) {
-        FUN_023310dc(&thread->context, OSi_ExitThread, OSi_StackForDestructor);
+        OS_InitContext(&thread->context, OSi_ExitThread, OSi_StackForDestructor);
         thread->context.r[0] = (u32)arg;
         thread->context.cpsr |= HW_PSR_IRQ_DISABLE;
         thread->state = OS_THREAD_STATE_READY;

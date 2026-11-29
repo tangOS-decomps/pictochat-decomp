@@ -22,7 +22,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
 
     thread->joinQueue.head = thread->joinQueue.tail = NULL;
 
-    FUN_023310dc(&thread->context, func, (void *)((u32)stack - sizeof(u32) * 2));
+    OS_InitContext(&thread->context, func, (void *)((u32)stack - sizeof(u32) * 2));
     thread->context.r[0] = (u32)arg;
     thread->context.lr = (u32)OS_ExitThread;
     FUN_02337440(0, (void *)((u32)stack - stackSize + sizeof(u32)), stackSize - sizeof(u32) * 3);
