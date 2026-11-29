@@ -13,19 +13,19 @@ void CommLink_Init(void)
 {
     if (CommAlloc_023bd5fc != NULL) {
         G_023bd698.parentParam = CommAlloc_023bd5fc(0x40, 0x20);
-        G_023bd698.buf_34 = CommAlloc_023bd5fc(0x70, 0x20);
-        G_023bd698.bufSize_18 = 0x1840;
-        G_023bd698.buf_18 = CommAlloc_023bd5fc(G_023bd698.bufSize_18, 0x20);
-        G_023bd698.bufSize_28 = 0xe0;
-        G_023bd698.buf_28 = CommAlloc_023bd5fc(G_023bd698.bufSize_28, 0x20);
+        G_023bd698.gameInfo = CommAlloc_023bd5fc(0x70, 0x20);
+        G_023bd698.mpRecvBufSize = 0x1840;
+        G_023bd698.mpRecvBuf = CommAlloc_023bd5fc(G_023bd698.mpRecvBufSize, 0x20);
+        G_023bd698.mpSendBufSize = 0xe0;
+        G_023bd698.mpSendBuf = CommAlloc_023bd5fc(G_023bd698.mpSendBufSize, 0x20);
         G_023bd698.buf_44 = CommAlloc_023bd5fc(0xc0, 0x20);
         G_023bd698.buf_3c = CommAlloc_023bd5fc(0xc0, 0x20);
         CommPort_Init(0x4000);
         CommSendQueue_Init();
     }
-    OS_CreateAlarm(G_023bd728);
-    G_023bd698.unk_54 = 0;
-    OS_CreateAlarm(G_023bd6fc);
+    OS_CreateAlarm(&G_023bd728);
+    G_023bd698.timerArmed = 0;
+    OS_CreateAlarm(&G_023bd6fc);
     G_023bd698.randSeed = OS_GetTick();
     CommLink_Reset();
 }

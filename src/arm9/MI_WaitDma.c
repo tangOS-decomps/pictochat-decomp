@@ -3,14 +3,14 @@
 #include "include/nitro/os/interrupt.h"
 
 void MI_WaitDma(u32 dmaNo) {
-  unsigned int token = OS_DisableInterrupts();
-  unsigned int offset = channel * 12;
+  u32 enabled = OS_DisableInterrupts();
+  u32 offset = dmaNo * 12;
   unsigned int mask = 0x80000000;
   volatile unsigned int *status = (volatile unsigned int *)0x040000b8;
   while (*(volatile unsigned int *)((unsigned int)status + offset) & mask) {}
-  if (channel == 0) {
+  if (dmaNo == 0) {
     volatile unsigned int *regs = (volatile unsigned int *)(0x040000b0 + offset);
     regs[0] = 0; regs[1] = 0; regs[2] = 0x81400001;
   }
-  OS_RestoreInterrupts(token);
+  OS_RestoreInterrupts(enabled);
 }

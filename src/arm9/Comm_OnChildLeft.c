@@ -7,10 +7,8 @@ void FUN_0232a648(u16 aid, const u8 *macAddress);
 void CommLink_SendPeerTable(void);
 void Comm_SetState(int state);
 void CommPort_Reset(void);
-void Comm_BeginRequest(CommCallback callback, BOOL force);
-void Comm_ReopenRoom(const CommCallbackArg *arg);
 
-void Comm_OnChildLeft(const CommParentEventArg *arg)
+void Comm_OnChildLeft(const WMStartParentCallback *arg)
 {
     FUN_0232a648(arg->aid, NULL);
     CommLink_SendPeerTable();

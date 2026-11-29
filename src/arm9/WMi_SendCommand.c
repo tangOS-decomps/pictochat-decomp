@@ -1,28 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x0232c408 name=WMi_SendCommand
-#include "include/game_common.h"
+#include "include/wm_system.h"
 #include "include/nitro/os/cache.h"
 #include "include/nitro/os/message.h"
 #include "include/nitro/pxi/fifo.h"
 
 #pragma thumb on
 
-#define WM_ERRCODE_OPERATING  2
-#define WM_ERRCODE_FIFO_ERROR 8
-#define WM_APIFIFO_BUF_SIZE   0x100
-#define PXI_FIFO_TAG_WM       10
-#define OS_MESSAGE_BLOCK      1
-
-/* mwcc's stdarg for ARM: arguments live in 4-byte stack slots after the last named one. */
-typedef char *va_list;
-#define va_start(ap, last) ((ap) = (char *)(((u32)&(last) & ~3) + 4))
-#define va_arg(ap, type) (*(type *)(((ap) += 4) - 4))
-#define va_end(ap) ((void)0)
-
-extern u8 G_023bd8b8[];
-
-u16 *WmGetCommandBuffer4Arm7(void);
-
-int WMi_SendCommand(u16 command, u16 paramNum, ...)
+int WMi_SendCommand(int command, u16 paramNum, ...)
 {
     va_list args;
     s32 i;
@@ -39,9 +23,9 @@ int WMi_SendCommand(u16 command, u16 paramNum, ...)
         ((u32 *)buffer)[i + 1] = va_arg(args, u32);
     }
     va_end(args);
-    DC_FlushRange(buffer, WM_APIFIFO_BUF_SIZE);
+    DC_StoreRange(buffer, WM_APIFIFO_BUF_SIZE);
     result = PXI_SendWordByFifo(PXI_FIFO_TAG_WM, (u32)buffer, FALSE);
-    OS_SendMessage(G_023bd8b8, buffer, OS_MESSAGE_BLOCK);
+    OS_SendMessage(&G_023bd8b8, buffer, OS_MESSAGE_BLOCK);
     if (result < 0) {
         return WM_ERRCODE_FIFO_ERROR;
     }

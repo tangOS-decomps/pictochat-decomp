@@ -12,6 +12,7 @@ extern "C" {
 #endif
 
 void OS_InitMutex(OSMutex *mutex);
+void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
 void OS_LockMutex(OSMutex *mutex);
 void OS_UnlockMutex(OSMutex *mutex);
 OSMutex * OSi_RemoveMutexLinkFromQueue(OSMutexQueue *queue);

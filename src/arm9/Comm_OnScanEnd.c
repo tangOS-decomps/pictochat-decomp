@@ -11,17 +11,18 @@ int CommChannel_GetHostCount(u8 *entry);
 BOOL Comm_JoinBestHost(void);
 void Comm_StartHost(int unk);
 
-void Comm_OnScanEnd(const CommCallbackArg *arg)
+void Comm_OnScanEnd(void *arg)
 {
+    const WMCallback *cb = arg;
     BOOL joined;
 
     if (Comm_HandleRequest()) {
         return;
     }
-    if (arg->result == 0) {
+    if (cb->errcode == 0) {
         joined = FALSE;
         Comm_SetState(1);
-        if (G_023bd60c.unk_10 != 0
+        if (G_023bd60c.joinWaitEnded != 0
             && CommChannel_GetHostCount(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE) > 0) {
             joined = Comm_JoinBestHost();
         }

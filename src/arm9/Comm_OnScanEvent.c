@@ -7,22 +7,24 @@
 BOOL Comm_HandleRequest(void);
 void Comm_SetState(int state);
 BOOL Comm_RunPhase(void);
-void Comm_OnScanResult(void *result);
+void Comm_OnScanResult(const WMStartScanCallback *scan);
 void CommChannels_OnScanAlarm(void *arg);
 
-void Comm_OnScanEvent(CommScanArg *arg)
+void Comm_OnScanEvent(void *arg)
 {
+    const WMStartScanCallback *cb = arg;
+
     if (!Comm_HandleRequest()) {
-        if (arg->result == 0) {
-            if (G_023bd60c.unk_28 != 0 && (s32)G_023bd60c.unk_2c > 0) {
-                G_023bd60c.unk_28 = 0;
-                OS_CancelAlarm(G_023bd60c.alarm_60);
-                OS_SetAlarm(G_023bd60c.alarm_60, OS_MilliSecondsToTicks((s32)G_023bd60c.unk_2c),
+        if (cb->errcode == 0) {
+            if (G_023bd60c.scanAlarmPending != 0 && (s32)G_023bd60c.scanAlarmMs > 0) {
+                G_023bd60c.scanAlarmPending = 0;
+                OS_CancelAlarm(&G_023bd60c.scanAlarm);
+                OS_SetAlarm(&G_023bd60c.scanAlarm, OS_MilliSecondsToTicks((s32)G_023bd60c.scanAlarmMs),
                             CommChannels_OnScanAlarm, NULL);
             }
-            if (arg->state != COMM_SCAN_STATE_START) {
-                if (arg->state == COMM_SCAN_STATE_FOUND) {
-                    Comm_OnScanResult(arg);
+            if (cb->state != COMM_SCAN_STATE_START) {
+                if (cb->state == COMM_SCAN_STATE_FOUND) {
+                    Comm_OnScanResult(cb);
                 }
             } else {
                 Comm_RunPhase();

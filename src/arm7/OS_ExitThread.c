@@ -3,7 +3,6 @@
 
 // Ends the calling thread with interrupts left disabled.
 
-#include "include/os_thread_arm7.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"
 

@@ -16,13 +16,10 @@
 #define WM_SYSTEM_PORT_COUNT    16
 #define WM_ARM7_CMD_BUF_COUNT   10
 
-extern u8 G_023bd8d8[];         /* message slots for the free-buffer queue */
+extern OSMessage G_023bd8d8[WM_ARM7_CMD_BUF_COUNT];   /* message slots for the free-buffer queue */
 extern u16 G_023bd960[WM_ARM7_CMD_BUF_COUNT][WM_APIFIFO_BUF_SIZE / 2];
 
-void WmClearFifoRecvFlag(void);
-void FUN_0232c570(void);
-
-u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize)
+int WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize)
 {
     u32 saved = OS_DisableInterrupts();
     int i;
@@ -55,10 +52,10 @@ u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize)
     MIi_DmaFill32(dmaNo, sysBuf, 0, bufSize, 1);
 
     G_023bd8a0.wm9buf = (WMArm9Buf *)sysBuf;
-    ((WMArm9Buf *)sysBuf)->arm7buf = (u8 *)sysBuf + 0x200;
-    G_023bd8a0.wm9buf->status = (WMStatus *)(G_023bd8a0.wm9buf->arm7buf + 0x300);
+    ((WMArm9Buf *)sysBuf)->WM7 = (u8 *)sysBuf + 0x200;
+    G_023bd8a0.wm9buf->status = (WMStatus *)((u8 *)G_023bd8a0.wm9buf->WM7 + 0x300);
     G_023bd8a0.wm9buf->fifo9to7 = (u8 *)G_023bd8a0.wm9buf->status + 0x800;
-    G_023bd8a0.wm9buf->fifo7to9 = G_023bd8a0.wm9buf->fifo9to7 + WM_APIFIFO_BUF_SIZE;
+    G_023bd8a0.wm9buf->fifo7to9 = (u8 *)G_023bd8a0.wm9buf->fifo9to7 + WM_APIFIFO_BUF_SIZE;
     WmClearFifoRecvFlag();
 
     G_023bd8a0.wm9buf->dmaNo = dmaNo;
@@ -66,17 +63,17 @@ u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize)
     G_023bd8a0.wm9buf->myAid = 0;
     for (port = 0; port < WM_SYSTEM_PORT_COUNT; port++) {
         G_023bd8a0.wm9buf->portCallbackTable[port] = NULL;
-        G_023bd8a0.wm9buf->portCallbackArg[port] = NULL;
+        G_023bd8a0.wm9buf->portCallbackArgument[port] = NULL;
     }
 
-    OS_InitMessageQueue(G_023bd8b8, G_023bd8d8, WM_ARM7_CMD_BUF_COUNT);
+    OS_InitMessageQueue(&G_023bd8b8, G_023bd8d8, WM_ARM7_CMD_BUF_COUNT);
     for (i = 0; i < WM_ARM7_CMD_BUF_COUNT; i++) {
         G_023bd960[i][0] = 0x8000;
-        DC_FlushRange(G_023bd960[i], 2);
-        OS_SendMessage(G_023bd8b8, G_023bd960[i], OS_MESSAGE_BLOCK);
+        DC_StoreRange(G_023bd960[i], 2);
+        OS_SendMessage(&G_023bd8b8, G_023bd960[i], OS_MESSAGE_BLOCK);
     }
 
-    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_WM, (void *)FUN_0232c570);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_WM, FUN_0232c570);
     G_023bd8a0.initialized = TRUE;
     OS_RestoreInterrupts(saved);
     return WM_ERRCODE_SUCCESS;

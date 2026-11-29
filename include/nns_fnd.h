@@ -5,18 +5,7 @@
 // bookkeeping built on them.
 
 #include "include/nds/types.h"
-
-#ifndef NULL
-#define NULL 0
-#endif
-#ifndef NNS_BOOL_DEFINED
-#define NNS_BOOL_DEFINED
-typedef int BOOL;
-#endif
-#ifndef TRUE
-#define TRUE 1
-#define FALSE 0
-#endif
+#include "include/nitro/mi/memory.h"
 
 #ifdef __cplusplus
 extern "C" {

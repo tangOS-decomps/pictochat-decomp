@@ -3,7 +3,6 @@
 
 // Runs the current thread's destructor once, then tears the thread down.
 
-#include "include/os_thread_arm7.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"
 

@@ -1,6 +1,5 @@
 // decomp: module=arm7 addr=0x022c573c name=OS_ReceiveMessage
 // flags: -O4,s -noThumb
-#include "include/os_thread_arm7.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/message.h"
 #include "include/nitro/os/thread.h"

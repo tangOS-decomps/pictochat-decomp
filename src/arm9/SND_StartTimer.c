@@ -1,4 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x02337768 name=SND_StartTimer
+#include "include/snd_command.h"
 
 // Twin of SND_PrepareSeq: the two disassemble to the same sequence of
 // instructions, so this is that function's source with the constants and
@@ -6,8 +7,7 @@
 // verified byte-identical by tools/match.py - see notes/tooling.md.
 
 #pragma thumb on
-extern void PushCommand_impl(int, int, int, int, int);
-void SND_StartTimer(int a, int b, int c, int d)
+void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags)
 {
-    PushCommand_impl(12, a, b, c, d);
+    PushCommand_impl(12, chBitMask, capBitMask, alarmBitMask, flags);
 }

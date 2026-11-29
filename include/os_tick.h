@@ -34,8 +34,13 @@ extern OSTickStatics G_023c0ae0;
 #define OSi_TickCounter G_023c0ae0.tickCounter
 
 // os_timer.c: one bit per hardware timer the SDK has reserved.
+#ifdef SDK_ARM7
+extern vu16 G_038051ec;
+#define OSi_TimerReserved G_038051ec
+#else
 extern vu16 G_023c0adc;
 #define OSi_TimerReserved G_023c0adc
+#endif
 
 
 void OSi_UnsetTimerReserved(int timerNum);

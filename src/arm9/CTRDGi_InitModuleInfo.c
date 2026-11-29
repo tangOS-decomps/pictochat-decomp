@@ -12,8 +12,6 @@
 #define REG_MI_EXMEMCNT_IFM_MASK 0x8000
 #define REG_MI_EXMEMCNT_IFM_SHIFT 15
 
-#define OS_IE_FIFO_RECV (1 << 18)
-
 // Bytes the launcher leaves about slot 2.
 #define CTRDG_INFO_IS_EXISTING (*(vu8 *)0x02ffff9b)
 #define CTRDG_INFO_VALID (*(vu8 *)0x02ffff9a)

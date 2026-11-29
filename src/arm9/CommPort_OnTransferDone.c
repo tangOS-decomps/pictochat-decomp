@@ -8,12 +8,12 @@ void CommPort_HostNextAnnounce(void);
 
 void CommPort_OnTransferDone(void *unused, const CommPortMsg *msg)
 {
-    if (G_023bd814.unk_2c != 0) {
-        G_023bd814.unk_38 = 3;
+    if (G_023bd814.controlPending != 0) {
+        G_023bd814.announceState = 3;
     } else {
-        G_023bd814.unk_38 = 0;
+        G_023bd814.announceState = 0;
     }
-    G_023bd814.unk_20 = -1;
+    G_023bd814.lastOffset = -1;
     if (G_023bd814.onReceive != NULL && msg->unk_c != 0) {
         G_023bd814.onReceive(G_023bd814.peer, G_023bd814.buf_30, G_023bd814.unk_18);
     }

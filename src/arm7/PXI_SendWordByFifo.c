@@ -4,16 +4,7 @@
 
 #pragma thumb on
 
-typedef union PXIFifoMessage {
-    unsigned int raw;
-    struct {
-        unsigned int tag : 5;
-        unsigned int err : 1;
-        unsigned int data : 26;
-    } e;
-} PXIFifoMessage;
-
-int PXI_SendWordByFifo(int fifotag, unsigned int data, int err)
+int PXI_SendWordByFifo(PXIFifoTag fifotag, u32 data, BOOL err)
 {
     PXIFifoMessage msg;
 

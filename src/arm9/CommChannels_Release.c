@@ -23,8 +23,8 @@ void CommChannels_Release(void)
     G_023bd60c.hostFilter = NULL;
     G_023bd60c.unk_1c = 0;
     G_023bd60c.unk_14 = 0;
-    OS_CancelAlarm(G_023bd60c.joinAlarm);
+    OS_CancelAlarm(&G_023bd60c.joinAlarm);
     G_023bd60c.unk_8 = 0;
-    G_023bd60c.unk_28 = 0;
-    OS_CancelAlarm(G_023bd60c.alarm_60);
+    G_023bd60c.scanAlarmPending = 0;
+    OS_CancelAlarm(&G_023bd60c.scanAlarm);
 }

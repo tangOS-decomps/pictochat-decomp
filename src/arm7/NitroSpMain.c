@@ -88,7 +88,7 @@ extern void FUN_022c0a44(void);
    0x037f8000): Main_OnResetRequest, Main_OnPxiCommand, Main_VBlankIntr and
    Main_RomLoadThread. */
 extern void FUN_037f8580(void);
-extern void FUN_037f8540(int tag, unsigned int data);
+extern void FUN_037f8540(PXIFifoTag tag, u32 data, BOOL err);
 extern void FUN_037f858c(void);
 extern void FUN_037f85b4(void *arg);
 

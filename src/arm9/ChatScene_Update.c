@@ -11,45 +11,45 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
 
-typedef struct Coord {
+struct Coord {
     s16 v : 12;
     u16 a : 2;
-    u16 b :typedef  2;
-} Coord;
+    u16 b : 2;
+};
 
 struct Vec {
     struct Coord x;
-  typedef   struct Coord y;
-} Vec;
+    struct Coord y;
+};
 
 struct View {
     struct Vec v[2];
-    s16typedef  w;
+    s16 w;
     s16 h;
     s16 pt[8];
-} View;
+};
 
 struct Nibbles {
-    u16typedef  lo : 4;
+    u16 lo : 4;
     u16 hi : 4;
     u16 rest : 8;
-}typedef  Nibbles;
+};
 
 struct Nibbles8 {
     u8 lo : 4;
-  typedef   u8 hi : 4;
-} Nibbles8;
+    u8 hi : 4;
+};
 
 struct Bits3 {
-    typedef u16 lo : 3;
+    u16 lo : 3;
     u16 rest : 13;
-} Bits3;
+};
 
 struct Triple {
     int a;
     int b;
     int c;
-} Triple;
+};
 
 struct Ctx {
     /* 0x00 */ int dir;
@@ -60,11 +60,11 @@ struct Ctx {
     /* 0x14 */ int next;
     /* 0x18 */ int unk18;
     /* 0x1c */ int unk1c;
-typedef     /* 0x20 */ int sel;
+    /* 0x20 */ int sel;
     /* 0x24 */ void *unk24;
     /* 0x28 */ u16 *unk28;
     /* 0x2c */ int unk2c;
-} Ctx;
+};
 
 struct App {
     /* 0x000 */ u8 pad000[0x10];
@@ -76,37 +76,37 @@ struct App {
     /* 0x03c */ void *f3c;
     /* 0x040 */ void *f40;
     /* 0x044 */ int f44;
-    /* 0x048 */ struct Nibbles modetypedef ;
+    /* 0x048 */ struct Nibbles mode;
     /* 0x04a */ u8 pad04a[0x520];
-    /* 0x56a */ u16 patypedef ge;
+    /* 0x56a */ u16 page;
     /* 0x56c */ u8 pad56c[4];
-    /* 0x570 */ u8 f57typedef 0;
-} App;
+    /* 0x570 */ u8 f570;
+};
 
 struct Slot {
     u8 pad000[0x156];
-    /* 0x156 */ u1typedef 6 f156;
-} Slot;
+    /* 0x156 */ u16 f156;
+};
 
 struct Entry {
     u8 pad000[0x4c];
-typedef     /* 0x4c */ u16 f4c;
-} Entry;
+    /* 0x4c */ u16 f4c;
+};
 
 struct Bits8 {
     u8 pad000[8];
     /* 0x08 */ struct Nibbles mode;
-} Bits8;
+};
 
 struct Sel {
     u8 pad000[0x10];
     /* 0x10 */ u8 f10;
-} Sel;
+};
 
 struct Menu {
     u8 pad000[0xc];
     /* 0x0c */ u16 f0c;
-} Menu;
+};
 
 extern struct Ctx G_0239fe68;
 extern struct App G_023a0098;

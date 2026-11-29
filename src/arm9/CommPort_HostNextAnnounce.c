@@ -27,13 +27,13 @@ void CommPort_HostNextAnnounce(void)
     CommPortMsg *msg;
     u16 mask;
 
-    if (!CommRing_IsEmpty(&G_023bd864) && G_023bd814.unk_38 == 0) {
-        G_023bd814.unk_38 = COMM_PORT_BUSY_HOST;
-        G_023bd814.unk_20 = -1;
-        if (G_023bd814.unk_2c) {
+    if (!CommRing_IsEmpty(&G_023bd864) && G_023bd814.announceState == 0) {
+        G_023bd814.announceState = COMM_PORT_BUSY_HOST;
+        G_023bd814.lastOffset = -1;
+        if (G_023bd814.controlPending) {
             OSi_TerminateAfterExitHook();
         }
-        G_023bd814.unk_2c = 1;
+        G_023bd814.controlPending = 1;
         CommRing_Pop(&G_023bd864, G_023bd814.buf_c, sizeof(CommPortMsg));
         OS_RestoreInterrupts(saved);
 
@@ -48,14 +48,14 @@ void CommPort_HostNextAnnounce(void)
                 CommSendQueue_Add(COMM_PORT_ANNOUNCE, msg, sizeof(CommPortMsg), COMM_AID_ALL, CommPort_OnSendDone);
                 return;
             }
-            G_023bd814.unk_2c = 0;
+            G_023bd814.controlPending = 0;
             if (!CommRing_IsEmpty(&G_023bd864)) {
-                G_023bd814.unk_38 = 0;
+                G_023bd814.announceState = 0;
                 CommPort_HostNextAnnounce();
                 return;
             }
-            G_023bd814.unk_38 = 0;
-            G_023bd814.unk_20 = -1;
+            G_023bd814.announceState = 0;
+            G_023bd814.lastOffset = -1;
             return;
         }
         CommSendQueue_Add(COMM_PORT_ANNOUNCE, msg, sizeof(CommPortMsg), COMM_AID_ALL, CommPort_OnSendDone);

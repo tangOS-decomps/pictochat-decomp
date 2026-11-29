@@ -3,7 +3,7 @@
 #include "include/nitro/os/system.h"
 
 // PXI handler for Game Pak pull-out reports.
-void CTRDGi_PulledOutCallback(u32 tag, u32 data, BOOL err)
+void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err)
 {
     if ((data & CTRDG_PXI_COMMAND_MASK) == CTRDG_PXI_COMMAND_PULLED_OUT) {
         if (!CTRDGi_Statics.isPulledOut) {

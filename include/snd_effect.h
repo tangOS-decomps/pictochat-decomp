@@ -41,7 +41,6 @@ void SndEffect_ProcessSurround(void *bufL, void *bufR, u32 len, SndEffect *effec
 void FUN_023303cc(void *bufL, void *bufR, u32 len, SndEffect *effect);
 void FUN_02330518(void *bufL, void *bufR, u32 len, SndEffect *effect);
 
-void SND_SetSurroundDecay(int decay);                           // SND_SetSurroundDecay (command 22)
 void NNS_SndCaptureStopEffect(void);
 BOOL NNS_SndCaptureStartEffect(void *buffer, u32 bufSize, int format, int sampleRate,
                                int numBlocks, NNSSndCaptureCallback callback, void *arg);

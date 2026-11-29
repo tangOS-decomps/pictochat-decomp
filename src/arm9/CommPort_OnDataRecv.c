@@ -8,23 +8,25 @@
 #define COMM_IND_PORT_RECV    0x15
 
 BOOL Comm_HandleRequest(void);
-void CommPort_OnChunkRecv(const CommPortRecvArg *arg);
-void CommPort_OnPeerLeft(const CommPortRecvArg *arg);
+void CommPort_OnChunkRecv(const WMPortRecvCallback *arg);
+void CommPort_OnPeerLeft(const WMPortRecvCallback *arg);
 
-void CommPort_OnDataRecv(const CommPortRecvArg *arg)
+void CommPort_OnDataRecv(void *arg)
 {
+    const WMPortRecvCallback *cb = arg;
+
     if (Comm_HandleRequest()) {
         return;
     }
-    if (arg->result == 0) {
-        switch (arg->state) {
+    if (cb->errcode == 0) {
+        switch (cb->state) {
         case COMM_IND_CONNECTED:
             break;
         case COMM_IND_PORT_RECV:
-            CommPort_OnChunkRecv(arg);
+            CommPort_OnChunkRecv(cb);
             break;
         case COMM_IND_DISCONNECTED:
-            CommPort_OnPeerLeft(arg);
+            CommPort_OnPeerLeft(cb);
             break;
         }
     }

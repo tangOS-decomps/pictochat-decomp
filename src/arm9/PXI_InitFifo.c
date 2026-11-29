@@ -17,12 +17,12 @@ void PXI_InitFifo(void)
 
     enabled = OS_DisableInterrupts();
 
-    if (G_023c34a4 == 0) {
-        G_023c34a4 = 1;
+    if (PXIi_FifoCtrlInit == 0) {
+        PXIi_FifoCtrlInit = 1;
         work->pxiHandleChecker[PXI_PROC_ARM9] = 0;
 
         for (i = 0; i < PXI_MAX_FIFO_TAG; i++) {
-            G_023c34a8[i] = NULL;
+            PXIi_FifoRecvCallbackTable[i] = NULL;
         }
 
         REG_PXI_FIFO_CNT = PXI_FIFO_CNT_SEND_CL | PXI_FIFO_CNT_RECV_RI | PXI_FIFO_CNT_E | PXI_FIFO_CNT_ERR;

@@ -4,9 +4,11 @@
 void Comm_SetState(int state);
 void Comm_StartWMParent(void);
 
-void Comm_OnParentParamSet(const CommCallbackArg *arg)
+void Comm_OnParentParamSet(void *arg)
 {
-    if (arg->result == 0) {
+    const WMCallback *cb = arg;
+
+    if (cb->errcode == 0) {
         Comm_StartWMParent();
     } else {
         Comm_SetState(12);

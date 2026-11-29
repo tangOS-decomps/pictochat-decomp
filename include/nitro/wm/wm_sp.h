@@ -28,11 +28,27 @@ typedef struct WMMPParam {
     u8 ignoreSizePrecheckMode;      /* 0x1b */
 } WMMPParam;
 
+// API 0x23 request: the parameter block follows the API id word.
+typedef struct WMSetMPParameterReq {
+    u16 apiid;
+    u16 padding;
+    WMMPParam param;                /* 0x04 */
+} WMSetMPParameterReq;
+
+// API 0x23 reply: the mask that was asked for and the parameters as they were.
+typedef struct WMSetMPParameterCallback {
+    u16 apiid;
+    u16 errcode;
+    u32 mask;                       /* 0x04 */
+    WMMPParam oldParam;             /* 0x08 */
+} WMSetMPParameterCallback;
+
 int WMSP_CancelVAlarm(void);
 void WMSP_CleanSendQueue(u16 aidBitmap);
 void WMSP_IndicateDisconnectionFromMyself(int mode, u16 id, const void *mac);
 void WMSP_InitStatus(int flags);
 void WMSP_InitVAlarm(void);
+void WMSP_SetMPParameter(void *msg);
 int WMSP_InitWlDevice(u16 *stage, u16 *status);
 void WMSP_PostVAlarmMP(void);
 void WMSP_ReplyEndMPError(u16 a, u16 b);

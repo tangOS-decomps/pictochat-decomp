@@ -5,7 +5,6 @@
 #include "include/nitro/os/system.h"
 
 #define CARD_THREAD_PRIORITY_DEFAULT 4
-#define OS_BOOTTYPE_ROM 1
 
 extern u32 G_023c10d0;
 

@@ -3,8 +3,6 @@
 // OS_IRQTable entry with OS_IrqHandler_ThreadSwitch as the return address.
 #include "include/nitro/os/interrupt.h"
 
-extern void *OS_IRQTable[];
-
 asm void OS_IrqHandler(void)
 {
     stmdb   sp!, {lr}

@@ -6,26 +6,24 @@
 
 #pragma thumb on
 
-extern int FUN_022c6f28(void);
-extern void FUN_022c6f34(int state);
+// Thumb veneers to OS_DisableInterrupts / OS_RestoreInterrupts.
+extern u32 FUN_022c6f28(void);
+extern void FUN_022c6f34(u32 state);
 
-#define REG_PXI_SUBP_FIFO_CNT   (*(volatile unsigned short *)0x04000184)
-#define REG_PXI_SEND_FIFO       (*(volatile unsigned int *)0x04000188)
-
-int PXIi_SetToFifo(unsigned int data)
+int PXIi_SetToFifo(u32 data)
 {
-    int e;
+    u32 e;
 
-    if (REG_PXI_SUBP_FIFO_CNT & 0x4000) {
-        REG_PXI_SUBP_FIFO_CNT |= 0xc000;
-        return -1;
+    if (REG_PXI_FIFO_CNT & PXI_FIFO_CNT_ERR) {
+        REG_PXI_FIFO_CNT |= PXI_FIFO_CNT_E | PXI_FIFO_CNT_ERR;
+        return PXI_FIFO_FAIL_SEND_ERR;
     }
     e = FUN_022c6f28();
-    if (REG_PXI_SUBP_FIFO_CNT & 2) {
+    if (REG_PXI_FIFO_CNT & PXI_FIFO_CNT_SEND_FULL) {
         FUN_022c6f34(e);
-        return -2;
+        return PXI_FIFO_FAIL_SEND_FULL;
     }
     REG_PXI_SEND_FIFO = data;
     FUN_022c6f34(e);
-    return 0;
+    return PXI_FIFO_SUCCESS;
 }

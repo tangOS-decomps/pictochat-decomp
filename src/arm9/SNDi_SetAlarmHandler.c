@@ -5,7 +5,7 @@
 
 u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg)
 {
-    SNDAlarm *alarm = &G_023c3440[alarmNo];
+    SNDiAlarmCallbackInfo *alarm = &G_023c3440[alarmNo];
 
     alarm->func = handler;
     alarm->arg = arg;

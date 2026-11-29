@@ -1,26 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x0232c374 name=WM_Finish
-#include "include/game_common.h"
+#include "include/wm_system.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/pxi/fifo.h"
 #include "include/nitro/wm/wm.h"
 
 #pragma thumb on
-
-#define WM_ERRCODE_SUCCESS       0
-#define WM_ERRCODE_ILLEGAL_STATE 3
-#define WM_STATE_READY           0
-#define PXI_FIFO_TAG_WM          10
-
-/* NitroSDK wm_system.c state: whether WM is initialised, and the shared ARM7 buffer. */
-typedef struct {
-    u16 initialized;
-    u16 pad_2;
-    void *wm9buf;
-} WMSystemState;
-
-extern WMSystemState G_023bd8a0;
-
-void WmClearFifoRecvFlag(void);
 
 int WM_Finish(void)
 {

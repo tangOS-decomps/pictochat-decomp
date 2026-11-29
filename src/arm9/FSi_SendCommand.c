@@ -15,9 +15,11 @@ BOOL FSi_SendCommand(FSFile *file, FSCommandType command, BOOL blocking)
 {
     FSArchive *arc = file->arc;
     BOOL result = FALSE;
-    BOOL busy = (file->stat & FS_FILE_STATUS_BUSY) ? TRUE : result;
+    BOOL busy = (BOOL)((file->stat & FS_FILE_STATUS_BUSY) != 0);
 
     // Issuing a second command on a busy file is a fatal programming error.
+    // The flag is materialised before the test in the ROM; in C only the
+    // (BOOL) cast of the != keeps it (a bare != or a ?: folds into the branch).
     if (busy) {
         OSi_TerminateAfterExitHook();
     }

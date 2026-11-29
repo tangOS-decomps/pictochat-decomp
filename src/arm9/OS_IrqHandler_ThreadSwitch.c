@@ -1,15 +1,15 @@
 // decomp: module=itcm addr=0x01ff8058 name=OS_IrqHandler_ThreadSwitch
 #include "include/nitro/cp/context.h"
 #include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
-extern char G_03000060[];       /* OSi_IrqThreadQueue */
-extern char G_023c07e0[];       /* OSThreadInfo */
-void CP_SaveContext(void *context);
-void CPi_RestoreContext(void *context);
+// Wakes every thread waiting in OS_WaitIrq (OSi_IrqThreadQueue), then, if a
+// reschedule is pending, switches to the first ready thread in
+// OSi_ThreadInfo (G_023c07e0), saving and restoring the divider/sqrt unit.
 
 asm void OS_IrqHandler_ThreadSwitch(void)
 {
-    ldr     ip, =G_03000060
+    ldr     ip, =OSi_IrqThreadQueue
     mov     r3, #0
     ldr     ip, [ip]
     mov     r2, #1
@@ -24,7 +24,7 @@ wake_next:
     mov     ip, r0
     cmp     ip, #0
     bne     wake_next
-    ldr     ip, =G_03000060
+    ldr     ip, =OSi_IrqThreadQueue
     str     r3, [ip]
     str     r3, [ip, #4]
     ldr     ip, =G_023c07e0

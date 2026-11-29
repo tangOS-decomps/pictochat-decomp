@@ -13,7 +13,7 @@ extern "C" {
 
 void OS_EnableUserExceptionHandlerOnDebugger(void);
 void OS_InitException(void);
-void OS_SetUserExceptionHandler(OSExceptionHandler handler, u32 arg);
+void OS_SetUserExceptionHandler(OSExceptionHandler handler, void *arg);
 void OSi_DebuggerExceptionHandler(void);
 void OSi_ExceptionHandler(void);
 

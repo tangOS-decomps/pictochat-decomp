@@ -15,27 +15,18 @@
 #include "include/nitro/os/system.h"
 #include "include/nitro/os/tick.h"
 
-typedef struct Alarm651c {
-    void (*handler)(void *);
-    void *arg;
-    char pad[0x14];
-    int f1c;
-    int f20;
-} Alarm651c;
+void OS_SetAlarm(OSAlarm *alarm, OSTick tick, OSAlarmHandler handler, void *arg)
+{
+    u32 enabled;
 
-void OS_SetAlarm(Alarm651c *alarm, long long tick, void (*handler)(void *),
-                  void *arg) {
-    int state;
-
-    if (alarm == 0 || alarm->handler != 0) {
+    if (alarm == NULL || alarm->handler != NULL) {
         OS_Terminate();
     }
 
-    state = OS_DisableInterrupts();
-    alarm->f1c = 0;
-    alarm->f20 = 0;
+    enabled = OS_DisableInterrupts();
+    alarm->period = 0;
     alarm->handler = handler;
     alarm->arg = arg;
     OSi_InsertAlarm(alarm, tick + OS_GetTick());
-    OS_RestoreInterrupts(state);
+    OS_RestoreInterrupts(enabled);
 }

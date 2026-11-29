@@ -65,6 +65,11 @@ extern GXState G_023c1914;
 // G_023c1910.vramLockId).
 extern u16 G_023c1912;
 
+// GXi_DmaId as files outside gx.c see it (the same word as G_0236a178.dmaId):
+// the DMA channel GX_Load* copies with, or GX_DMA_NOT_USE for CPU copies.
+extern u32 G_0236a17c;
+#define GXi_DmaId G_0236a17c
+
 void GX_InitGXState(void);
 
 #ifdef __cplusplus

@@ -2,7 +2,7 @@
 // flags: -O4,s -noThumb
 typedef unsigned short u16;
 
-volatile u16 G_04808094;
+extern volatile u16 G_04808094;
 void FUN_037c8430(void);
 
 void WlHw_StopUnlessBusy(void)

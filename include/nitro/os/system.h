@@ -5,11 +5,21 @@
 // Every caller includes this header; do not re-declare these in a .c file.
 
 #include "include/nds/types.h"
+#include "include/pxi_fifo.h"
 #include "include/os_thread.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+// How the program was started (OS_GetBootType).
+enum {
+    OS_BOOTTYPE_ILLEGAL = 0,
+    OS_BOOTTYPE_ROM = 1,
+    OS_BOOTTYPE_DOWNLOAD_MB = 2,
+    OS_BOOTTYPE_NAND = 3,
+    OS_BOOTTYPE_MEMORY = 4
+};
 
 // Boot information the launcher leaves in main RAM (HW_WM_BOOT_BUF).
 typedef struct OSBootInfo {
@@ -27,8 +37,7 @@ int OS_IsRunOnDebugger(void);
 void OS_SpinWaitCpuCycles(u32 count);
 void OS_SpinWaitSysCycles(u32 cycles);
 void OS_Terminate(void);
-void OSi_CommonCallback(u32 tag, u32 data, BOOL err);
-void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
+void OSi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err);
 void OSi_ReleaseResourcesOwnedBy(u32 mask, u16 owner);
 void OSi_TerminateAfterExitHook(void);
 int OSi_UpdateVFrame(int v);

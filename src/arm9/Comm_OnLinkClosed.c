@@ -13,17 +13,18 @@ u8 CommChannels_GetRoom(void);
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
 void CommLink_Reset(void);
 
-void Comm_OnLinkClosed(const CommCallbackArg *arg)
+void Comm_OnLinkClosed(void *arg)
 {
+    const WMCallback *cb = arg;
     int room;
 
-    if (arg->command == 1) {
+    if (cb->apiid == WM_APIID_RESET) {
         Comm_ClearBusy();
     }
     if (Comm_HandleRequest()) {
         return;
     }
-    if (arg->result == 0) {
+    if (cb->errcode == 0) {
         Comm_SetState(1);
         G_023bd698.aid = 0xffff;
         G_023bd698.leaveRequested = 0;

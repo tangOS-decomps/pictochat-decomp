@@ -4,8 +4,6 @@
 #include "include/nitro/os/systemCall.h"
 #include "include/nitro/pxi/fifo.h"
 
-#define PXI_FIFO_TAG_CARD 14
-
 // Sends one word to the ARM7's card handler, retrying until the FIFO takes it.
 void CARDi_SendPxiWord(u32 data, s32 retryWait)
 {

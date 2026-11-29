@@ -13,6 +13,7 @@ extern "C" {
 
 s32 OS_GetLockID(void);
 void OS_InitLock(void);
+s32 OS_LockCartridge(u16 lockID);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 s32 OS_TryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
 s32 OS_TryLockCartridge(u16 lockID);

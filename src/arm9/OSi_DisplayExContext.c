@@ -3,10 +3,10 @@
 #include "include/nitro/os/context.h"
 #include "include/nitro/os/protectionRegion.h"
 
-unsigned char G_023c0a40[];
-unsigned char G_023c0a44[];
-unsigned char G_023c0a48[];
-unsigned char G_023c0a6c[];
+extern unsigned char G_023c0a40[];
+extern unsigned char G_023c0a44[];
+extern unsigned char G_023c0a48[];
+extern unsigned char G_023c0a6c[];
 
 // Runs the user exception handler (if any) in system mode on the faulting
 // stack, with the MPU on, passing the saved context and the user's argument.

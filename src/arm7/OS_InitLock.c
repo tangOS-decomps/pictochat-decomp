@@ -2,32 +2,25 @@
 // flags: -O4,s -noThumb
 #include "include/nitro/os/spinlock.h"
 
-typedef struct OSLockWord {
-    unsigned int lockFlag;
-    unsigned short ownerID;
-    unsigned short extension;
-} OSLockWord;
+extern void FUN_022c49bc(u32 count);   // veneer to SVC_WaitByLoop
 
-#define OS_LOCK_ID_ARM9  0x7f
-#define OS_LOCK_ID_ARM7  0xbf
-
-extern void FUN_022c49bc(unsigned int count);
-
+// Waits for the ARM9 to finish its half of the lock setup, then hands out the
+// ARM7's lock IDs and marks its own half done.
 void OS_InitLock(void)
 {
-    static int isInitialized;
-    OSLockWord *lockp = (OSLockWord *)0x02fffff0;
+    static BOOL isInitialized;
+    OSLockWord *lockp = (OSLockWord *)HW_INIT_LOCK_BUF;
 
     if (isInitialized)
         return;
-    isInitialized = 1;
+    isInitialized = TRUE;
 
     lockp->extension = 0;
-    while (lockp->ownerID != OS_LOCK_ID_ARM9) {
+    while (lockp->ownerID != OS_MAINP_LOCK_ID) {
         FUN_022c49bc(0x400);
     }
 
-    ((unsigned int *)0x02ffffb8)[0] = 0xffffffff;
-    ((unsigned int *)0x02ffffb8)[1] = 0xffff0000;
-    lockp->extension = OS_LOCK_ID_ARM7;
+    ((u32 *)HW_LOCK_ID_FLAG_SUB)[0] = 0xffffffff;
+    ((u32 *)HW_LOCK_ID_FLAG_SUB)[1] = 0xffff0000;
+    lockp->extension = OS_SUBP_LOCK_ID;
 }

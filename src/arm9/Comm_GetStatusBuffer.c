@@ -14,6 +14,6 @@ typedef struct {
 
 void *Comm_GetStatusBuffer(void)
 {
-    DC_InvalidateRange(((CommWork *)G_023bd5e0.unk_4)->status, COMM_STATUS_SIZE);
-    return ((CommWork *)G_023bd5e0.unk_4)->status;
+    DC_InvalidateRange(((CommWork *)G_023bd5e0.work)->status, COMM_STATUS_SIZE);
+    return ((CommWork *)G_023bd5e0.work)->status;
 }

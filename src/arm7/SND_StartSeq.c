@@ -5,10 +5,10 @@
 
 #include "include/snd_seq_player_arm7.h"
 
-extern void FUN_022c878c(int playerNo, const void *seqBase, unsigned int seqOffset, void *bank);
+extern void FUN_022c878c(int playerNo, const void *seqBase, u32 seqOffset, SNDBankData *bank);
 
-void SND_StartSeq(int playerNo, const void *seqBase, unsigned int seqOffset, void *bank)
+void SND_StartSeq(int playerNo, const void *seqBase, u32 seqOffset, SNDBankData *bank)
 {
     FUN_022c878c(playerNo, seqBase, seqOffset, bank);
-    G_03805d7c[playerNo].preparedFlag = 1;
+    G_03805d7c[playerNo].preparedFlag = TRUE;
 }

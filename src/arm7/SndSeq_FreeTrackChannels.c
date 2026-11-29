@@ -1,21 +1,15 @@
 // decomp: module=arm7 addr=0x022c8dcc name=SndSeq_FreeTrackChannels
 // flags: -O4,s -thumb
-typedef unsigned char u8;
+#include "include/snd_seq_player_arm7.h"
 
-typedef struct Node {
-    u8 _pad[0x50];
-    Node* next;
-} Node;
-
-void SND_FreeExChannel(Node* node);
-
-void SndSeq_FreeTrackChannels(void* self)
+// Frees every channel the track is playing on and empties its list.
+void SndSeq_FreeTrackChannels(SNDTrack *track)
 {
-    Node* node = *(Node**)((u8*)self + 0x3c);
+    SNDExChannel *chp;
 
-    for (; node != 0; node = node->next) {
-        SND_FreeExChannel(node);
+    for (chp = track->channelList; chp != NULL; chp = chp->nextLink) {
+        SND_FreeExChannel(chp);
     }
 
-    *(Node**)((u8*)self + 0x3c) = 0;
+    track->channelList = NULL;
 }

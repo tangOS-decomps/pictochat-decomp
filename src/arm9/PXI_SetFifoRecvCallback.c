@@ -14,7 +14,7 @@ void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback)
     u32 enabled;
 
     enabled = OS_DisableInterrupts();
-    G_023c34a8[fifotag] = callback;
+    PXIi_FifoRecvCallbackTable[fifotag] = callback;
     if (callback != NULL) {
         work->pxiHandleChecker[PXI_PROC_ARM9] |= 1 << fifotag;
     } else {

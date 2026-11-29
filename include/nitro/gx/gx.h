@@ -11,7 +11,7 @@ extern "C" {
 #endif
 
 void GX_Init(void);
-u32 GX_VBlankIntr(int enabled);
+s32 GX_VBlankIntr(BOOL enable);
 
 #ifdef __cplusplus
 }

@@ -3,22 +3,20 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/valarm.h"
 
-// Marks a wifi work item as "done" (+0x24 = 1) under an interrupt-disabled
-// critical section; if a completion callback is still installed at +0x00 it is
-// run once through OSi_DetachVAlarm and then cleared.
+// Marks the alarm cancelled under an interrupt-disabled critical section; if
+// it is still set (handler installed) it is unlinked from the V-alarm queue
+// through OSi_DetachVAlarm and its handler cleared.
 
-extern void OSi_DetachVAlarm(int *work);
-
-void OS_CancelVAlarm(int *work)
+void OS_CancelVAlarm(OSVAlarm *alarm)
 {
-    int state = OS_DisableInterrupts();
+    u32 state = OS_DisableInterrupts();
 
-    work[9] = 1;
-    if (work[0] == 0) {
+    alarm->canceled = TRUE;
+    if (alarm->handler == NULL) {
         OS_RestoreInterrupts(state);
     } else {
-        OSi_DetachVAlarm(work);
-        work[0] = 0;
+        OSi_DetachVAlarm(alarm);
+        alarm->handler = NULL;
         OS_RestoreInterrupts(state);
     }
 }

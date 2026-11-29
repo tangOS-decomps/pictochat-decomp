@@ -1,9 +1,7 @@
 // decomp: module=arm7 addr=0x022c8254 name=SND_SetExChannelDecay
-#include "include/nitro/snd/snd.h"
+#include "include/snd_exchannel_arm7.h"
 
-extern unsigned short SndEx_CalcDecayCoeff(int value);
-
-void SND_SetExChannelDecay(void *object, int value)
+void SND_SetExChannelDecay(SNDExChannel *chp, int decay)
 {
-    *(unsigned short *)((char *)object + 0x1e) = SndEx_CalcDecayCoeff(value);
+    chp->decay = SndEx_CalcDecayCoeff(decay);
 }

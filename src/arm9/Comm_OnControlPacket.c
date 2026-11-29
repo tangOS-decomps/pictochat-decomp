@@ -8,7 +8,7 @@
 
 void Comm_OnPeerTablePacket(const void *data);
 
-void Comm_OnControlPacket(const CommPortRecvArg *arg)
+void Comm_OnControlPacket(const WMPortRecvCallback *arg)
 {
     u16 head[2];
 

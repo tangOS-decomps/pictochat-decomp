@@ -3,29 +3,24 @@
 
 // Sleeps the current thread for msec milliseconds on a one-shot alarm.
 
-#include "include/os_thread_arm7.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"
 
-typedef struct OSAlarm {
-    unsigned char data[0x2c];
-} OSAlarm;
+extern void FUN_037fcf74(void *arg);   // OSi_SleepAlarmCallback (WRAM copy)
 
-extern void FUN_037fcf74(void *arg);
-
-void OS_Sleep(unsigned int msec)
+void OS_Sleep(u32 msec)
 {
     OSAlarm alarm;
     OSThread *volatile thread;
-    int e;
+    u32 e;
 
     OS_CreateAlarm(&alarm);
-    thread = *G_03804f68.currentThreadPtr;
+    thread = *OSi_CurrentThreadPtr;
     e = OS_DisableInterrupts();
     thread->alarmForSleep = &alarm;
-    OS_SetAlarm(&alarm, ((unsigned long long)33514 * msec) / 64, FUN_037fcf74, (void *)&thread);
-    while (thread != 0)
-        OS_SleepThread(0);
+    OS_SetAlarm(&alarm, ((OSTick)33514 * msec) / 64, FUN_037fcf74, (void *)&thread);
+    while (thread != NULL)
+        OS_SleepThread(NULL);
     OS_RestoreInterrupts(e);
 }

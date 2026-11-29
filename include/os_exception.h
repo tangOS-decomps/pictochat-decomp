@@ -14,7 +14,7 @@ extern "C" {
 #define NULL 0
 #endif
 
-typedef void (*OSExceptionHandler)(u32 context, u32 arg);
+typedef void (*OSExceptionHandler)(u32 context, void *arg);
 
 // Exception vector slot in main RAM and its mirror below 0x02800000.
 #define HW_EXCP_VECTOR_MAIN (*(u32 *)0x02fffd9c)
@@ -27,7 +27,7 @@ typedef void (*OSExceptionHandler)(u32 context, u32 arg);
 // File-local data of os_exception.c, addressed from its start.
 typedef struct OSExceptionStatics {
     u32 debuggerHandler;            // 0x00
-    u32 userExceptionHandlerArg;    // 0x04
+    void *userExceptionHandlerArg;  // 0x04
     OSExceptionHandler userExceptionHandler;    // 0x08
 } OSExceptionStatics;
 

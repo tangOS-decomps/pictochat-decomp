@@ -1,18 +1,15 @@
 // decomp: module=arm7 addr=0x022c5bb0 name=DLExtract
 // flags: -noThumb
 
-typedef struct Cell {
-    struct Cell *prev;
-    struct Cell *next;
-} Cell;
+#include "include/nitro/os/alloc.h"
 
 Cell *DLExtract(Cell *list, Cell *cell)
 {
-    if (cell->next != 0) {
+    if (cell->next != NULL) {
         cell->next->prev = cell->prev;
     }
 
-    if (cell->prev == 0) {
+    if (cell->prev == NULL) {
         list = cell->next;
     } else {
         cell->prev->next = cell->next;

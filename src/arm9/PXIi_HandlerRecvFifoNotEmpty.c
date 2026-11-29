@@ -28,8 +28,8 @@ void PXIi_HandlerRecvFifoNotEmpty(void)
             continue;
         }
 
-        if (G_023c34a8[tag] != NULL) {
-            G_023c34a8[tag](tag, fifomsg.e.data, fifomsg.e.err);
+        if (PXIi_FifoRecvCallbackTable[tag] != NULL) {
+            PXIi_FifoRecvCallbackTable[tag](tag, fifomsg.e.data, fifomsg.e.err);
         } else if (!fifomsg.e.err) {
             fifomsg.e.err = TRUE;
             PXIi_SetToFifo(fifomsg.raw);

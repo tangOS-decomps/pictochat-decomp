@@ -3,13 +3,6 @@
 #include "include/sys_sync.h"
 #include "include/nitro/spi/tp.h"
 
-typedef struct TPCalibrateParam {
-    s16 x0;
-    s16 y0;
-    s16 xDotSize;
-    s16 yDotSize;
-} TPCalibrateParam;
-
 // Touch-screen calibration points in the NVRAM user info copy.
 #define USER_INFO_TP_RAW_X1 (*(u16 *)0x02fffcd8)
 #define USER_INFO_TP_RAW_Y1 (*(u16 *)0x02fffcda)

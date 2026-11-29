@@ -26,9 +26,11 @@ typedef struct OSLockWord {
 #define OS_UNLOCK_ERROR (-2)
 
 #define OS_MAINP_LOCK_ID 0x7f
+#define OS_SUBP_LOCK_ID 0xbf
 
 // Shared lock area at the top of main RAM.
 #define HW_LOCK_ID_FLAG_MAIN 0x02ffffb0
+#define HW_LOCK_ID_FLAG_SUB 0x02ffffb8
 #define HW_SHARED_LOCK_BUF 0x02ffffc0
 #define HW_CARD_LOCK_BUF 0x02ffffe0
 #define HW_CTRDG_LOCK_BUF 0x02ffffe8

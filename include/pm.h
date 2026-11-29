@@ -4,19 +4,33 @@
 // NitroSDK/TwlSDK power management, ARM9 side (pm.c). Every request goes to
 // the ARM7 over PXI tag 8 and finishes in PMi_CommonCallback.
 
-#include "include/game_common.h"
+#include "include/nds/types.h"
+#include "include/os_irq.h"
+#include "include/pxi_fifo.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define PXI_FIFO_TAG_PM 8
 
 // Word layout of a PM PXI message.
 #define SPI_PXI_START_BIT        0x02000000
 #define SPI_PXI_END_BIT          0x01000000
 #define SPI_PXI_INDEX_SHIFT      16
 #define SPI_PXI_DATA_MASK        0xffff
+
+// PM_GoSleepMode wake-up triggers.
+#define PM_TRIGGER_KEY           0x01
+#define PM_TRIGGER_RTC_ALARM     0x02
+#define PM_TRIGGER_COVER_OPEN    0x04
+#define PM_TRIGGER_CARD          0x08
+#define PM_TRIGGER_CARTRIDGE     0x10
+
+// Which backlights to switch back on after waking, passed with the trigger.
+#define PM_BACKLIGHT_RECOVER_TOP     0x40
+#define PM_BACKLIGHT_RECOVER_BOTTOM  0x80
+
+#define PM_LCD_POWER_OFF 0
+#define PM_LCD_POWER_ON 1
 
 #define PM_PXI_COMMAND_SYNC          0x60
 #define PM_PXI_COMMAND_UTILITY       0x61
@@ -106,8 +120,6 @@ extern PMWork G_023c3564;
 
 // How the synchronous calls wait for the ARM7 (normally PMi_WaitBusy).
 extern void (*G_0236a180)(void);
-
-#define HW_VBLANK_COUNT (*(volatile u32 *)0x02FFFC3C)
 
 BOOL PMi_Lock(void);
 void PMi_WaitBusy(void);

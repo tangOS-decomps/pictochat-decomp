@@ -10,31 +10,22 @@
 // the signed modulo (head + count) % capacity, which is why r1 (the remainder
 // half of the _s32_div_f result) survives the call.
 
-typedef struct Queue {
-    char pad[8];
-    char sync[8];
-    void **buf;
-    int cap;
-    int head;
-    int count;
-} Queue;
-
-int OS_SendMessage(Queue *q, void *msg, int flags)
+int OS_SendMessage(OSMessageQueue *mq, OSMessage msg, s32 flags)
 {
-    int state = OS_DisableInterrupts();
-    int blocking = flags & 1;
+    u32 state = OS_DisableInterrupts();
+    s32 blocking = flags & OS_MESSAGE_BLOCK;
 
-    while (q->cap <= q->count) {
+    while (mq->msgCount <= mq->usedCount) {
         if (blocking == 0) {
             OS_RestoreInterrupts(state);
-            return 0;
+            return FALSE;
         }
-        OS_SleepThread(q);
+        OS_SleepThread(&mq->queueSend);
     }
 
-    q->buf[(q->head + q->count) % q->cap] = msg;
-    q->count++;
-    OS_WakeupThread(q->sync);
+    mq->msgArray[(mq->firstIndex + mq->usedCount) % mq->msgCount] = msg;
+    mq->usedCount++;
+    OS_WakeupThread(&mq->queueReceive);
     OS_RestoreInterrupts(state);
-    return 1;
+    return TRUE;
 }

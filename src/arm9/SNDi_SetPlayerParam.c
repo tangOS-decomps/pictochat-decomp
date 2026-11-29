@@ -1,5 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x023378e0 name=SNDi_SetPlayerParam
-#include "include/nitro/snd/snd.h"
+#include "include/snd_command.h"
 
 // Twin of SND_PrepareSeq: the two disassemble to the same sequence of
 // instructions, so this is that function's source with the constants and
@@ -7,8 +7,7 @@
 // verified byte-identical by tools/match.py - see notes/tooling.md.
 
 #pragma thumb on
-extern void PushCommand_impl(int, int, int, int, int);
-void SNDi_SetPlayerParam(int a, int b, int c, int d)
+void SNDi_SetPlayerParam(int playerNo, u32 offset, u32 data, int size)
 {
-    PushCommand_impl(6, a, b, c, d);
+    PushCommand_impl(6, playerNo, offset, data, size);
 }

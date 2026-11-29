@@ -6,7 +6,7 @@
 #include "include/nitro/wm/wm.h"
 
 // Beacon game info is staged here so the ARM7 can read it after the call returns.
-u16 G_023be360[];
+extern u16 G_023be360[];
 #define wmGameInfoBuf G_023be360
 
 int WM_SetGameInfo(WMCallbackFunc callback, const u16 *userGameInfo, u16 userGameInfoSize,

@@ -5,12 +5,11 @@
 // results travel over PXI tag 6.
 
 #include "include/game_common.h"
+#include "include/pxi_fifo.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define PXI_FIFO_TAG_TOUCHPANEL 6
 
 // Raw sample written by the ARM7 into the shared system area.
 #define HW_TOUCHPANEL_BUF ((volatile u16 *)0x02FFFFAA)

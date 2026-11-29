@@ -6,7 +6,7 @@
 
 void Comm_OnHostPeerTable(const void *data);
 
-void Comm_OnHostPacket(const CommPortRecvArg *arg)
+void Comm_OnHostPacket(const WMPortRecvCallback *arg)
 {
     u16 head[2];
 

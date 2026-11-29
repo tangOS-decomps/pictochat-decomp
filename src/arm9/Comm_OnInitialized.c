@@ -4,9 +4,11 @@
 void Comm_SetState(int state);
 u8 *Comm_GetStatusBuffer(void);
 
-void Comm_OnInitialized(const CommCallbackArg *arg)
+void Comm_OnInitialized(void *arg)
 {
-    if (arg->result == 0) {
+    const WMCallback *cb = arg;
+
+    if (cb->errcode == 0) {
         u8 *mac;
 
         Comm_SetState(1);

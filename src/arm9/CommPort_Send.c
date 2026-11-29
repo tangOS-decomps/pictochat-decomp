@@ -17,8 +17,8 @@ BOOL CommPort_Send(const void *data, u32 size)
         G_023bd814.sending = 1;
         G_023bd814.sendSize = size;
         G_02369d04 = data;
-        G_023bd814.unk_1c = 0;
-        G_023bd814.unk_20 = -1;
+        G_023bd814.sentSize = 0;
+        G_023bd814.lastOffset = -1;
         CommPort_AnnounceSend();
         OS_RestoreInterrupts(saved);
         return TRUE;

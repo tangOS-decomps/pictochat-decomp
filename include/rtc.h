@@ -6,12 +6,11 @@
 // values in the system area and RtcCommonCallback converts them.
 
 #include "include/game_common.h"
+#include "include/pxi_fifo.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define PXI_FIFO_TAG_RTC 5
 
 #define RTC_PXI_COMMAND_MASK            0x00007f00
 #define RTC_PXI_COMMAND_SHIFT           8

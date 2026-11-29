@@ -1,29 +1,24 @@
 // decomp: module=arm7 addr=0x022c8d88 name=SndSeq_ReleaseTrackChannels
 // flags: -O4,s
-#include "include/nitro/snd/snd.h"
+#include "include/snd_seq_player_arm7.h"
 
-// Walks the child list hanging off +0x3c of `obj`, and for every child that is
-// still active applies `value` (when non-negative), marks it dirty at +0x22 and
-// kicks it.
+// Pushes the track's settings to its channels one last time, then releases
+// every channel still playing, with a new release rate when release >= 0.
 
 #pragma thumb on
 
-extern void SndSeq_UpdateTrackChannels(void *obj, int arg, int flag);
-extern int SND_IsExChannelActive(void *node);
-
-void SndSeq_ReleaseTrackChannels(void *obj, int arg, int value)
+void SndSeq_ReleaseTrackChannels(SNDTrack *track, const SNDPlayer *player, int release)
 {
-    char *node;
+    SNDExChannel *chp;
 
-    SndSeq_UpdateTrackChannels(obj, arg, 0);
-    for (node = *(char **)((char *)obj + 0x3c); node != 0;
-         node = *(char **)(node + 0x50)) {
-        if (SND_IsExChannelActive(node) != 0) {
-            if (value >= 0) {
-                SND_SetExChannelRelease(node, (unsigned char)value);
+    SndSeq_UpdateTrackChannels(track, player, 0);
+    for (chp = track->channelList; chp != NULL; chp = chp->nextLink) {
+        if (SND_IsExChannelActive(chp)) {
+            if (release >= 0) {
+                SND_SetExChannelRelease(chp, (u8)release);
             }
-            *(unsigned char *)(node + 0x22) = 1;
-            SND_ReleaseExChannel(node);
+            chp->prio = 1;
+            SND_ReleaseExChannel(chp);
         }
     }
 }

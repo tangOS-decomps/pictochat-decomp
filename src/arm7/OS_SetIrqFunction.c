@@ -2,48 +2,37 @@
 // flags: -O4,s -noThumb
 #include "include/nitro/os/interrupt.h"
 
-// Installs `handler` into every slot named by `mask`, walking bits 0..0x18.
-// The bit number is not the slot number: bits 8..0xb map to slots 0..3, bits
-// 3..6 map to slots 4..7, bit 0 maps to slot 8, and every other set bit only
-// writes the word table at 0x038048e0 without touching a slot.
+// Installs `function` for every interrupt named by `intrBit`, walking the IE
+// bits in order. DMA (bits 8..0xb), timer (bits 3..6) and V-blank (bit 0)
+// interrupts go through their OSi_IrqCallbackInfo slot; every other bit gets
+// its OS_IRQTable entry.
 //
-// Here the table is one struct base rather than three column symbols: the slot
-// is written as a whole (handler / live / arg) and that is what fuses into the
-// single `stm`, while `&G_03804ef4[8]` folds to a plain pool word.
+// A slot is written as a whole (func / enable / arg), which is what fuses into
+// the single `stm`; the V-blank slot address folds to a plain pool word.
 
-typedef struct {
-    void *handler;
-    int live;
-    int arg;
-} Slot022c4738;
-
-extern Slot022c4738 G_03804ef4[];
-extern Slot022c4738 G_03804f54; /* == G_03804ef4[8] */
-extern void *G_038048e0[];
-
-void OS_SetIrqFunction(unsigned int mask, void *handler)
+void OS_SetIrqFunction(OSIrqMask intrBit, OSIrqFunction function)
 {
     int i;
 
-    for (i = 0; i < 0x19; i++) {
-        if (mask & 1) {
-            Slot022c4738 *slot = 0;
+    for (i = 0; i < OS_IRQ_TABLE_MAX; i++) {
+        if (intrBit & 1) {
+            OSIrqCallbackInfo *info = NULL;
 
             if (i >= 8 && i <= 0xb) {
-                slot = &G_03804ef4[i - 8];
+                info = &OSi_IrqCallbackInfo[i - 8 + OSi_IRQCALLBACK_NO_DMA0];
             } else if (i >= 3 && i <= 6) {
-                slot = &G_03804ef4[i + 1];
+                info = &OSi_IrqCallbackInfo[i - 3 + OSi_IRQCALLBACK_NO_TIMER0];
             } else if (i == 0) {
-                slot = &G_03804f54;
+                info = &OSi_IrqCallbackInfo[OSi_IRQCALLBACK_NO_VBLANK];
             } else {
-                G_038048e0[i] = handler;
+                OS_IRQTable[i] = function;
             }
-            if (slot != 0) {
-                slot->handler = handler;
-                slot->arg = 0;
-                slot->live = 1;
+            if (info != NULL) {
+                info->func = (void (*)(void *))function;
+                info->arg = NULL;
+                info->enable = TRUE;
             }
         }
-        mask >>= 1;
+        intrBit >>= 1;
     }
 }

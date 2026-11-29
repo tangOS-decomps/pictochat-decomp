@@ -11,24 +11,24 @@
 void Comm_ClearBusy(void);
 void Comm_SetState(int state);
 int CommLink_GetMacRank(void);
-BOOL CommLink_IsKnownPeer(void *bss);
 void CommLink_OnRejoinAlarm(void *arg);
-void CommChannels_SetHostFilter(BOOL (*filter)(void *bss));
 u8 CommChannels_GetRoom(void);
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
 
-void Comm_ReopenRoom(const CommCallbackArg *arg)
+void Comm_ReopenRoom(void *arg)
 {
+    const WMCallback *cb = arg;
+
     Comm_ClearBusy();
-    if (arg->result == 0) {
+    if (cb->errcode == 0) {
         Comm_SetState(1);
         if (G_023bd698.unk_14 != 0) {
             int rank = CommLink_GetMacRank();
 
             CommChannels_SetHostFilter(CommLink_IsKnownPeer);
             Comm_OpenRoom(CommChannels_GetRoom(), 1, 1, rank * 800);
-            OS_CancelAlarm(G_023bd728);
-            OS_SetAlarm(G_023bd728, OS_MilliSecondsToTicks(5000), CommLink_OnRejoinAlarm, NULL);
+            OS_CancelAlarm(&G_023bd728);
+            OS_SetAlarm(&G_023bd728, OS_MilliSecondsToTicks(5000), CommLink_OnRejoinAlarm, NULL);
         } else {
             G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;
             Comm_OpenRoom(CommChannels_GetRoom(), 1, 1, 500 + (G_023bd698.randSeed % 200) * 2);

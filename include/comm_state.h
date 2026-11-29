@@ -2,6 +2,8 @@
 #define COMM_STATE_H
 
 #include "include/game_common.h"
+#include "include/os_alarm.h"
+#include "include/wm_work.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -43,11 +45,9 @@ typedef struct {
     u8 capacity;
     u8 pad_3;
     CommHost *hosts;    /* capacity records */
-    u8 *alarms;         /* capacity OSAlarms of 0x2c bytes, one per host */
+    OSAlarm *alarms;    /* capacity alarms, one per host */
     u32 unk_c;
 } CommChannel;
-
-#define COMM_ALARM_SIZE 0x2c
 
 /* Ring of fixed-size items; count must be a power of two. */
 typedef struct {
@@ -58,13 +58,8 @@ typedef struct {
     u16 count;
 } CommRing;
 
-/* Scan request handed to the wireless driver (laid out like WMScanParam). */
-typedef struct {
-    void *scanBuf;
-    u16 channel;
-    u16 maxChannelTime;
-    u8 bssid[6];
-} CommScanParam;
+/* Decides whether a scanned host may be joined. */
+typedef BOOL (*CommHostFilter)(const WMStartScanCallback *scan);
 
 typedef struct {
     u8 count;
@@ -75,67 +70,25 @@ typedef struct {
     u16 pad_6;
     u32 unk_8;
     volatile s32 phase;  /* 0 scanning, 1 connected */
-    u32 unk_10;
+    u32 joinWaitEnded;  /* 0x10: set by CommChannels_EndJoinWait */
     u32 unk_14;
-    CommScanParam *scanParam; /* 0x18 */
+    WMScanParam *scanParam; /* 0x18 */
     u32 unk_1c;
-    BOOL (*hostFilter)(void *bss); /* 0x20, set by CommChannels_SetHostFilter */
+    CommHostFilter hostFilter; /* 0x20, set by CommChannels_SetHostFilter */
     void *scanBuf;      /* 0x24: 0xc0 bytes */
-    u32 unk_28;
-    u32 unk_2c;
+    u32 scanAlarmPending; /* 0x28: arm scanAlarm on the next scan event */
+    u32 scanAlarmMs;    /* 0x2c: how long scanAlarm waits */
     u8 *entries;        /* 0x30: count records of 16 bytes */
-    u8 joinAlarm[0x2c]; /* 0x34: OSAlarm, delays joining a JOIN_LATER host */
-    u8 alarm_60[0x2c];  /* 0x60: OSAlarm */
+    OSAlarm joinAlarm;  /* 0x34 (G_023bd640): delays joining a JOIN_LATER host */
+    OSAlarm scanAlarm;  /* 0x60 (G_023bd66c): runs CommChannels_OnScanAlarm */
 } CommChannels;
-
-/* What the wireless driver hands each completion callback. */
-typedef struct {
-    u16 command;
-    u16 result;         /* 0 on success */
-    u16 state;          /* indications only */
-} CommCallbackArg;
-
-typedef void (*CommCallback)(const CommCallbackArg *arg);
-
-/* Host-side events: a child joined or left (laid out like WMStartParentCallback). */
-typedef struct {
-    u16 command;
-    u16 result;
-    u16 wlCmdID;
-    u16 wlResult;
-    u16 state;
-    u8 macAddress[6];   /* 0x0a */
-    u16 aid;            /* 0x10 */
-} CommParentEventArg;
-
-/* Child-side connect result (laid out like WMStartConnectCallback). */
-typedef struct {
-    u16 command;
-    u16 result;
-    u16 wlCmdID;
-    u16 wlResult;
-    u16 state;
-    u16 aid;            /* 0x0a: our association id */
-} CommConnectArg;
-
-/* Data received on the control port (laid out like WMPortRecvCallback). */
-typedef struct {
-    u16 command;
-    u16 result;
-    u16 state;
-    u16 port;
-    void *recvBuf;
-    void *data;         /* 0x0c */
-    u16 length;         /* 0x10 */
-    u16 aid;            /* 0x12 */
-} CommPortRecvArg;
 
 /* Wireless session state at 0x023bd5e0; FUN_0232996c returns .state. */
 typedef struct {
-    u16 unk_0;
+    u16 dmaNo;          /* 0x00: handed to WM_Initialize */
     u16 pad_2;
-    void *unk_4;
-    volatile BOOL unk_8;
+    void *work;         /* 0x04: Comm work block; starts with the WM system buffer */
+    volatile BOOL endMode; /* 0x08: after a reset, 0 ends WM and releases, 11 ends WM and stops, else stays up */
     void (*free)(void *block); /* 0x0c */
     u32 unk_10;
     s32 state;          /* 0x14 */
@@ -159,24 +112,6 @@ typedef struct {
     u16 half[3];
 } CommMacAddr;
 
-/* Host-side beacon setup in CommLink.buf_50, laid out like WMParentParam. */
-typedef struct {
-    void *gameInfo;
-    u16 gameInfoLength;
-    u16 pad_6;
-    u32 ggid;
-    u16 tgid;           /* 0x0c */
-    u16 entryFlag;      /* 0x0e */
-    u16 maxEntry;       /* 0x10 */
-    u8 pad_12[6];
-    u16 beaconPeriod;   /* 0x18 */
-    u8 pad_1a[0x18];
-    u16 channel;        /* 0x32 */
-    u16 parentMaxSize;  /* 0x34 */
-    u16 childMaxSize;   /* 0x36 */
-    u8 pad_38[8];
-} CommParentParam;
-
 /* Header in front of each control packet a host sends. */
 typedef struct {
     u16 kind;
@@ -187,39 +122,39 @@ typedef struct {
 /* Link state block at 0x023bd698. */
 typedef struct {
     u16 unk_0;
-    u16 bufSize_18;     /* 0x02: size of buf_18 */
+    u16 mpRecvBufSize;  /* 0x02: bytes in mpRecvBuf */
     u16 gameInfoLength; /* 0x04 */
     u16 memberCount;    /* 0x06: including ourselves */
     u16 tgid;           /* 0x08: bumped each time a room is opened */
-    u16 bufSize_28;     /* 0x0a: size of buf_28 */
+    u16 mpSendBufSize;  /* 0x0a: bytes in mpSendBuf */
     volatile u16 aid;   /* 0x0c: 0 when hosting, 0xffff when not linked */
     u8 pad_e[2];
     u32 unk_10;
     u32 unk_14;
-    void *buf_18;
+    u16 *mpRecvBuf;     /* 0x18: WM_StartMPEx receive buffer */
     u32 unk_1c;
     u32 unk_20;
     u32 unk_24;
-    void *buf_28;
+    u16 *mpSendBuf;     /* 0x28: WM_StartMPEx send buffer */
     u32 unk_2c;
     u32 leaveRequested; /* 0x30 */
-    void *buf_34;       /* 0x70 bytes */
+    u16 *gameInfo;      /* 0x34: the beacon's CommGameInfo (0x70 bytes allocated) */
     u32 unk_38;
     void *buf_3c;       /* 0xc0 bytes */
     u32 leaving;        /* 0x40 */
     void *buf_44;       /* 0xc0 bytes */
     u32 unk_48;
     u32 randSeed;       /* 0x4c */
-    CommParentParam *parentParam; /* 0x50 */
-    u32 unk_54;
-    u32 unk_58;
+    WMParentParam *parentParam; /* 0x50 */
+    u32 timerArmed;     /* 0x54: G_023bd6fc is set */
+    u32 timeoutMs;      /* 0x58: how long a host waits alone before closing the room */
     u32 tickLo;         /* 0x5c: tick when the link timer was last armed */
     u32 tickHi;
 } CommLink;
 
 extern CommLink G_023bd698;
-extern u8 G_023bd6fc[0x2c];     /* OSAlarm */
-extern u8 G_023bd728[0x2c];     /* OSAlarm */
+extern OSAlarm G_023bd6fc;      /* link timer, runs CommLink_OnTimeout */
+extern OSAlarm G_023bd728;      /* rejoin timer, runs CommLink_OnRejoinAlarm */
 extern CommMacAddr G_023bd754[COMM_PEER_COUNT];
 extern CommMacAddr G_023bd7b4[COMM_PEER_COUNT];
 
@@ -233,14 +168,14 @@ typedef struct {
     void *buf_10;       /* 0xc0 bytes */
     s32 sending;          /* 0x14: 0 idle, 1 sending, 2 acknowledged */
     u32 unk_18;
-    u32 unk_1c;
-    s32 unk_20;
-    u32 unk_24;
-    u32 sendSize;       /* 0x28 */
-    u32 unk_2c;
+    u32 sentSize;       /* 0x1c: bytes of sendSize already sent */
+    s32 lastOffset;     /* 0x20: offset of the last chunk seen, -1 for none */
+    u32 relayBusy;      /* 0x24: the host is relaying a chunk from buf_10 */
+    volatile u32 sendSize; /* 0x28 */
+    u32 controlPending; /* 0x2c: a control message in buf_c is being sent */
     void *buf_30;
     void *buf_34;       /* 0xc0 bytes */
-    volatile u32 unk_38;
+    volatile u32 announceState; /* 0x38: 0 idle, 3 waiting for controlPending to clear */
     void (*onReceive)(u16 sender, void *data, u32 size); /* 0x3c */
 } CommPort;
 
@@ -261,6 +196,16 @@ typedef struct {
     u32 serial;         /* 0x10 */
 } CommPortMsg;
 
+/* Header in front of every data chunk on port 14. */
+typedef struct {
+    u32 unk_0;
+    u8 sender;          /* 0x04: aid */
+    u8 unk_5;
+    u8 size;            /* 0x06: payload bytes after the header */
+    u8 last;            /* 0x07: 1 on the final chunk */
+    u32 offset;         /* 0x08: payload position in the message */
+} CommChunkHeader;
+
 extern CommPort G_023bd814;
 extern CommRing G_023bd854;
 extern CommRing G_023bd864;
@@ -277,6 +222,32 @@ typedef struct {
 
 extern BOOL G_023bd874;         /* a send is in flight */
 extern CommRing G_023bd878;     /* queue of CommSendItem */
+
+/* Completion and indication handlers the Comm layer hands to the WM library. */
+void Comm_OnInitialized(void *arg);
+void Comm_OnEnded(void *arg);
+void Comm_OnBeginRequest(void *arg);
+void Comm_OnScanEvent(void *arg);
+void Comm_OnScanEnd(void *arg);
+void Comm_OnParentParamSet(void *arg);
+void Comm_OnParentEvent(void *arg);
+void Comm_OnLinkClosed(void *arg);
+void Comm_OnChildEvent(void *arg);
+void Comm_OnDisconnectDone(void *arg);
+void Comm_OnGameInfoSet(void *arg);
+void Comm_OnDataEvent(void *arg);
+void Comm_OnDataSharingEnded(void *arg);
+void Comm_OnLinkEvent(void *arg);
+void Comm_ReopenRoom(void *arg);
+void Comm_RetryOpenRoom(void *arg);
+void CommPort_OnControlRecv(void *arg);
+void CommPort_OnDataRecv(void *arg);
+
+void CommChannels_SetHostFilter(CommHostFilter filter);
+BOOL CommLink_IsKnownPeer(const WMStartScanCallback *scan);
+
+/* Resets WM and runs callback when the reset completes. */
+void Comm_BeginRequest(WMCallbackFunc callback, BOOL force);
 
 #ifdef __cplusplus
 }

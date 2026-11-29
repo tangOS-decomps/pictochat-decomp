@@ -20,7 +20,7 @@ void NNSi_SndCaptureStop(void)
         SND_FlushCommand(SND_COMMAND_BLOCK);
         SND_WaitForCommandProc(commandTag);
         // Drop callbacks still queued for the effect thread.
-        while (OS_ReceiveMessage(sCaptureMesgQ, NULL, 0)) {
+        while (OS_ReceiveMessage(&sCaptureMesgQ, NULL, 0)) {
         }
     }
 

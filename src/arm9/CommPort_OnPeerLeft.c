@@ -6,20 +6,20 @@
 void CommRing_Clear(CommRing *ring);
 void CommPort_HostNextAnnounce(void);
 
-void CommPort_OnPeerLeft(const CommPortRecvArg *arg)
+void CommPort_OnPeerLeft(const WMPortRecvCallback *arg)
 {
     if (G_023bd814.peer != arg->aid) {
         return;
     }
     G_023bd814.peer = 0xffff;
-    if (G_023bd814.unk_38 != 0) {
-        if (G_023bd814.unk_2c != 0) {
-            G_023bd814.unk_38 = 3;
+    if (G_023bd814.announceState != 0) {
+        if (G_023bd814.controlPending != 0) {
+            G_023bd814.announceState = 3;
         } else {
-            G_023bd814.unk_38 = 0;
+            G_023bd814.announceState = 0;
         }
     }
-    G_023bd814.unk_20 = -1;
+    G_023bd814.lastOffset = -1;
     CommRing_Clear(&G_023bd854);
     CommPort_HostNextAnnounce();
 }

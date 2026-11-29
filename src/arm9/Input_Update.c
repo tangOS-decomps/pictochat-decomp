@@ -11,19 +11,12 @@
 #define PAD_KEY_UP    0x0040
 #define PAD_KEY_DOWN  0x0080
 
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 touch;
-    u16 validity;
-} TouchRaw;
-
 void Input_Update(void)
 {
     u16 pad;
     int changed;
-    TouchRaw raw;
-    TouchSample sample;
+    TPData raw;
+    TPData sample;
 
     pad = (u16)(((REG_KEYINPUT | PAD_EXT_BUTTONS) ^ PAD_ALL_MASK) & PAD_ALL_MASK);
     /* Opposite directions cancel: LEFT drops RIGHT, UP drops DOWN. */

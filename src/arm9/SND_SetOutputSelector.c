@@ -1,5 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x023378c4 name=SND_SetOutputSelector
-#include "include/nitro/snd/snd.h"
+#include "include/snd_command.h"
 
 // Twin of SND_PrepareSeq: the two disassemble to the same sequence of
 // instructions, so this is that function's source with the constants and
@@ -7,8 +7,7 @@
 // verified byte-identical by tools/match.py - see notes/tooling.md.
 
 #pragma thumb on
-extern void PushCommand_impl(int, int, int, int, int);
-void SND_SetOutputSelector(int a, int b, int c, int d)
+void SND_SetOutputSelector(int left, int right, int channel1, int channel3)
 {
-    PushCommand_impl(25, a, b, c, d);
+    PushCommand_impl(25, left, right, channel1, channel3);
 }

@@ -2,7 +2,7 @@
 // Exception context buffer (OSi_ExContext).
 #include "include/nitro/os/context.h"
 
-unsigned char G_023c0a6c[];
+extern unsigned char G_023c0a6c[];
 
 // Called from the exception entry with r12 pointing at the registers the
 // BIOS pushed and r0 holding the exception's CP15 status: copies the

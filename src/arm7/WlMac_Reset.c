@@ -3,11 +3,12 @@
 // NOTE: verify with --size 0xa0, not the nominal 0x90 - the stated size
 // excludes this function's own trailing 4-word literal pool.
 //
-// Full reset of the ARM7 wireless block: tears down the two message queues
-// hanging off the state block (+0x608 and +0x634), drops back to media mode
+// Full reset of the ARM7 wireless block: cancels the first two alarms of the
+// state block (+0x608 and +0x634), drops back to media mode
 // 0x20, clears the software state at +0x3e8 / +0x356, wipes the 0x0480800x
 // control registers, optionally runs the mode-1 teardown hook, arms the two
 // 0x048080ac match registers with 0xffff and restarts the driver.
+#include "include/wl_work_arm7.h"
 #include "include/nitro/os/alarm.h"
 
 typedef struct Ctx {
@@ -28,11 +29,11 @@ extern void func_00dd25a0(void);
 
 void WlMac_Reset(void)
 {
-    unsigned char *base = *(unsigned char **)0x0380fff4;
-    Ctx *ctx = (Ctx *)(base + 0x344);
+    WlWork *work = WL_WORK;
+    Ctx *ctx = (Ctx *)((u8 *)work + 0x344);
 
-    OS_CancelAlarm(base + 0x608);
-    OS_CancelAlarm(*(unsigned char **)0x0380fff4 + 0x634);
+    OS_CancelAlarm(&work->alarm[0]);
+    OS_CancelAlarm(&WL_WORK->alarm[1]);
     WlMac_SetState(0x20);
 
     ctx->fa4 = 0;

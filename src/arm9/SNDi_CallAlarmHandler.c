@@ -10,7 +10,7 @@ void SNDi_CallAlarmHandler(int alarmNo)
 {
     u8 index = (u8)alarmNo;
     u8 id = (u8)(alarmNo >> 8);
-    SNDAlarm *alarm = &G_023c3440[index];
+    SNDiAlarmCallbackInfo *alarm = &G_023c3440[index];
 
     if (id != alarm->id) {
         return;

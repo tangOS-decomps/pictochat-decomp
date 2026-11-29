@@ -31,7 +31,7 @@ int WM_StartScan(WMCallbackFunc callback, const WMScanParam *param);
 int WMi_CheckIdle(void);
 int WMi_CheckInitialized(void);
 int WMi_CheckStateEx(s32 paramNum, ...);
-u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize);
+int WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize);
 void WMi_OnExit(void *arg);
 
 #ifdef __cplusplus

@@ -6,7 +6,7 @@
 // zeroes r0-r12 and lr.
 #include "include/nitro/os/context.h"
 
-asm void OS_InitContext(void *context, unsigned long newpc, unsigned long newsp)
+asm void OS_InitContext(OSContext *context, void (*newpc)(void *), void *newsp)
 {
         add     r1, r1, #4
         str     r1, [r0, #0x40]

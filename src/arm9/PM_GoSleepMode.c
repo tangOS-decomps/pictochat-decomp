@@ -12,59 +12,11 @@
 
 #pragma thumb on
 
-#define reg_OS_IME          (*(volatile u16 *)0x04000208)
-#define reg_OS_IF           (*(volatile u32 *)0x04000214)
 #define reg_GX_DISPCNT      (*(volatile u32 *)0x04000000)
 #define reg_GXS_DB_DISPCNT  (*(volatile u32 *)0x04001000)
 
 #define REG_GX_DISPCNT_MODE_MASK      0x00030000
 #define REG_GXS_DB_DISPCNT_MODE_MASK  0x00010000
-
-#define OS_IE_MASK_ALL      0x003fffff
-#define OS_IE_TIMER0        (1 << 3)
-#define OS_IE_FIFO_RECV     (1 << 18)
-#define OS_IE_CARD_IREQ     (1 << 20)
-
-#define OS_BOOTTYPE_DOWNLOAD_MB  2
-#define OS_BOOTTYPE_NAND         3
-
-// Wake-up triggers.
-#define PM_TRIGGER_CARD          0x08
-#define PM_TRIGGER_CARTRIDGE     0x10
-
-// Which backlights to switch back on after waking, passed with the trigger.
-#define PM_BACKLIGHT_RECOVER_TOP     0x40
-#define PM_BACKLIGHT_RECOVER_BOTTOM  0x80
-
-#define PM_LCD_POWER_ON 1
-
-typedef u32 OSIrqMask;
-
-static inline u32 OS_GetVBlankCount(void)
-{
-    return HW_VBLANK_COUNT;
-}
-
-static inline u16 OS_DisableIrq(void)
-{
-    u16 prep = reg_OS_IME;
-    reg_OS_IME = 0;
-    return prep;
-}
-
-static inline u16 OS_EnableIrq(void)
-{
-    u16 prep = reg_OS_IME;
-    reg_OS_IME = 1;
-    return prep;
-}
-
-static inline u16 OS_RestoreIrq(u16 enable)
-{
-    u16 prep = reg_OS_IME;
-    reg_OS_IME = enable;
-    return prep;
-}
 
 void PM_GoSleepMode(u32 trigger, u32 logic, u16 keyPattern)
 {

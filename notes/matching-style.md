@@ -29,11 +29,29 @@ Nothing is "close enough." A function that's off by one instruction is not
 matched - keep iterating, or leave it unmatched and move on rather than
 committing a near-miss as if it were done.
 
-## File extensions and C++ reorganization
+## File extensions: the extension says the language
 
-All source files in `src/arm9/` and `src/arm7/` are `.cpp` files.
-PictoChat was originally written in C++. Put `//cpp` on the first line of
-every C++ source file. Functions with C linkage should be wrapped in `extern "C"`.
+Plain C goes in a `.c` file: no `//cpp` line, no `extern "C"`. A function only
+belongs in a `.cpp` file when the code really is C++ (a class or its methods, a
+namespace, templates, references, a mangled symbol name); those files start with
+`//cpp` so the tools compile them with `-lang c++`. The NitroSDK, NITRO-System and
+most of PictoChat's own code are C. Do not invent C++ wrappers around SDK calls
+(the old `IRQ::Disable()` and `CP15::FlushDataCache()` were just
+`OS_DisableInterrupts()` and `DC_StoreRange()`).
+
+## Declarations come from headers
+
+Never type out a prototype for a function a header already declares, and never
+declare an SDK function (OS_, MI_, DC_, GX_, SND_, WM_, NNS_ ...) in a `.c` file.
+SDK prototypes live once in `include/nitro/<area>/<topic>.h`, laid out like the
+real NitroSDK (`nitro/os/interrupt.h`, `nitro/os/cache.h`, `nitro/mi/memory.h`,
+`nitro/snd/snd.h`, `nitro/wm/wm.h` ...), with the real SDK names and types. If the
+one you need is missing, add it there, matching its definition in `src/`.
+SDK structs (OSThread, OSAlarm, SNDExChannel ...) are defined once in a header too;
+a private copy in a `.c` file is a bug even when it matches. The compiler flags
+define `SDK_ARM9` or `SDK_ARM7`, so one header can hold a per-CPU difference.
+`tools/check_decls.py` enforces this and `tools/pr_linkcheck.py` runs it on every
+file a PR touches.
 
 ## One function per file
 

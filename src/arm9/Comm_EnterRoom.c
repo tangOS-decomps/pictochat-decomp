@@ -9,9 +9,7 @@
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
 
-void CommChannels_SetHostFilter(int unk);
 void Comm_WaitForReady(int unk);
-void Comm_OnLinkEvent(void);
 void Comm_SelectChannel(int room);
 void CommPort_Reset(void);
 void CommSendQueue_Clear(void);
@@ -22,10 +20,10 @@ void Comm_JoinHost(CommHost *host, int unk);
 BOOL Comm_EnterRoom(int room, CommHost *host)
 {
     G_023bd698.unk_14 = 0;
-    OS_CancelAlarm(G_023bd728);
-    CommChannels_SetHostFilter(0);
-    G_023bd698.unk_54 = 0;
-    OS_CancelAlarm(G_023bd6fc);
+    OS_CancelAlarm(&G_023bd728);
+    CommChannels_SetHostFilter(NULL);
+    G_023bd698.timerArmed = 0;
+    OS_CancelAlarm(&G_023bd6fc);
     G_023bd698.leaveRequested = 0;
     G_023bd698.leaving = 0;
     Comm_WaitForReady(0);

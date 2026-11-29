@@ -5,6 +5,7 @@
 // for the module info request, pull-out reports and the PHI clock answer.
 
 #include "include/ctrdg_common.h"
+#include "include/pxi_fifo.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -14,8 +15,6 @@ extern "C" {
 #define NULL 0
 #endif
 
-#define PXI_FIFO_TAG_CTRDG 0xd
-#define PXI_FIFO_TAG_CTRDG_PHI 0x11
 #define PXI_PROC_ARM7 1
 
 #define CTRDG_PXI_COMMAND_MASK 0x3f
@@ -50,9 +49,9 @@ extern CTRDGiPxiWork G_023c1310;
 void CTRDGi_InitCommon(void);
 void CTRDG_Enable(BOOL enable);
 void CTRDG_TerminateForPulledOut(void);
-void CTRDGi_CallbackForInitModuleInfo(u32 tag, u32 data, BOOL err);
-void CTRDGi_PulledOutCallback(u32 tag, u32 data, BOOL err);
-void CTRDGi_CallbackForSetPhi(u32 tag, u32 data, BOOL err);
+void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err);
+void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err);
+void CTRDGi_CallbackForSetPhi(PXIFifoTag tag, u32 data, BOOL err);
 
 #ifdef __cplusplus
 }

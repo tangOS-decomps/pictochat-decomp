@@ -1,18 +1,17 @@
 // decomp: module=unk_autoload_0 addr=0x0233740c name=MIi_CpuClear16
-// verify: python tools/match.py --c src/arm9/MIi_CpuClear16.cpp --func MIi_CpuClear16 --addr 0x0233740c --size 0x18 --module unk_autoload_0 --version 2.0/sp1
 // flags: -noThumb
 #include "include/nitro/mi/memory.h"
 
-// Halfword fill across `nbytes` starting at `dst`.
+// Halfword fill of `size` bytes at `destp`. The SDK writes this one in
+// assembly; the loop counter is compared signed (`lt`).
 
-void MIi_CpuClear16(u16 data, void *destp, u32 size)
+asm void MIi_CpuClear16(u16 data, void *destp, u32 size)
 {
-    int i = 0;
-
-loop:
-    if (i < nbytes) {
-        *(short *)(dst + i) = value;
-        i += 2;
-        goto loop;
-    }
+    mov     r3, #0
+@loop:
+    cmp     r3, r2
+    strlth  r0, [r1, r3]
+    addlt   r3, r3, #2
+    blt     @loop
+    bx      lr
 }

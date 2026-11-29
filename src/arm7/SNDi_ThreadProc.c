@@ -20,7 +20,6 @@ extern OSTick FUN_022c7298(void);   /* veneer to OS_GetTick */
 extern void FUN_022c72a4(void *alarm, OSTick start, OSTick period, void (*handler)(void *), void *arg);   /* veneer to OS_SetPeriodicAlarm */
 extern void FUN_037ff65c(void *arg);   /* SNDi_AlarmCallback (WRAM) */
 
-extern void SND_ExChannelInit(void);
 extern void FUN_022c9c48(void);
 extern void FUN_022c86b4(int doPeriodicProc);
 extern void FUN_022c7e7c(int doPeriodicProc);

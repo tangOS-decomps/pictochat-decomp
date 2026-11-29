@@ -1,6 +1,5 @@
 // decomp: module=arm7 addr=0x022c4efc name=OS_InitThread
 // flags: -O4,s -noThumb
-#include "include/os_thread_arm7.h"
 #include "include/nitro/os/thread.h"
 
 extern char SDK_SYS_STACKSIZE[];

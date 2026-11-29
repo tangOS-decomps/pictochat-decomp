@@ -1,16 +1,13 @@
 // decomp: module=arm7 addr=0x022c9764 name=SndSeq_GetVariablePtr
+#include "include/snd_seq_player_arm7.h"
 
-// Returns the address of a per-slot record in the table at G_03805838: indices
-// below 0x10 land in the per-entry block chosen by the byte at +1 of `p`,
-// higher indices land in the shared block at +0x260.
+// Variables 0..15 belong to the player, 16 and up are shared by all players.
 
 #pragma thumb on
-extern int G_03805838;
-int SndSeq_GetVariablePtr(int p, int i)
+vs16 *SndSeq_GetVariablePtr(const SNDPlayer *player, int varNo)
 {
-    int base = G_03805838;
-    if (base == 0) return 0;
-    if (i < 0x10)
-        return base + 0x20 + *(unsigned char *)(p + 1) * 0x24 + i * 2;
-    return base + 0x260 + (i - 0x10) * 2;
+    if (G_03805838 == NULL) return NULL;
+    if (varNo < SND_PLAYER_VARIABLE_NUM)
+        return &G_03805838->player[player->myNo].variable[varNo];
+    return &G_03805838->globalVariable[varNo - SND_PLAYER_VARIABLE_NUM];
 }

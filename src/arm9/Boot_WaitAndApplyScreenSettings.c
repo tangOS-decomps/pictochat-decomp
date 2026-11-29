@@ -2,8 +2,8 @@
 #include "include/game_common.h"
 #include "include/nitro/os/alarm.h"
 
-extern void Boot_ApplyScreenSettingsStep(int result, int step);
-extern u8 G_0236a1a8[];
+extern void Boot_ApplyScreenSettingsStep(u32 result, void *arg);
+extern OSAlarm G_0236a1a8;
 
 void Boot_WaitAndApplyScreenSettings(void *arg)
 {
@@ -11,12 +11,12 @@ void Boot_WaitAndApplyScreenSettings(void *arg)
 
     if ((*flags & 0x18000) == 0x18000) {
         if (*(u8 *)0x02FFF879 != 0) {
-            Boot_ApplyScreenSettingsStep(0, 0);
+            Boot_ApplyScreenSettingsStep(0, (void *)0);
         } else {
-            Boot_ApplyScreenSettingsStep(0, 1);
+            Boot_ApplyScreenSettingsStep(0, (void *)1);
         }
         return;
     }
-    OS_CancelAlarm(G_0236a1a8);
-    OS_SetAlarm(G_0236a1a8, 0x20B, Boot_WaitAndApplyScreenSettings, NULL);
+    OS_CancelAlarm(&G_0236a1a8);
+    OS_SetAlarm(&G_0236a1a8, 0x20B, Boot_WaitAndApplyScreenSettings, NULL);
 }

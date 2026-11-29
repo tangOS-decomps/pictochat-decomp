@@ -2,13 +2,7 @@
 // flags: -O4,s -noThumb
 #include "include/nitro/os/spinlock.h"
 
-typedef struct OSLockWord {
-    unsigned int lockFlag;
-    unsigned short ownerID;
-    unsigned short extension;
-} OSLockWord;
-
-unsigned short OS_ReadOwnerOfLockWord(OSLockWord *lockp)
+u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp)
 {
     return lockp->ownerID;
 }

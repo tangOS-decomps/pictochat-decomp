@@ -26,26 +26,27 @@ static inline u32 UserConfig_GetBacklight(void)
 extern UnkStatus *System_GetState(void);
 extern void Boot_RetryScreenSettingsStep(void *arg);
 
-extern u8 G_0236a1a8[];
+extern OSAlarm G_0236a1a8;
 extern u32 G_0236a1a0[];
 
-void Boot_ApplyScreenSettingsStep(int result, int step)
+void Boot_ApplyScreenSettingsStep(u32 result, void *arg)
 {
+    int step = (int)arg;
     int retry = 0;
 
     if (result == 0) {
         switch (step) {
         case 0:
-            if (PMi_WriteRegisterAsync(4, UserConfig_GetBacklight(), Boot_ApplyScreenSettingsStep, 1)) {
+            if (PMi_WriteRegisterAsync(4, UserConfig_GetBacklight(), Boot_ApplyScreenSettingsStep, (void *)1)) {
                 retry = 1;
             }
             break;
         case 1: {
-            int screen = 2;
+            PMLCDTarget screen = PM_LCD_ALL;
             if (System_GetState()->unk_4) {
-                screen = USER_CONFIG->gbaScreen;
+                screen = (PMLCDTarget)USER_CONFIG->gbaScreen;
             }
-            if (PM_SetBackLightAsync(screen, 1, Boot_ApplyScreenSettingsStep, 2)) {
+            if (PM_SetBackLightAsync(screen, PM_BACKLIGHT_ON, Boot_ApplyScreenSettingsStep, (void *)2)) {
                 retry = 1;
             }
             break;
@@ -61,7 +62,7 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
     }
 
     if (retry) {
-        OS_CancelAlarm(G_0236a1a8);
-        OS_SetAlarm(G_0236a1a8, 0x20B, Boot_RetryScreenSettingsStep, (void *)step);
+        OS_CancelAlarm(&G_0236a1a8);
+        OS_SetAlarm(&G_0236a1a8, 0x20B, Boot_RetryScreenSettingsStep, (void *)step);
     }
 }

@@ -1,118 +1,78 @@
 // decomp: module=arm7 addr=0x022c9948 name=SND_NoteOn
 // flags: -O4,s
 //
-// Builds a transfer descriptor from a request block: the request's kind picks
-// how the payload handle is resolved (table lookup, packed index pair, or one
-// of two fixed forms), and only if that succeeds are the remaining request
-// fields copied across.  A sub-index of 0xff means "no sub-index" and turns the
-// caller's flag word into all-ones.
+// Starts one note of an instrument on an allocated channel: the instrument
+// type picks how the channel is started (a wave from the bank's wave archive,
+// a wave at a fixed address, a PSG square wave or noise), and only if that
+// succeeds are the key, velocity, envelope and pan copied across. A release
+// of 0xff means "no release": the note then plays until stopped.
 // Verify with size 0xdc, not 0xd2 - the stated size stops inside the epilogue.
 #include "include/nitro/snd/snd.h"
 
 #pragma thumb on
 
-typedef struct Info9948 {
-    unsigned char kind;
-    char pad1[1];
-    unsigned short f2;
-    unsigned short f4;
-    unsigned char f6;
-    unsigned char f7;
-    unsigned char f8;
-    unsigned char f9;
-    unsigned char sub;
-    unsigned char fb;
-} Info9948;
+BOOL SND_NoteOn(SNDExChannel *chp, int key, int velocity, s32 length, const SNDBankData *bank,
+                const SNDInstData *inst)
+{
+    const SNDWaveData *waveData;
+    u32 index;
+    u32 slot;
+    BOOL ok;
+    const SNDWaveArc *waveArc;
+    u8 release = inst->param.release;
 
-typedef struct Node9948 {
-    char pad0[0x38];
-    unsigned int count;
-} Node9948;
-
-typedef struct Slot9948 {
-    Node9948 *node;
-    char pad4[4];
-} Slot9948;
-
-typedef struct Tbl9948 {
-    char pad0[0x18];
-    Slot9948 slots[1];
-} Tbl9948;
-
-typedef struct Desc9948 {
-    char pad0[5];
-    unsigned char f5;
-    char pad6[2];
-    unsigned char f8;
-    unsigned char f9;
-    unsigned char fa;
-} Desc9948;
-
-extern int SND_StartExChannelPcm(Desc9948 *desc, unsigned int handle, unsigned int body,
-                        int flags);
-
-int SND_NoteOn(Desc9948 *desc, int a1, int a2, int a3, Tbl9948 *tbl,
-                 Info9948 *info) {
-    unsigned int handle;
-    unsigned int index;
-    unsigned int slot;
-    int ok;
-    Node9948 *node;
-    int flags = a3;
-    unsigned char sub = info->sub;
-
-    if (sub == 0xff) {
-        flags = -1;
-        sub = 0;
+    if (release == 0xff) {
+        length = -1;
+        release = 0;
     }
 
-    switch (info->kind) {
-    case 1:
-    case 4:
-        if (info->kind == 1) {
-            // Reading f2 before the table lookup is load-bearing: it reserves
-            // r1 for `index` so the lookup's temporaries land in r0/r2.
-            index = info->f2;
-            slot = info->f4;
-            node = tbl->slots[slot].node;
-            if (node == 0) {
-                handle = 0;
-            } else if (index >= node->count) {
-                handle = 0;
+    switch (inst->type) {
+    case SND_INST_PCM:
+    case SND_INST_DIRECTPCM:
+        if (inst->type == SND_INST_PCM) {
+            // Reading wave[0] before the archive lookup is load-bearing: it
+            // reserves r1 for `index` so the lookup's temporaries land in r0/r2.
+            index = inst->param.wave[0];
+            slot = inst->param.wave[1];
+            waveArc = bank->waveArcLink[slot].waveArc;
+            if (waveArc == NULL) {
+                waveData = NULL;
+            } else if (index >= waveArc->waveCount) {
+                waveData = NULL;
             } else {
-                handle = SND_GetWaveDataAddress(node, index);
+                waveData = SND_GetWaveDataAddress(waveArc, index);
             }
         } else {
-            handle = ((unsigned int)info->f4 << 16) | info->f2;
+            waveData = (const SNDWaveData *)(((u32)inst->param.wave[1] << 16) | inst->param.wave[0]);
         }
-        if (handle != 0) {
-            ok = SND_StartExChannelPcm(desc, handle, handle + 0xc, flags);
+        if (waveData != NULL) {
+            ok = SND_StartExChannelPcm(chp, &waveData->param, waveData->samples, length);
         } else {
-            ok = 0;
+            ok = FALSE;
         }
         break;
-    case 2:
-        ok = SND_StartExChannelPsg(desc, info->f2, flags);
+    case SND_INST_PSG:
+        ok = SND_StartExChannelPsg(chp, inst->param.wave[0], length);
         break;
-    case 3:
-        ok = SND_StartExChannelNoise(desc, flags);
+    case SND_INST_NOISE:
+        ok = SND_StartExChannelNoise(chp, length);
         break;
     default:
-        ok = 0;
+        ok = FALSE;
         break;
     }
 
-    if (ok == 0) {
-        return 0;
+    if (!ok) {
+        return FALSE;
     }
 
-    desc->f8 = (unsigned char)a1;
-    desc->f5 = info->f6;
-    desc->f9 = (unsigned char)a2;
-    SND_SetExChannelAttack(desc, info->f7);
-    SND_SetExChannelDecay(desc, info->f8);
-    SND_SetExChannelSustain(desc, info->f9);
-    SND_SetExChannelRelease(desc, sub);
-    desc->fa = info->fb - 0x40;
-    return 1;
+    chp->key = (u8)key;
+    chp->originalKey = inst->param.originalKey;
+    chp->velocity = (u8)velocity;
+    SND_SetExChannelAttack(chp, inst->param.attack);
+    SND_SetExChannelDecay(chp, inst->param.decay);
+    SND_SetExChannelSustain(chp, inst->param.sustain);
+    SND_SetExChannelRelease(chp, release);
+    chp->initPan = inst->param.pan - 0x40;
+    return TRUE;
 }

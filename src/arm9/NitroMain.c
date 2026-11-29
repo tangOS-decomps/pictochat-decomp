@@ -54,13 +54,13 @@ extern void Boot_VBlankIntr(void);
 extern void Boot_WaitAndApplyScreenSettings(void *);
 
 extern u8 G_02339f1c[];
-extern u8 G_0236a1a8[];
+extern OSAlarm G_0236a1a8;
 extern u32 G_0236a1a0[];
-extern u8 G_0236a1d4[];
+extern OSOwnerInfo G_0236a1d4;
 
 void NitroMain(void)
 {
-    u8 calibration[8];
+    TPCalibrateParam calibration;
     TouchCalibrationPoints *points;
     int pending;
     int nextMode;
@@ -71,9 +71,9 @@ void NitroMain(void)
     OS_InitTick();
     OS_InitAlarm();
     System_InstallExceptionHandler();
-    OS_CreateAlarm(G_0236a1a8);
+    OS_CreateAlarm(&G_0236a1a8);
     GX_Init();
-    OS_SetAlarm(G_0236a1a8, 0x2CBEF, Boot_WaitAndApplyScreenSettings, 0);
+    OS_SetAlarm(&G_0236a1a8, 0x2CBEF, Boot_WaitAndApplyScreenSettings, 0);
     TP_Init();
 
     GX_SetBankForLCDC(0x1FF);
@@ -97,7 +97,7 @@ void NitroMain(void)
     FUN_02322554();
     System_CheckBootButtons();
     SysSync_SetFlags(0x10000);
-    OS_CancelAlarm(G_0236a1a8);
+    OS_CancelAlarm(&G_0236a1a8);
     Boot_EmptyHookEarly();
     SysSync_Update();
     Sleep_Init();
@@ -109,13 +109,13 @@ void NitroMain(void)
 
     nextMode = 2;
     pending = 1;
-    OS_GetOwnerInfo(G_0236a1d4);
+    OS_GetOwnerInfo(&G_0236a1d4);
     Boot_EmptyHookLate();
 
     points = USER_TOUCH_CALIBRATION;
-    TP_CalcCalibrateParam(calibration, points->rawX1, points->rawY1, points->dx1, points->dy1,
+    TP_CalcCalibrateParam(&calibration, points->rawX1, points->rawY1, points->dx1, points->dy1,
                  points->rawX2, points->rawY2, points->dx2, points->dy2);
-    TP_SetCalibrateParam(calibration);
+    TP_SetCalibrateParam(&calibration);
     Input_EnableTouch();
 
     for (;;) {

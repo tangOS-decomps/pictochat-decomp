@@ -1,4 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x02337894 name=SND_InvalidateBank
+#include "include/snd_command.h"
 
 // Twin of SND_LockChannel: the two disassemble to the same sequence of
 // instructions, so this is that function's source with the constants and
@@ -6,8 +7,7 @@
 // verified byte-identical by tools/match.py - see notes/tooling.md.
 
 #pragma thumb on
-extern void PushCommand_impl(int, int, int, int, int);
-void SND_InvalidateBank(int a, int b)
+void SND_InvalidateBank(const void *start, const void *end)
 {
-    PushCommand_impl(0x1f, a, b, 0, 0);
+    PushCommand_impl(0x1f, (u32)start, (u32)end, 0, 0);
 }

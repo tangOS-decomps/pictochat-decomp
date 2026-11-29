@@ -4,7 +4,8 @@
 // NitroSDK pxi_fifo.c: word messages between the ARM9 and the ARM7 over the
 // PXI FIFO, dispatched to one callback per tag.
 
-#include "include/game_common.h"
+#include "include/nds/types.h"
+#include "include/nitro/os/interrupt.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -22,12 +23,39 @@ extern "C" {
 #define PXI_FIFO_CNT_ERR        0x4000
 #define PXI_FIFO_CNT_E          0x8000
 
-#define PXI_MAX_FIFO_TAG 32
-#define PXI_FIFO_TAG_SOUND 7
+// Which subsystem a FIFO word belongs to (its low 5 bits).
+enum {
+    PXI_FIFO_TAG_EX = 0,
+    PXI_FIFO_TAG_USER_0 = 1,
+    PXI_FIFO_TAG_USER_1 = 2,
+    PXI_FIFO_TAG_SYSTEM = 3,
+    PXI_FIFO_TAG_NVRAM = 4,
+    PXI_FIFO_TAG_RTC = 5,
+    PXI_FIFO_TAG_TOUCHPANEL = 6,
+    PXI_FIFO_TAG_SOUND = 7,
+    PXI_FIFO_TAG_PM = 8,
+    PXI_FIFO_TAG_MIC = 9,
+    PXI_FIFO_TAG_WM = 10,
+    PXI_FIFO_TAG_FS = 11,
+    PXI_FIFO_TAG_OS = 12,
+    PXI_FIFO_TAG_CTRDG = 13,
+    PXI_FIFO_TAG_CARD = 14,
+    PXI_FIFO_TAG_WVR = 15,
+    PXI_FIFO_TAG_CTRDG_Ex = 16,
+    PXI_FIFO_TAG_CTRDG_PHI = 17,
+    PXI_MAX_FIFO_TAG = 32
+};
+
+// The SDK types the tag as an enum; this build (-enum int) declares every
+// callback with a plain int tag, and mwcc treats an enum parameter as a
+// different function type, so the tag type is int here.
+typedef int PXIFifoTag;
+
+// Card pull-out reports share the CARD tag.
+#define PXI_FIFO_TAG_PULLED_OUT PXI_FIFO_TAG_CARD
+
 #define PXI_PROC_ARM9    0
 #define PXI_PROC_ARM7    1
-
-#define OS_IE_FIFO_RECV (1 << 18)
 
 enum {
     PXI_FIFO_SUCCESS = 0,
@@ -46,7 +74,7 @@ typedef union PXIFifoMessage {
     } e;
 } PXIFifoMessage;
 
-typedef void (*PXIFifoCallback)(int tag, u32 data, BOOL err);
+typedef void (*PXIFifoCallback)(PXIFifoTag tag, u32 data, BOOL err);
 
 // Each CPU marks the tags it has a callback for in the shared system area.
 typedef struct PXISystemWork {
@@ -56,11 +84,21 @@ typedef struct PXISystemWork {
 
 #define PXI_SYSTEM_WORK ((PXISystemWork *)0x02FFFC00)
 
+#ifdef SDK_ARM7
+extern u16 G_03805258;                                   // FifoCtrlInit
+extern PXIFifoCallback G_0380525c[PXI_MAX_FIFO_TAG];     // FifoRecvCallbackTable
+#define PXIi_FifoCtrlInit G_03805258
+#define PXIi_FifoRecvCallbackTable G_0380525c
+#else
 extern u16 G_023c34a4;                                   // FifoCtrlInit
 extern PXIFifoCallback G_023c34a8[PXI_MAX_FIFO_TAG];     // FifoRecvCallbackTable
+#define PXIi_FifoCtrlInit G_023c34a4
+#define PXIi_FifoRecvCallbackTable G_023c34a8
+#endif
 
-
-
+#ifndef SDK_ARM7
+// The ARM9 inlines these; the ARM7 has PXIi_SetToFifo out of line (and its
+// interrupt helpers are reached through Thumb veneers).
 static inline int PXIi_SetToFifo(u32 data)
 {
     u32 enabled;
@@ -100,6 +138,7 @@ static inline int PXIi_GetFromFifo(u32 *data)
     OS_RestoreInterrupts(enabled);
     return PXI_FIFO_SUCCESS;
 }
+#endif // SDK_ARM7
 
 #ifdef __cplusplus
 }

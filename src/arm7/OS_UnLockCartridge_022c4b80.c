@@ -7,7 +7,7 @@
 // because OS_UnlockCartridge.c differs only in case.)
 
 extern void FUN_037fc5f0(void);
-asm void OS_UnLockCartridge(void)
+asm s32 OS_UnLockCartridge(u16 lockID)
 {
         ldr     r1, =FUN_037fc5f0
         bx      r1

@@ -7,7 +7,7 @@
 // specification, so this is kept in its original assembly form.
 #include "include/nitro/cp/context.h"
 
-asm void CP_SaveContext(void *out)
+asm void CP_SaveContext(CPContext *context)
 {
     ldr     r1, [pc, #0x34]
     stmdb   sp!, {r4}

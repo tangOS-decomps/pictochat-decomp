@@ -3,75 +3,58 @@
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/tick.h"
 
-// Arms one timer node and links it into the global due-ordered list at
-// 0x03805200.  For a periodic node (non-zero 64-bit interval at +0x1c) the
-// caller's `when` is DISCARDED and replaced by the node's own start stamp,
-// rolled forward by whole intervals if that stamp has already gone by - that
-// roll-forward is the 64-bit divide plus the umull/mla widening multiply.
-// Overwriting the parameter is what lets mwcc keep `when` and the p->start
-// temp in the same r7:r6 pair.  The list walk inserts before the first node
-// the new one is due ahead of, using the wrap-safe signed test on the 64-bit
-// difference; if it lands at the head (or the list was empty) OSi_SetTimer
-// reprograms the hardware.
+// Arms one alarm and links it into the alarm queue, which is kept sorted by
+// fire time. For a periodic alarm (non-zero period) the caller's `fire` is
+// DISCARDED and replaced by the alarm's own start stamp, rolled forward by
+// whole periods if that stamp has already gone by - that roll-forward is the
+// 64-bit divide plus the umull/mla widening multiply. Overwriting the
+// parameter is what lets mwcc keep `fire` and the alarm->start temp in the
+// same r7:r6 pair. The list walk inserts before the first alarm the new one
+// is due ahead of, using the wrap-safe signed test on the 64-bit difference;
+// if it lands at the head (or the list was empty) OSi_SetTimer reprograms
+// the hardware.
 
-typedef struct TNode {
-    char pad0[0xc];
-    unsigned long long due;      /* +0x0c */
-    struct TNode *prev;          /* +0x14 */
-    struct TNode *next;          /* +0x18 */
-    unsigned long long interval; /* +0x1c */
-    unsigned long long start;    /* +0x24 */
-} TNode;
-
-typedef struct TList {
-    char pad0[4];
-    TNode *head;                 /* +0x04 */
-    TNode *tail;                 /* +0x08 */
-} TList;
-
-extern TList G_03805200;
-
-void OSi_InsertAlarm(TNode *p, unsigned long long when)
+void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire)
 {
-    TNode *cur;
-    TNode *last;
+    OSAlarm *cur;
+    OSAlarm *last;
 
-    if (p->interval != 0) {
-        unsigned long long now = OS_GetTick();
-        when = p->start;
-        if (when < now) {
-            when = when + p->interval * ((now - when) / p->interval + 1);
+    if (alarm->period != 0) {
+        OSTick now = OS_GetTick();
+        fire = alarm->start;
+        if (fire < now) {
+            fire = fire + alarm->period * ((now - fire) / alarm->period + 1);
         }
     }
 
-    p->due = when;
+    alarm->fire = fire;
 
-    cur = G_03805200.head;
-    while (cur != 0) {
-        if ((long long)(when - cur->due) < 0) {
-            p->prev = cur->prev;
-            cur->prev = p;
-            p->next = cur;
-            if (p->prev != 0) {
-                p->prev->next = p;
+    cur = OSi_AlarmQueue.head;
+    while (cur != NULL) {
+        if ((s64)(fire - cur->fire) < 0) {
+            alarm->prev = cur->prev;
+            cur->prev = alarm;
+            alarm->next = cur;
+            if (alarm->prev != NULL) {
+                alarm->prev->next = alarm;
             } else {
-                G_03805200.head = p;
-                OSi_SetTimer(p);
+                OSi_AlarmQueue.head = alarm;
+                OSi_SetTimer(alarm);
             }
             return;
         }
         cur = cur->next;
     }
 
-    p->next = 0;
-    last = G_03805200.tail;
-    G_03805200.tail = p;
-    p->prev = last;
-    if (last != 0) {
-        last->next = p;
+    alarm->next = NULL;
+    last = OSi_AlarmQueue.tail;
+    OSi_AlarmQueue.tail = alarm;
+    alarm->prev = last;
+    if (last != NULL) {
+        last->next = alarm;
     } else {
-        G_03805200.tail = p;
-        G_03805200.head = p;
-        OSi_SetTimer(p);
+        OSi_AlarmQueue.tail = alarm;
+        OSi_AlarmQueue.head = alarm;
+        OSi_SetTimer(alarm);
     }
 }

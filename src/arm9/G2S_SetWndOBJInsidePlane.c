@@ -8,7 +8,7 @@
 // That is the compiler's own constant reuse, so the C just says `| 0x2000`.
 
 #pragma thumb on
-void G2S_SetWndOBJInsidePlane(int a, int b)
+void G2S_SetWndOBJInsidePlane(int a, BOOL b)
 {
     unsigned short *p = (unsigned short *)0x0400104a;
     int v = (~0x3f00 & *p) | (a << 8);

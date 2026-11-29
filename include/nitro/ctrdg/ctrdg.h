@@ -14,7 +14,7 @@ extern "C" {
 void CTRDG_Init(void);
 int CTRDG_IsExisting(void);
 void CTRDGi_InitModuleInfo(void);
-int CTRDGi_InitTaskInfo(int info);
+void CTRDGi_InitTaskInfo(CTRDGTaskInfo *pt);
 void CTRDGi_InitTaskThread(CTRDGiTaskWork *work);
 void CTRDGi_SendtoPxi(u32 data);
 void CTRDGi_TaskThread(void *arg);

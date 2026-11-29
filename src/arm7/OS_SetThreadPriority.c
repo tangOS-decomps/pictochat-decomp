@@ -4,7 +4,6 @@
 // Moves a thread to its new place in the priority-sorted thread list and reschedules.
 // Fails for the idle thread and for threads not on the list.
 
-#include "include/os_thread_arm7.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"
 

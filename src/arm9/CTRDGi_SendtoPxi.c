@@ -4,8 +4,6 @@
 #include "include/nitro/os/systemCall.h"
 #include "include/nitro/pxi/fifo.h"
 
-#define PXI_FIFO_TAG_CTRDG 13
-
 // Sends one word to the ARM7's Game Pak handler, retrying until the FIFO takes it.
 void CTRDGi_SendtoPxi(u32 data)
 {

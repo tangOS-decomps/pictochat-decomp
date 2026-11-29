@@ -4,13 +4,15 @@
 void Comm_SetState(int state);
 void Comm_Release(void);
 
-void Comm_OnEnded(const CommCallbackArg *arg)
+void Comm_OnEnded(void *arg)
 {
-    if (arg->result == 0) {
-        if (G_023bd5e0.unk_8 == 0) {
+    const WMCallback *cb = arg;
+
+    if (cb->errcode == 0) {
+        if (G_023bd5e0.endMode == 0) {
             Comm_Release();
             Comm_SetState(0);
-        } else if (G_023bd5e0.unk_8 == 11) {
+        } else if (G_023bd5e0.endMode == 11) {
             Comm_SetState(11);
         }
     } else {

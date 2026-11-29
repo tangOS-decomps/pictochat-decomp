@@ -8,7 +8,7 @@ void Comm_RequestReset(void);
 
 void Comm_ScheduleReset(void)
 {
-    G_023bd5e0.unk_8 = TRUE;
+    G_023bd5e0.endMode = TRUE;
     if (Comm_GetState() == 1 || (Comm_GetState() >= 12 && Comm_GetState() != 14)) {
         Comm_RequestReset();
         return;

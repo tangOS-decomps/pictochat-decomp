@@ -16,6 +16,6 @@ void FUN_022c4914(int unused, unsigned int word) {
     if (cmd == 0x10) {
         G_03804f60 = 1;
     } else {
-        OS_Terminate(cmd);
+        OS_Terminate();
     }
 }

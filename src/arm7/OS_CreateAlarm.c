@@ -2,14 +2,8 @@
 // flags: -O4,s -noThumb
 #include "include/nitro/os/alarm.h"
 
-typedef struct OSAlarm {
-    void (*handler)(void *);
-    void *arg;
-    unsigned int tag;
-} OSAlarm;
-
 void OS_CreateAlarm(OSAlarm *alarm)
 {
-    alarm->handler = 0;
+    alarm->handler = NULL;
     alarm->tag = 0;
 }

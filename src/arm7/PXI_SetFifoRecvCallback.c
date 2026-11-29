@@ -2,9 +2,9 @@
 // flags: -O4,s
 #include "include/nitro/pxi/fifo.h"
 
-// Installs (or clears) the handler for slot `idx` in the table at G_0380525c
-// and keeps the matching bit of the enable mask at 0x02ffff8c in sync, with
-// interrupts held off across the pair.
+// Installs (or clears) the receive callback for `fifotag` and keeps this
+// CPU's bit in the shared handle-checker mask in sync, with interrupts held
+// off across the pair.
 //
 // The mask has to be reached through a plain pointer local rather than an
 // extern array: with a symbol the compiler folds 0x380 of the 0x38c byte
@@ -14,21 +14,21 @@
 
 #pragma thumb on
 
-extern int FUN_022c6f28(void);
-extern void FUN_022c6f34(int state);
-extern void *G_0380525c[];
+// Thumb veneers to OS_DisableInterrupts / OS_RestoreInterrupts.
+extern u32 FUN_022c6f28(void);
+extern void FUN_022c6f34(u32 state);
 
-void PXI_SetFifoRecvCallback(int idx, void *fn)
+void PXI_SetFifoRecvCallback(PXIFifoTag fifotag, PXIFifoCallback callback)
 {
-    unsigned int *mask = (unsigned int *)0x02fffc00;
-    int state;
+    PXISystemWork *work = PXI_SYSTEM_WORK;
+    u32 state;
 
     state = FUN_022c6f28();
-    G_0380525c[idx] = fn;
-    if (fn != 0) {
-        mask[0xe3] |= 1 << idx;
+    PXIi_FifoRecvCallbackTable[fifotag] = callback;
+    if (callback != NULL) {
+        work->pxiHandleChecker[PXI_PROC_ARM7] |= 1 << fifotag;
     } else {
-        mask[0xe3] &= ~(1 << idx);
+        work->pxiHandleChecker[PXI_PROC_ARM7] &= ~(1 << fifotag);
     }
     FUN_022c6f34(state);
 }

@@ -6,13 +6,12 @@
 
 #include "include/nds/types.h"
 #include "include/os_arena.h"
+#include "include/nitro/os/alloc.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void * OS_AllocFromHeap(int arena, int which, int size);
-void OS_FreeToHeap(int id, int heap, void *ptr);
 void * OS_GetInitArenaHi(OSArenaId id);
 void * OS_GetInitArenaLo(OSArenaId id);
 void OS_InitArena(void);

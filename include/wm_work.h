@@ -7,10 +7,6 @@
 
 #include "include/nds/types.h"
 
-#ifndef NULL
-#define NULL 0
-#endif
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -50,6 +46,7 @@ enum {
 
 enum {
     WM_APIID_INITIALIZE = 0,
+    WM_APIID_RESET = 1,
     WM_APIID_END = 2,
     WM_APIID_SET_P_PARAM = 7,
     WM_APIID_START_PARENT = 8,
@@ -189,6 +186,75 @@ typedef struct WMStartMPReq {
     WMMPTmpParam tmpParam;
 } WMStartMPReq;
 
+// What a WMCallbackFunc is handed. Every result starts with the API id and the
+// WM_ERRCODE_*; the API-specific results below extend it. Only the fields
+// this code reads are modelled past the common head.
+typedef struct WMCallback {
+    u16 apiid;
+    u16 errcode;
+    u16 wlCmdID;
+    u16 wlResult;
+} WMCallback;
+
+// WM_StartParent indications: a child joined or left.
+typedef struct WMStartParentCallback {
+    u16 apiid;
+    u16 errcode;
+    u16 wlCmdID;
+    u16 wlResult;
+    u16 state;                  // 0x08: WM_STATECODE_*
+    u8 macAddress[6];           // 0x0a: the child
+    u16 aid;                    // 0x10: the child's AID
+} WMStartParentCallback;
+
+// WM_StartScan results: one per beacon found.
+typedef struct WMStartScanCallback {
+    u16 apiid;
+    u16 errcode;
+    u16 wlCmdID;
+    u16 wlResult;
+    u16 state;                  // 0x08: WM_STATECODE_*
+    u8 macAddress[6];           // 0x0a: the parent that sent the beacon
+    u16 channel;                // 0x10
+    u16 linkLevel;              // 0x12
+} WMStartScanCallback;
+
+// WM_StartConnect results and the child-side indications after it.
+typedef struct WMStartConnectCallback {
+    u16 apiid;
+    u16 errcode;
+    u16 wlCmdID;
+    u16 wlResult;
+    u16 state;                  // 0x08: WM_STATECODE_*
+    u16 aid;                    // 0x0a: our AID once connected
+} WMStartConnectCallback;
+
+// WM_StartMP results and MP indications.
+typedef struct WMStartMPCallback {
+    u16 apiid;
+    u16 errcode;
+    u16 state;                  // 0x04: WM_STATECODE_*
+} WMStartMPCallback;
+
+// WM_SetMPDataToPortEx completion: the send it reports and the arg it was given.
+typedef struct WMPortSendCallback {
+    u16 apiid;
+    u16 errcode;
+    u16 wlCmdID;
+    u16 wlResult;
+    u16 state;                  // 0x08
+    u16 port;                   // 0x0a
+    u16 destBitmap;             // 0x0c
+    u16 restBitmap;             // 0x0e
+    u16 sentBitmap;             // 0x10
+    u16 rsv;
+    const u16 *data;            // 0x14: the buffer that was sent
+    u16 length;                 // 0x18
+    u16 seqNo;                  // 0x1a
+    WMCallbackFunc callback;    // 0x1c
+    void *arg;                  // 0x20
+} WMPortSendCallback;
+
 // Passed to a port callback when it is installed and on every receive.
 typedef struct WMPortRecvCallback {
     u16 apiid;
@@ -210,14 +276,12 @@ typedef struct WMPortRecvCallback {
 // Internal helpers that live below this lane's range (still placeholder names).
 WMArm9Buf *WMi_GetSystemWork(void);                  // returns the WM work area
 void WMi_SetCallbackTable(int apiid, WMCallbackFunc callback);
-int WMi_SendCommand(int apiid, int paramNum, ...); // posts a command to the ARM7
-int WM_Init(void *wmSysBuf, int dmaNo);
+int WMi_SendCommand(int apiid, u16 paramNum, ...); // posts a command to the ARM7
+int WM_Init(void *wmSysBuf, u16 dmaNo);
 void WMi_RegisterExitCallback(void);
 u16 WM_GetConnectedAIDs(void);                        // connected AID bitmap
 u16 WM_GetAID(void);                        // own AID
-int WMi_SendCommandDirect(void *req, u32 size);         // posts a request record to the ARM7
-
-// Not matched yet: plain byte fill and copy.
+int WMi_SendCommandDirect(const void *req, u32 size);   // posts a request record to the ARM7
 
 // WM functions in this lane's range.
 int WMi_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo, u32 miscFlags);

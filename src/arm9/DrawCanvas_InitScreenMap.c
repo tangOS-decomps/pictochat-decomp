@@ -9,7 +9,7 @@
 #define CANVAS_MAP_ROWS 10
 #define CANVAS_MAP_COLUMNS 32
 
-u16 G_0239c114[32][CANVAS_MAP_COLUMNS];
+extern u16 G_0239c114[32][CANVAS_MAP_COLUMNS];
 
 /* The canvas is a run of consecutive tiles, so its screen map is just 0, 1, 2, ... */
 void DrawCanvas_InitScreenMap(void)
@@ -22,6 +22,6 @@ void DrawCanvas_InitScreenMap(void)
             G_0239c114[row][col] = col + row * CANVAS_MAP_COLUMNS;
         }
     }
-    DC_FlushRange(G_0239c114, sizeof(G_0239c114));
+    DC_StoreRange(G_0239c114, sizeof(G_0239c114));
     GXS_LoadBG1Scr(G_0239c114, 0, sizeof(G_0239c114));
 }

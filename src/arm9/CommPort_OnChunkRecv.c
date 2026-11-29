@@ -8,16 +8,6 @@
 #define COMM_AID_ALL        0xffff
 #define COMM_PEER_NONE      0xffff
 
-/* Header in front of every data chunk. */
-typedef struct {
-    u32 unk_0;
-    u8 sender;          /* 0x04 */
-    u8 unk_5;
-    u8 size;            /* 0x06: payload bytes after the header */
-    u8 last;            /* 0x07: 1 on the final chunk */
-    u32 offset;         /* 0x08: payload position in the message */
-} CommChunkHeader;
-
 u16 CommLink_GetAid(void);
 void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
 void CommPort_OnSendDone(void *arg);
@@ -26,7 +16,7 @@ void Comm_DropLink(void);
 void Comm_SetState(int state);
 void CommPort_SendDone(int unk);
 
-void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
+void CommPort_OnChunkRecv(const WMPortRecvCallback *arg)
 {
     CommChunkHeader header;
 
@@ -37,12 +27,12 @@ void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
     MI_CpuCopy8((u8 *)arg->data + sizeof(header), G_023bd814.buf_30 + header.offset, header.size);
 
     if (CommLink_GetAid() == 0) {
-        if (G_023bd814.unk_20 == header.offset) {
+        if (G_023bd814.lastOffset == header.offset) {
             return;
         }
-        G_023bd814.unk_20 = header.offset;
-        if (G_023bd814.unk_24 == 0) {
-            G_023bd814.unk_24 = 1;
+        G_023bd814.lastOffset = header.offset;
+        if (G_023bd814.relayBusy == 0) {
+            G_023bd814.relayBusy = 1;
             MI_CpuCopy8(arg->data, G_023bd814.buf_10, arg->length);
             CommSendQueue_Add(COMM_PORT_RELAY, G_023bd814.buf_10, arg->length, COMM_AID_ALL, CommPort_OnSendDone);
             return;
@@ -54,7 +44,7 @@ void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
         return;
     }
 
-    G_023bd814.unk_20 = header.offset;
+    G_023bd814.lastOffset = header.offset;
     if (header.last != 1 || G_023bd814.peer == COMM_PEER_NONE) {
         return;
     }
@@ -68,5 +58,5 @@ void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
         G_023bd814.onReceive(G_023bd814.peer, G_023bd814.buf_30, G_023bd814.unk_18);
     }
     G_023bd814.peer = COMM_PEER_NONE;
-    G_023bd814.unk_20 = -1;
+    G_023bd814.lastOffset = -1;
 }

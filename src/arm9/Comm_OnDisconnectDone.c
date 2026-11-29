@@ -7,12 +7,14 @@ BOOL Comm_HandleRequest(void);
 void Comm_SetState(int state);
 void CommLink_Reset(void);
 
-void Comm_OnDisconnectDone(const CommCallbackArg *arg)
+void Comm_OnDisconnectDone(void *arg)
 {
+    const WMCallback *cb = arg;
+
     if (Comm_HandleRequest()) {
         return;
     }
-    if (arg->result == 0) {
+    if (cb->errcode == 0) {
         Comm_SetState(1);
         G_023bd698.leaveRequested = 0;
         G_023bd698.leaving = 0;

@@ -3,19 +3,17 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"
 
-// Lowers the scheduler-disable count (G_03804f68[1]) if it is nonzero and
-// returns the old count (0 when it was already zero).
+// Lowers the scheduler-disable count (OSi_RescheduleCount) if it is nonzero
+// and returns the old count (0 when it was already zero).
 
-extern unsigned int G_03804f68[];
-
-unsigned int OS_EnableScheduler(void)
+u32 OS_EnableScheduler(void)
 {
-    unsigned int old;
-    int e = OS_DisableInterrupts();
+    u32 old;
+    u32 e = OS_DisableInterrupts();
     old = 0;
-    if (G_03804f68[1] != 0) {
-        old = G_03804f68[1];
-        G_03804f68[1] = old - 1;
+    if (OSi_RescheduleCount != 0) {
+        old = OSi_RescheduleCount;
+        OSi_RescheduleCount = old - 1;
     }
     OS_RestoreInterrupts(e);
     return old;

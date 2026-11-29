@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-BOOL CommLink_IsKnownPeer(const CommScanArg *scan)
+BOOL CommLink_IsKnownPeer(const WMStartScanCallback *scan)
 {
     const u8 *src = scan->macAddress;
     volatile CommMacAddr mac;

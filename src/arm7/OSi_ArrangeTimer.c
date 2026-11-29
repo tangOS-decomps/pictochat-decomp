@@ -6,50 +6,29 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/tick.h"
 
-// The timer-3 alarm interrupt handler. Stops TM3, masks and re-flags the
-// timer-3 IRQ, then pops the head of the alarm queue if it is due: unlinks it,
+// The timer-1 alarm interrupt handler. Stops TM1, masks and re-flags the
+// timer-1 IRQ, then pops the head of the alarm queue if it is due: unlinks it,
 // clears its handler when it is a one-shot, runs the handler, re-inserts it
 // when it is periodic, and finally re-arms the hardware timer for whatever is
 // now at the head. If the head is not due yet the timer is simply re-armed.
 //
-// The alarm layout is the stock NitroSDK OSAlarm: `fire` and `period` are
-// 64-bit ticks sitting at +0xc and +0x1c, which is what produces the paired
+// `fire` and `period` are 64-bit ticks, which is what produces the paired
 // `cmp hi / cmpeq lo` sequences.
-
-typedef struct OSAlarm {
-    void (*handler)(void *);   /* +0x00 */
-    void *arg;                 /* +0x04 */
-    unsigned int tag;          /* +0x08 */
-    unsigned long long fire;   /* +0x0c */
-    struct OSAlarm *prev;      /* +0x14 */
-    struct OSAlarm *next;      /* +0x18 */
-    unsigned long long period; /* +0x1c */
-} OSAlarm;
-
-typedef struct AlarmQueue {
-    unsigned int pad;
-    OSAlarm *head; /* +0x04 */
-    OSAlarm *tail; /* +0x08 */
-} AlarmQueue;
-
-extern AlarmQueue G_03805200;
-
-// Third argument inferred from the r1/r2 pair set up at the call site.
 
 void OSi_ArrangeTimer(void)
 {
     OSAlarm *alarm;
     OSAlarm *next;
-    void (*handler)(void *);
-    unsigned long long tick;
+    OSAlarmHandler handler;
+    OSTick tick;
 
-    *(volatile unsigned short *)0x04000106 = 0;
-    OS_DisableIrqMask(0x10);
-    *(unsigned int *)0x0380fff8 |= 0x10;
+    reg_OS_TM1CNT_H = 0;
+    OS_DisableIrqMask(OS_IE_TIMER1);
+    OS_IRQ_CHECK_FLAG |= OS_IE_TIMER1;
     tick = OS_GetTick();
 
-    alarm = G_03805200.head;
-    if (alarm == 0) {
+    alarm = OSi_AlarmQueue.head;
+    if (alarm == NULL) {
         return;
     }
 
@@ -59,28 +38,28 @@ void OSi_ArrangeTimer(void)
     }
 
     next = alarm->next;
-    G_03805200.head = next;
-    if (next == 0) {
-        G_03805200.tail = 0;
+    OSi_AlarmQueue.head = next;
+    if (next == NULL) {
+        OSi_AlarmQueue.tail = NULL;
     } else {
-        next->prev = 0;
+        next->prev = NULL;
     }
 
     handler = alarm->handler;
     if (alarm->period == 0) {
-        alarm->handler = 0;
+        alarm->handler = NULL;
     }
 
-    if (handler != 0) {
+    if (handler != NULL) {
         handler(alarm->arg);
     }
 
     if (alarm->period != 0) {
         alarm->handler = handler;
-        OSi_InsertAlarm(alarm, 0, 0);
+        OSi_InsertAlarm(alarm, 0);
     }
 
-    if (G_03805200.head != 0) {
-        OSi_SetTimer(G_03805200.head);
+    if (OSi_AlarmQueue.head != NULL) {
+        OSi_SetTimer(OSi_AlarmQueue.head);
     }
 }

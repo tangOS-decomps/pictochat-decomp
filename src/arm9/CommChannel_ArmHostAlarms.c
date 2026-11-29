@@ -16,9 +16,9 @@ void CommChannel_ArmHostAlarms(CommChannel *channel, u32 timeoutMs)
 
     for (i = 0; i < channel->capacity; i++) {
         if (channel->hosts[i].length == COMM_HOST_SLOT_USED) {
-            OS_CancelAlarm(channel->alarms + i * COMM_ALARM_SIZE);
-            OS_SetAlarm(channel->alarms + i * COMM_ALARM_SIZE, MS_TO_TICKS(timeoutMs), CommChannel_OnHostExpired, &channel->hosts[i]);
-            OS_SetAlarmTag(channel->alarms + i * COMM_ALARM_SIZE, channel->id + COMM_ALARM_TAG_BASE);
+            OS_CancelAlarm(&channel->alarms[i]);
+            OS_SetAlarm(&channel->alarms[i], MS_TO_TICKS(timeoutMs), CommChannel_OnHostExpired, &channel->hosts[i]);
+            OS_SetAlarmTag(&channel->alarms[i], channel->id + COMM_ALARM_TAG_BASE);
         }
     }
 }

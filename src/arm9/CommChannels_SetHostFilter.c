@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void CommChannels_SetHostFilter(BOOL (*filter)(void *bss))
+void CommChannels_SetHostFilter(CommHostFilter filter)
 {
     int saved = OS_DisableInterrupts();
 

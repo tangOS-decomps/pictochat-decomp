@@ -6,6 +6,7 @@
 // works on.
 
 #include "include/nns_sndheap.h"
+#include "include/nitro/snd/snd.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -83,8 +84,6 @@ typedef struct NNSSndArcSeqArcInfo {
     u32 fileId;                 // 0x00
 } NNSSndArcSeqArcInfo;
 
-#define SND_BANK_TO_WAVEARC_MAX 4
-
 typedef struct NNSSndArcBankInfo {
     u32 fileId;                                 // 0x00
     u16 waveArcNo[SND_BANK_TO_WAVEARC_MAX];     // 0x04: 0xffff = none
@@ -118,26 +117,6 @@ enum {
     NNS_SND_ARC_LOAD_ERR_NO_MEMORY_WAVEARC = 9
 };
 
-// SDK sound data (SND bank and wave archive files).
-typedef struct SNDBinaryFileHeader {
-    char signature[4];          // 0x00
-    u16 byteOrder;              // 0x04
-    u16 version;                // 0x06
-    u32 fileSize;               // 0x08
-    u16 headerSize;             // 0x0c
-    u16 dataBlocks;             // 0x0e
-} SNDBinaryFileHeader;
-
-typedef struct SNDWaveArc {
-    SNDBinaryFileHeader fileHeader;     // 0x00
-    u8 blockHeader[8];                  // 0x10
-    u32 reserved[8];                    // 0x18
-    u32 waveCount;                      // 0x38
-    u32 waveOffset[1];                  // 0x3c: then, once loaded singly, the file offsets
-} SNDWaveArc;
-
-typedef struct SNDBankData SNDBankData;
-
 // Sequence archive file: a table of sequences sharing one data block.
 typedef struct NNSSndSeqArcSeqInfo {
     u32 offset;                 // 0x00: from baseOffset, -1 = empty slot
@@ -151,27 +130,13 @@ typedef struct NNSSndSeqArcSeqInfo {
 
 typedef struct NNSSndSeqArc {
     SNDBinaryFileHeader fileHeader;     // 0x00
-    u8 blockHeader[8];                  // 0x10
+    SNDBinaryBlockHeader blockHeader;   // 0x10
     u32 baseOffset;                     // 0x18: sequence data, from the file start
     u32 count;                          // 0x1c
     NNSSndSeqArcSeqInfo info[1];        // 0x20
 } NNSSndSeqArc;
 
 const NNSSndSeqArcSeqInfo *NNS_SndSeqArcGetSeqInfo(const NNSSndSeqArc *seqArc, int index);
-
-typedef struct SNDInstPos {
-    u32 prgNo;
-    u32 index;
-} SNDInstPos;
-
-#define SND_INST_PCM 1
-
-typedef struct SNDInstData {
-    u8 type;                    // 0x00
-    u8 padding;
-    u16 wave[2];                // 0x02: wave number, wave archive slot
-    u8 param[6];
-} SNDInstData;
 
 extern NNSSndArc *G_023bf010;
 #define sCurrent G_023bf010
@@ -180,14 +145,7 @@ BOOL FS_SeekFile(void *file, s32 offset, int origin);      // FS_SeekFile
 s32 FS_ReadFile(void *file, void *dst, s32 len);           // FS_ReadFile
 
 void FUN_02337fa0(SNDBankData *bank, int index, SNDWaveArc *waveArc);    // SND_AssignWaveArc
-void SND_InvalidateBank(void *start, void *end);                  // SND_InvalidateBankData
-void SND_InvalidateWave(void *start, void *end);                  // SND_InvalidateWaveData
-void SND_DestroyBank(SNDBankData *bank);                       // SND_DestroyBank
-void SND_DestroyWaveArc(SNDWaveArc *waveArc);                     // SND_DestroyWaveArc
 u32 GetContextField14(const SNDWaveArc *waveArc);                // SND_GetWaveDataCount
-void SND_SetWaveDataAddress(SNDWaveArc *waveArc, int index, const void *address);  // SND_SetWaveDataAddress
-SNDInstPos SND_GetFirstInstDataPos(const SNDBankData *bank);           // SND_GetFirstInstDataPos
-BOOL SND_GetNextInstData(const SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);  // SND_GetNextInstData
 
 void NNS_SndArcInitOnMemory(NNSSndArc *arc, void *data);
 NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);

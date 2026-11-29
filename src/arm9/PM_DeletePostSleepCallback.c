@@ -2,6 +2,7 @@
 // Removes a post-sleep callback.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

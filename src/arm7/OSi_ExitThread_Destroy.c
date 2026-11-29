@@ -4,7 +4,6 @@
 // Unlinks the current thread from every list and wait queue, marks it terminated,
 // wakes its joiners and switches away for good.
 
-#include "include/os_thread_arm7.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/mutex.h"
 #include "include/nitro/os/system.h"

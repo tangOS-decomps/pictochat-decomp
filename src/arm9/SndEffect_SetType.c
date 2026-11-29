@@ -3,9 +3,6 @@
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/interrupt.h"
 
-void SndEffect_ProcessNone(void *bufL, void *bufR, u32 len, SndEffect *effect);
-void SndEffect_ProcessSurround(void *bufL, void *bufR, u32 len, SndEffect *effect);
-
 #define SURROUND_DECAY 0x3000
 
 void SndEffect_SetType(int type)

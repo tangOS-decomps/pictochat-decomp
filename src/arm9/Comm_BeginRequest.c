@@ -4,10 +4,11 @@
 
 #pragma thumb on
 
+int Comm_GetState(void);
 void Comm_ForceState(int unk);
 void Comm_SetState(int state);
 
-void Comm_BeginRequest(CommCallback callback, BOOL force)
+void Comm_BeginRequest(WMCallbackFunc callback, BOOL force)
 {
     int result;
 

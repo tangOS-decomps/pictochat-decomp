@@ -2,7 +2,7 @@
 #include "include/ctrdg_pxi.h"
 
 // PXI handler: the ARM7 has set the PHI clock output.
-void CTRDGi_CallbackForSetPhi(u32 tag, u32 data, BOOL err)
+void CTRDGi_CallbackForSetPhi(PXIFifoTag tag, u32 data, BOOL err)
 {
     CTRDGi_Statics.phiWait = FALSE;
 }

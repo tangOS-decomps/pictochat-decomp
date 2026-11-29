@@ -3,8 +3,6 @@
 #include "include/nns_snd.h"
 #include "include/nitro/snd/snd.h"
 
-void NNSi_SndArcStrmMain(void);
-
 // Once per frame: collect finished ARM7 replies, update players, capture and
 // streams, then send the commands they queued.
 void NNS_SndMain(void)

@@ -36,16 +36,19 @@ typedef struct OSAlarmStatics {
     OSAlarmQueue alarmQueue;    // 0x04
 } OSAlarmStatics;
 
+#ifdef SDK_ARM7
+extern OSAlarmStatics G_03805200;
+#define OSi_AlarmStatics G_03805200
+#else
 extern OSAlarmStatics G_023c0af0;
-#define OSi_UseAlarm G_023c0af0.useAlarm
-#define OSi_AlarmQueue G_023c0af0.alarmQueue
+#define OSi_AlarmStatics G_023c0af0
+#endif
+#define OSi_UseAlarm OSi_AlarmStatics.useAlarm
+#define OSi_AlarmQueue OSi_AlarmStatics.alarmQueue
 
 #define reg_OS_TM1CNT_L (*(vu16 *)0x04000104)
 #define reg_OS_TM1CNT_H (*(vu16 *)0x04000106)
 #define OS_TIMER_1 1
-#define OS_IE_TIMER1 (1 << 4)
-
-
 
 #ifdef __cplusplus
 }

@@ -17,7 +17,6 @@ extern OSiTickStatics G_038051f0;
 
 #define REG_TM0CNT_L    (*(volatile unsigned short *)0x04000100)
 #define REG_IF          (*(volatile unsigned int *)0x04000214)
-#define OS_IE_TIMER0    0x8
 
 OSTick OS_GetTick(void)
 {

@@ -30,7 +30,7 @@ void CommPort_AnnounceSend(void)
     } else if (!CommRing_Push(&G_023bd864, &msg, sizeof(msg))) {
         Comm_DropLink();
         Comm_SetState(12);
-    } else if (G_023bd814.unk_38 == 0) {
+    } else if (G_023bd814.announceState == 0) {
         CommPort_HostNextAnnounce();
     }
 }

@@ -1,29 +1,18 @@
 // decomp: module=arm7 addr=0x022c5980 name=OSi_EnqueueTail
 // flags: -noThumb
-#include "include/nitro/os/system.h"
+#include "include/nitro/os/mutex.h"
 
-typedef struct Node {
-    char pad[0x10];
-    struct Node *next;
-    struct Node *prtypedef ev;
-} Node;
-
-struct List {
-    char pad[0x6c];
-    struct Node *head;
-    struct Node *tail;
-} List;
-
-void OSi_EnqueueTail(struct List *list, struct Node *node)
+// Appends `mutex` to the list of mutexes `thread` holds.
+void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex)
 {
-    struct Node *tail = list->tail;
+    OSMutex *tail = thread->mutexQueue.tail;
 
-    if (tail == 0) {
-        list->head = node;
+    if (tail == NULL) {
+        thread->mutexQueue.head = mutex;
     } else {
-        tail->next = node;
+        tail->link.next = mutex;
     }
-    node->prev = tail;
-    node->next = 0;
-    list->tail = node;
+    mutex->link.prev = tail;
+    mutex->link.next = NULL;
+    thread->mutexQueue.tail = mutex;
 }

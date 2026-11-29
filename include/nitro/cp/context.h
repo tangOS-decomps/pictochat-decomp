@@ -10,7 +10,17 @@
 extern "C" {
 #endif
 
-void CP_SaveContext(void *out);
+// State of the divider and square-root units, saved with each ARM9 thread.
+typedef struct CPContext {
+    u64 div_numer;              // 0x00
+    u64 div_denom;              // 0x08
+    u64 sqrt;                   // 0x10
+    u16 div_mode;               // 0x18
+    u16 sqrt_mode;              // 0x1a
+} CPContext;
+
+void CP_SaveContext(CPContext *context);
+void CPi_RestoreContext(const CPContext *context);
 
 #ifdef __cplusplus
 }

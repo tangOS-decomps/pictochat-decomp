@@ -6,7 +6,7 @@
 void Comm_SetState(int state);
 void Comm_StartWMMP(void);
 
-void Comm_OnConnected(const CommConnectArg *arg)
+void Comm_OnConnected(const WMStartConnectCallback *arg)
 {
     Comm_SetState(8);
     G_023bd698.aid = arg->aid;

@@ -4,9 +4,6 @@
 #include "include/nitro/os/system.h"
 #include "include/nitro/pxi/fifo.h"
 
-#define PXI_FIFO_TAG_OS 0xc
-#define PXI_PROC_ARM7 1
-
 extern u16 G_023c0b10;
 #define OSi_IsInitReset G_023c0b10
 

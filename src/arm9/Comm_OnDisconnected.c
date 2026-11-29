@@ -5,10 +5,8 @@
 
 void CommPort_Reset(void);
 void FUN_0232a648(u16 aid, const u8 *macAddress);
-void Comm_BeginRequest(CommCallback callback, BOOL force);
-void Comm_ReopenRoom(const CommCallbackArg *arg);
 
-void Comm_OnDisconnected(void)
+void Comm_OnDisconnected(const WMStartConnectCallback *cb)
 {
     CommPort_Reset();
     FUN_0232a648(0, NULL);

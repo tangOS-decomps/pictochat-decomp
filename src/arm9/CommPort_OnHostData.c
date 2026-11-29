@@ -9,7 +9,7 @@ void Comm_DropLink(void);
 void Comm_SetState(int state);
 void CommPort_HostNextAnnounce(void);
 
-void CommPort_OnHostData(const CommPortRecvArg *arg)
+void CommPort_OnHostData(const WMPortRecvCallback *arg)
 {
     if (CommLink_GetAid() != 0) {
         return;
@@ -19,7 +19,7 @@ void CommPort_OnHostData(const CommPortRecvArg *arg)
         Comm_SetState(12);
         return;
     }
-    if (G_023bd814.unk_38 == 0) {
+    if (G_023bd814.announceState == 0) {
         CommPort_HostNextAnnounce();
     }
 }

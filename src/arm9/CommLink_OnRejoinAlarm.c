@@ -10,7 +10,6 @@ typedef struct {
 } CommOwnStatus;
 
 int Comm_GetState(void);
-void CommChannels_SetHostFilter(BOOL (*filter)(void *bss));
 void CommLink_SendPeerTable(void);
 u16 CommLink_DumpPeerTable(void);
 void CommLink_ClearPeerTable(void);

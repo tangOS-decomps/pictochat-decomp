@@ -6,7 +6,7 @@
 // at 0x02ffffb8 (0x80.. from the first, 0xa0.. from the second) and returns
 // it, or -3 when none is left.
 
-asm void OS_GetLockID(void)
+asm s32 OS_GetLockID(void)
 {
         ldr     r3, =0x02ffffb8
         ldr     r1, [r3]

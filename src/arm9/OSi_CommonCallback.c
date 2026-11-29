@@ -10,7 +10,7 @@ extern vu16 G_023c07bc;
 #define OSi_IsResetOccurred G_023c07bc
 
 // PXI callback for OS commands from the ARM7.
-void OSi_CommonCallback(u32 tag, u32 data, BOOL err)
+void OSi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err)
 {
     u16 command = (u16)((data & OS_PXI_COMMAND_MASK) >> OS_PXI_COMMAND_SHIFT);
 

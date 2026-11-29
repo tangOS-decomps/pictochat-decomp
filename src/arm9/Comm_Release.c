@@ -9,7 +9,7 @@ void CommChannels_Release(void);
 
 void Comm_Release(void)
 {
-    G_023bd5e0.free(G_023bd5e0.unk_4);
+    G_023bd5e0.free(G_023bd5e0.work);
     CommLink_Release();
     CommChannels_Release();
     G_023bd5e0.alloc = NULL;

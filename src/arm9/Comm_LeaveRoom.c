@@ -6,7 +6,6 @@
 #pragma thumb on
 
 int Comm_GetState(void);
-void CommChannels_SetHostFilter(int unk);
 void Comm_ScheduleReset(void);
 void Comm_WaitForReady(int unk);
 
@@ -15,8 +14,8 @@ void Comm_LeaveRoom(void)
     u32 saved = OS_DisableInterrupts();
 
     G_023bd698.unk_14 = 0;
-    OS_CancelAlarm(G_023bd728);
-    CommChannels_SetHostFilter(0);
+    OS_CancelAlarm(&G_023bd728);
+    CommChannels_SetHostFilter(NULL);
     if (Comm_GetState() == 7) {
         G_023bd698.leaveRequested = 1;
         G_023bd698.unk_2c = 0;

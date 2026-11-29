@@ -14,9 +14,9 @@ void CommLink_Release(void)
         CommPort_Release();
         CommFree_023bd5ec(G_023bd698.buf_3c);
         CommFree_023bd5ec(G_023bd698.buf_44);
-        CommFree_023bd5ec(G_023bd698.buf_28);
-        CommFree_023bd5ec(G_023bd698.buf_18);
-        CommFree_023bd5ec(G_023bd698.buf_34);
+        CommFree_023bd5ec(G_023bd698.mpSendBuf);
+        CommFree_023bd5ec(G_023bd698.mpRecvBuf);
+        CommFree_023bd5ec(G_023bd698.gameInfo);
         CommFree_023bd5ec(G_023bd698.parentParam);
     }
     WM_SetPortCallback(12, 0, 0);

@@ -5,6 +5,7 @@
 // out or the slot is reset.
 
 #include "include/nds/types.h"
+#include "include/pxi_fifo.h"
 
 #ifndef NULL
 #define NULL 0
@@ -17,8 +18,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define PXI_FIFO_TAG_PULLED_OUT 0xe
 
 #define CARD_PXI_COMMAND_MASK 0x3f
 #define CARD_PXI_COMMAND_RESET_SLOT 0x02
@@ -40,7 +39,7 @@ typedef struct CARDiPullOutStatics {
 extern CARDiPullOutStatics G_023c1300;
 #define CARDi_PullOut G_023c1300
 
-void CARDi_PulledOutCallback(u32 tag, u32 data, int err);
+void CARDi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err);
 void CARDi_NotifyEvent(u32 event, void *arg);
 void CARD_TerminateForPulledOut(void);
 

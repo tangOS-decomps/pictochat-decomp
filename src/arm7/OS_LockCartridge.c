@@ -1,14 +1,18 @@
 // decomp: module=arm7 addr=0x022c4b10 name=OS_LockCartridge
 // flags: -O4,s -noThumb
-// Drives the transfer helper until it reports nothing left to do, waiting
-// 0x400 ticks between attempts.
 #include "include/nitro/os/spinlock.h"
 
-extern void FUN_022c49bc(int delay);
+// Spins on the cartridge lock word (FIQ disabled while trying) until it is
+// taken, waiting 0x400 BIOS loops between tries. Returns the last result.
 
-void OS_LockCartridge(void *ctx)
+extern void FUN_022c49bc(s32 count);   // veneer to SVC_WaitByLoop
+extern void FUN_037fc63c(void);        // OSi_AllocateCartridgeBus (WRAM copy)
+
+s32 OS_LockCartridge(u16 lockID)
 {
-    while (OSi_DoTryLockByWord(ctx, (void *)0x02ffffe8, (void *)0x037fc63c, 1) > 0) {
+    s32 lastLockFlag;
+    while ((lastLockFlag = OSi_DoTryLockByWord(lockID, (OSLockWord *)HW_CTRDG_LOCK_BUF, FUN_037fc63c, TRUE)) > 0) {
         FUN_022c49bc(0x400);
     }
+    return lastLockFlag;
 }

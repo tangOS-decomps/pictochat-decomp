@@ -7,7 +7,7 @@
 
 #define WAVEARC_HEADER_SIZE 0x3c    // offsetof(SNDWaveArc, waveOffset)
 
-SNDWaveArc G_023bf014;   // header read buffer
+extern SNDWaveArc G_023bf014;   // header read buffer
 // The header read takes the buffer's address from its own pool word, apart from
 // the one the waveCount read uses, so it is spelled as a plain address here.
 #define waveArcHeaderBuffer ((void *)0x023bf014)

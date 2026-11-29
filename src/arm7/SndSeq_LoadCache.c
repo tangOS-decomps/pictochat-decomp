@@ -8,7 +8,7 @@ typedef struct ControlBlock {
     u32 words[4];
 } ControlBlock;
 
-ControlBlock G_0380581c;
+extern ControlBlock G_0380581c;
 
 void SndSeq_LoadCache(u32* src)
 {

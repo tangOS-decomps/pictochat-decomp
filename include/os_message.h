@@ -6,8 +6,6 @@
 
 #include "include/os_thread.h"
 
-#ifndef SDK_ARM7   // the ARM7 message queue lives in os_thread_arm7.h
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -33,6 +31,5 @@ s32 _s32_div_f(s32 a, s32 b);   // returns the remainder in r1
 }
 #endif
 
-#endif // SDK_ARM7
 
 #endif // OS_MESSAGE_H

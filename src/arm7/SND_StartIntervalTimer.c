@@ -12,8 +12,6 @@
 
 #pragma thumb on
 
-typedef long long OSTick;
-
 extern char G_03805344[];
 extern OSTick FUN_022c7298(void);
 extern void FUN_022c72a4(void *alarm, OSTick start, OSTick period,

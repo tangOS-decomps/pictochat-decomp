@@ -13,11 +13,13 @@ extern "C" {
 
 void PXI_Init(void);
 void PXI_InitFifo(void);
-BOOL PXI_IsCallbackReady(int fifotag, int proc);
-int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
-void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
+BOOL PXI_IsCallbackReady(PXIFifoTag fifotag, int proc);
+int PXI_SendWordByFifo(PXIFifoTag fifotag, u32 data, BOOL err);
+void PXI_SetFifoRecvCallback(PXIFifoTag fifotag, PXIFifoCallback callback);
 void PXIi_HandlerRecvFifoNotEmpty(void);
-int PXIi_SetToFifo(u32 data);
+#ifdef SDK_ARM7
+int PXIi_SetToFifo(u32 data);   // inline on the ARM9 (pxi_fifo.h)
+#endif
 
 #ifdef __cplusplus
 }

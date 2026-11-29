@@ -7,93 +7,69 @@
 // block is then pushed onto the in-use list and its payload address returned.
 // Interrupts stay masked across the whole search via the OS_DisableInterrupts /
 // OS_RestoreInterrupts pair, whose state rides in r0 on the arena-missing path.
-//
-// The link layout matches the already-matched src/arm7/DLExtract.c helper,
-// which is handed the free-list head and the block to unlink.
-#include "include/nitro/os/arena.h"
+#include "include/nitro/os/alloc.h"
 #include "include/nitro/os/interrupt.h"
 
-typedef struct Blk {
-    struct Blk *f00;
-    struct Blk *f04;
-    int size;
-} Blk;
-
-typedef struct List {
-    int f00;
-    Blk *free;
-    Blk *used;
-} List;
-
-typedef struct Heap {
-    int def;
-    char pad04[0x10 - 4];
-    List *lists;
-} Heap;
-
-extern Heap *G_03805168[];
-extern Blk *DLExtract(Blk *head, Blk *link);
-
-void *OS_AllocFromHeap(int arena, int which, int size)
+void *OS_AllocFromHeap(OSArenaId id, OSHeapHandle heap, u32 size)
 {
-    Heap *h;
-    List *l;
-    Blk *b;
-    Blk *q;
-    Blk *u;
-    unsigned int rem;
-    int state;
+    OSHeapInfo *heapInfo;
+    HeapDesc *hd;
+    Cell *cell;
+    Cell *newCell;
+    Cell *next;
+    u32 leftoverSize;
+    u32 enabled;
 
-    state = OS_DisableInterrupts();
-    h = G_03805168[arena];
+    enabled = OS_DisableInterrupts();
+    heapInfo = OSiHeapInfo[id];
 
-    if (h == 0) {
-        OS_RestoreInterrupts(state);
-        return 0;
+    if (heapInfo == NULL) {
+        OS_RestoreInterrupts(enabled);
+        return NULL;
     }
 
-    if (which < 0)
-        which = h->def;
+    if (heap < 0)
+        heap = heapInfo->currentHeap;
 
-    l = &h->lists[which];
-    b = l->free;
-    size = (size + 0x3f) & ~0x1f;
+    hd = &heapInfo->heapArray[heap];
+    cell = hd->free;
+    size = (size + OSi_HEAP_HEADERSIZE + (OSi_HEAP_ALIGNMENT - 1)) & ~(OSi_HEAP_ALIGNMENT - 1);
 
-    while (b != 0) {
-        if (size <= b->size)
+    while (cell != NULL) {
+        if ((long)size <= cell->size)
             break;
-        b = b->f04;
+        cell = cell->next;
     }
 
-    if (b == 0) {
-        OS_RestoreInterrupts(state);
-        return 0;
+    if (cell == NULL) {
+        OS_RestoreInterrupts(enabled);
+        return NULL;
     }
 
-    rem = b->size - size;
-    if (rem < 0x40) {
-        l->free = DLExtract(l->free, b);
+    leftoverSize = cell->size - size;
+    if (leftoverSize < OSi_HEAP_MINOBJSIZE) {
+        hd->free = DLExtract(hd->free, cell);
     } else {
-        b->size = size;
-        q = (Blk *)((char *)b + size);
-        q->size = rem;
-        q->f00 = b->f00;
-        u = b->f04;
-        q->f04 = u;
-        if (u != 0)
-            u->f00 = q;
-        if (q->f00 != 0)
-            q->f00->f04 = q;
+        cell->size = size;
+        newCell = (Cell *)((char *)cell + size);
+        newCell->size = leftoverSize;
+        newCell->prev = cell->prev;
+        next = cell->next;
+        newCell->next = next;
+        if (next != NULL)
+            next->prev = newCell;
+        if (newCell->prev != NULL)
+            newCell->prev->next = newCell;
         else
-            l->free = q;
+            hd->free = newCell;
     }
 
-    u = l->used;
-    b->f00 = 0;
-    b->f04 = u;
-    if (u != 0)
-        u->f00 = b;
-    l->used = b;
-    OS_RestoreInterrupts(state);
-    return (char *)b + 0x20;
+    next = hd->allocated;
+    cell->prev = NULL;
+    cell->next = next;
+    if (next != NULL)
+        next->prev = cell;
+    hd->allocated = cell;
+    OS_RestoreInterrupts(enabled);
+    return (char *)cell + OSi_HEAP_HEADERSIZE;
 }

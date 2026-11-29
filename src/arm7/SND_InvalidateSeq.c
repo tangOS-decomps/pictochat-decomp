@@ -7,25 +7,17 @@
 
 #include "include/snd_seq_player_arm7.h"
 
-typedef struct SNDSeqTrackPos {
-    unsigned char unk00[0x28];
-    const unsigned char *cur;           /* +0x28 */
-} SNDSeqTrackPos;
-
-extern SNDSeqTrackPos *SndSeq_GetPlayerTrack(SNDSeqPlayer *player, int trackNo);
-extern void SndSeq_StopPlayer(SNDSeqPlayer *player);
-
 void SND_InvalidateSeq(const void *start, const void *end)
 {
     int i;
     int j;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < SND_PLAYER_NUM; i++) {
         if (!G_03805d7c[i].activeFlag)
             continue;
-        for (j = 0; j < 16; j++) {
-            SNDSeqTrackPos *track = SndSeq_GetPlayerTrack(&G_03805d7c[i], j);
-            if (track == 0)
+        for (j = 0; j < SND_TRACK_NUM_PER_PLAYER; j++) {
+            SNDTrack *track = SndSeq_GetPlayerTrack(&G_03805d7c[i], j);
+            if (track == NULL)
                 continue;
             if (start <= (const void *)track->cur && (const void *)track->cur <= end) {
                 SndSeq_StopPlayer(&G_03805d7c[i]);

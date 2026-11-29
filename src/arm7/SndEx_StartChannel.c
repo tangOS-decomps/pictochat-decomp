@@ -1,13 +1,15 @@
 // decomp: module=arm7 addr=0x022c864c name=SndEx_StartChannel
+#include "include/snd_exchannel_arm7.h"
 
-void SndEx_StartChannel(char *state, void *value)
+// Starts the attack phase and the LFO from zero; the channel goes live on the
+// next update.
+void SndEx_StartChannel(SNDExChannel *chp, s32 length)
 {
-    *(int *)(state + 0x10) = 0xFFFE9680;
-    *(unsigned char *)(state + 2) = 0;
-    *(void **)(state + 0x34) = value;
-    *(unsigned short *)(state + 0x30) = 0;
-    *(unsigned short *)(state + 0x2E) = 0;
-    *(unsigned char *)(state + 3) |= 2;
-    *(unsigned char *)(state + 3) =
-        (*(unsigned char *)(state + 3) & ~1) | 1;
+    chp->envDecay = -92544;
+    chp->envStatus = SND_ENV_ATTACK;
+    chp->length = length;
+    chp->lfo.counter = 0;
+    chp->lfo.delayCounter = 0;
+    chp->startFlag = TRUE;
+    chp->activeFlag = TRUE;
 }

@@ -5,6 +5,7 @@
 // an NNSSndStrm with a volume fader and the state the per-frame update reads.
 
 #include "include/nns_snd.h"
+#include "include/os_thread.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -53,16 +54,21 @@ typedef struct NNSiSndArcStrmCommand {
 extern NNSFndList G_023bf05c;
 #define sFreeCommandList G_023bf05c
 
-// Something else that keeps its own command list and mutex for the streams.
+// Something else that keeps its own command list and mutex for the streams,
+// laid out like the pair at G_023c0738/G_023c0750 but at the end of its work.
+typedef struct NNSiSndArcStrmPeerWork {
+    u8 unk_0000[0x10c8];
+    OSMutex mutex;                      // 0x10c8
+    NNSFndList commandList;             // 0x10e0
+} NNSiSndArcStrmPeerWork;
+
 typedef struct NNSiSndArcStrmPeer {
     u32 unk_0;
-    u8 *work;                           // 0x04: NULL until set up
+    NNSiSndArcStrmPeerWork *work;       // 0x04: NULL until set up
 } NNSiSndArcStrmPeer;
 extern NNSiSndArcStrmPeer G_023bf050;
-#define STRM_PEER_MUTEX_OFFSET 0x10c8
-#define STRM_PEER_LIST_OFFSET 0x10e0
 
-extern u8 G_023c0738[];                 // OSMutex guarding the stream players
+extern OSMutex G_023c0738;              // guards the stream players
 extern NNSFndList G_023c0750;           // pending command list
 
 void NNS_SndStrmFreeChannel(NNSSndStrm *strm);

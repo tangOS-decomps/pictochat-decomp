@@ -10,7 +10,7 @@ void Comm_SetState(int unk);
 
 void Comm_ScheduleEnd(void)
 {
-    G_023bd5e0.unk_8 = FALSE;
+    G_023bd5e0.endMode = FALSE;
     if (Comm_GetState() == 1 || (Comm_GetState() >= 12 && Comm_GetState() != 14)) {
         Comm_RequestEnd();
         return;

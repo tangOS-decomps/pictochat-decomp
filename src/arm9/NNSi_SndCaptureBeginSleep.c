@@ -2,8 +2,9 @@
 #include "include/nns_snd.h"
 #include "include/nitro/snd/snd.h"
 
-// Pre-sleep callback: halt the capture timers and wait for the ARM7.
-void NNSi_SndCaptureBeginSleep(void *arg)
+// Run from the sound pre-sleep callback: halt the capture timers and wait for
+// the ARM7.
+void NNSi_SndCaptureBeginSleep(void)
 {
     NNSiSndCaptureInfo *info = &sCaptureInfo;
     u32 commandTag;

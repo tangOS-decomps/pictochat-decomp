@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-BOOL FS_SeekFile(FSFile *file, int offset, int from)
+BOOL FS_SeekFile(FSFile *file, s32 offset, int from)
 {
     FSArgumentForSeekFile arg[1];
 

@@ -33,7 +33,7 @@ void NNSi_SndCaptureAlarmCallback(void *arg)
         msg->offset = offset;
         msg->bufferL = bufferL;
         msg->bufferR = bufferR;
-        OS_SendMessage(sCaptureMesgQ, msg, 0);
+        OS_SendMessage(&sCaptureMesgQ, msg, 0);
         if (++sCaptureThread.nextSlot >= CAPTURE_MESSAGE_NUM)
             sCaptureThread.nextSlot = 0;
     } else {

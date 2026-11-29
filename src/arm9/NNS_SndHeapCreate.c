@@ -1,8 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232f780 name=NNS_SndHeapCreate
 #include "include/nns_sndheap.h"
 
-void NNS_FndDestroyFrmHeap(NNSiFndHeapHead *heap);
-
 NNSSndHeapHandle NNS_SndHeapCreate(void *startAddress, u32 size)
 {
     u8 *end = (u8 *)startAddress + size;

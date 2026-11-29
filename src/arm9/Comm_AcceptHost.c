@@ -5,12 +5,12 @@
 
 u8 CommChannels_GetRoom(void);
 
-BOOL Comm_AcceptHost(void *bss, const CommGameInfo *info)
+BOOL Comm_AcceptHost(const WMStartScanCallback *scan, const CommGameInfo *info)
 {
     if (((u32 *)G_023bd60c.scanBuf)[0x44 / 4] == 0 && info->room == CommChannels_GetRoom()
         && info->version == COMM_GAME_INFO_VERSION) {
         if (G_023bd60c.hostFilter != NULL) {
-            return G_023bd60c.hostFilter(bss);
+            return G_023bd60c.hostFilter(scan);
         }
         return TRUE;
     }

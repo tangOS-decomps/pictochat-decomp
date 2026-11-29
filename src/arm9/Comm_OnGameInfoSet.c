@@ -7,12 +7,14 @@ BOOL Comm_HandleRequest(void);
 void Comm_SetState(int state);
 void Comm_StartWMMP(void);
 
-void Comm_OnGameInfoSet(const CommCallbackArg *arg)
+void Comm_OnGameInfoSet(void *arg)
 {
+    const WMCallback *cb = arg;
+
     if (Comm_HandleRequest()) {
         return;
     }
-    if (arg->result == 0) {
+    if (cb->errcode == 0) {
         if (G_023bd698.unk_1c != 0) {
             Comm_StartWMMP();
         }

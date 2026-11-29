@@ -26,6 +26,6 @@ void CommChannels_Init(int count, int unk)
     for (i = 0; i < G_023bd60c.count; i++) {
         CommChannel_Init(G_023bd60c.entries + i * CHANNEL_ENTRY_SIZE, i, G_023bd60c.unk_1);
     }
-    OS_CreateAlarm(G_023bd60c.joinAlarm);
-    OS_CreateAlarm(G_023bd60c.alarm_60);
+    OS_CreateAlarm(&G_023bd60c.joinAlarm);
+    OS_CreateAlarm(&G_023bd60c.scanAlarm);
 }

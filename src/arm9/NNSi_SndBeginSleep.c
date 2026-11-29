@@ -2,8 +2,6 @@
 #include "include/nns_snd.h"
 #include "include/nitro/snd/snd.h"
 
-void NNSi_SndCaptureBeginSleep(void);
-
 // Pre-sleep callback: stop capture and every channel, then wait until the
 // ARM7 has run the stop command.
 void NNSi_SndBeginSleep(void *arg)

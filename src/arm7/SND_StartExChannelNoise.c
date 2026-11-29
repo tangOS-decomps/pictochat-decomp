@@ -1,23 +1,17 @@
 // decomp: module=arm7 addr=0x022c81a8 name=SND_StartExChannelNoise
 // flags: -O4,s
-#include "include/nitro/snd/snd.h"
+#include "include/snd_exchannel_arm7.h"
 
-// Same shape as SND_StartExChannelPsg but for the two opcodes 0xe..0xf: marks the
-// request block kind 2, sets the 0x1f46 timeout at +0x3c and forwards it to
-// 0x022c864c.  No user word is stored.  Out-of-range opcodes give 0.
+// Same shape as SND_StartExChannelPsg for the two noise channels, 14 and 15.
 
 #pragma thumb on
 
-extern void SndEx_StartChannel(void *req, int arg);
-
-int SND_StartExChannelNoise(void *req, int arg)
+BOOL SND_StartExChannelNoise(SNDExChannel *chp, s32 length)
 {
-    unsigned char *p = (unsigned char *)req;
-    unsigned char op = p[0];
-    if (op < 0xe) return 0;
-    if (op > 0xf) return 0;
-    p[1] = 2;
-    *(unsigned short *)(p + 0x3c) = 0x1f46;
-    SndEx_StartChannel(req, arg);
-    return 1;
+    if (chp->myNo < 14) return FALSE;
+    if (chp->myNo > 15) return FALSE;
+    chp->type = SND_EX_CHANNEL_NOISE;
+    chp->wave.timer = 8006;
+    SndEx_StartChannel(chp, length);
+    return TRUE;
 }

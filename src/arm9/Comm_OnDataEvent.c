@@ -18,13 +18,15 @@ BOOL CommLink_CheckLeaving(void);
 BOOL CommSendQueue_IsIdle(void);
 void CommLink_SendKeepAlive(void);
 
-void Comm_OnDataEvent(const CommCallbackArg *arg)
+void Comm_OnDataEvent(void *arg)
 {
+    const WMStartMPCallback *cb = arg;
+
     if (Comm_HandleRequest()) {
         return;
     }
-    if (arg->result == 0) {
-        switch (arg->state) {
+    if (cb->errcode == 0) {
+        switch (cb->state) {
         case COMM_EVENT_MP_START:
             G_023bd698.unk_1c = 0;
             if (G_023bd698.aid == 0) {
@@ -51,7 +53,7 @@ void Comm_OnDataEvent(const CommCallbackArg *arg)
         case COMM_EVENT_MPACK_IND:
             break;
         }
-    } else if (arg->result != 9 && arg->result != 13 && arg->result != 15) {
+    } else if (cb->errcode != 9 && cb->errcode != 13 && cb->errcode != 15) {
         Comm_SetState(12);
     }
 }

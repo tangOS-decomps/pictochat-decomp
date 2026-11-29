@@ -15,7 +15,7 @@ void Comm_SetGameInfo(u16 tag, u8 unk_5)
     CommGameInfo info;
 
     if (tag == COMM_TAG_KEEP) {
-        MI_CpuCopy8(G_023bd698.buf_34, &info, sizeof(info));
+        MI_CpuCopy8(G_023bd698.gameInfo, &info, sizeof(info));
     } else {
         info.tag = tag;
     }
@@ -24,5 +24,5 @@ void Comm_SetGameInfo(u16 tag, u8 unk_5)
     info.room = CommChannels_GetRoom();
     info.unk_5 = unk_5;
     info.version = COMM_GAME_INFO_VERSION;
-    MI_CpuCopy8(&info, G_023bd698.buf_34, sizeof(info));
+    MI_CpuCopy8(&info, G_023bd698.gameInfo, sizeof(info));
 }

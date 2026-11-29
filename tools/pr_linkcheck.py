@@ -313,7 +313,7 @@ _LABEL = {
     "PARKED":       "⏸️ parked NONMATCHING (logic-correct, not byte-exact by declaration)",
     "NO-TOOLCHAIN": "❌ could not validate (no pinned mwccarm on the build box)",
 }
-_FAIL = {"NO-REPRO", "COMPILE-FAIL", "NO-TOOLCHAIN", "WRONG-TARGET"}
+_FAIL = {"NO-REPRO", "COMPILE-FAIL", "NO-TOOLCHAIN", "WRONG-TARGET", "DECLS"}
 
 
 def render_md(reports, bad):
@@ -376,6 +376,16 @@ def main():
             print(f"  {mark} {path}  ({rep['symbol'] or '?'}){rv}" + (f" -- {rep['detail']}" if rep['detail'] else ""))
             if rep["verdict"] in _FAIL:
                 bad.append((path, rep["verdict"]))
+
+    # Declarations and file type (tools/check_decls.py): a hand-typed SDK prototype or
+    # plain C in a .cpp compiles to the same bytes, so the byte check above cannot see it.
+    import check_decls  # noqa: E402
+    present = [p for p in files if (REPO / p).is_file()]
+    for path, line, rule, msg in check_decls.check(present):
+        reports.append({"file": path, "symbol": None, "verdict": "DECLS",
+                        "detail": f"line {line}: {rule}: {msg}"})
+        print(f"  DECLS   {path}:{line}  {rule}: {msg}")
+        bad.append((path, "DECLS"))
 
     if args.json:
         pathlib.Path(args.json).write_text(json.dumps(reports, indent=1))

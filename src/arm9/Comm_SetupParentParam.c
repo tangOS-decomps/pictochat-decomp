@@ -15,7 +15,7 @@ void Comm_SetupParentParam(void)
     G_023bd698.memberCount = 1;
     Comm_SetGameInfo(COMM_TAG_JOIN_LATER, G_023bd698.memberCount);
     G_023bd698.gameInfoLength = sizeof(CommGameInfo);
-    MIi_CpuClearFast(0, G_023bd698.parentParam, sizeof(CommParentParam));
+    MIi_CpuClearFast(0, G_023bd698.parentParam, sizeof(WMParentParam));
     G_023bd698.parentParam->ggid = 0;
     G_023bd698.parentParam->entryFlag = 1;
     G_023bd698.parentParam->maxEntry = COMM_MAX_ENTRY;
@@ -25,6 +25,6 @@ void Comm_SetupParentParam(void)
     G_023bd698.tgid++;
     G_023bd698.parentParam->tgid = G_023bd698.tgid;
     G_023bd698.parentParam->channel = G_023bd698.unk_0;
-    G_023bd698.parentParam->gameInfo = G_023bd698.buf_34;
-    G_023bd698.parentParam->gameInfoLength = G_023bd698.gameInfoLength;
+    G_023bd698.parentParam->userGameInfo = G_023bd698.gameInfo;
+    G_023bd698.parentParam->userGameInfoLength = G_023bd698.gameInfoLength;
 }

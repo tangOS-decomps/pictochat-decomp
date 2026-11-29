@@ -3,10 +3,10 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"
 
-void OS_WakeupThreadDirect(char *object)
+void OS_WakeupThreadDirect(OSThread *thread)
 {
     int state = OS_DisableInterrupts();
-    *(int *)(object + 0x48) = 1;
+    thread->state = OS_THREAD_STATE_READY;
     OSi_RescheduleThread();
     OS_RestoreInterrupts(state);
 }

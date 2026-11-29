@@ -5,13 +5,9 @@
 
 #pragma thumb on
 
-extern u8 G_023bd8a8[];         /* the same block from +8, as the callee sees it */
-
-void WMi_OnExit(void);
-
 void WMi_RegisterExitCallback(void)
 {
-    G_023bd8a0.unk_8 = WMi_OnExit;
-    G_023bd8a0.unk_c = 0;
-    PM_InsertPreSleepCallback(G_023bd8a8, 1000);
+    G_023bd8a0.exitCallbackInfo.callback = WMi_OnExit;
+    G_023bd8a0.exitCallbackInfo.arg = NULL;
+    PM_InsertPreSleepCallback(&G_023bd8a8, 1000);
 }

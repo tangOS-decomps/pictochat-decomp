@@ -3,8 +3,6 @@
 #include "include/wm_work.h"
 #include "include/nitro/wm/wm.h"
 
-enum { WM_APIID_RESET = 1 };
-
 int WM_Reset(WMCallbackFunc callback)
 {
     int result;

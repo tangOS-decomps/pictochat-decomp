@@ -1,32 +1,26 @@
-// The ARM7 sequence player table (16 players at 0x03805d7c) as the player-level
-// routines see it.
+// The ARM7 sequence players and tracks (SNDi_Work.player at 0x03805d7c and
+// SNDi_Work.track at 0x03805fbc) and the shared work block the driver reports
+// into. The structs are in include/nitro/snd/common/.
 #ifndef SND_SEQ_PLAYER_ARM7_H
 #define SND_SEQ_PLAYER_ARM7_H
 
-typedef struct SNDSeqPlayer {
-    unsigned char activeFlag : 1;       /* +0x00 */
-    unsigned char preparedFlag : 1;
-    unsigned char pauseFlag : 1;
-    unsigned char pad : 5;
-    unsigned char myNo;                 /* +0x01 */
-    unsigned char unk02[2];
-    unsigned char prio;                 /* +0x04 */
-    unsigned char volume;               /* +0x05 */
-    short extFader;                     /* +0x06 */
-    unsigned char tracks[16];           /* +0x08 */
-    unsigned short tempo;               /* +0x18 */
-    unsigned short tempoRatio;          /* +0x1a */
-    unsigned short tempoCounter;        /* +0x1c */
-    unsigned char unk1e[2];
-    void *bank;                         /* +0x20 */
-} SNDSeqPlayer;
+#include "include/nitro/snd/snd.h"
 
-typedef struct SNDSharedWork {
-    unsigned int finishCommandTag;      /* +0x00 */
-    unsigned int playerStatus;          /* +0x04 */
-} SNDSharedWork;
+extern SNDPlayer G_03805d7c[SND_PLAYER_NUM];    // SNDi_Work.player
+extern SNDTrack G_03805fbc[SND_TRACK_NUM];      // SNDi_Work.track
+extern SNDSharedWork *G_03805838;               // SNDi_SharedWork
 
-extern SNDSeqPlayer G_03805d7c[16];
-extern SNDSharedWork *G_03805838;
+// seq.c statics, here with symbols of their own.
+int SndSeq_AllocateTrack(void);
+SNDTrack *SndSeq_GetPlayerTrack(const SNDPlayer *player, int trackNo);
+void SndSeq_ClosePlayerTrack(SNDPlayer *player, int trackNo);
+void SndSeq_StopPlayer(SNDPlayer *player);
+void SndSeq_InitTrack(SNDTrack *track);
+void SndSeq_SetTrackMute(SNDTrack *track, SNDPlayer *player, int muteMode);
+void SndSeq_UpdateTrackChannels(SNDTrack *track, const SNDPlayer *player, int release);
+void SndSeq_ReleaseTrackChannels(SNDTrack *track, const SNDPlayer *player, int release);
+void SndSeq_FreeTrackChannels(SNDTrack *track);
+void SndSeq_ChannelCallback(SNDExChannel *chp, int status, void *userData);
+vs16 *SndSeq_GetVariablePtr(const SNDPlayer *player, int varNo);
 
 #endif

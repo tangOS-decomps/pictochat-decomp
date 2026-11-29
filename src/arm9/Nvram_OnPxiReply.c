@@ -2,8 +2,10 @@
 #pragma thumb on
 #include "include/nvram.h"
 
-// PXI tag 4 callback: records the reply and wakes the command loop.
-u16 Nvram_OnPxiReply(u32 tag, u32 data, BOOL err)
+// PXI tag 4 callback: records the reply and wakes the command loop. It hands the
+// result back in r0 although PXIFifoCallback returns nothing (the bytes reload it),
+// so Nvram_ReadUserInfo registers it through a cast.
+u16 Nvram_OnPxiReply(int tag, u32 data, BOOL err)
 {
     nvramState.result = (u8)data;
     nvramState.done = TRUE;

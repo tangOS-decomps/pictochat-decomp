@@ -3,7 +3,7 @@
 #include "include/nitro/os/system.h"
 
 // PXI handler for the pull-out channel.
-void CARDi_PulledOutCallback(u32 tag, u32 data, int err)
+void CARDi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err)
 {
     u32 command = data & CARD_PXI_COMMAND_MASK;
 

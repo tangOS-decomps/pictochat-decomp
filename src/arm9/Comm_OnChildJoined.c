@@ -11,7 +11,7 @@ void Comm_SetGameInfo(u16 tag, u8 unk_5);
 void Comm_SetWMGameInfo(void);
 void FUN_0232a648(u16 aid, const u8 *macAddress);
 
-void Comm_OnChildJoined(const CommParentEventArg *arg)
+void Comm_OnChildJoined(const WMStartParentCallback *arg)
 {
     G_023bd698.memberCount++;
     G_023bd698.unk_38 = 1;

@@ -3,16 +3,12 @@
 // Returns FALSE when the queue is full or the FIFO is busy and the caller
 // asked not to block.
 
-#include "include/snd_command.h"
-#include "include/pxi_fifo.h"
 #include "include/nitro/os/cache.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/pxi/fifo.h"
-#include "include/nitro/snd/snd.h"
+#include "include/snd_command.h"
 
 #pragma thumb on
-
-#define SND_COMMAND_IMMEDIATE 2
 
 BOOL SND_FlushCommand(u32 flags)
 {

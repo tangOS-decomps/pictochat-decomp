@@ -3,8 +3,6 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/systemCall.h"
 
-#define OS_IE_V_BLANK 1
-
 // Sleeps until the next V-blank interrupt has been handled.
 void OS_WaitVBlankIntr(void)
 {
