@@ -97,7 +97,7 @@ name=OS_InitAlloc module=arm7 addr=0x022c5e30 size=0xa4
 name=OS_InitException module=arm7 addr=0x022c5f78 size=0x44
 name=OSi_SetTimerReserved module=arm7 addr=0x022c614c size=0x18
 name=OS_InitTick module=arm7 addr=0x022c6168 size=0x70
-name=FUN_022c625c module=arm7 addr=0x022c625c size=0x98
+name=OS_GetTick module=arm7 addr=0x022c625c size=0x98
 name=FUN_022c6300 module=arm7 addr=0x022c6300 size=0x7c
 name=OS_InitAlarm module=arm7 addr=0x022c638c size=0x40
 name=FUN_022c63f0 module=arm7 addr=0x022c63f0 size=0x128

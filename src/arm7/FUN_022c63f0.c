@@ -27,7 +27,7 @@ typedef struct TList {
     TNode *tail;                 /* +0x08 */
 } TList;
 
-extern unsigned long long FUN_022c625c(void);
+extern unsigned long long OS_GetTick(void);
 extern void FUN_022c6300(TNode *n);
 
 extern TList G_03805200;
@@ -38,7 +38,7 @@ void FUN_022c63f0(TNode *p, unsigned long long when)
     TNode *last;
 
     if (p->interval != 0) {
-        unsigned long long now = FUN_022c625c();
+        unsigned long long now = OS_GetTick();
         when = p->start;
         if (when < now) {
             when = when + p->interval * ((now - when) / p->interval + 1);

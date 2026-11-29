@@ -5,7 +5,7 @@
 // usual interrupt-off critical section publishes the handler/user argument and
 // links the block in at `tick` ticks past the current tick count.
 // The 64-bit `tick` rides in r1:r2 (APCS does not even-align long long), and
-// FUN_022c625c hands its 64-bit result back in r0:r1.
+// OS_GetTick hands its 64-bit result back in r0:r1.
 //
 // NOTE: FUN_022c6e94 is called here with no argument set up; src/arm7/
 // FUN_022c4914.c declares it as taking an unsigned short.  This call site only
@@ -22,7 +22,7 @@ typedef struct Alarm651c {
 extern void FUN_022c6e94(void);
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
-extern long long FUN_022c625c(void);
+extern long long OS_GetTick(void);
 extern void FUN_022c63f0(Alarm651c *alarm, long long when);
 
 void FUN_022c651c(Alarm651c *alarm, long long tick, void (*handler)(void *),
@@ -38,6 +38,6 @@ void FUN_022c651c(Alarm651c *alarm, long long tick, void (*handler)(void *),
     alarm->f20 = 0;
     alarm->handler = handler;
     alarm->arg = arg;
-    FUN_022c63f0(alarm, tick + FUN_022c625c());
+    FUN_022c63f0(alarm, tick + OS_GetTick());
     OS_RestoreInterrupts(state);
 }

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c625c name=FUN_022c625c
+// decomp: module=arm7 addr=0x022c625c name=OS_GetTick
 // flags: -O4,s -noThumb
 
 typedef unsigned long long OSTick;
@@ -20,7 +20,7 @@ extern void OS_RestoreInterrupts(int state);
 #define REG_IF          (*(volatile unsigned int *)0x04000214)
 #define OS_IE_TIMER0    0x8
 
-OSTick FUN_022c625c(void)
+OSTick OS_GetTick(void)
 {
     int enabled = OS_DisableInterrupts();
     volatile unsigned short countL;
