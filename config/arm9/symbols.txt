@@ -876,7 +876,7 @@ name=__must_round module=unk_autoload_0 addr=0x023348fc size=0x4a
 name=__dorounddecup module=unk_autoload_0 addr=0x02334948 size=0x32
 name=__rounddec module=unk_autoload_0 addr=0x02334980 size=0x24
 name=__ull2dec module=unk_autoload_0 addr=0x023349a4 size=0x72
-name=FUN_02334a18 module=unk_autoload_0 addr=0x02334a18 size=0x106
+name=__timesdec module=unk_autoload_0 addr=0x02334a18 size=0x106
 name=__str2dec module=unk_autoload_0 addr=0x02334b20 size=0x60
 name=FUN_02334b80 module=unk_autoload_0 addr=0x02334b80 size=0x194
 name=FUN_02334dbc module=unk_autoload_0 addr=0x02334dbc size=0xf8
