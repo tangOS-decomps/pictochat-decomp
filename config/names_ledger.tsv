@@ -33,3 +33,7 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	unk_autoload_0	0x023215d0	FUN_023215d0	TextCanvas_GetMain	coined	sets isMainScreen=1 and pixels=G_0236db74 on canvas G_0236db34.main and returns it
 2026-11-28	unk_autoload_0	0x023215e4	FUN_023215e4	TextCanvas_GetSub	coined	same as TextCanvas_GetMain for the sub canvas with pixels=G_0237db74
 2026-11-28	unk_autoload_0	0x02321600	FUN_02321600	TextCanvas_Init	coined	resets canvas via 0232e084, applies user language, sets charBase from VRAM offset>>7, clears 0x10000-byte pixel buffer
+2026-11-28	unk_autoload_0	0x02321708	FUN_02321708	TextSprite_LoadCharacters	coined	flushes the sprite's slice of the canvas pixel buffer and copies it to main or sub OBJ VRAM at charNo*0x80, then sets loaded
+2026-11-28	unk_autoload_0	0x02321770	FUN_02321770	TextCanvas_LoadPendingSprites	coined	walks the canvas sprite list (0232e178) and calls TextSprite_LoadCharacters on every sprite not yet loaded
+2026-11-28	unk_autoload_0	0x02321798	FUN_02321798	Oam_GetObjDimensions	coined	switch over the 12 OBJ shape|size codes writing width and height in pixels (8..64); used for TextSprite cell sizes
+2026-11-28	unk_autoload_0	0x02321864	FUN_02321864	Oam_GetObjSizeForArea	coined	rounds width and height up to 8px tiles and picks the OBJ shape|size code that covers them (square or wide)

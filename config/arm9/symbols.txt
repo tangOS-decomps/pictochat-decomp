@@ -74,10 +74,10 @@ name=FUN_02321664 module=unk_autoload_0 addr=0x02321664 size=0x1c
 name=FUN_02321684 module=unk_autoload_0 addr=0x02321684 size=0x30
 name=FUN_023216b4 module=unk_autoload_0 addr=0x023216b4 size=0x26
 name=FUN_023216e0 module=unk_autoload_0 addr=0x023216e0 size=0x24
-name=FUN_02321708 module=unk_autoload_0 addr=0x02321708 size=0x66
-name=FUN_02321770 module=unk_autoload_0 addr=0x02321770 size=0x26
-name=FUN_02321798 module=unk_autoload_0 addr=0x02321798 size=0xb6
-name=FUN_02321864 module=unk_autoload_0 addr=0x02321864 size=0x5e
+name=TextSprite_LoadCharacters module=unk_autoload_0 addr=0x02321708 size=0x66
+name=TextCanvas_LoadPendingSprites module=unk_autoload_0 addr=0x02321770 size=0x26
+name=Oam_GetObjDimensions module=unk_autoload_0 addr=0x02321798 size=0xb6
+name=Oam_GetObjSizeForArea module=unk_autoload_0 addr=0x02321864 size=0x5e
 name=FUN_023218cc module=unk_autoload_0 addr=0x023218cc size=0x74
 name=FUN_02321940 module=unk_autoload_0 addr=0x02321940 size=0x126
 name=FUN_02321a6c module=unk_autoload_0 addr=0x02321a6c size=0x16c

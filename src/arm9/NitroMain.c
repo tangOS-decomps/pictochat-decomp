@@ -53,7 +53,7 @@ extern void FUN_02338cbc(void *param);
 extern void Input_EnableTouch(void);
 extern void Oam_FinishFrame(void);
 extern void TextCanvas_GetMain(void);
-extern void FUN_02321770(void);
+extern void TextCanvas_LoadPendingSprites(void);
 extern void TextCanvas_GetSub(void);
 extern void FUN_02322b90(void);
 extern void FUN_0232d250(void);
@@ -130,9 +130,9 @@ void NitroMain(void)
     for (;;) {
         Oam_FinishFrame();
         TextCanvas_GetMain();
-        FUN_02321770();
+        TextCanvas_LoadPendingSprites();
         TextCanvas_GetSub();
-        FUN_02321770();
+        TextCanvas_LoadPendingSprites();
         FUN_02322b90();
 
         result = FUN_0232d168();
