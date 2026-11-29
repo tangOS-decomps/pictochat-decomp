@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x02329a5c name=FUN_02329a5c
+// decomp: module=unk_autoload_0 addr=0x02329a5c name=Comm_InitializeWM
 extern int WM_Initialize(void *, void (*)(void), unsigned short);
 extern void FUN_02329bd8(int);
 extern void FUN_02329a8c(void);
@@ -9,7 +9,7 @@ typedef struct {
     void *data;
 } G_023BD5E0;
 
-int FUN_02329a5c(void)
+int Comm_InitializeWM(void)
 {
     void (*cb)(void) = FUN_02329a8c;
     G_023BD5E0 *g = (G_023BD5E0 *)0x023BD5E0;
