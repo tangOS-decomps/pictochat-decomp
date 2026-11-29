@@ -4,11 +4,11 @@
 #pragma thumb on
 
 void Comm_SetState(int state);
-void FUN_0232b0d0(void);
+void Comm_StartWMMP(void);
 
 void Comm_OnConnected(const CommConnectArg *arg)
 {
     Comm_SetState(8);
     G_023bd698.aid = arg->aid;
-    FUN_0232b0d0();
+    Comm_StartWMMP();
 }

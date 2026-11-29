@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232b0d0 name=FUN_0232b0d0
+// decomp: module=unk_autoload_0 addr=0x0232b0d0 name=Comm_StartWMMP
 extern int Comm_HasFailed(void);
 extern void CommPort_Reset(void);
 extern void CommSendQueue_Clear(void);
@@ -7,7 +7,7 @@ extern int WM_StartMPEx(void (*)(void), int, unsigned short, int, unsigned short
 extern void Comm_SetState(int);
 extern int G_023bd698[];
 
-void FUN_0232b0d0(void)
+void Comm_StartWMMP(void)
 {
     if (Comm_HasFailed() == 0)
     {

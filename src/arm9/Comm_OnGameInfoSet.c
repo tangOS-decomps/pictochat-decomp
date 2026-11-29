@@ -5,7 +5,7 @@
 
 BOOL Comm_HandleRequest(void);
 void Comm_SetState(int state);
-void FUN_0232b0d0(void);
+void Comm_StartWMMP(void);
 
 void Comm_OnGameInfoSet(const CommCallbackArg *arg)
 {
@@ -14,7 +14,7 @@ void Comm_OnGameInfoSet(const CommCallbackArg *arg)
     }
     if (arg->result == 0) {
         if (G_023bd698.unk_1c != 0) {
-            FUN_0232b0d0();
+            Comm_StartWMMP();
         }
     } else if (G_023bd698.unk_1c != 0) {
         Comm_SetState(12);
