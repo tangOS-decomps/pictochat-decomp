@@ -890,9 +890,9 @@ name=FUN_0233538c module=unk_autoload_0 addr=0x0233538c size=0x360
 name=FUN_02335708 module=unk_autoload_0 addr=0x02335708 size=0x3b0
 name=FUN_02335abc module=unk_autoload_0 addr=0x02335abc size=0x9c
 name=FUN_02335b58 module=unk_autoload_0 addr=0x02335b58 size=0x8c
-name=FUN_02335da4 module=unk_autoload_0 addr=0x02335da4 size=0x140
+name=_ll_udiv module=unk_autoload_0 addr=0x02335da4 size=0x140
 name=FUN_02335db0 module=unk_autoload_0 addr=0x02335db0 size=0x3c
-name=FUN_02335dec module=unk_autoload_0 addr=0x02335dec size=0x20
+name=_ull_mul module=unk_autoload_0 addr=0x02335dec size=0x20
 name=_s32_div_f module=unk_autoload_0 addr=0x02335e0c size=0x84
 name=_u32_div_f module=unk_autoload_0 addr=0x02336018 size=0x8
 name=FUN_02336020 module=unk_autoload_0 addr=0x02336020 size=0x50

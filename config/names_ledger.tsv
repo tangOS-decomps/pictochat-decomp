@@ -117,3 +117,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02331c5c	FUN_02331c5c	OS_IsTickAvailable	coined	
 2026-11-29	unk_autoload_0	0x02331dac	FUN_02331dac	OS_EndAlarm	coined	
 2026-11-29	unk_autoload_0	0x02331dd4	FUN_02331dd4	OS_CreateAlarm	coined	
+2026-11-29	unk_autoload_0	0x02335da4	FUN_02335da4	_ll_udiv	coined	
+2026-11-29	unk_autoload_0	0x02335dec	FUN_02335dec	_ull_mul	coined	
