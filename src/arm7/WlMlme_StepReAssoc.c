@@ -35,7 +35,7 @@ extern void FUN_037c5628(int cls, int id);
 extern void WlWork_SetAlarm(unsigned int ms, void *handler);
 extern void WlTask_CompleteRequest(void);
 extern void FUN_022dec8c(int a);
-extern void FUN_022df00c(int a, int b);
+extern void WlTx_FlushList(unsigned int queue, int unlink);
 extern void FUN_0230eae8(void);
 
 
@@ -59,7 +59,7 @@ void WlMlme_StepReAssoc(void)
         break;
     case 0x63:
         FUN_022dec8c(1);
-        FUN_022df00c(1, 0);
+        WlTx_FlushList(1, 0);
         job->state = 0;
         WlTask_CompleteRequest();
         break;
