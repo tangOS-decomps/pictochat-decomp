@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02332bb0 name=CTRDGi_PulledOutCallback
 #include "include/ctrdg_pxi.h"
-
-void OSi_TerminateAfterExitHook(void);
+#include "include/nitro/os/system.h"
 
 // PXI handler for Game Pak pull-out reports.
 void CTRDGi_PulledOutCallback(u32 tag, u32 data, BOOL err)

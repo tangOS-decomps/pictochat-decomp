@@ -3,14 +3,13 @@
 // interrupts are masked, since the reply could never arrive otherwise.
 
 #include "include/pm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/pxi/fifo.h"
 
 #pragma thumb on
 
 #define OS_INTRMODE_IRQ_DISABLE 0x80
 #define REG_IME (*(volatile u16 *)0x04000208)
-
-u32 OS_GetCpsrIrq(void);
-void PXIi_HandlerRecvFifoNotEmpty(void);
 
 void PMi_ForceWaitBusy(void)
 {

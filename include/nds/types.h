@@ -21,6 +21,17 @@ typedef volatile s16  vs16;
 typedef volatile s32  vs32;
 typedef volatile s64  vs64;
 
+typedef int BOOL;
+
+#ifndef TRUE
+#define TRUE 1
+#define FALSE 0
+#endif
+
+#ifndef NULL
+#define NULL 0
+#endif
+
 #define REG32(addr) (*(vu32 *)(addr))
 #define REG16(addr) (*(vu16 *)(addr))
 #define REG8(addr)  (*(vu8 *)(addr))

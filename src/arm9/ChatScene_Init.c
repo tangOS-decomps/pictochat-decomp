@@ -1,4 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023279bc name=ChatScene_Init
+#include "include/nitro/gx/gx_load.h"
+#include "include/nitro/mi/memory.h"
 
 // Sub-screen setup for the chat scene: palettes, BG0, OBJ characters, the
 // nickname/label text sprites, sub-text slots, the draw canvas and dialogs.
@@ -26,24 +28,20 @@ extern char G_023a068c[];
 extern char G_023a06cc[];
 extern char G_023a0098[];
 
-struct State {
+typedef struct State {
     char pad00[0x20];
     int f20;    /* 0x20 */
-};
+} State;
 
 extern struct State G_0239fe68;
 
 #define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
 #define REG_DB_BG0OFS  (*(volatile int *)0x04001010)
 
-extern void MIi_CpuClearFast(int, void *, int);
 extern void Keyboard_CancelPress(void);
 extern void RepeatTimer_InitDefault(void *);
-extern void GXS_LoadOBJPltt(void *, int, int);
 extern int Owner_GetFavoriteColor(void);
 extern void SubScreen_LoadColorPalette(void);
-extern void GXS_LoadBGPltt(void *, int, int);
-extern void GXS_LoadBG0Scr(void *, int, int);
 extern void *Oam_GetSubBuffer(void);
 extern void OamBuffer_Reset(void *);
 extern void OamBuffer_LoadCharacters(void *, void *);

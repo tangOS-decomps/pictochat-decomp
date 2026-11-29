@@ -4,6 +4,7 @@
 #pragma thumb on
 
 #include "include/snd_seq_player_arm7.h"
+#include "include/nitro/snd/snd.h"
 
 extern unsigned char *SndSeq_GetPlayerTrack(SNDSeqPlayer *player, int trackNo);
 

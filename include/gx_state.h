@@ -66,8 +66,6 @@ extern GXState G_023c1914;
 extern u16 G_023c1912;
 
 void GX_InitGXState(void);
-void MIi_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size, BOOL dmaEnable);
-void MIi_CpuClear32(u32 data, void *dest, u32 size);
 
 #ifdef __cplusplus
 }

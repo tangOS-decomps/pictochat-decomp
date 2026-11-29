@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c7ba0 name=SND_StopIntervalTimer
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
 
 #pragma thumb on
 

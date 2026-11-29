@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c63f0 name=OSi_InsertAlarm
 // flags: -O4,s -noThumb
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/tick.h"
 
 // Arms one timer node and links it into the global due-ordered list at
 // 0x03805200.  For a periodic node (non-zero 64-bit interval at +0x1c) the
@@ -26,9 +28,6 @@ typedef struct TList {
     TNode *head;                 /* +0x04 */
     TNode *tail;                 /* +0x08 */
 } TList;
-
-extern unsigned long long OS_GetTick(void);
-extern void OSi_SetTimer(TNode *n);
 
 extern TList G_03805200;
 

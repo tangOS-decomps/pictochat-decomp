@@ -2,6 +2,7 @@
 // flags: -O4,s -noThumb
 //
 // Request handler: a parent re-sends the MP frame to the children in the request's poll bitmap.
+#include "include/nitro/wm/wm_sp.h"
 
 typedef struct Status {
     unsigned short state;       /* +0x0 */
@@ -19,7 +20,6 @@ typedef struct Req {
 } Req;
 
 extern StatusRef G_023190dc;
-extern void WMSP_ResumeMaMP(int pollBitmap);
 
 void WMSP_KickNextMP_Resume(Req *req)
 {

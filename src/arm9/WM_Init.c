@@ -1,9 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x0232c210 name=WM_Init
 #include "include/wm_system.h"
+#include "include/nitro/wm/wm.h"
 
 #pragma thumb on
-
-u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 mask);
 
 u32 WM_Init(void *sysBuf, u16 dmaNo)
 {

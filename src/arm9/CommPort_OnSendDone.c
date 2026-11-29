@@ -1,24 +1,25 @@
 // decomp: module=unk_autoload_0 addr=0x0232bf8c name=CommPort_OnSendDone
+#include "include/nitro/mi/memory.h"
 
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct Hdr {
+typedef struct Hdr {
     u16 kind;
     u16 len;
     u8 chan;
     u8 pad05;
     u8 slice;
     u8 last;
-    int cursor;
-};
+    int curstypedef or;
+} Hdr;
 
 struct Msg {
     char pad00[0xa];
     u16 kind;       /* 0x0a */
     char pad0c[8];
-    void *data;     /* 0x14 */
-};
+    void *data;typedef      /* 0x14 */
+} Msg;
 
 struct Ctx {
     char pad00[0xc];
@@ -34,7 +35,7 @@ struct Ctx {
     char pad30[8];
     volatile int flag;  /* 0x38 */
     void (*done)(int, void *, int);  /* 0x3c */
-};
+} Ctx;
 
 extern struct Ctx G_023bd814;   /* pool 0x0232c084 */
 extern char G_023bd854[];       /* pool 0x0232c088 */
@@ -42,7 +43,6 @@ extern char *G_02369d04;        /* pool 0x0232c094 */
 
 extern int CommRing_IsEmpty(void *);
 extern void CommRing_Pop(void *, void *, int);
-extern void MI_CpuCopy8(const void *src, void *dst, int len);
 extern void CommSendQueue_Add(int, void *, u16, int, void *);
 extern int CommLink_GetAid(void);
 extern void CommPort_HostNextAnnounce(void);

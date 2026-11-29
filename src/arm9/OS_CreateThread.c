@@ -1,5 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x02330da0 name=OS_CreateThread
 #include "include/os_thread.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/context.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 // stack is the high end; the thread starts in func(arg) and falls into
 // OS_ExitThread when func returns.

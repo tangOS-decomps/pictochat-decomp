@@ -1,14 +1,14 @@
 // decomp: module=unk_autoload_0 addr=0x0232c184 name=CommSendQueue_Pump
 #include "include/comm_state.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/wm/wm.h"
 
 #pragma thumb on
 
 #define SEND_PRIORITY 2
 
 BOOL CommRing_IsEmpty(CommRing *ring);
-void MI_CpuFill8(void *dest, u8 value, u32 size);
 BOOL CommRing_Pop(CommRing *ring, void *dest, u32 size);
-int WM_SetMPDataToPortEx(void (*callback)(void *), void *arg, void *data, u16 size, u16 aidMask, u16 port, u16 priority);
 void CommSendQueue_OnSent(void *arg);
 
 void CommSendQueue_Pump(void)

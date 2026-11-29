@@ -4,7 +4,6 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-
 void DrawCanvas_HandleKey(DrawCanvas *canvas, int key)
 {
     u16 last;

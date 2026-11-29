@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c5d90 name=OS_FreeToHeap
 // flags: -O4,s -noThumb
+#include "include/nitro/os/arena.h"
+#include "include/nitro/os/interrupt.h"
 
 typedef struct Cell {
     struct Cell *prev;
@@ -25,8 +27,6 @@ typedef struct OSHeapInfo {
 
 extern OSHeapInfo *G_03805168[];
 
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
 extern Cell *DLExtract(Cell *list, Cell *cell);
 extern Cell *DLInsert(Cell *list, Cell *cell);
 

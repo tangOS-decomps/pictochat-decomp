@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x023305e8 name=OS_WaitIrq
 #include "include/os_thread.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 #pragma thumb off
 

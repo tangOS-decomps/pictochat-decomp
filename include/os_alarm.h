@@ -45,19 +45,7 @@ extern OSAlarmStatics G_023c0af0;
 #define OS_TIMER_1 1
 #define OS_IE_TIMER1 (1 << 4)
 
-void OSi_AlarmHandler(void *arg);   // OSi_AlarmHandler (no symbols.txt row)
 
-void OS_InitAlarm(void);
-void OS_EndAlarm(void);
-void OS_CreateAlarm(OSAlarm *alarm);
-void OSi_SetTimer(OSAlarm *alarm);
-void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);
-void OS_SetAlarm(OSAlarm *alarm, OSTick tick, OSAlarmHandler handler, void *arg);
-void OS_CancelAlarm(OSAlarm *alarm);
-void OSi_ArrangeTimer(void);
-void OS_SetAlarmTag(OSAlarm *alarm, u32 tag);
-void OS_CancelAlarms(u32 tag);
-void OSi_TerminateAfterExitHook(void);
 
 #ifdef __cplusplus
 }

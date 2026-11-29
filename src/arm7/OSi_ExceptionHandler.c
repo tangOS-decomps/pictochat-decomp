@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c5fcc name=OSi_ExceptionHandler
 // flags: -noThumb
+#include "include/nitro/os/context.h"
+#include "include/nitro/os/exception.h"
 
 // HAND-ASM: exception entry. Hands off to the debugger hook if one is set, otherwise
 // switches to the exception stack, records and reports the context for abort and
@@ -7,7 +9,6 @@
 
 extern unsigned int G_03805194[];
 extern unsigned int G_03806000[];
-extern void OSi_GetAndDisplayContext(void);
 
 asm void OSi_ExceptionHandler(void)
 {

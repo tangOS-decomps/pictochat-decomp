@@ -3,10 +3,9 @@
 // even with interrupts masked, so swap in that wait method for the call.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
-
-u32 PM_ForceToPowerOffAsync(PMCallback callback, void *arg);
 
 u32 PMi_ForceToPowerOff(void)
 {

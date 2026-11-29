@@ -67,13 +67,7 @@ extern SNDSharedWork G_023c19c0;               // sSharedWork
 extern SNDSharedWork *G_023c34a0;              // SNDi_SharedWork
 extern SNDAlarm G_023c3440[SND_ALARM_NUM];     // sAlarm
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
-SNDCommand *SND_AllocCommand(u32 flags);
-void SND_PushCommand(SNDCommand *command);
-BOOL SND_FlushCommand(u32 flags);
-const SNDCommand *SND_RecvCommandReply(u32 flags);
 void PushCommand_impl(int id, u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 BOOL SND_IsFinishedCommandTag(u32 tag);
 int SND_CountFreeCommand(void);
@@ -87,9 +81,6 @@ void SNDi_PxiFifoCallback(int tag, u32 data, BOOL err);
 void SNDi_InitSharedWork(SNDSharedWork *work);
 u32 SNDi_GetFinishedCommandTag(void);
 
-void OS_SpinWaitSysCycles(u32 cycles);
-void DC_FlushRange(const void *start, u32 size);
-void DC_InvalidateRange(void *start, u32 size);
 
 #ifdef __cplusplus
 }

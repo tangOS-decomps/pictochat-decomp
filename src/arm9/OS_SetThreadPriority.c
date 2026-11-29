@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02330ffc name=OS_SetThreadPriority
 #include "include/os_thread.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 int OS_SetThreadPriority(OSThread *thread, u32 prio)
 {

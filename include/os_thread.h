@@ -1,6 +1,11 @@
 #ifndef OS_THREAD_H
 #define OS_THREAD_H
 
+#ifdef SDK_ARM7
+// The ARM7 build links its own copy of os_thread.c, with a shorter OSContext.
+#include "include/os_thread_arm7.h"
+#else
+
 // NitroSDK os_thread.c: threads, their run queues and the mutexes they hold.
 
 #include "include/os_irq.h"
@@ -127,49 +132,21 @@ static inline OSThread *OS_GetCurrentThread(void)
     return G_023c07e0.current;
 }
 
-u32 OS_GetProcMode(void);     // OS_GetProcMode
-int OS_SaveContext(OSContext *context);
-void OS_LoadContext(OSContext *context);
-void OS_InitContext(OSContext *context, void (*newpc)(void *), void *newsp);
-u32 OS_DisableScheduler(void);
-u32 OS_EnableScheduler(void);
-void OSi_TerminateAfterExitHook(void);
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
-void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread);
 OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);
-OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
-OSMutex *OSi_RemoveMutexLinkFromQueue(OSMutexQueue *queue);
-void OSi_InsertThreadToList(OSThread *thread);
-void OSi_RemoveThreadFromList(OSThread *thread);
-void OSi_RescheduleThread(void);
 void OS_ExitThread(void);
-void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg);
-void OSi_ExitThread(void *arg);
-void OSi_ExitThread_Destroy(void);
-void OS_SleepThread(OSThreadQueue *queue);
-void OS_WakeupThread(OSThreadQueue *queue);
 void OS_WakeupThreadDirect(OSThread *thread);
 void OS_RescheduleThread(void);
-void OS_InitThread(void);
-void OS_InitMutex(OSMutex *mutex);
-void OS_LockMutex(OSMutex *mutex);
-void OS_UnlockMutex(OSMutex *mutex);
-void OSi_UnlockAllMutex(OSThread *thread);
-void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
-void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
-OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback);
-void OSi_IdleThreadProc(void *arg);   // OSi_IdleThreadProc (no symbols.txt row)
 void OS_SetThreadDestructor(OSThread *thread, void (*destructor)(void *));
-void MIi_CpuClear32(u32 value, void *dst, u32 size);      // MIi_CpuClear32
 OSThread *OS_SelectThread(void);
 int OS_SetThreadPriority(OSThread *thread, u32 prio);
 
 #ifdef __cplusplus
 }
 #endif
+
+#endif // SDK_ARM7
 
 #endif // OS_THREAD_H

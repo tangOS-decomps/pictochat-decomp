@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02329a5c name=Comm_InitializeWM
-extern int WM_Initialize(void *, void (*)(void), unsigned short);
+#include "include/nitro/wm/wm.h"
+
 extern void Comm_SetState(int);
 extern void Comm_OnInitialized(void);
 

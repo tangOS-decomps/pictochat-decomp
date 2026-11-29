@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c486c name=OS_EnableIrqMask
 // flags: -noThumb
+#include "include/nitro/os/interrupt.h"
 
 // OS_EnableIrqMask: disables interrupts, ORs the requested bits into REG_IE
 // (0x04000210), restores the previous REG_IME and returns the old REG_IE.

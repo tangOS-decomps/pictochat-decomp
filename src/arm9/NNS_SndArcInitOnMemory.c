@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232f4ac name=NNS_SndArcInitOnMemory
 #include "include/nns_sndarc.h"
+#include "include/nitro/mi/memory.h"
 
 void NNS_SndArcInitOnMemory(NNSSndArc *arc, void *data)
 {

@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330cc0 name=OS_InitThread
 #include "include/os_thread.h"
-
-void OSi_IdleThreadProc(void *arg);
+#include "include/nitro/os/thread.h"
 
 // Linker-defined values with no symbols.txt rows; they go by their linked
 // values: the system stack size (0 here, meaning "the rest of DTCM"), the

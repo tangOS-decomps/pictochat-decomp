@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c73a0 name=PXI_SetFifoRecvCallback
 // flags: -O4,s
+#include "include/nitro/pxi/fifo.h"
 
 // Installs (or clears) the handler for slot `idx` in the table at G_0380525c
 // and keeps the matching bit of the enable mask at 0x02ffff8c in sync, with

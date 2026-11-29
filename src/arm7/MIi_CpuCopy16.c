@@ -1,9 +1,10 @@
 // decomp: module=arm7 addr=0x022c6fac name=MIi_CpuCopy16
 // flags: -noThumb
+#include "include/nitro/mi/memory.h"
 
 // HAND-ASM: copies size bytes in 16-bit units.
 
-asm void MIi_CpuCopy16(const void *src, void *dest, unsigned int size)
+asm void MIi_CpuCopy16(const void *srcp, void *destp, u32 size)
 {
         mov     ip, #0
 @loop:

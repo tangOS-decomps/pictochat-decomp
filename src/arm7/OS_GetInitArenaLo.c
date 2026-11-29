@@ -8,6 +8,7 @@
 //
 // The two `ldr rX,[pc,...]` of 0x03807258 are symbol relocations, not folded
 // constants - that is why the comparisons against 0x03800000 survive -O4.
+#include "include/nitro/os/arena.h"
 
 extern char G_0231966c[];
 extern char G_03807258[];

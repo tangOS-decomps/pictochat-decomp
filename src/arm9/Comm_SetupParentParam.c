@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232a57c name=Comm_SetupParentParam
 #include "include/comm_state.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 
@@ -7,7 +8,6 @@
 #define COMM_PACKET_SIZE 0xc0
 
 void Comm_SetGameInfo(u16 tag, u8 unk_5);
-void MIi_CpuClearFast(u32 value, void *dest, u32 size);
 u32 CommLink_NextRandom(void);
 
 void Comm_SetupParentParam(void)

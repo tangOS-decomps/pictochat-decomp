@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022c8290 name=SND_AllocExChannel
 // flags: -O4,s
 #include "include/snd_exchannel_arm7.h"
+#include "include/nitro/snd/snd.h"
 #pragma thumb on
 
 typedef struct SNDiChannelLocks {
@@ -12,8 +13,6 @@ extern SNDiChannelLocks G_03805814;
 extern const unsigned char G_038045e4[SND_CHANNEL_NUM];   /* channel allocation order */
 extern const unsigned char G_038045e0[4];                 /* volume shift per divider */
 extern SNDExChannel G_0380583c[SND_CHANNEL_NUM];
-
-extern void SND_InitLfoParam(SNDLfo *lfo);
 
 SNDExChannel *SND_AllocExChannel(unsigned int chBitMask, int prio, int strongRequest,
                            SNDExChannelCallback callback, void *callbackData)

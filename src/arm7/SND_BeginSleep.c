@@ -1,9 +1,9 @@
 // decomp: module=arm7 addr=0x022c7574 name=SND_BeginSleep
 // flags: -O4,s
+#include "include/nitro/os/systemCall.h"
 
 #pragma thumb on
 
-extern void SVC_SoundBiasReset(int wait);
 extern void FUN_022c7394(unsigned int cycles);  /* veneer to OS_SpinWait */
 extern void FUN_022ca91c(int on);
 

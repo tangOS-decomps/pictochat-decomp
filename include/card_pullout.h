@@ -40,7 +40,6 @@ typedef struct CARDiPullOutStatics {
 extern CARDiPullOutStatics G_023c1300;
 #define CARDi_PullOut G_023c1300
 
-void CARD_InitPulledOutCallback(void);
 void CARDi_PulledOutCallback(u32 tag, u32 data, int err);
 void CARDi_NotifyEvent(u32 event, void *arg);
 void CARD_TerminateForPulledOut(void);

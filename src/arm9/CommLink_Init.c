@@ -1,12 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x0232a264 name=CommLink_Init
 #include "include/comm_state.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/tick.h"
 
 #pragma thumb on
 
 void CommPort_Init(u32 size);
 void CommSendQueue_Init(void);
-void OS_CreateAlarm(void *alarm);
-u32 OS_GetTick(void);
 void CommLink_Reset(void);
 
 void CommLink_Init(void)

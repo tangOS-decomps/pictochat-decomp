@@ -3,6 +3,7 @@
 // calibration, clamping to the 256x192 screen. Copies as-is when there is none.
 
 #include "include/tp.h"
+#include "include/nitro/spi/tp.h"
 
 #pragma thumb on
 

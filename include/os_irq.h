@@ -72,15 +72,8 @@ static inline u16 OS_RestoreIrq(u16 enable)
     return prep;
 }
 
-OSIrqMask OS_SetIrqMask(OSIrqMask intr);
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
-OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
-void OS_SetIrqStackChecker(void);
-void OS_InitIrqTable(void);
 void OS_WaitIrq(int clear, OSIrqMask irqFlags);
-void OS_SetIrqFunction(OSIrqMask intrBit, OSIrqFunction function);
-void OSi_EnterTimerCallback(u32 timerNo, void (*callback)(void *), void *arg);
 
 #ifdef __cplusplus
 }

@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330be8 name=OSi_InsertThreadToList
 #include "include/os_thread.h"
+#include "include/nitro/os/thread.h"
 
 // Links the thread into the all-threads list, after every thread of
 // equal or higher priority.

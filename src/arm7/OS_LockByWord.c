@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c49c8 name=OS_LockByWord
 // flags: -O4,s -noThumb
+#include "include/nitro/os/spinlock.h"
 
 // Spins on OSi_DoTryLockByWord (FIQ left enabled) until the lock is free,
 // waiting 0x400 BIOS loops between tries. Returns the last result.
@@ -10,7 +11,6 @@ typedef struct OSLockWord {
     unsigned short extension;
 } OSLockWord;
 
-extern int OSi_DoTryLockByWord(unsigned short id, OSLockWord *lockp, void (*ctrl)(void), int disableFiq);
 extern void FUN_022c49bc(int count);  /* veneer to SVC_WaitByLoop */
 int OS_LockByWord(unsigned short id, OSLockWord *lockp, void (*ctrl)(void))
 {

@@ -5,7 +5,6 @@
 
 #pragma thumb on
 
-
 BOOL RTCi_ReadRawDateTimeAsync(void)
 {
     return RtcSendPxiCommand(RTC_PXI_COMMAND_READ_DATETIME);

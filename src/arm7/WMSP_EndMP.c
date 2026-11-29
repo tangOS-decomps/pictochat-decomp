@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d30f4 name=WMSP_EndMP
 // flags: -O4,s -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 // Tears the session down from state 9/0xa into 7/8.  Anything else is rejected
 // straight away with indication (0x10, 3).  The teardown runs the two shutdown
@@ -20,12 +21,9 @@ extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *ind);
 extern int FUN_037cb520(void);
 extern void FUN_037cb534(int state);
-extern void WMSP_CancelVAlarm(void);
 extern void FUN_022ce658(void);
 extern unsigned short *WlReq_SetParam0216(unsigned short *buf, unsigned short a);
 extern unsigned short *WlReq_MaClrData(unsigned short *buf, unsigned short a);
-extern void WMSP_ReplyEndMPError(unsigned short code, unsigned short status);
-extern void WMSP_CleanSendQueue(unsigned short aidBitmap);
 
 typedef struct Blk30f4 {
     unsigned short state; /* +0x00 */

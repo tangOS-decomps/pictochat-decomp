@@ -1,5 +1,15 @@
 // decomp: module=unk_autoload_0 addr=0x02320000 name=NitroMain
 #include "include/nds/types.h"
+#include "include/nitro/gx/gx.h"
+#include "include/nitro/gx/gx_vramcnt.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/ownerInfo.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/tick.h"
+#include "include/nitro/rtc/rtc.h"
+#include "include/nitro/spi/tp.h"
 
 /* Touch-screen calibration points from the firmware user settings. */
 typedef struct {
@@ -17,28 +27,12 @@ typedef struct {
 #define REG_IME (*(vu16 *)0x04000208)
 
 extern void SysSync_Init(void *);
-extern void OS_Init(void);
-extern void OS_InitTick(void);
-extern void OS_InitAlarm(void);
 extern void System_InstallExceptionHandler(void);
-extern void OS_CreateAlarm(void *alarm);
-extern void GX_Init(void);
-extern void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
-extern void TP_Init(void);
-extern void GX_SetBankForLCDC(u32 banks);
-extern void MIi_CpuClearFast(u32 value, void *dest, u32 size);
-extern void GX_DisableBankForLCDC(void);
-extern void OS_SetIrqFunction(u32 mask, void (*handler)(void));
-extern void OS_EnableIrqMask(u32 mask);
-extern void OS_EnableInterrupts(void);
-extern void GX_VBlankIntr(u32);
-extern void RTC_Init(void);
 extern void System_InitState(void);
 extern void SysSync_WaitAndLoadUserInfo(void);
 extern void FUN_02322554(void);
 extern void System_CheckBootButtons(void);
 extern void SysSync_SetFlags(u32);
-extern void OS_CancelAlarm(void *alarm);
 extern void Boot_EmptyHookEarly(void);
 extern int SysSync_Update(void);
 extern void Sleep_Init(void);
@@ -46,10 +40,7 @@ extern void Font_InitAll(void);
 extern void FUN_02321c70(void);
 extern void Sound_Init(void);
 extern void FUN_023202b0(int mode);
-extern void OS_GetOwnerInfo(void *);
 extern void Boot_EmptyHookLate(void);
-extern void TP_CalcCalibrateParam(void *param, u16 rawX1, u16 rawY1, u8 dx1, u8 dy1, u16 rawX2, u16 rawY2, u8 dx2, u8 dy2);
-extern void TP_SetCalibrateParam(void *param);
 extern void Input_EnableTouch(void);
 extern void Oam_FinishFrame(void);
 extern void TextCanvas_GetMain(void);

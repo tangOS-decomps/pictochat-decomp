@@ -3,6 +3,7 @@
 // The 16-bit answer lands in *retValue when the reply arrives.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

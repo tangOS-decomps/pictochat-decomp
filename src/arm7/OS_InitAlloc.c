@@ -5,9 +5,7 @@
 // and initialises it: the entry array lives immediately behind the 0x14-byte
 // header, every entry is stamped free (-1 / 0 / 0), and the heap that follows
 // the entries is rounded up to a 32-byte boundary. Returns that heap base.
-
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
+#include "include/nitro/os/interrupt.h"
 
 extern void *G_03805168[];
 

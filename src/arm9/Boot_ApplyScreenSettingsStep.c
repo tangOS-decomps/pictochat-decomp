@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x023201fc name=Boot_ApplyScreenSettingsStep
 #include "include/nds/types.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/spi/pm.h"
 
 typedef struct {
     u16 language : 3;
@@ -21,12 +23,7 @@ static inline u32 UserConfig_GetBacklight(void)
     return USER_CONFIG->backlight;
 }
 
-extern int PMi_WriteRegisterAsync(int, u16, void (*callback)(int, int), int arg);
 extern UnkStatus *System_GetState(void);
-extern int PM_SetBackLightAsync(int, int, void (*callback)(int, int), int arg);
-extern void OS_EndAlarm(void);
-extern void OS_CancelAlarm(void *alarm);
-extern void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
 extern void Boot_RetryScreenSettingsStep(void *arg);
 
 extern u8 G_0236a1a8[];

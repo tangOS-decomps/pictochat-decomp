@@ -38,7 +38,6 @@ extern void FUN_022dec8c(int a);
 extern void WlTx_FlushList(unsigned int queue, int unlink);
 extern void FUN_0230eae8(void);
 
-
 void WlMlme_StepReAssoc(void)
 {
     Job *job = &(*(Base **)0x0380fff4)->job;

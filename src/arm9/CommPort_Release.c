@@ -1,9 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232b8fc name=CommPort_Release
 #include "include/comm_state.h"
+#include "include/nitro/wm/wm.h"
 
 #pragma thumb on
 
-void WM_SetPortCallback(int port, void (*callback)(void), int unk);
 void CommRing_Release(CommRing *ring);
 
 void CommPort_Release(void)

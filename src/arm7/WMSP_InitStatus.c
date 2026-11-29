@@ -10,6 +10,7 @@
 // suppresses the trailing notification.
 // Verify with size 0x1ac, not 0x1a0 - the stated size excludes this function's
 // own three trailing pool words.
+#include "include/nitro/wm/wm_sp.h"
 
 typedef struct Ent5e9c {
     unsigned int state;
@@ -34,12 +35,9 @@ extern void FUN_037cb534(int token);
 extern void FUN_037cb820(void *dst, int fill, int len);
 extern void FUN_037cb774(int a, void *p, int len);
 extern void FUN_037ca02c(void *p);
-extern void WMSP_CancelVAlarm(void);
 extern void FUN_022ce658(void);
 extern void FUN_022ce784(void);
-extern void WMSP_CleanSendQueue(int aidBitmap);
 extern void FUN_022cfcd8(void);
-extern void WMSP_InitVAlarm(void);
 extern void FUN_022d0f8c(int arg);
 
 void WMSP_InitStatus(int flags) {

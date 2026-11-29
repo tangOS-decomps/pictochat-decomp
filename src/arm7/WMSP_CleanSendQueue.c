@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d5870 name=WMSP_CleanSendQueue
 // flags: -O4,s -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 // Drops the AIDs in aidBitmap from every queued MP port send. An entry left
 // with no destinations is finished: its PORT_SEND callback goes out and the

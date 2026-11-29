@@ -2,6 +2,7 @@
 // flags: -noThumb
 // size: 0x24 - includes the two trailing pool words; Ghidra's cached 0x1c
 // stops at `bx lr` (see notes/pictochat-layout.md).
+#include "include/nitro/os/interrupt.h"
 
 // Clears the two-word block at 0x03804eec and the shared-RAM word at
 // 0x02fffc3c, and hands the cleared block back.

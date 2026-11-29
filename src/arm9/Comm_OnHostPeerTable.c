@@ -1,9 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232ad44 name=Comm_OnHostPeerTable
 #include "include/comm_state.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void CommLink_DumpPeerTable(void);
 void Comm_SetState(int state);
 

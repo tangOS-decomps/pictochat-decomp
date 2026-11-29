@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c61f4 name=OSi_CountUpTick
 // flags: -O4,s -noThumb
+#include "include/nitro/os/tick.h"
 
 // Timer 0 overflow handler: bumps the tick counter, restarts the timer when asked,
 // and re-arms itself.

@@ -7,16 +7,11 @@
 #pragma thumb on
 
 #include "include/snd_exchannel_arm7.h"
+#include "include/nitro/snd/snd.h"
 
 extern SNDExChannel G_0380583c[16];
-extern void SND_StopChannel(int chNo, int flags);
 extern void SND_SetupChannelPcm(int chNo, const void *dataAddr, int format, int loop, int loopStart,
                                 int loopLen, int volume, int shift, int timer, int pan);
-extern void SND_SetupChannelPsg(int chNo, int duty, int volume, int shift, int timer, int pan);
-extern void SND_SetupChannelNoise(int chNo, int volume, int shift, int timer, int pan);
-extern void SND_SetChannelTimer(int chNo, int timer);
-extern void SND_SetChannelVolume(int chNo, int volume, int shift);
-extern void SND_SetChannelPan(int chNo, int pan);
 
 #define REG_SOUNDxCNT_E(ch)   (*(volatile unsigned char *)(((ch) << 4) + 0x04000403))
 

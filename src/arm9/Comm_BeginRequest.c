@@ -1,10 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x02329b2c name=Comm_BeginRequest
 #include "include/comm_state.h"
+#include "include/nitro/wm/wm.h"
 
 #pragma thumb on
 
 void Comm_ForceState(int unk);
-int WM_Reset(CommCallback callback);
 void Comm_SetState(int state);
 
 void Comm_BeginRequest(CommCallback callback, BOOL force)

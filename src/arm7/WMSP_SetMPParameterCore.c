@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d6470 name=WMSP_SetMPParameterCore
 // flags: -O4,s -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 // Applies the fields of an MP parameter block that its mask selects and
 // returns the result code. Fields that must be set before MP starts are
@@ -10,23 +11,6 @@ typedef short s16;
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-typedef struct WMMPParam {
-    u32 mask;                       /* 0x00 */
-    u16 minFrequency;               /* 0x04 */
-    u16 frequency;                  /* 0x06 */
-    u16 maxFrequency;               /* 0x08 */
-    u16 parentSize;                 /* 0x0a */
-    u16 childSize;                  /* 0x0c */
-    u16 parentInterval;             /* 0x0e */
-    u16 childInterval;              /* 0x10 */
-    u16 parentVCount;               /* 0x12 */
-    u16 childVCount;                /* 0x14 */
-    u16 defaultRetryCount;          /* 0x16 */
-    u8 minPollBmpMode;              /* 0x18 */
-    u8 singlePacketMode;            /* 0x19 */
-    u8 ignoreFatalErrorMode;        /* 0x1a */
-    u8 ignoreSizePrecheckMode;      /* 0x1b */
-} WMMPParam;
 
 typedef struct WMSPStatus {
     u16 state;                      /* 0x000 */

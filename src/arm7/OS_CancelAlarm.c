@@ -2,6 +2,9 @@
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x88, not the nominal 0x84 - the stated size
 // excludes this function's own trailing 1-word literal pool.
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 // Unlinks a wifi work item from the global doubly-linked queue at 0x03805200
 // under an interrupt-disabled critical section, then clears its in-queue
@@ -30,10 +33,6 @@ typedef struct Queue {
     Item *head;             /* 0x03805204 */
     Item *tail;             /* 0x03805208 */
 } Queue;
-
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern void OSi_SetTimer(Item *item);
 
 void OS_CancelAlarm(Item *item)
 {

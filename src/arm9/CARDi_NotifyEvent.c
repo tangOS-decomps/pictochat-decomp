@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023323c4 name=CARDi_NotifyEvent
 #include "include/nds/types.h"
+#include "include/nitro/os/interrupt.h"
 
 #ifndef NULL
 #define NULL 0
@@ -15,9 +16,6 @@ typedef struct CARDEventListener {
 
 extern CARDEventListener *G_023c10c0;
 #define CARDi_EventListeners G_023c10c0
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 // Tells every registered listener about a card event. A listener may remove
 // itself from the list from inside its callback.

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c4d84 name=OSi_InsertThreadToList
 // flags: -O4,s -noThumb
+#include "include/nitro/os/thread.h"
 
 // Inserts `item` into the singly linked list hanging off +0x24 of the
 // scheduler block at 0x03804f68, keeping it sorted by the key at +0x54 in

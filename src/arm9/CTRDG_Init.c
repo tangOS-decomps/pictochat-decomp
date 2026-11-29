@@ -1,13 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x023329cc name=CTRDG_Init
 #include "include/ctrdg_pxi.h"
+#include "include/nitro/ctrdg/ctrdg.h"
+#include "include/nitro/pxi/fifo.h"
 
 extern CTRDGiTaskWork G_023c1400;
-
-void PXI_Init(void);                                                    // PXI_Init
-BOOL PXI_IsCallbackReady(int tag, int proc);                                       // PXI_IsCallbackReady
-void PXI_SetFifoRecvCallback(int tag, void (*callback)(u32 tag, u32 data, BOOL err));  // PXI_SetFifoRecvCallback
-void CTRDGi_InitModuleInfo(void);
-void CTRDGi_InitTaskThread(CTRDGiTaskWork *work);
 
 // One-time setup of the Game Pak library.
 void CTRDG_Init(void)

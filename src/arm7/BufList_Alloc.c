@@ -2,6 +2,7 @@
 // flags: -O4,s -noThumb
 // size: 0x9c - the nominal 0x94 excludes the two trailing pool words
 // (0x0380fff4 and the 0xbf1d tag).
+#include "include/nitro/os/arena.h"
 
 // Allocates a message block of `size` payload bytes plus the 0xc-byte header,
 // using whichever allocator the ARM7 state block selects at +0x17c: 0 = the
@@ -26,7 +27,6 @@ typedef struct Blk {
     unsigned short tag;   /* +0xa */
 } Blk;
 
-extern Blk *OS_AllocFromHeap(void *heap, void *heapEnd, unsigned int size);
 extern void BufList_Link(int owner, Blk *blk, int flags);
 
 Blk *BufList_Alloc(int owner, unsigned int size)

@@ -3,7 +3,6 @@
 
 #pragma optimize_for_size on
 
-
 void KeyRepeat_Update(void)
 {
     if (G_0239c108.heldKeys == 0 && Input_GetTrigger(G_0239c108.mask)) {

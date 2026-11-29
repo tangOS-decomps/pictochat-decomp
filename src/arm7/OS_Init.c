@@ -5,15 +5,16 @@
 // are the ARM->Thumb veneers the linker parked immediately after this
 // function; their real targets are the Thumb entries 0x037fed78 and
 // 0x03803f50 (see lever 5 - the reloc resolves to the veneer, not the entry).
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/arena.h"
+#include "include/nitro/os/exception.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/spinlock.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/thread.h"
+#include "include/nitro/os/tick.h"
+
 extern void FUN_022c59fc(void);
-extern void OS_InitArena(void);
-extern void OS_InitLock(void);
-extern void OS_InitIrqTable(void);
-extern void OS_InitException(void);
-extern void OS_InitTick(void);
-extern void OS_InitAlarm(void);
-extern void OS_InitThread(void);
-extern void OS_InitReset(void);
 extern void FUN_022c5a08(void);
 
 void OS_Init(void) {

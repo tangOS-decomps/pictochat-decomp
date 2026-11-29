@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d5e4c name=WMSP_Enable
 // flags: -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 // Installs the work area described by the init block: the context and its
 // buffer are published into the global manager, wired into each other, then the
@@ -27,7 +28,6 @@ typedef struct Mgr {
 } Mgr;
 
 extern Mgr G_023190dc;
-extern void WMSP_InitStatus(int);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(void);
 

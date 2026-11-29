@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c4b60 name=OS_UnlockCartridge
 // flags: -O4,s -noThumb
+#include "include/nitro/os/spinlock.h"
 
 // Releases the cartridge lock word (0x02ffffe8) with FIQ disabled.
 

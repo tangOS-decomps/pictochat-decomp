@@ -3,6 +3,8 @@
 // the completion flag is set and take the result stored on the file.
 
 #include "include/fs_command.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 #pragma thumb on
 

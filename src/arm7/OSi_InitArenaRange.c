@@ -4,9 +4,7 @@
 // Caches the two per-id region answers into the shared-WRAM tables at
 // 0x02fffdc4 and 0x02fffda0, so later queries can read them without
 // recomputing.
-
-extern void *OS_GetInitArenaHi(int id);
-extern void *OS_GetInitArenaLo(int id);
+#include "include/nitro/os/arena.h"
 
 void OSi_InitArenaRange(int id)
 {

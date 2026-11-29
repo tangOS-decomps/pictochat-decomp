@@ -1,8 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232a0b8 name=Comm_StartWMScan
+#include "include/nitro/wm/wm.h"
+
 #pragma thumb on
 extern int Comm_HasFailed(void);
 extern void Comm_SetupScanParam(void);
-extern int WM_StartScan(void (*)(void), int);
 extern void Comm_SetState(int);
 extern void Comm_OnScanEvent(void);
 extern int G_023bd60c[];

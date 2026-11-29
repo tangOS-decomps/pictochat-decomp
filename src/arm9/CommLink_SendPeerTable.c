@@ -1,12 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x0232a824 name=CommLink_SendPeerTable
 #include "include/comm_state.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
 
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void CommSendQueue_Add(int unk, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
 void CommLink_OnPeerTableSent(void *arg);
 

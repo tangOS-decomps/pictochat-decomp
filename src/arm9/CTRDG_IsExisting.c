@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023327dc name=CTRDG_IsExisting
 #include "include/ctrdg_common.h"
+#include "include/nitro/ctrdg/ctrdg.h"
 
 #define CTRDG_IS_ROM_CODE 0x96
 

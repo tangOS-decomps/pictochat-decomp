@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c4c84 name=OSi_InsertLinkToQueue
 // flags: -O4,s -noThumb
+#include "include/nitro/os/thread.h"
 
 // Priority-ordered insert into a doubly linked queue: walks from the head while
 // the listed entry's key at +0x54 is not greater than the new entry's, bailing

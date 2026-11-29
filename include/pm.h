@@ -129,9 +129,7 @@ u32 PM_SetLED(PMLEDStatus status);
 u32 PM_SetBackLight(PMLCDTarget target, PMBackLightSwitch sw);
 u32 PM_GetBackLight(PMBackLightSwitch *top, PMBackLightSwitch *bottom);
 u32 PM_SetAmp(u32 sw);
-u32 PM_ForceToPowerOff(void);
 void PMi_SendPxiDataArray(u32 *data, int num);
-u32 PM_SendUtilityCommandAsync(u32 number, u32 parameter, u16 *retValue, PMCallback callback, void *arg);
 u32 PM_SendUtilityCommand(u32 number, u16 parameter, u16 *retValue);
 
 #ifdef __cplusplus

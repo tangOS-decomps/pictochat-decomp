@@ -1,12 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x023298d8 name=Comm_WaitForReady
 #include "include/comm_state.h"
+#include "include/nitro/os/tick.h"
 
 #pragma thumb on
 
 #define COMM_WAIT_TIMEOUT_MS 2000
 #define TICKS_PER_64MS       0x82ea   /* (ticks << 6) / this = milliseconds */
 
-u64 OS_GetTick(void);
 void Comm_SetState(int state);
 void Comm_RequestReset(void);
 

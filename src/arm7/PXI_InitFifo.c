@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c72f0 name=PXI_InitFifo
 // flags: -O4,s
+#include "include/nitro/pxi/fifo.h"
 
 // One-time PXI FIFO setup: clears the callback table, enables the FIFO and its
 // receive irq, then handshakes with the ARM9 over the sync register.

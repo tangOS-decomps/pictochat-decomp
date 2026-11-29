@@ -1,10 +1,10 @@
 // decomp: module=arm7 addr=0x022d6414 name=WMSP_SetMPParameter
 // flags: -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 // API 0x23: applies the MP parameter block that follows the request word and
 // replies with the result code and the parameters as they were before.
 
-extern int WMSP_SetMPParameterCore(void *src, void *out);
 extern void *FUN_037d14bc(void);
 extern void FUN_037d1464(void *msg);
 extern void FUN_037cb8b4(const void *src, void *dst, unsigned int len);

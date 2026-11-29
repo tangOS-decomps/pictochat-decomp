@@ -4,6 +4,7 @@
 // Pops the first mutex off a thread's held-mutex list.
 
 #include "include/os_thread_arm7.h"
+#include "include/nitro/os/mutex.h"
 typedef struct OSMutexQueue {
     OSMutex *head;
     OSMutex *tail;

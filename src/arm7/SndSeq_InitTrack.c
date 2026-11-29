@@ -6,6 +6,7 @@
 #pragma thumb on
 
 #include "include/snd_exchannel_arm7.h"
+#include "include/nitro/snd/snd.h"
 
 typedef struct SNDSeqTrack {
     unsigned char activeFlag : 1;       /* +0x00 */
@@ -45,8 +46,6 @@ typedef struct SNDSeqTrack {
     unsigned char callStackDepth;       /* +0x3b */
     SNDExChannel *channelList;          /* +0x3c */
 } SNDSeqTrack;
-
-extern void SND_InitLfoParam(SNDLfoParam *param);
 
 void SndSeq_InitTrack(SNDSeqTrack *track)
 {

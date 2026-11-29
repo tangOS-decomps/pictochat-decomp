@@ -34,7 +34,6 @@ extern OSVAlarmStatics G_023c0afc;
 #define OSi_VFrameCount G_023c0afc.vFrameCount
 #define OSi_VAlarmQueue G_023c0afc.vAlarmQueue
 
-void OS_InitVAlarm(void);
 
 #ifdef __cplusplus
 }

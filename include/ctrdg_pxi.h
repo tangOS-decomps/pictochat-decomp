@@ -47,7 +47,6 @@ typedef struct CTRDGiPxiWork {
 extern CTRDGiPxiWork G_023c1310;
 #define CTRDGi_ModuleInfoReady G_023c1310.moduleInfoReady
 
-void CTRDG_Init(void);
 void CTRDGi_InitCommon(void);
 void CTRDG_Enable(BOOL enable);
 void CTRDG_TerminateForPulledOut(void);

@@ -11,6 +11,10 @@
 
 #pragma thumb on
 #include "include/sp_main.h"
+#include "include/nitro/mi/dma.h"
+#include "include/nitro/os/systemCall.h"
+#include "include/nitro/pxi/fifo.h"
+#include "include/nitro/snd/snd.h"
 
 #define REG_DISPSTAT    (*(volatile unsigned short *)0x04000004)
 #define REG_IME         (*(volatile unsigned short *)0x04000208)
@@ -62,12 +66,10 @@ extern void *FUN_022c0994(int id);
 extern int FUN_022c09a0(int id, void *start, void *end);
 extern void FUN_022c09ac(void);
 extern void FUN_022c09b8(int id, int heap);
-extern void SND_CreateThread(int prio);
 extern void PAD_InitXYButton(void);
 extern void FUN_022c09c4(int id);
 extern void FUN_022ca0ec(int n);
 extern int FUN_022c09d4(void);
-extern void PXI_SetFifoRecvCallback(int tag, void (*cb)(int tag, unsigned int data));
 extern void FUN_022c09e0(void *thread, void (*proc)(void *), void *arg, void *stack, unsigned int size, unsigned int prio);
 extern void Main_GetBootProcs(void);
 extern void FUN_022c09ec(unsigned int mask, void (*fn)(void));
@@ -75,16 +77,12 @@ extern void FUN_022c09f8(unsigned int mask);
 extern void FUN_022c0a04(void);
 extern void FUN_022c0a10(int heap);
 extern void FUN_022c0a20(void *thread);
-extern void SVC_Halt(void);
 extern void Main_SetSyncFlags(unsigned int bits);
-extern void SVC_WaitByLoop(unsigned int count);
 extern void FUN_022c0a2c(int clear, unsigned int mask);
 extern unsigned int Main_GetBootState(void);
-extern void SVC_CpuSetFast(const void *src, void *dst, unsigned int ctrl);
 extern unsigned short Main_DisableIrq(void);
 extern void FUN_022c0a38(unsigned int mask);
 extern void Main_PatchBootEntry(void);
-extern void MI_StopDma(int dma);
 extern void FUN_022c0a44(void);
 /* Callbacks are passed by their WRAM run addresses (this block runs at
    0x037f8000): Main_OnResetRequest, Main_OnPxiCommand, Main_VBlankIntr and

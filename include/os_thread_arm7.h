@@ -2,10 +2,7 @@
 #ifndef OS_THREAD_ARM7_H
 #define OS_THREAD_ARM7_H
 
-typedef struct OSThreadQueue {
-    struct OSThread *head;
-    struct OSThread *tail;
-} OSThreadQueue;
+#include "include/os_irq.h"   // OSThreadQueue
 
 typedef struct OSContext {
     unsigned int cpsr;
@@ -39,6 +36,13 @@ typedef struct OSThread {
     void *userParameter;               /* +0x9c */
     int systemErrno;                   /* +0xa0 */
 } OSThread;
+
+typedef void (*OSSwitchThreadCallback)(OSThread *from, OSThread *to);
+
+typedef struct OSMutexQueue {
+    struct OSMutex *head;
+    struct OSMutex *tail;
+} OSMutexQueue;
 
 typedef struct OSThreadInfo {
     unsigned short isNeedRescheduling;

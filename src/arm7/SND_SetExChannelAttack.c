@@ -1,4 +1,5 @@
 // decomp: module=arm7 addr=0x022c8238 name=SND_SetExChannelAttack
+#include "include/nitro/snd/snd.h"
 
 // Stores a remapped index at +0x1c: below 0x6d the value is complemented
 // directly, at or above it the value comes from the lookup table at G_038045f4

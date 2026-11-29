@@ -1,16 +1,13 @@
 // decomp: module=unk_autoload_0 addr=0x02332964 name=CTRDG_Enable
 #include "include/ctrdg_common.h"
 #include "include/os_protection_region.h"
+#include "include/nitro/os/cache.h"
+#include "include/nitro/os/interrupt.h"
 
 #define HW_PR3_SLOT2 8      // protection region 3 bit: the Game Pak area
 #define OS_PR3_ACCESS_MASK 0xf000
 #define OS_PR3_ACCESS_RW 0x1000
 #define OS_PR3_ACCESS_RO 0x5000
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
-void DC_FlushAll(void);
-void DC_WaitWriteBufferEmpty(void);
 
 // Turns Game Pak access on or off. Writable access goes with the caches and
 // write buffer off for that region, so writes reach the cartridge at once.

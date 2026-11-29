@@ -1,5 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02331308 name=OS_JamMessage
 #include "include/os_message.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/message.h"
+#include "include/nitro/os/thread.h"
 
 // Like OS_SendMessage, but puts the message at the front of the queue.
 int OS_JamMessage(OSMessageQueue *mq, OSMessage msg, s32 flags)

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c826c name=SND_SetExChannelRelease
 #include "include/nds/types.h"
+#include "include/nitro/snd/snd.h"
 
 extern u16 SndEx_CalcDecayCoeff(u32 param_1);
 

@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232270c name=System_CheckBootButtons
 #include "include/system_state.h"
+#include "include/nitro/os/interrupt.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -30,7 +31,6 @@ typedef struct {
 #define HOLD_FRAMES_MAX     30
 
 extern u16 Input_ReadPad(void);
-extern void OS_WaitVBlankIntr(void);
 
 static inline BOOL Boot_HasFlag(u32 mask)
 {

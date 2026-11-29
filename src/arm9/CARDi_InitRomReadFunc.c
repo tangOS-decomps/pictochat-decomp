@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02332660 name=CARDi_InitRomReadFunc
 #include "include/nds/types.h"
+#include "include/nitro/card/card.h"
 
 typedef int (*CARDiRomReadFunc)(void *userdata, void *buffer, u32 offset, u32 length);
 
@@ -10,8 +11,6 @@ typedef struct CARDiRomStatics {
 } CARDiRomStatics;
 
 extern CARDiRomStatics G_023c10c4;
-
-int CARDi_ReadRomWithCPU(void *userdata, void *buffer, u32 offset, u32 length);
 
 // Card ROM reads start out done by the CPU.
 void CARDi_InitRomReadFunc(void)

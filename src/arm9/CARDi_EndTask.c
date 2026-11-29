@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02332494 name=CARDi_EndTask
 #include "include/card_common.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 // Marks the current request finished, wakes anyone waiting on the card,
 // then runs the user's completion callback.

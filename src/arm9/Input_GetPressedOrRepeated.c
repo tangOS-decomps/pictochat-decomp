@@ -5,7 +5,6 @@
 
 #define PAD_ALL_KEYS 0x2FFF
 
-
 u16 Input_GetPressedOrRepeated(void)
 {
     if (Input_GetTrigger(PAD_ALL_KEYS))

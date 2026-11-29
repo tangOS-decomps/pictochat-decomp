@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c8178 name=SND_StartExChannelPsg
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
 
 // Submits a request block whose opcode byte at +0 lies in 8..0xd: marks it
 // kind 1, stashes the user word at +0x44, sets the 0x1f46 timeout at +0x3c and

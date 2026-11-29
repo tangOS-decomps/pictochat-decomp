@@ -2,6 +2,7 @@
 // flags: -O4,s -noThumb
 // size: 0xc4 - the nominal 0xbc excludes the two trailing pool words
 // (0x023190dc and 0x0000f001).
+#include "include/nitro/wm/wm_sp.h"
 
 // Builds and posts one of two link-layer frames from the shared message buffer.
 // `mode` non-zero gives the 0x8 frame (peer MAC at +0xa, `id` at +0x10, the

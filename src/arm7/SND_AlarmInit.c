@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c9ab8 name=SND_AlarmInit
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
 
 #pragma thumb on
 

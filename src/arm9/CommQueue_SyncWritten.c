@@ -1,8 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02329600 name=CommQueue_SyncWritten
+#include "include/nitro/os/interrupt.h"
+
 #pragma thumb on
 extern unsigned char G_023bd5c0[];
-extern void *OS_DisableInterrupts(void *);
-extern void OS_RestoreInterrupts(void *);
 
 void CommQueue_SyncWritten(void)
 {

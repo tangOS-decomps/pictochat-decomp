@@ -10,6 +10,10 @@
 // NOTE: OS_Terminate is called here with no argument set up; src/arm7/
 // FUN_022c4914.c declares it as taking an unsigned short.  This call site only
 // reproduces with a (void) declaration.
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/tick.h"
 
 typedef struct Alarm651c {
     void (*handler)(void *);
@@ -18,12 +22,6 @@ typedef struct Alarm651c {
     int f1c;
     int f20;
 } Alarm651c;
-
-extern void OS_Terminate(void);
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern long long OS_GetTick(void);
-extern void OSi_InsertAlarm(Alarm651c *alarm, long long when);
 
 void OS_SetAlarm(Alarm651c *alarm, long long tick, void (*handler)(void *),
                   void *arg) {

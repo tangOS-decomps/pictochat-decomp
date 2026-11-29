@@ -1,9 +1,7 @@
 // decomp: module=arm7 addr=0x022c5350 name=OS_WakeupThreadDirect
 // flags: -noThumb
-
-extern int OS_DisableInterrupts(void);
-extern void OSi_RescheduleThread(void);
-extern void OS_RestoreInterrupts(int state);
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 void OS_WakeupThreadDirect(char *object)
 {

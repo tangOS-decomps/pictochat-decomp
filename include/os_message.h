@@ -6,6 +6,8 @@
 
 #include "include/os_thread.h"
 
+#ifndef SDK_ARM7   // the ARM7 message queue lives in os_thread_arm7.h
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -26,13 +28,11 @@ typedef struct OSMessageQueue {
 
 s32 _s32_div_f(s32 a, s32 b);   // returns the remainder in r1
 
-void OS_InitMessageQueue(OSMessageQueue *mq, OSMessage *msgArray, s32 msgCount);
-int OS_SendMessage(OSMessageQueue *mq, OSMessage msg, s32 flags);
-int OS_ReceiveMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags);
-int OS_JamMessage(OSMessageQueue *mq, OSMessage msg, s32 flags);
 
 #ifdef __cplusplus
 }
 #endif
+
+#endif // SDK_ARM7
 
 #endif // OS_MESSAGE_H

@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232a994 name=CommLink_OnRejoinAlarm
 #include "include/comm_state.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 
@@ -10,7 +11,6 @@ typedef struct {
 
 int Comm_GetState(void);
 void CommChannels_SetHostFilter(BOOL (*filter)(void *bss));
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void CommLink_SendPeerTable(void);
 u16 CommLink_DumpPeerTable(void);
 void CommLink_ClearPeerTable(void);

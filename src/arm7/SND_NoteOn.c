@@ -7,6 +7,7 @@
 // fields copied across.  A sub-index of 0xff means "no sub-index" and turns the
 // caller's flag word into all-ones.
 // Verify with size 0xdc, not 0xd2 - the stated size stops inside the epilogue.
+#include "include/nitro/snd/snd.h"
 
 #pragma thumb on
 
@@ -47,15 +48,8 @@ typedef struct Desc9948 {
     unsigned char fa;
 } Desc9948;
 
-extern unsigned int SND_GetWaveDataAddress(Node9948 *node, unsigned int index);
 extern int SND_StartExChannelPcm(Desc9948 *desc, unsigned int handle, unsigned int body,
                         int flags);
-extern int SND_StartExChannelPsg(Desc9948 *desc, unsigned int index, int flags);
-extern int SND_StartExChannelNoise(Desc9948 *desc, int flags);
-extern void SND_SetExChannelAttack(Desc9948 *desc, unsigned char v);
-extern void SND_SetExChannelDecay(Desc9948 *desc, unsigned char v);
-extern void SND_SetExChannelSustain(Desc9948 *desc, unsigned char v);
-extern void SND_SetExChannelRelease(Desc9948 *desc, unsigned char v);
 
 int SND_NoteOn(Desc9948 *desc, int a1, int a2, int a3, Tbl9948 *tbl,
                  Info9948 *info) {

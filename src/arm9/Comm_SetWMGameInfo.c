@@ -1,6 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232b064 name=Comm_SetWMGameInfo
+#include "include/nitro/wm/wm.h"
+
 extern int Comm_HasFailed(void);
-extern int WM_SetGameInfo(void (*)(void), int, unsigned short, int, unsigned short, int);
 extern void Comm_SetState(int);
 extern void Comm_OnGameInfoSet(void);
 extern int G_023bd698[];

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c8674 name=SND_SeqInit
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
 
 // Resets both slot tables: clears the "in use" bit of every 0x24-byte entry at
 // G_03805d7c and stamps each with its own index, then clears the same bit on

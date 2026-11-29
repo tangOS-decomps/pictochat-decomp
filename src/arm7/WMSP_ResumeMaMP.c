@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d531c name=WMSP_ResumeMaMP
 // flags: -O4,s -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 // Re-sends the parent's MP frame (no new send data) to the children still
 // enabled in `mask`; the full frame is built by WMSP_SendMaMP (0x022d4968).

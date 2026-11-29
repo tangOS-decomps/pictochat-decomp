@@ -4,6 +4,11 @@
 // If the game card was pulled while asleep the system powers off instead.
 
 #include "include/pm.h"
+#include "include/nitro/ctrdg/ctrdg.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/tick.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 
@@ -34,16 +39,6 @@
 #define PM_LCD_POWER_ON 1
 
 typedef u32 OSIrqMask;
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
-OSIrqMask OS_SetIrqMask(OSIrqMask intr);
-OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-int OS_IsTickAvailable(void);
-u16 OS_GetBootType(void);
-BOOL CTRDG_IsExisting(void);
-void OS_Halt(void);
-void OS_SpinWaitSysCycles(u32 cycles);
 
 static inline u32 OS_GetVBlankCount(void)
 {

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d6158 name=WMSP_InitWlDevice
 // flags: -O4,s -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 // Runs the radio bring-up sequence against a 0x200-byte command buffer: each
 // stage is issued through its own helper and, if the helper reports a non-zero

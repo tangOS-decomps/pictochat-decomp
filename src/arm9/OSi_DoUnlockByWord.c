@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330944 name=OSi_DoUnlockByWord
 #include "include/os_spinlock.h"
+#include "include/nitro/os/interrupt.h"
 
 s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), int disableFiq)
 {

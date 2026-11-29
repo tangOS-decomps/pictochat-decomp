@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c4bbc name=OS_GetLockID
 // flags: -noThumb
+#include "include/nitro/os/spinlock.h"
 
 // HAND-ASM PRIMITIVE: takes the first free lock ID from the two flag words
 // at 0x02ffffb8 (0x80.. from the first, 0xa0.. from the second) and returns

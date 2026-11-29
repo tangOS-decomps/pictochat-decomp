@@ -1,6 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x023211b4 name=Input_Update
 #pragma optimize_for_size on
 #include "include/input.h"
+#include "include/nitro/spi/tp.h"
 
 #define REG_KEYINPUT (*(vu16 *)0x04000130)
 #define PAD_EXT_BUTTONS (*(vu16 *)0x02FFFFA8)   /* X/Y/debug/hinge, mirrored by the ARM7 */
@@ -16,10 +17,6 @@ typedef struct {
     u16 touch;
     u16 validity;
 } TouchRaw;
-
-extern void TP_RequestSamplingAsync(void);
-extern int TP_WaitRawResult(TouchRaw *raw);
-extern void TP_GetCalibratedPoint(TouchSample *out, const TouchRaw *raw);
 
 void Input_Update(void)
 {

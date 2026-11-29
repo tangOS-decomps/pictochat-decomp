@@ -1,10 +1,10 @@
 // decomp: module=arm7 addr=0x022c678c name=OS_InitVAlarm
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/valarm.h"
 
 // One-shot bring-up of the block at 0x0380520c: marks it started, clears the
 // two tail counters, allocates IRQ line 4 and clears the two head counters.
-
-extern void OS_DisableIrqMask(unsigned int mask);
 
 typedef struct {
     unsigned short started; /* +0x00 */

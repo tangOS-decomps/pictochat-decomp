@@ -6,9 +6,9 @@
 #pragma thumb on
 
 #include "include/snd_exchannel_arm7.h"
+#include "include/nitro/snd/snd.h"
 
 extern SNDExChannel G_0380583c[16];
-extern void SND_StopChannel(int chNo, int flags);
 
 void SND_InvalidateWave(const void *start, const void *end)
 {

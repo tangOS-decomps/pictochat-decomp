@@ -4,6 +4,7 @@
 // Unlinks a thread from the global thread list (OSi_ThreadInfo.list).
 
 #include "include/os_thread_arm7.h"
+#include "include/nitro/os/thread.h"
 void OSi_RemoveThreadFromList(OSThread *thread)
 {
     OSThread *t = G_03804f68.threadInfo.list;

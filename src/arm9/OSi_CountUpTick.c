@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02331c68 name=OSi_CountUpTick
 #include "include/os_tick.h"
+#include "include/nitro/os/tick.h"
 
 // Timer 0 overflow handler: count it, restart the timer if OS_SetTick asked
 // for it, and re-arm itself.

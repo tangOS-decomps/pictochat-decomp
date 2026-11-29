@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c6968 name=OS_SetPeriodicVAlarm
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/system.h"
 
 // Fills in an alarm descriptor and queues it.  Runs with interrupts masked.
 // The tick stamp comes from OSi_UpdateVFrame fed with the live VCOUNT; if the
@@ -9,10 +11,6 @@
 // NOTE: verify with --size 0x90, not funcs.json's 0x8c - the stated size
 // excludes this function's own trailing pool word.
 
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern void OS_Terminate(void);
-extern int OSi_UpdateVFrame(int vcount);
 extern void OSi_InsertVAlarm(void *node);
 
 typedef struct Alarm {

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c4490 name=OS_IrqHandler_ThreadSwitch
 // flags: -noThumb
+#include "include/nitro/os/interrupt.h"
 
 // HAND-ASM PRIMITIVE: runs after every IRQ handler. Wakes every thread in
 // the IRQ wait queue (G_03804eec), and when a reschedule is pending picks

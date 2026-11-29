@@ -2,6 +2,7 @@
 #include "include/draw_canvas.h"
 #include "include/font_access.h"
 #include "include/game_heap.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 #pragma optimize_for_size on

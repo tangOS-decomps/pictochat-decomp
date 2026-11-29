@@ -3,6 +3,7 @@
 
 #include "include/pm.h"
 #include "include/pxi_fifo.h"
+#include "include/nitro/pxi/fifo.h"
 
 #pragma thumb on
 

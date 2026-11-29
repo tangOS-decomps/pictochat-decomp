@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c3768 name=WlTx_InitBuffer
 // flags: -O4,s -noThumb
+#include "include/nitro/mi/memory.h"
 
 // Clears the TX slot table at work+0x42c and lays the slots' frame buffers
 // out in MAC RAM for the current mode, writing a guard pair below each
@@ -48,7 +49,6 @@ typedef struct WlWork {
 /* Two guard halfwords written just below a MAC RAM buffer. */
 #define WL_GUARD(addr)  (*(volatile u16 *)((addr) - 4) = 0xb6b8, *(volatile u16 *)((addr) - 2) = 0x1d46)
 
-extern void MIi_CpuClear32(u32 data, void *dest, u32 size);
 extern const u8 G_023115c8[];
 extern const u8 G_02311744[];
 extern const u8 G_02311c10[];

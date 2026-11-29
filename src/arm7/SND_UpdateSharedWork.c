@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c9a54 name=SND_UpdateSharedWork
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
 
 #pragma thumb on
 
@@ -11,8 +12,6 @@ typedef struct SNDSharedWorkStatus {
 } SNDSharedWorkStatus;
 
 extern SNDSharedWorkStatus *G_03805838;
-extern int SND_IsChannelActive(int chNo);
-extern int SND_IsCaptureActive(int capture);
 
 void SND_UpdateSharedWork(void)
 {

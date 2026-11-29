@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c6e50 name=OS_InitReset
 // flags: -O4,s -noThumb
+#include "include/nitro/os/system.h"
 
 // One-shot registration: the first time the flag halfword at 0x03805220 is
 // clear it is set and the handler at 0x037fc3a4 is installed for slot 0xc.

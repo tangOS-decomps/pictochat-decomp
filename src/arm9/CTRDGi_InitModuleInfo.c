@@ -1,5 +1,11 @@
 #include "include/ctrdg_pxi.h"
 #include "include/os_irq.h"
+#include "include/nitro/ctrdg/ctrdg.h"
+#include "include/nitro/mi/dma.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/cache.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/systemCall.h"
 
 #define reg_POSTFLG (*(vu16 *)0x04000300)       // bit 0: the system has booted
 #define reg_MI_EXMEMCNT (*(vu16 *)0x04000204)
@@ -26,13 +32,6 @@ typedef struct CTRDGRomHeader {
 // Buffer the ARM7 fills in; its first 0xc0 bytes double as a header copy.
 extern u8 G_023c1340[0xc0];
 #define CTRDG_HEADER_COPY ((CTRDGRomHeader *)G_023c1340)
-
-void MIi_DmaCopy16(u32 dmaNo, const void *src, void *dst, u32 size, u32 unk);
-void MIi_CpuCopy32(const void *src, void *dst, u32 size);    // MIi_CpuCopy32
-void DC_InvalidateRange(void *start, u32 size);
-void DC_FlushAll(void);
-void CTRDGi_SendtoPxi(u32 data);
-void SVC_WaitByLoop(s32 count);
 
 // The ARM9 CTRDG library was built with these optimizer settings.
 #pragma opt_strength_reduction off

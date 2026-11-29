@@ -1,8 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02322800 name=PMi_WriteRegisterAsync
 #pragma optimize_for_size on
 #include "include/game_common.h"
-
-extern void PM_SendUtilityCommandAsync(int tag, u16 data, int unk, int arg2, int arg3);
+#include "include/nitro/spi/pm.h"
 
 void PMi_WriteRegisterAsync(int command, int param, int arg2, int arg3)
 {

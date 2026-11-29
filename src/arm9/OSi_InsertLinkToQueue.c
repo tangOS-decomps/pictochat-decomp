@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330b0c name=OSi_InsertLinkToQueue
 #include "include/os_thread.h"
+#include "include/nitro/os/thread.h"
 
 // Puts the thread into the queue behind every thread of equal or higher
 // priority (lower number); does nothing if it is already there.

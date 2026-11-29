@@ -229,11 +229,9 @@ extern NNSiSndStrmChannel G_023bee54[16];
 
 void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);   // SND_StartTimer
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);   // SND_StopTimer
-void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);       // PM_DeletePreSleepCallback
 void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);       // PM_DeletePostSleepCallback
 void SND_WaitForCommandProc(u32 commandTag);                  // SND_WaitForCommandProc
 int SND_CalcChannelVolume(int decibel);                      // SND_CalcChannelVolume: shift << 8 | volume
-void SND_SetChannelVolume(u32 chBitMask, int volume, int shift);   // SND_SetChannelVolume
 
 #define SND_COMMAND_BLOCK 1
 
@@ -294,10 +292,7 @@ void NNS_SndCaptureStopEffect(void);
 BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int format, int capIn,
                   int capOut, BOOL repeat, int sampleRate, int volume, int panL, int panR,
                   int numBlocks, NNSSndCaptureCallback callback, void *arg);  // StartCapture
-void DC_FlushRange(void *start, u32 size);
 
-int OS_ReceiveMessage(void *mq, void **msg, int flags);
-void SND_SetOutputSelector(int left, int right, int ch1, int ch3);  // SND_SetOutputSelector
 
 extern NNSiSndMainWork G_023be530;
 #define sSndMain G_023be530
@@ -319,8 +314,6 @@ int NNSi_SndAllocAlarm(void);
 void NNSi_SndFreeAlarm(int alarmNo);
 void NNSi_SndCaptureInit(void);
 void NNSi_SndPlayerInit(void);                                    // NNSi_SndPlayerInit
-void *SND_RecvCommandReply(int flags);                              // SND_RecvCommandReply
-int SND_FlushCommand(int flags);                                // SND_FlushCommand
 void NNSi_SndPlayerMain(void);                                    // NNSi_SndPlayerMain
 void NNSi_SndCaptureMain(void);
 void NNSi_SndArcStrmMain(void);                                    // NNSi_SndArcStrmMain

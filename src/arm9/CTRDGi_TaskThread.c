@@ -1,5 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x02332c74 name=CTRDGi_TaskThread
 #include "include/ctrdg_common.h"
+#include "include/nitro/ctrdg/ctrdg.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 typedef struct CTRDGiTaskStatics {
     u8 unk_00[6];
@@ -7,8 +11,6 @@ typedef struct CTRDGiTaskStatics {
 } CTRDGiTaskStatics;
 
 extern CTRDGiTaskStatics G_023c1508;
-
-void MI_CpuFill8(void *dst, int value, u32 size);  // MI_CpuFill8
 
 // Body of the Game Pak task thread: sleeps until a task is queued, runs it
 // and its callback, and exits once the task work area is released.

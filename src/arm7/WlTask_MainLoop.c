@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c0d90 name=WlTask_MainLoop
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/message.h"
 
 // ARM7 message-dispatch loop: pulls one queued OS message from the state
 // block's message queue (+0x308) and forwards it, then walks a ring of
@@ -27,10 +29,7 @@ typedef struct Ctx {
     void *queue;                         /* +0x308 */
 } Ctx;
 
-extern int OS_ReceiveMessage(void *queue, void *out, int flag);
 extern void WlTask_QueueRequest(void *msg);
-extern unsigned int OS_DisableIrqMask(unsigned int mask);
-extern unsigned int OS_EnableIrqMask(unsigned int mask);
 extern unsigned short WlTask_Pop(unsigned short idx);
 
 void WlTask_MainLoop(void)

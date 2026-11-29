@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232aadc name=CommLink_ArmTimer
 #include "include/comm_state.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/tick.h"
 
 #pragma thumb on
 
@@ -7,8 +9,6 @@
 #define RAND_INCREMENT  0x1b0cb173
 #define LINK_ALARM_TICKS 0x7fd88
 
-u64 OS_GetTick(void);
-void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *arg), void *arg);
 void CommLink_OnTimeout(void *arg);
 
 void CommLink_ArmTimer(void)

@@ -3,11 +3,9 @@
 // *time when the ARM7 answers.
 
 #include "include/rtc.h"
+#include "include/nitro/os/interrupt.h"
 
 #pragma thumb on
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 RTCResult RTC_GetDateTimeAsync(RTCDate *date, RTCTime *time, RTCCallback callback, void *arg)
 {

@@ -2,6 +2,7 @@
 // Adds a pre-sleep callback at the given priority (lower runs first).
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

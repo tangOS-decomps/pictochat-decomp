@@ -3,6 +3,8 @@
 // THUMB (the nominal size 0x70 is a multiple of 4, but this really is Thumb).
 // NOTE: verify with --size 0x78, not the nominal 0x70 - the stated size
 // excludes this function's own trailing 2-word literal pool.
+#include "include/nitro/snd/snd.h"
+
 #pragma thumb on
 
 // Tears down every wifi port slot named by the caller's 16-bit port bitmask.
@@ -31,7 +33,6 @@ extern unsigned int G_03805814[];
 // r2=+0x4c cookie, r3=+0x48 callback).  This disagrees with the placeholder
 // void __call_via_r3(void) currently sitting in src/__call_via_r3.c.
 extern void __call_via_r3(Port *p, int arg, void *cookie, void *callback);
-extern void SND_StopChannel(int slot, int arg);
 extern void SND_FreeExChannel(Port *p);
 
 void SND_StopUnlockedChannel(unsigned int mask)

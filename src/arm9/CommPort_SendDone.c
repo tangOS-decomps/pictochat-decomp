@@ -1,12 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x0232be80 name=CommPort_SendDone
 #include "include/comm_state.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 
 #define COMM_PORT_CONTROL 13
 
 u16 CommLink_GetAid(void);
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
 void CommPort_OnSendDone(void *arg);
 

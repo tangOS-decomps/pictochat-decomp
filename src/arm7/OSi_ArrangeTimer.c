@@ -2,6 +2,9 @@
 // flags: -O4,s -noThumb
 // size: 0xf4 - the nominal 0xe8 excludes the three trailing pool words
 // (0x04000106, 0x0380fff8, 0x03805200).
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 // The timer-3 alarm interrupt handler. Stops TM3, masks and re-flags the
 // timer-3 IRQ, then pops the head of the alarm queue if it is due: unlinks it,
@@ -31,11 +34,7 @@ typedef struct AlarmQueue {
 
 extern AlarmQueue G_03805200;
 
-extern void OS_DisableIrqMask(unsigned int mask);
-extern unsigned long long OS_GetTick(void);
-extern void OSi_SetTimer(OSAlarm *alarm);
 // Third argument inferred from the r1/r2 pair set up at the call site.
-extern void OSi_InsertAlarm(OSAlarm *alarm, int a, int b);
 
 void OSi_ArrangeTimer(void)
 {

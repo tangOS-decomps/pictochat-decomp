@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232fc68 name=NNSi_SndArcSingleWaveDisposeCallback
 #include "include/nns_sndarc.h"
+#include "include/nitro/snd/snd.h"
 
 // data1 is the wave archive and data2 the wave index the block was loaded for.
 void NNSi_SndArcSingleWaveDisposeCallback(void *mem, u32 size, u32 data1, u32 data2)

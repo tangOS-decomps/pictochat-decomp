@@ -3,13 +3,12 @@
 // backlights dark) so the ARM7's shutdown sequence sees a known state.
 
 #include "include/pm.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 
 #define PM_LCD_POWER_ON 1
-
-void OS_SpinWaitSysCycles(u32 cycles);
-BOOL PM_SetLCDPower(u32 sw);
 
 void PMi_PrepareForPowerOff(void)
 {

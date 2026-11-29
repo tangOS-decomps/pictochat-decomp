@@ -2,8 +2,9 @@
 // flags: -O4,s -noThumb
 // Drives the transfer helper until it reports nothing left to do, waiting
 // 0x400 ticks between attempts.
+#include "include/nitro/os/spinlock.h"
+
 extern void FUN_022c49bc(int delay);
-extern int OSi_DoTryLockByWord(void *ctx, void *a, void *b, int mode);
 
 void OS_LockCartridge(void *ctx)
 {

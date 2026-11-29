@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330b8c name=OSi_RemoveSpecifiedLinkFromQueue
 #include "include/os_thread.h"
+#include "include/nitro/os/thread.h"
 
 // Takes the given thread out of the queue; returns it, or NULL if it was
 // not queued there.

@@ -1,6 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02331598 name=OS_InitArena
 #include "include/os_arena.h"
-
+#include "include/nitro/os/arena.h"
 
 // Sets every arena to its link-time bounds; the extended main RAM arena
 // starts empty (OS_InitArenaEx opens it).

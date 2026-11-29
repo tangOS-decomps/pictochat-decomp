@@ -1,12 +1,11 @@
 // decomp: module=arm7 addr=0x022c6ce8 name=OSi_UpdateVFrame
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/system.h"
 
 // Records a new value of the monotonically-increasing counter at +4; if it went
 // backwards the wrap count at +8 is bumped. Runs with IRQs masked and returns
 // the (possibly bumped) wrap count.
-
-extern int OS_DisableInterrupts(void);
-extern int OS_RestoreInterrupts(int state);
 
 typedef struct Ctr {
     int f0;

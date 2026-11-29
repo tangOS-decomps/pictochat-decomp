@@ -1,15 +1,12 @@
 // decomp: module=arm7 addr=0x022c4a10 name=OSi_DoUnlockByWord
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+
 typedef struct OSLockWord {
     unsigned int lockFlag;
     unsigned short ownerID;
     unsigned short extension;
 } OSLockWord;
-
-extern unsigned int OS_DisableInterrupts(void);
-extern unsigned int OS_RestoreInterrupts(unsigned int state);
-extern unsigned int OS_DisableInterrupts_IrqAndFiq(void);
-extern unsigned int OS_RestoreInterrupts_IrqAndFiq(unsigned int state);
 
 int OSi_DoUnlockByWord(unsigned short lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), int disableFiq)
 {

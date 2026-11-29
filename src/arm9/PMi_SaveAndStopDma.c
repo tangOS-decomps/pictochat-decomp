@@ -3,6 +3,7 @@
 // channel finish (or stop the repeating ones) so nothing runs while asleep.
 
 #include "include/pm.h"
+#include "include/nitro/mi/dma.h"
 
 #pragma thumb on
 
@@ -15,9 +16,6 @@
 #define MI_DMA_TIMING_DISP      0x20000000
 #define MI_DMA_TIMING_CARD      0x28000000
 #define MI_DMA_CONTINUOUS_ON    0x02000000
-
-void MI_WaitDma(u32 dmaNo);
-void MI_StopDma(u32 dmaNo);
 
 void PMi_SaveAndStopDma(void)
 {

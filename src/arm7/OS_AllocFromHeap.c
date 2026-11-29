@@ -10,6 +10,8 @@
 //
 // The link layout matches the already-matched src/arm7/DLExtract.c helper,
 // which is handed the free-list head and the block to unlink.
+#include "include/nitro/os/arena.h"
+#include "include/nitro/os/interrupt.h"
 
 typedef struct Blk {
     struct Blk *f00;
@@ -30,8 +32,6 @@ typedef struct Heap {
 } Heap;
 
 extern Heap *G_03805168[];
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
 extern Blk *DLExtract(Blk *head, Blk *link);
 
 void *OS_AllocFromHeap(int arena, int which, int size)

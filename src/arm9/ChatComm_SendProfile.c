@@ -1,10 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x02329338 name=ChatComm_SendProfile
 #include "include/owner_info.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/cache.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
-
-
 
 typedef struct {
     u8 month;
@@ -30,11 +30,8 @@ typedef struct {
 extern u8 G_023a1500[COMM_BUFFER_SIZE];   /* the outgoing packet buffer */
 
 BOOL CommPort_CanSend(void);
-void DC_StoreRange(const void *start, u32 size);
 const u8 *Comm_GetMacAddress(void);
 BOOL CommPort_Send(const void *data, u32 size);
-void MIi_CpuClearFast(u32 value, void *dest, u32 size);
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void wcsncpy(u16 *dest, const u16 *src, u32 length);
 u16 *Owner_LoadNickname(void);
 u16 *Owner_LoadComment(void);

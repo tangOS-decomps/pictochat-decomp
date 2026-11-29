@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d0a2c name=WMSP_Initialize
 // flags: -O4,s -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 typedef struct WlShared {
     unsigned short *state;      /* +0x00 */
@@ -23,8 +24,6 @@ typedef struct WlManagerInit {
 
 extern WlManagerInit G_023190dc;
 
-extern void WMSP_InitStatus(void *arg);
-extern int WMSP_InitWlDevice(unsigned short *code, unsigned short *status);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *reply);
 

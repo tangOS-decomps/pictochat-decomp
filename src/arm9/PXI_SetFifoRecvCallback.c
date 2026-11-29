@@ -3,6 +3,8 @@
 // handle-checker mask so the other CPU can see it is ready.
 
 #include "include/pxi_fifo.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/pxi/fifo.h"
 
 #pragma thumb on
 

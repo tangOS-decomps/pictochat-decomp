@@ -1,11 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x0232f0d0 name=NNSi_SndCaptureStart
 #include "include/nns_snd.h"
+#include "include/nitro/os/cache.h"
+#include "include/nitro/snd/snd.h"
 
 void SND_SetupChannelPcm(int chNo, int format, void *data, int loop, int loopStart, int loopLen,
                   int volume, int shift, int timer, int pan);    // SND_SetupChannelPcm
 void SND_SetupCapture(int capture, int format, void *buffer, u32 length, BOOL repeat,
                   int in, int out);                               // SND_SetupCapture
-void SND_SetupAlarm(int alarmNo, u32 tick, u32 period, void (*callback)(void *), void *arg);  // SND_SetupAlarm
 enum { SND_WAVE_FORMAT_PCM8 = 0, SND_WAVE_FORMAT_PCM16 = 1 };
 enum { SND_CAPTURE_FORMAT_PCM16 = 0, SND_CAPTURE_FORMAT_PCM8 = 1 };
 

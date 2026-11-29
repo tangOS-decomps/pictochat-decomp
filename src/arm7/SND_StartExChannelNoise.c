@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c81a8 name=SND_StartExChannelNoise
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
 
 // Same shape as SND_StartExChannelPsg but for the two opcodes 0xe..0xf: marks the
 // request block kind 2, sets the 0x1f46 timeout at +0x3c and forwards it to

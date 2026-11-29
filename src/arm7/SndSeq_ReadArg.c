@@ -14,6 +14,7 @@
 //
 // Stated size 0xae stops inside the case-3 block; the function really runs to
 // 0x022c8cf0, i.e. 0xb8 bytes including the two-halfword-aligned jump table.
+#include "include/nitro/snd/snd.h"
 
 #pragma thumb on
 
@@ -21,7 +22,6 @@ typedef struct Stream Stream;
 
 extern unsigned char SndSeq_FetchByte(Stream *s);
 extern short *SndSeq_GetVariablePtr(void *tbl, int key);
-extern int SND_CalcRandom(void);
 
 int SndSeq_ReadArg(Stream *s, void *tbl, int tag)
 {

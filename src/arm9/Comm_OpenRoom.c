@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02329db8 name=Comm_OpenRoom
 #include "include/comm_state.h"
+#include "include/nitro/os/alarm.h"
 
 #pragma thumb on
 
@@ -11,7 +12,6 @@ void Comm_SetState(int state);
 void CommChannel_Clear(u8 *entry);
 void CommChannel_ArmHostAlarms(u8 *entry, int timeout);
 void CommChannels_SetHostFilter(int unk);
-void OS_CancelAlarm(void *alarm);
 void Comm_StartWMScan(void);
 
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c)

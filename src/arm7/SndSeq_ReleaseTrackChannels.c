@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c8d88 name=SndSeq_ReleaseTrackChannels
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
 
 // Walks the child list hanging off +0x3c of `obj`, and for every child that is
 // still active applies `value` (when non-negative), marks it dirty at +0x22 and
@@ -9,8 +10,6 @@
 
 extern void SndSeq_UpdateTrackChannels(void *obj, int arg, int flag);
 extern int SND_IsExChannelActive(void *node);
-extern void SND_SetExChannelRelease(void *node, unsigned char value);
-extern void SND_ReleaseExChannel(void *node);
 
 void SndSeq_ReleaseTrackChannels(void *obj, int arg, int value)
 {

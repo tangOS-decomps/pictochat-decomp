@@ -5,10 +5,9 @@
 // (irqs masked in the saved cpsr). Without one it calls OSi_ExitThread directly.
 
 #include "include/os_thread_arm7.h"
+#include "include/nitro/os/context.h"
+#include "include/nitro/os/thread.h"
 
-extern void OS_InitContext(void *context, unsigned long newpc, unsigned long newsp);
-extern void OS_LoadContext(void *ctx);
-extern void OSi_ExitThread(void *arg);
 extern void FUN_037fcc54(void *arg);
 
 void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg)

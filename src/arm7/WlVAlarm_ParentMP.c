@@ -4,6 +4,7 @@
 // Parent-mode V-alarm handler armed by WMSP_SetVAlarm: while the flag at +0xc
 // is 1 it re-arms the alarm at 0x03807230 for line 0xcb and queues the next
 // MP exchange through WMSP_PostVAlarmMP.
+#include "include/nitro/wm/wm_sp.h"
 
 typedef struct WlParentConn {
     unsigned char pad0[0xc];
@@ -23,7 +24,6 @@ extern WlManagerParent G_023190dc;
 extern WlAlarm G_03807230;
 extern void FUN_02307284(void);
 extern void FUN_037cb0b8(WlAlarm *alarm, int a, int b, void (*handler)(void), int arg);
-extern void WMSP_PostVAlarmMP(void);
 
 void WlVAlarm_ParentMP(void)
 {

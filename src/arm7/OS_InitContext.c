@@ -4,6 +4,8 @@
 // fresh OSContext: pc+4, the SVC stack top, an 8-byte aligned sp below the
 // 0x40-byte SVC stack, Thumb or ARM system mode from bit 0 of the entry, and
 // zeroes r0-r12 and lr.
+#include "include/nitro/os/context.h"
+
 asm void OS_InitContext(void *context, unsigned long newpc, unsigned long newsp)
 {
         add     r1, r1, #4

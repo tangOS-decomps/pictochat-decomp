@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023306d0 name=OSi_IrqDma2
 #include "include/os_irq.h"
-
-void OSi_IrqCallback(int index);
+#include "include/nitro/os/interrupt.h"
 
 void OSi_IrqDma2(void)
 {

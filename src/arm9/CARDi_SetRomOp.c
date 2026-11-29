@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023324f8 name=CARDi_SetRomOp
 #include "include/nds/types.h"
+#include "include/nitro/card/card.h"
 
 #define reg_MI_MCCNT0 (*(volatile u16 *)0x040001a0)
 #define reg_MI_MCCMD0 (*(volatile u32 *)0x040001a8)

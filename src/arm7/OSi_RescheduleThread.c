@@ -1,5 +1,8 @@
 // decomp: module=arm7 addr=0x022c4e28 name=OSi_RescheduleThread
 // flags: -O4,s -noThumb
+#include "include/nitro/os/context.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/thread.h"
 
 // Scheduler reschedule point. Bails out while the lock word at
 // G_03804f68+0x04 is held; if a "defer" flag is set at G_03804f68+0x1e, or we
@@ -39,10 +42,7 @@ typedef struct Pend4e28 {
 extern Sched4e28 G_03804f68;
 extern Pend4e28 G_03804f84;
 
-extern int OS_GetProcMode(void);
 extern Node4e28 *OSi_SelectThread(void);
-extern int OS_SaveContext(Node4e28 *node);
-extern void OS_LoadContext(Node4e28 *node);
 
 void OSi_RescheduleThread(void)
 {

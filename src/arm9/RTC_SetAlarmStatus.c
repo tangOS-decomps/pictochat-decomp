@@ -5,7 +5,6 @@
 
 #pragma thumb on
 
-
 RTCResult RTC_SetAlarmStatus(RTCAlarmChan chan, const RTCAlarmStatus *status)
 {
     G_023c35a0.commonResult = RTC_SetAlarmStatusAsync(chan, status, RtcGetResultCallback, NULL);

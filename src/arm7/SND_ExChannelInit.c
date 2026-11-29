@@ -4,6 +4,7 @@
 #pragma thumb on
 
 #include "include/snd_exchannel_arm7.h"
+#include "include/nitro/snd/snd.h"
 
 extern SNDExChannel G_0380583c[16];
 extern unsigned int G_03805814[2];

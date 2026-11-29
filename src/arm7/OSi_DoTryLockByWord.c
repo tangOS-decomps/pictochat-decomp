@@ -1,16 +1,14 @@
 // decomp: module=arm7 addr=0x022c4a9c name=OSi_DoTryLockByWord
 // flags: -O4,s -noThumb
+#include "include/nitro/mi/swap.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/spinlock.h"
+
 typedef struct OSLockWord {
     unsigned int lockFlag;
     unsigned short ownerID;
     unsigned short extension;
 } OSLockWord;
-
-extern unsigned int OS_DisableInterrupts(void);
-extern unsigned int OS_RestoreInterrupts(unsigned int state);
-extern unsigned int OS_DisableInterrupts_IrqAndFiq(void);
-extern unsigned int OS_RestoreInterrupts_IrqAndFiq(unsigned int state);
-extern int MI_SwapWord(unsigned int value, volatile unsigned int *addr);
 
 int OSi_DoTryLockByWord(unsigned short lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), int disableFiq)
 {

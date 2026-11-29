@@ -1,10 +1,8 @@
 // decomp: module=arm7 addr=0x022c6040 name=OSi_GetAndDisplayContext
 // flags: -noThumb
+#include "include/nitro/os/context.h"
 
 // HAND-ASM: saves the exception context, then shows it.
-
-extern void OSi_SetExContext(void);
-extern void OSi_DisplayExContext(void);
 
 asm void OSi_GetAndDisplayContext(void)
 {

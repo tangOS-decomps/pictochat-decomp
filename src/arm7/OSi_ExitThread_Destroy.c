@@ -5,17 +5,10 @@
 // wakes its joiners and switches away for good.
 
 #include "include/os_thread_arm7.h"
-
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern unsigned int OS_DisableScheduler(void);
-extern unsigned int OS_EnableScheduler(void);
-extern void OSi_UnlockAllMutex(OSThread *thread);
-extern void *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
-extern void OSi_RemoveThreadFromList(OSThread *thread);
-extern void OS_WakeupThread(OSThreadQueue *queue);
-extern void OSi_RescheduleThread(void);
-extern void OS_Terminate(void);
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/mutex.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/thread.h"
 
 void OSi_ExitThread_Destroy(void)
 {

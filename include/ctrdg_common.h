@@ -68,7 +68,6 @@ typedef struct CTRDGiTaskWork {
 extern CTRDGiTaskWork *G_023c14e8;     // task work area once the thread is running
 
 int CTRDGi_IsInsertedAtBoot(void);
-int CTRDG_IsExisting(void);
 void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
 void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
 void CTRDGi_ChangeLatestAccessCycle(CTRDGRomCycle *saved);

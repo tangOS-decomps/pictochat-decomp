@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c7b18 name=SND_CreateThread
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
 
 // One-shot startup of the worker thread: guarded by the flag at G_03805300, it
 // initialises the subsystem and then creates and wakes the thread that runs on
@@ -11,7 +12,6 @@ extern int G_03805300;
 extern char G_03805370[];  // OSThread
 extern char G_03805814[];  // stack top
 
-extern void SND_CommandInit(void);
 extern void func_022c09e0(void *thread, void (*fn)(void *), void *arg,
                           void *stackTop, unsigned int stackSize,
                           unsigned int prio);

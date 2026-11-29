@@ -1,10 +1,8 @@
 // decomp: module=arm7 addr=0x022c52c8 name=OS_WakeupThread
 // flags: -O4,s -noThumb
 #include "include/os_thread_arm7.h"
-
-extern unsigned int OS_DisableInterrupts(void);
-extern unsigned int OS_RestoreInterrupts(unsigned int state);
-extern void OSi_RescheduleThread(void);
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 void OS_WakeupThread(OSThreadQueue *queue)
 {

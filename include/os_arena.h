@@ -64,10 +64,6 @@ extern char G_00000000[];   // SDK_SYS_STACKSIZE
 #define OS_CONSOLE_SIZE_4MB 0x00000001
 u32 OS_GetConsoleType(void);
 
-void OS_InitArena(void);
-void OS_InitArenaEx(void);
-void *OS_GetInitArenaHi(OSArenaId id);
-void *OS_GetInitArenaLo(OSArenaId id);
 void OS_SetArenaHi(OSArenaId id, void *newHi);
 void OS_SetArenaLo(OSArenaId id, void *newLo);
 

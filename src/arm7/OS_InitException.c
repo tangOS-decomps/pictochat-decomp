@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c5f78 name=OS_InitException
 // flags: -noThumb
+#include "include/nitro/os/exception.h"
 
 // Picks up the handoff pointer left at 0x02fffd9c, keeping it only when it
 // points inside the 0x02600000-0x02800000 window; otherwise falls back to the

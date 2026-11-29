@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c7be0 name=SNDi_ThreadProc
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
 
 // Sound thread body: sets up the driver and a periodic alarm, then services one
 // message at a time (1 = periodic tick, 2 = wakeup) forever.
@@ -20,17 +21,9 @@ extern void FUN_022c72a4(void *alarm, OSTick start, OSTick period, void (*handle
 extern void FUN_037ff65c(void *arg);   /* SNDi_AlarmCallback (WRAM) */
 
 extern void SND_ExChannelInit(void);
-extern void SND_SeqInit(void);
-extern void SND_AlarmInit(void);
-extern void SND_Enable(void);
-extern void SND_SetOutputSelector(int left, int right, int channel1, int channel3);
-extern void SND_SetMasterVolume(int volume);
-extern void SND_UpdateExChannel(void);
 extern void FUN_022c9c48(void);
 extern void FUN_022c86b4(int doPeriodicProc);
 extern void FUN_022c7e7c(int doPeriodicProc);
-extern void SND_UpdateSharedWork(void);
-extern unsigned short SND_CalcRandom(void);
 
 void SNDi_ThreadProc(void *arg)
 {

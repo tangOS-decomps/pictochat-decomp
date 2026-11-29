@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232b320 name=Comm_RetryOpenRoom
 #include "include/comm_state.h"
+#include "include/nitro/os/alarm.h"
 
 #pragma thumb on
 
@@ -10,8 +11,6 @@ void Comm_SetState(int state);
 void CommLink_OnRejoinAlarm(void *arg);
 u8 CommChannels_GetRoom(void);
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
-void OS_CancelAlarm(void *alarm);
-void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *arg), void *arg);
 
 void Comm_RetryOpenRoom(const CommCallbackArg *arg)
 {

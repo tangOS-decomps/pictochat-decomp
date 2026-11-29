@@ -1,4 +1,7 @@
 // decomp: module=itcm addr=0x01ff824c name=Power_TryForceOff
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/spi/pm.h"
+
 extern int PM_SendUtilityCommandAsync(int, int, int, int, int); /* PM utility command send, busy -> 1 */
 extern void OS_DisableInterrupts(void);
 

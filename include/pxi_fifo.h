@@ -59,13 +59,7 @@ typedef struct PXISystemWork {
 extern u16 G_023c34a4;                                   // FifoCtrlInit
 extern PXIFifoCallback G_023c34a8[PXI_MAX_FIFO_TAG];     // FifoRecvCallbackTable
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
-void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
-BOOL PXI_IsCallbackReady(int fifotag, int proc);
-int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
-void PXIi_HandlerRecvFifoNotEmpty(void);
 
 static inline int PXIi_SetToFifo(u32 data)
 {

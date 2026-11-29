@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232b85c name=CommPort_Init
 #include "include/comm_state.h"
+#include "include/nitro/wm/wm.h"
 
 #pragma thumb on
 
@@ -7,7 +8,6 @@
 #define PORT_RING_COUNT  0x40
 
 void CommRing_Init(CommRing *ring, u32 itemSize, u16 count);
-void WM_SetPortCallback(int port, void (*callback)(void), int unk);
 void CommPort_OnControlRecv(void);
 void CommPort_OnDataRecv(void);
 

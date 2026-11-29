@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c7470 name=PXIi_HandlerRecvFifoNotEmpty
 // flags: -O4,s
+#include "include/nitro/pxi/fifo.h"
 
 // Receive irq handler: drains the FIFO and hands each word to its tag's callback.
 // Words for a tag with no callback are bounced back with the error bit set.
@@ -19,7 +20,6 @@ typedef void (*PXIFifoCallback)(int tag, unsigned int data, int err);
 
 extern int FUN_022c6f28(void);
 extern void FUN_022c6f34(int state);
-extern int PXIi_SetToFifo(unsigned int data);
 extern PXIFifoCallback G_0380525c[32];
 
 #define REG_PXI_SUBP_FIFO_CNT   (*(volatile unsigned short *)0x04000184)

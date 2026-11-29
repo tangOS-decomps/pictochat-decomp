@@ -2,6 +2,7 @@
 // Switches the power LED (on, slow blink, fast blink).
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d3210 name=WMSP_ReplyEndMPError
 // flags: -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 // Twin of WMSP_ReplyEndParentError: the two disassemble to the same sequence of
 // instructions, so this is that function's source with the constants and

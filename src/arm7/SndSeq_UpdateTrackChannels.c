@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022c8ea8 name=SndSeq_UpdateTrackChannels
 // flags: -O4,s
 #include "include/snd_exchannel_arm7.h"
+#include "include/nitro/snd/snd.h"
 #pragma thumb on
 
 extern const short G_038043e0[128];     /* decibel-squared volume table */

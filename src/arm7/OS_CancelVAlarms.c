@@ -1,5 +1,8 @@
 // decomp: module=arm7 addr=0x022c6ac4 name=OS_CancelVAlarms
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/valarm.h"
 
 typedef struct Node {
     char pad0[8];
@@ -14,11 +17,6 @@ typedef struct List {
 } List;
 
 extern List G_0380520c;
-
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern void OS_Terminate(void);
-extern void OS_CancelVAlarm(Node *n);
 
 void OS_CancelVAlarms(int owner)
 {

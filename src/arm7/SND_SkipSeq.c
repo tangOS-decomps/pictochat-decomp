@@ -7,6 +7,7 @@
 #pragma thumb on
 
 #include "include/snd_seq_player_arm7.h"
+#include "include/nitro/snd/snd.h"
 
 typedef struct SNDSharedPlayer {
     unsigned int tickCounter;
@@ -16,8 +17,6 @@ typedef struct SNDSharedPlayer {
 extern void *SndSeq_GetPlayerTrack(SNDSeqPlayer *player, int trackNo);
 extern void SndSeq_ReleaseTrackChannels(void *track, SNDSeqPlayer *player, int release);
 extern void SndSeq_FreeTrackChannels(void *track);
-extern void SND_StopIntervalTimer(void);
-extern void SND_StartIntervalTimer(void);
 extern int FUN_022c8f84(SNDSeqPlayer *player, int doPeriodicProc);
 extern void SndSeq_StopPlayer(SNDSeqPlayer *player);
 

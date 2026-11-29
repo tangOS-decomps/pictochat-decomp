@@ -1,18 +1,13 @@
 // decomp: module=unk_autoload_0 addr=0x023322a8 name=CARD_Init
 #include "include/card_request.h"
+#include "include/nitro/card/card.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/system.h"
 
 #define CARD_THREAD_PRIORITY_DEFAULT 4
 #define OS_BOOTTYPE_ROM 1
 
 extern u32 G_023c10d0;
-
-u32 OS_GetBootType(void);
-void MI_CpuCopy8(const void *src, void *dst, u32 size);    // MI_CpuCopy8
-void CARDi_ResetLockOwner(void);
-void CARDi_TaskThread(void *arg);
-void CARDi_InitCommand(void);
-void CARDi_InitRomReadFunc(void);
-void CARD_InitPulledOutCallback(void);
 
 // One-time setup of the CARD library: request state, lock owner, the worker
 // thread and the PXI handlers.

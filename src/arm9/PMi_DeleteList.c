@@ -2,11 +2,9 @@
 // Unlinks a sleep callback from its list, if it is there.
 
 #include "include/pm.h"
+#include "include/nitro/os/interrupt.h"
 
 #pragma thumb on
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 void PMi_DeleteList(PMGenCallbackInfo **listp, PMGenCallbackInfo *info)
 {

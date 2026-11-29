@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c4b8c name=OS_TryLockCartridge
 // flags: -O4,s -noThumb
+#include "include/nitro/os/spinlock.h"
 
 // Tries once to take the cartridge lock word (0x02ffffe8) with FIQ disabled.
 

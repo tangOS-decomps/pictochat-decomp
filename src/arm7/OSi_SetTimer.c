@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c6300 name=OSi_SetTimer
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 typedef unsigned long long OSTick;
 
@@ -10,9 +12,6 @@ typedef struct OSAlarm {
     OSTick fire;
 } OSAlarm;
 
-extern OSTick OS_GetTick(void);
-extern void OSi_EnterTimerCallback(int timerNo, void (*callback)(void *), void *arg);
-extern void OS_EnableIrqMask(unsigned int mask);
 extern void FUN_037fe118(void *arg);
 
 #define REG_TM1CNT_L    (*(volatile unsigned short *)0x04000104)

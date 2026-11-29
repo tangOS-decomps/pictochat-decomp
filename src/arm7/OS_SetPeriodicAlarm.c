@@ -1,5 +1,8 @@
 // decomp: module=arm7 addr=0x022c658c name=OS_SetPeriodicAlarm
 // flags: -O4,s -noThumb
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/system.h"
 
 typedef unsigned long long OSTick;
 
@@ -13,11 +16,6 @@ typedef struct OSAlarm {
     OSTick period;                  /* +0x1c */
     OSTick start;                   /* +0x24 */
 } OSAlarm;
-
-extern void OS_Terminate(void);
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);
 
 void OS_SetPeriodicAlarm(OSAlarm *alarm, OSTick start, OSTick period, void (*handler)(void *), void *arg)
 {

@@ -4,16 +4,14 @@
 // Sleeps the current thread for msec milliseconds on a one-shot alarm.
 
 #include "include/os_thread_arm7.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 typedef struct OSAlarm {
     unsigned char data[0x2c];
 } OSAlarm;
 
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern void OS_CreateAlarm(OSAlarm *alarm);
-extern void OS_SetAlarm(OSAlarm *alarm, unsigned long long tick, void (*handler)(void *), void *arg);
-extern void OS_SleepThread(OSThreadQueue *queue);
 extern void FUN_037fcf74(void *arg);
 
 void OS_Sleep(unsigned int msec)

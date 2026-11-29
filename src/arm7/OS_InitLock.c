@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c4948 name=OS_InitLock
 // flags: -O4,s -noThumb
+#include "include/nitro/os/spinlock.h"
+
 typedef struct OSLockWord {
     unsigned int lockFlag;
     unsigned short ownerID;

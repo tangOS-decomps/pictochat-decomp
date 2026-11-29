@@ -5,7 +5,6 @@
 
 #pragma thumb on
 
-
 RTCResult RTCi_SetRegAdjust(const RTCRawAdjust *adjust)
 {
     G_023c35a0.commonResult = RTCi_SetRegAdjustAsync(adjust, RtcGetResultCallback, NULL);

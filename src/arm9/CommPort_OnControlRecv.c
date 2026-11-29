@@ -1,12 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x0232bb1c name=CommPort_OnControlRecv
 #include "include/comm_state.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 
 #define COMM_IND_PORT_RECV 0x15
 
 BOOL Comm_HandleRequest(void);
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void CommPort_OnHostData(const CommPortRecvArg *arg, const CommPortMsg *msg);
 void FUN_0232ba7c(const CommPortRecvArg *arg, const CommPortMsg *msg);
 void CommPort_OnTransferDone(const CommPortRecvArg *arg, const CommPortMsg *msg);

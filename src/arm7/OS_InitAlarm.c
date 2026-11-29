@@ -1,5 +1,8 @@
 // decomp: module=arm7 addr=0x022c638c name=OS_InitAlarm
 // flags: -O4,s -noThumb
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 // One-shot bring-up of the block at 0x03805200: marks it started, runs
 // OSi_SetTimerReserved, clears both counters and enables IRQ line 0x10.
@@ -9,9 +12,6 @@
 // used inline at each field, colours the base/value registers the other way
 // round. And `-O4,s` is what makes the guard branch to the shared epilogue;
 // under any `,p` level mwcc inlines a `popne`/`bxne` return instead.
-
-extern void OSi_SetTimerReserved(void);
-extern void OS_DisableIrqMask(unsigned int mask);
 
 typedef struct {
     unsigned short started; /* +0x00 */

@@ -5,7 +5,6 @@
 
 #pragma thumb on
 
-
 RTCResult RTC_GetDateTime(RTCDate *date, RTCTime *time)
 {
     G_023c35a0.commonResult = RTC_GetDateTimeAsync(date, time, RtcGetResultCallback, NULL);

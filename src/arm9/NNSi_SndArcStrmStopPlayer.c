@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330034 name=NNSi_SndArcStrmStopPlayer
 #include "include/nns_sndarc_strm.h"
+#include "include/nitro/os/mutex.h"
 
 void NNSi_SndArcStrmStopPlayer(NNSSndArcStrmPlayer *player)
 {

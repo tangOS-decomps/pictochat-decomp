@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c68d8 name=OS_SetVAlarm
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/system.h"
 
 // Arms an alarm block: samples VCOUNT, converts it to a wrap count via
 // OSi_UpdateVFrame (bumping by one when the requested scanline has already gone
@@ -7,10 +9,6 @@
 // the scheduler at OSi_InsertVAlarm.  Runs with interrupts masked throughout, and
 // traps through OS_Terminate if the block is null or still linked.
 
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern void OS_Terminate(void);
-extern int OSi_UpdateVFrame(int v);
 extern void OSi_InsertVAlarm(void *alarm, int mode);
 
 typedef struct Alarm {

@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c9828 name=SND_ReadInstData
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
+
 #pragma thumb on
 
 typedef struct SNDInstParam {
@@ -45,9 +47,6 @@ enum {
     SND_INST_DRUM_SET = 16,
     SND_INST_KEY_SPLIT = 17
 };
-
-extern void SNDi_LockMutex(void);
-extern void SNDi_UnlockMutex(void);
 
 int SND_ReadInstData(const SNDBankData *bank, int prgNo, int key, SNDInstData *inst)
 {

@@ -1,9 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232a1e4 name=CommLink_Reset
 #include "include/comm_state.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 
-void MI_CpuFill8(void *dest, u8 value, u32 size);
 void CommPort_Reset(void);
 void CommSendQueue_Clear(void);
 

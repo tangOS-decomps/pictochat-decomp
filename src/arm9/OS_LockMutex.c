@@ -1,5 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x02331374 name=OS_LockMutex
 #include "include/os_thread.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/mutex.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/thread.h"
 
 // Takes the mutex, sleeping while another thread holds it; the owner may
 // take it again (the count nests).

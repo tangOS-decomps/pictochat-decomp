@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c443c name=OS_IrqHandler
 // flags: -noThumb
+#include "include/nitro/os/interrupt.h"
 
 // HAND-ASM PRIMITIVE: ARM7 IRQ dispatcher. Returns at once when REG_IME is
 // off or nothing enabled is pending; otherwise acknowledges the lowest

@@ -8,6 +8,7 @@
 // 0x20, clears the software state at +0x3e8 / +0x356, wipes the 0x0480800x
 // control registers, optionally runs the mode-1 teardown hook, arms the two
 // 0x048080ac match registers with 0xffff and restarts the driver.
+#include "include/nitro/os/alarm.h"
 
 typedef struct Ctx {
     unsigned char pad[8];
@@ -20,7 +21,6 @@ typedef struct Ctx {
     unsigned short fa4;     /* +0x3e8 */
 } Ctx;
 
-extern void OS_CancelAlarm(void *q);
 extern void WlMac_SetState(unsigned int mode);
 extern void func_00ddaa18(void);
 extern void func_00dda744(void);

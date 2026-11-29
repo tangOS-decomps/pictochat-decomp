@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0233083c name=OS_SetIrqStackChecker
 #include "include/os_irq.h"
+#include "include/nitro/os/interrupt.h"
 
 // Linker-defined size of the IRQ stack; no row in symbols.txt, so it goes by
 // its linked value.

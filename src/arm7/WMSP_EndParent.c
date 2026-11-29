@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d1320 name=WMSP_EndParent
 // flags: -O4,s -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 // "Shut the network down" request.  Only legal from state 7; anything else is
 // answered with 9/3.  Every still-connected peer in the 0x182 bitmap is
@@ -20,8 +21,6 @@ extern void FUN_037cb534(int token);    // leave slot-table critical section
 extern void *WlReq_MlmeDeauth(void *work, const void *mac, int reason);
 extern void *FUN_022cfda4(void *work, int mode);
 extern void *FUN_022d08d4(void *work);
-extern void WMSP_IndicateDisconnectionFromMyself(int what, unsigned short slot, const void *mac);
-extern void WMSP_ReplyEndParentError(int code, unsigned short status);
 extern void FUN_022ce784(void);
 extern void FUN_037cb820(void *dst, int fill, unsigned int size);
 

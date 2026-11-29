@@ -4,7 +4,6 @@
 #define SND_VOLUME_MIN (-32768)
 #define SND_VOLUME_MAX 32767
 
-
 void NNSi_SndPlayerMain(void)
 {
     NNSSndSeqPlayer *next;

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c5ed8 name=OS_CreateHeap
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
 
 // Carves a heap out of [start, end) (rounded in to 32 bytes) in the first unused
 // slot of the arena's heap table. Returns the handle, or -1 when no slot is free.
@@ -25,8 +26,6 @@ typedef struct OSHeapInfo {
 } OSHeapInfo;
 
 extern OSHeapInfo *G_03805168[];
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
 
 int OS_CreateHeap(int id, void *start, void *end)
 {

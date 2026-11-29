@@ -1,7 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x023377f4 name=SND_SetupAlarm
+#include "include/nitro/snd/snd.h"
+
 #pragma thumb on
 
-extern int SNDi_SetAlarmHandler(int a, int b, int c, int d);
 extern void PushCommand_impl(int op, int a, int b, int c, int d);
 
 void SND_SetupAlarm(int a, int b, int c, int d, int e)

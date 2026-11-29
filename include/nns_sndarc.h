@@ -176,13 +176,9 @@ typedef struct SNDInstData {
 extern NNSSndArc *G_023bf010;
 #define sCurrent G_023bf010
 
-void MIi_CpuCopy32(const void *src, void *dst, u32 size);    // MIi_CpuCopy32
 BOOL FS_SeekFile(void *file, s32 offset, int origin);      // FS_SeekFile
 s32 FS_ReadFile(void *file, void *dst, s32 len);           // FS_ReadFile
 
-void DC_StoreRange(void *start, u32 size);                  // DC_StoreRange
-void MI_CpuFill8(void *dst, int value, u32 size);          // MI_CpuFill8
-void MI_CpuCopy8(const void *src, void *dst, u32 size);    // MI_CpuCopy8
 void FUN_02337fa0(SNDBankData *bank, int index, SNDWaveArc *waveArc);    // SND_AssignWaveArc
 void SND_InvalidateBank(void *start, void *end);                  // SND_InvalidateBankData
 void SND_InvalidateWave(void *start, void *end);                  // SND_InvalidateWaveData
@@ -190,11 +186,8 @@ void SND_DestroyBank(SNDBankData *bank);                       // SND_DestroyBan
 void SND_DestroyWaveArc(SNDWaveArc *waveArc);                     // SND_DestroyWaveArc
 u32 GetContextField14(const SNDWaveArc *waveArc);                // SND_GetWaveDataCount
 void SND_SetWaveDataAddress(SNDWaveArc *waveArc, int index, const void *address);  // SND_SetWaveDataAddress
-const void *SND_GetWaveDataAddress(const SNDWaveArc *waveArc, int index);         // SND_GetWaveDataAddress
 SNDInstPos SND_GetFirstInstDataPos(const SNDBankData *bank);           // SND_GetFirstInstDataPos
 BOOL SND_GetNextInstData(const SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);  // SND_GetNextInstData
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 void NNS_SndArcInitOnMemory(NNSSndArc *arc, void *data);
 NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);

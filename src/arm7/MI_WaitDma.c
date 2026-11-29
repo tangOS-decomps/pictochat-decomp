@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c6ee8 name=MI_WaitDma
 // flags: -O4,s
+#include "include/nitro/mi/dma.h"
 
 // Waits for a DMA channel to finish. Channel 0 is then loaded with a harmless
 // dummy transfer.
@@ -11,7 +12,7 @@ extern void FUN_022c6f34(int state);     /* veneer to OS_RestoreInterrupts */
 
 #define REG_DMA0SAD_ADDR 0x040000b0
 
-void MI_WaitDma(unsigned int dmaNo)
+void MI_WaitDma(u32 dmaNo)
 {
     int e = FUN_022c6f28();
     unsigned int off = dmaNo * 12;

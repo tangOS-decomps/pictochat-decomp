@@ -4,11 +4,11 @@
 
 #include "include/pm.h"
 #include "include/pxi_fifo.h"
+#include "include/nitro/os/systemCall.h"
+#include "include/nitro/pxi/fifo.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
-
-void PXI_Init(void);
-void SVC_WaitByLoop(s32 count);
 
 void PM_Init(void)
 {

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c4b80 name=OS_UnLockCartridge
 // flags: -noThumb
+#include "include/nitro/os/spinlock.h"
 
 // HAND-ASM PRIMITIVE: old spelling of OS_UnlockCartridge, a tail jump
 // through r1 to its WRAM run address. (File name carries the address

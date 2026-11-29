@@ -1,16 +1,16 @@
 // decomp: module=unk_autoload_0 addr=0x0232a368 name=Comm_EnterRoom
 #include "include/comm_state.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/tick.h"
+#include "include/nitro/wm/wm.h"
 
 #pragma thumb on
 
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
 
-void OS_CancelAlarm(void *alarm);
-u32 OS_GetTick(void);
 void CommChannels_SetHostFilter(int unk);
 void Comm_WaitForReady(int unk);
-void WM_SetPortCallback(int state, void (*callback)(void), int unk);
 void Comm_OnLinkEvent(void);
 void Comm_SelectChannel(int room);
 void CommPort_Reset(void);

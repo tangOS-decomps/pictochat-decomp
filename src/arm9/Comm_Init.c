@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x023296d8 name=Comm_Init
 #include "include/comm_state.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/tick.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -7,8 +9,6 @@
 #define COMM_WORK_SIZE 0xf00
 #define COMM_WORK_ALIGN 0x20
 
-void OS_InitTick(void);
-void OS_InitAlarm(void);
 BOOL Comm_InitializeWM(void);
 void CommChannels_Init(int a, int b);
 void CommLink_Init(void);

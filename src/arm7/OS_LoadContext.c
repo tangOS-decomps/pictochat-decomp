@@ -12,10 +12,9 @@
 // no C spelling at all), so the asm block is the faithful source, not a
 // transcription of a compiled function.  Counts as matched under the
 // asm-primitive policy - cf. src/arm7/_ZN3IRQ10DisableAllEv_022c6d6c.cpp.
+#include "include/nitro/os/context.h"
 
-extern void OS_LoadContext(void *ctx);
-
-asm void OS_LoadContext(void *ctx)
+asm void OS_LoadContext(OSContext *context)
 {
     mrs     r1, cpsr
     bic     r1, r1, #0x1f

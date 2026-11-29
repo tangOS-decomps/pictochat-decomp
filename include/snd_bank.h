@@ -81,9 +81,6 @@ typedef struct SNDInstPos {
     u32 index;
 } SNDInstPos;
 
-void SNDi_LockMutex(void);
-void SNDi_UnlockMutex(void);
-void DC_StoreRange(const void *start, u32 size);
 
 #ifdef __cplusplus
 }

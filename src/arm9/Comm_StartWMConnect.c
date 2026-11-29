@@ -1,8 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232af28 name=Comm_StartWMConnect
+#include "include/nitro/wm/wm.h"
+
 #pragma thumb on
 
 extern int Comm_HasFailed(void);
-extern int WM_StartConnectEx(void (*)(void), int, int, int, int);
 extern void Comm_SetState(int);
 extern void Comm_OnChildEvent(void);
 

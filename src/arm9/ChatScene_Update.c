@@ -1,4 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x02327e80 name=ChatScene_Update
+#include "include/nitro/gx/g2.h"
+#include "include/nitro/gx/gx_load.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/spi/pm.h"
+
 #pragma thumb on
 #pragma optimize_for_size on
 
@@ -6,45 +11,45 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
 
-struct Coord {
+typedef struct Coord {
     s16 v : 12;
     u16 a : 2;
-    u16 b : 2;
-};
+    u16 b :typedef  2;
+} Coord;
 
 struct Vec {
     struct Coord x;
-    struct Coord y;
-};
+  typedef   struct Coord y;
+} Vec;
 
 struct View {
     struct Vec v[2];
-    s16 w;
+    s16typedef  w;
     s16 h;
     s16 pt[8];
-};
+} View;
 
 struct Nibbles {
-    u16 lo : 4;
+    u16typedef  lo : 4;
     u16 hi : 4;
     u16 rest : 8;
-};
+}typedef  Nibbles;
 
 struct Nibbles8 {
     u8 lo : 4;
-    u8 hi : 4;
-};
+  typedef   u8 hi : 4;
+} Nibbles8;
 
 struct Bits3 {
-    u16 lo : 3;
+    typedef u16 lo : 3;
     u16 rest : 13;
-};
+} Bits3;
 
 struct Triple {
     int a;
     int b;
     int c;
-};
+} Triple;
 
 struct Ctx {
     /* 0x00 */ int dir;
@@ -55,11 +60,11 @@ struct Ctx {
     /* 0x14 */ int next;
     /* 0x18 */ int unk18;
     /* 0x1c */ int unk1c;
-    /* 0x20 */ int sel;
+typedef     /* 0x20 */ int sel;
     /* 0x24 */ void *unk24;
     /* 0x28 */ u16 *unk28;
     /* 0x2c */ int unk2c;
-};
+} Ctx;
 
 struct App {
     /* 0x000 */ u8 pad000[0x10];
@@ -71,37 +76,37 @@ struct App {
     /* 0x03c */ void *f3c;
     /* 0x040 */ void *f40;
     /* 0x044 */ int f44;
-    /* 0x048 */ struct Nibbles mode;
+    /* 0x048 */ struct Nibbles modetypedef ;
     /* 0x04a */ u8 pad04a[0x520];
-    /* 0x56a */ u16 page;
+    /* 0x56a */ u16 patypedef ge;
     /* 0x56c */ u8 pad56c[4];
-    /* 0x570 */ u8 f570;
-};
+    /* 0x570 */ u8 f57typedef 0;
+} App;
 
 struct Slot {
     u8 pad000[0x156];
-    /* 0x156 */ u16 f156;
-};
+    /* 0x156 */ u1typedef 6 f156;
+} Slot;
 
 struct Entry {
     u8 pad000[0x4c];
-    /* 0x4c */ u16 f4c;
-};
+typedef     /* 0x4c */ u16 f4c;
+} Entry;
 
 struct Bits8 {
     u8 pad000[8];
     /* 0x08 */ struct Nibbles mode;
-};
+} Bits8;
 
 struct Sel {
     u8 pad000[0x10];
     /* 0x10 */ u8 f10;
-};
+} Sel;
 
 struct Menu {
     u8 pad000[0xc];
     /* 0x0c */ u16 f0c;
-};
+} Menu;
 
 extern struct Ctx G_0239fe68;
 extern struct App G_023a0098;
@@ -192,8 +197,6 @@ extern void ChatLog_ScrollDown(void);
 extern void NameTag_DrawFrame(void);
 extern int ButtonPanel_GetButtonFrame(int, int);
 extern void SubScreen_SetDimmed(int);
-extern void G2S_SetWndOutsidePlane(int, int);
-extern void G2S_SetWndOBJInsidePlane(int, int);
 extern void SubScreen_LoadColorPalette(int);
 extern void Comm_ResetPeers(int);
 extern int Comm_GetFailureKind(void);
@@ -206,10 +209,6 @@ extern int HitBoxTable_FindAt(void *, int, int);
 extern void wcscpy(u16 *, int);
 extern void wcsncpy(u16 *, u16 *, int);
 extern void Mem_ZeroBytes(void *, int);
-extern void MIi_CpuClearFast(int, void *, int);
-extern void MIi_CpuCopyFast(void *, void *, int);
-extern void GXS_LoadOBJPltt(void *, int, int);
-extern void PM_ForceToPowerOff(void);
 
 void ChatScene_Update(void)
 {

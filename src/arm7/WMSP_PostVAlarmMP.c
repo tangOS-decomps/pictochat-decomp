@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d40d8 name=WMSP_PostVAlarmMP
 // flags: -O4,s -noThumb
+#include "include/nitro/wm/wm_sp.h"
 
 // "Start" request for command 0x1c: takes the interrupt lock, bails out if the
 // context's +0xce busy flag is already 1, otherwise sets it and releases the

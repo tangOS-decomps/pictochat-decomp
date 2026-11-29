@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c625c name=OS_GetTick
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 typedef unsigned long long OSTick;
 
@@ -12,9 +14,6 @@ typedef struct OSiTickStatics {
 } OSiTickStatics;
 
 extern OSiTickStatics G_038051f0;
-
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
 
 #define REG_TM0CNT_L    (*(volatile unsigned short *)0x04000100)
 #define REG_IF          (*(volatile unsigned int *)0x04000214)

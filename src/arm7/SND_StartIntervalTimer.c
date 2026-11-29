@@ -8,6 +8,8 @@
 // reproduces exactly rather than going through a relocation.
 // NOTE: verify with --size 0x40, not funcs.json's 0x32 - the stated size
 // excludes the 2-byte alignment nop and the three trailing pool words.
+#include "include/nitro/snd/snd.h"
+
 #pragma thumb on
 
 typedef long long OSTick;

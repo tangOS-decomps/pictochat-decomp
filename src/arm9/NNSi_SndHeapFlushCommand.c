@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232f8e8 name=NNSi_SndHeapFlushCommand
 #include "include/nns_sndheap.h"
+#include "include/nitro/snd/snd.h"
 
 #define SND_COMMAND_BLOCK 1
 

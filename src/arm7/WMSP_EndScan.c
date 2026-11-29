@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022d1e04 name=WMSP_EndScan
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
+#include "include/nitro/wm/wm_sp.h"
 
 typedef struct WlConnState {
     unsigned short state;           /* +0x000 */
@@ -19,7 +20,6 @@ extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *reply);
 extern WlConfirm *FUN_022d08d4(WlRequest *req);
 extern WlConfirm *WlReq_SetParam020e(WlRequest *req, unsigned short value);
-extern void WMSP_ReplyEndScanError(unsigned short code, unsigned short result);
 
 void WMSP_EndScan(void)
 {

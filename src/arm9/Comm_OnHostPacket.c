@@ -1,9 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232ad10 name=Comm_OnHostPacket
 #include "include/comm_state.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void Comm_OnHostPeerTable(const void *data);
 
 void Comm_OnHostPacket(const CommPortRecvArg *arg)

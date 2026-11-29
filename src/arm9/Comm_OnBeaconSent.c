@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232ab40 name=Comm_OnBeaconSent
 #include "include/comm_state.h"
+#include "include/nitro/os/tick.h"
 
 #pragma thumb on
 
@@ -7,7 +8,6 @@
 #define TICKS_PER_64MS       0x82ea   /* (ticks << 6) / this = milliseconds */
 
 void CommLink_CancelTimer(void);
-u64 OS_GetTick(void);
 void Comm_SetState(int state);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
 void Comm_OnLinkClosed(void *arg);

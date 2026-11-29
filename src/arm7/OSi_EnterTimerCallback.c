@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c47d4 name=OSi_EnterTimerCallback
 // flags: -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 // Fills slot `i` of the 12-byte-stride handler table at 0x03804f24 with
 // `handler`/`arg`, unmasks the matching interrupt line (bit i+3) and only then
@@ -13,8 +15,6 @@
 // past the `1 << (i + 3)` computation - without it `handler` stays live across
 // the shift, the constant 1 needs a third scratch register and both column
 // bases come out one register higher.
-
-extern void OS_EnableIrqMask(unsigned int mask);
 
 typedef struct {
     volatile int v;

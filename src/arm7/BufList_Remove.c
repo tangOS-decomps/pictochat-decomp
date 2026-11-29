@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c105c name=BufList_Remove
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+
 typedef struct BufNode {
     struct BufNode *prev;
     struct BufNode *next;
@@ -13,9 +15,6 @@ typedef struct BufList {
     unsigned short count;
     unsigned short id;
 } BufList;
-
-extern int OS_DisableIrqMask(unsigned int mask);
-extern void OS_EnableIrqMask(int token);
 
 int BufList_Remove(BufList *list, BufNode *node)
 {

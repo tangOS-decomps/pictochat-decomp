@@ -209,8 +209,6 @@ typedef struct WMPortRecvCallback {
 
 // Internal helpers that live below this lane's range (still placeholder names).
 WMArm9Buf *WMi_GetSystemWork(void);                  // returns the WM work area
-int WMi_CheckInitialized(void);                         // nonzero until WM is initialised
-int WMi_CheckStateEx(int paramNum, ...);            // state check against a list
 void WMi_SetCallbackTable(int apiid, WMCallbackFunc callback);
 int WMi_SendCommand(int apiid, int paramNum, ...); // posts a command to the ARM7
 int WM_Init(void *wmSysBuf, int dmaNo);
@@ -220,11 +218,6 @@ u16 WM_GetAID(void);                        // own AID
 int WMi_SendCommandDirect(void *req, u32 size);         // posts a request record to the ARM7
 
 // Not matched yet: plain byte fill and copy.
-void MI_CpuFill8(void *dst, int value, u32 size);
-void MI_CpuCopy8(const void *src, void *dst, u32 size);
-void MIi_CpuClear32(u32 value, void *dst, u32 size);
-void MIi_CpuCopy32(const void *src, void *dst, u32 size);
-void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 // WM functions in this lane's range.
 int WMi_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo, u32 miscFlags);
@@ -235,10 +228,6 @@ int WM_GetMPReceiveBufferSize(void);
 int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u16 *sendBuf,
                   u16 sendBufSize, const WMMPTmpParam *tmpParam);
 
-void DC_InvalidateRange(void *start, u32 size);
-void DC_StoreRange(void *start, u32 size);
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 #ifdef __cplusplus
 }

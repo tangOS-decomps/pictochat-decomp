@@ -1,8 +1,7 @@
 // decomp: module=itcm addr=0x01ff81b4 name=MIi_DmaSetParameters
 #include "include/nds/types.h"
-
-extern u32 OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(u32 state);
+#include "include/nitro/mi/dma.h"
+#include "include/nitro/os/interrupt.h"
 
 #define REG_DMA0SAD_ADDR 0x040000B0
 #define REG_DMA0FILL_ADDR (REG_DMA0SAD_ADDR + 0x30)

@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c45b8 name=OSi_IrqCallback
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+
 typedef struct OSIrqCallbackInfo {
     void (*func)(void *arg);
     unsigned int enable;

@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330c20 name=OSi_RemoveThreadFromList
 #include "include/os_thread.h"
+#include "include/nitro/os/thread.h"
 
 void OSi_RemoveThreadFromList(OSThread *thread)
 {

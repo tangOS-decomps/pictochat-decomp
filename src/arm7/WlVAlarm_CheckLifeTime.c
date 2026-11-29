@@ -2,6 +2,7 @@
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x118, not the nominal 0x104 - the stated size
 // excludes this function's own trailing 5-word literal pool.
+#include "include/nitro/wm/wm_sp.h"
 
 // Watchdog tick for the session whose control block hangs off +0x550 of the
 // block at 0x023190dc.  Only runs while the session is in state 1.
@@ -59,7 +60,6 @@ extern int FUN_037c9e90(void *queue, Message *msg, int arg, int flags);
 extern Event *FUN_037d14bc(void);
 extern void FUN_037d1464(Event *ev);
 extern Message *FUN_022ce718(void);
-extern void WMSP_PostVAlarmMP(void);
 
 void WlVAlarm_CheckLifeTime(void)
 {

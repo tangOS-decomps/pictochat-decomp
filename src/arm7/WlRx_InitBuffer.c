@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c3a88 name=WlRx_InitBuffer
 // flags: -O4,s -noThumb
+#include "include/nitro/mi/memory.h"
+
 typedef struct WlRxState {
     unsigned short f0;           /* +0x00 */
     unsigned short f2;
@@ -23,8 +25,6 @@ typedef struct WlWork {
 #define WL_WORK (*(WlWork **)0x0380fff4)
 #define WL_REG(off) (*(volatile unsigned short *)(0x04808000 + (off)))
 #define WL_RAM(off) (*(volatile unsigned short *)(0x04804000 + (off)))
-
-extern void MIi_CpuClear32(unsigned int data, void *dest, unsigned int size);
 
 // Lays out the RX ring in MAC RAM after a TX area whose size depends on the
 // configured mode, and programs the W_RXBUF_* registers to match.

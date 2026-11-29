@@ -5,7 +5,6 @@
 
 #pragma thumb on
 
-
 BOOL RTCi_WriteRawAdjustAsync(void)
 {
     return RtcSendPxiCommand(RTC_PXI_COMMAND_WRITE_ADJUST);

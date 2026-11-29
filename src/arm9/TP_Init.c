@@ -4,10 +4,11 @@
 
 #include "include/tp.h"
 #include "include/pxi_fifo.h"
+#include "include/nitro/pxi/fifo.h"
+#include "include/nitro/spi/tp.h"
 
 #pragma thumb on
 
-void PXI_Init(void);
 void TPi_TPCallback(int tag, u32 data, BOOL err);
 
 void TP_Init(void)

@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232f398 name=NNSi_SndCaptureBeginSleep
 #include "include/nns_snd.h"
+#include "include/nitro/snd/snd.h"
 
 // Pre-sleep callback: halt the capture timers and wait for the ARM7.
 void NNSi_SndCaptureBeginSleep(void *arg)

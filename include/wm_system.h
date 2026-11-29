@@ -60,11 +60,7 @@ typedef char *va_list;
 #define va_arg(ap, type) (*(type *)(((ap) += 4) - 4))
 #define va_end(ap) ((void)0)
 
-int WMi_CheckInitialized(void);
 u16 *WmGetCommandBuffer4Arm7(void);
-int PXI_SendWordByFifo(int tag, u32 data, BOOL err);
-BOOL OS_SendMessage(void *queue, void *message, int flags);
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 #ifdef __cplusplus
 }

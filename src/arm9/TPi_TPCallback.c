@@ -3,10 +3,9 @@
 // and completes (or fails) the request named in the message.
 
 #include "include/tp.h"
+#include "include/nitro/os/system.h"
 
 #pragma thumb on
-
-void OSi_TerminateAfterExitHook(void);
 
 // Copies the sample the ARM7 left in shared memory into a TPData.
 static inline void TPi_CopyTpFromSystemWork(TPData *tp)

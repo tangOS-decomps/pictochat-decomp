@@ -1,7 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02331d1c name=OSi_SetTimer
 #include "include/os_alarm.h"
-
-void OSi_AlarmHandler(void *arg);
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 // Points timer 1 at the alarm's fire time (at most one timer period ahead;
 // the handler re-arms it for the rest).

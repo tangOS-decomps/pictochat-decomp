@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232f424 name=NNSi_SndCaptureAlarmCallback
 #include "include/nns_snd.h"
+#include "include/nitro/os/cache.h"
+#include "include/nitro/os/message.h"
 
 #define CAPTURE_MESSAGE_NUM 8
 
@@ -13,9 +15,6 @@ typedef struct CaptureBlockMessage {
 } CaptureBlockMessage;
 
 extern CaptureBlockMessage G_023bef70[CAPTURE_MESSAGE_NUM];
-
-int OS_SendMessage(void *mq, void *msg, s32 flags);
-void DC_InvalidateRange(void *start, u32 size);
 
 // Alarm handler, runs once per finished capture block.
 void NNSi_SndCaptureAlarmCallback(void *arg)

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c4738 name=OS_SetIrqFunction
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
 
 // Installs `handler` into every slot named by `mask`, walking bits 0..0x18.
 // The bit number is not the slot number: bits 8..0xb map to slots 0..3, bits

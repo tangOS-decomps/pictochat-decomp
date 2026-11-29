@@ -1,5 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02331d84 name=OS_InitAlarm
 #include "include/os_alarm.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 void OS_InitAlarm(void)
 {

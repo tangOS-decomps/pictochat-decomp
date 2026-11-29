@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c11b8 name=BufList_Free
 // flags: -O4,s -noThumb
+#include "include/nitro/os/arena.h"
 
 // Frees a block made by BufList_Alloc: checks its 0xbf1d tag, unlinks it with
 // BufList_Remove, then returns it to whichever allocator the ARM7 state block
@@ -23,7 +24,6 @@ typedef struct WlWork {
 } WlWork;
 
 extern int BufList_Remove(BufList *list, BufNode *node);
-extern void OS_FreeToHeap(void *heap, void *heapEnd, void *blk);
 
 int BufList_Free(BufList *list, BufNode *node)
 {

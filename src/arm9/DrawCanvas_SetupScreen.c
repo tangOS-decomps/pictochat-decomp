@@ -1,6 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x02327b54 name=DrawCanvas_SetupScreen
 #include "include/draw_canvas.h"
 #include "include/keyboard.h"
+#include "include/nitro/gx/g2.h"
+#include "include/nitro/gx/gx_load.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -24,12 +27,6 @@ void DrawCanvas_InitScreenMap(void);
 void DrawCanvas_UploadDisplay(DrawCanvas *canvas);
 void DrawCanvas_DropChar(DrawCanvas *canvas, u16 ch, int x, int y);
 void FUN_02323510(int x, int y, int unk);
-void GXS_LoadBG2Char(const void *src, u32 offset, u32 size);
-void GXS_LoadBG2Scr(const void *src, u32 offset, u32 size);
-void GXS_LoadBG3Char(const void *src, u32 offset, u32 size);
-void GXS_LoadBGPltt(const void *src, u32 offset, u32 size);
-void *G2S_GetBG3ScrPtr(void);
-void MIi_CpuClear16(u16 value, void *dest, u32 size);
 
 void DrawCanvas_SetupScreen(void)
 {

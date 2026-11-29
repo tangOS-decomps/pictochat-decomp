@@ -3,6 +3,9 @@
 
 #include "include/tp.h"
 #include "include/pxi_fifo.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/pxi/fifo.h"
+#include "include/nitro/spi/tp.h"
 
 #pragma thumb on
 

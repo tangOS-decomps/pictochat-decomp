@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0233142c name=OSi_EnqueueTail
 #include "include/os_thread.h"
+#include "include/nitro/os/system.h"
 
 // Appends the mutex to the thread's held-mutex queue.
 void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex)

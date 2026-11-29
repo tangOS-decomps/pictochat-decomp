@@ -1,8 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02332670 name=CARD_InitPulledOutCallback
 #include "include/card_pullout.h"
-
-void PXI_Init(void);                                                    // PXI_Init
-void PXI_SetFifoRecvCallback(int tag, void (*callback)(u32 tag, u32 data, int err));  // PXI_SetFifoRecvCallback
+#include "include/nitro/card/card.h"
+#include "include/nitro/pxi/fifo.h"
 
 void CARD_InitPulledOutCallback(void)
 {

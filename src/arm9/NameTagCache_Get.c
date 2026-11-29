@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023273fc name=NameTagCache_Get
 #include "include/name_tag_cache.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 #pragma optimize_for_size on

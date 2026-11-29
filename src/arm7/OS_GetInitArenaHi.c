@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c5ab4 name=OS_GetInitArenaHi
 // flags: -O4,s -noThumb
+#include "include/nitro/os/arena.h"
 
 /* Linker-defined stack sizes (their addresses are the values). */
 extern char SDK_SYS_STACKSIZE[];

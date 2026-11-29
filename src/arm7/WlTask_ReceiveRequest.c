@@ -5,13 +5,14 @@
 // with event 3 / code 0xc.
 // NOTE: verify with --size 0x3c, not funcs.json's 0x38 - the stated size
 // excludes this function's own trailing pool word.
+#include "include/nitro/os/message.h"
+
 typedef struct Ctx {
     char pad[0x308];
     void *queue;
 } Ctx;
 
 extern Ctx *G_0380fff4;
-extern void OS_ReceiveMessage(void *queue, void *out, int flag);
 extern void WlTask_QueueRequest(void *msg);
 extern void WlTask_Add(int a, int b);
 

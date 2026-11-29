@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02328d08 name=SubScreen_SetDimmed
 #include "include/game_common.h"
+#include "include/nitro/gx/g2.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -12,8 +13,6 @@
 #define BLEND_PLANES_ALL 0x3f
 #define DIM_BRIGHTNESS (-7)
 
-void G2S_SetWndOutsidePlane(int planes, BOOL effect);
-void G2S_SetWndOBJInsidePlane(int planes, BOOL effect);
 void G2x_SetBlendBrightness_(volatile u16 *blendReg, int planes, int brightness);
 
 /* Darkens the whole sub screen except what the OBJ window covers. */

@@ -1,5 +1,8 @@
 // decomp: module=arm7 addr=0x022c5274 name=OS_SleepThread
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
+
 typedef struct Sched5274 {
     char pad[0x48];
     int f48;
@@ -17,11 +20,6 @@ typedef struct Sys03804f68 {
 } Sys03804f68;
 
 extern Sys03804f68 G_03804f68;
-
-extern int OS_DisableInterrupts(void);
-extern void OSi_InsertLinkToQueue(void *a, Sched5274 *b);
-extern void OSi_RescheduleThread(void);
-extern void OS_RestoreInterrupts(int state);
 
 void OS_SleepThread(void *arg) {
     int state = OS_DisableInterrupts();

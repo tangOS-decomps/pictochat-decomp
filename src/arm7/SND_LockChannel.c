@@ -13,6 +13,7 @@
 //
 // NOTE: verify with --size 0xa0, not 0x96 - the stated bound stops inside
 // this function's own alignment padding + trailing pool.
+#include "include/nitro/snd/snd.h"
 
 #pragma thumb on
 
@@ -31,7 +32,6 @@ extern Ent8454 G_0380583c[];
 extern unsigned long G_03805814[];
 
 extern void __call_via_r3(Ent8454 *e, int a, void *b, void *c);
-extern void SND_StopChannel(int index, int a);
 extern void SND_FreeExChannel(Ent8454 *e);
 
 void SND_LockChannel(unsigned long mask, int which)

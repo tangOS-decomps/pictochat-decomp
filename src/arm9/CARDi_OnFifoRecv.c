@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023324d0 name=CARDi_OnFifoRecv
 #include "include/card_request.h"
+#include "include/nitro/card/card.h"
 
 #define PXI_FIFO_TAG_FS 0xb
 

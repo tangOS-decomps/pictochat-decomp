@@ -2,6 +2,8 @@
 // flags: -O4,s -noThumb
 // size: 0x1b0 - 0x1a0 of code plus the four trailing pool words (0x04000004,
 // 0x0380fff8, 0x04000006 and 0x0380520c).
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/system.h"
 
 // The V-count alarm service routine. It turns the compare interrupt off, marks
 // the pending bit in the word at 0x0380fff8, folds the current REG_DISPSTAT
@@ -17,9 +19,7 @@
 // as a symbol (a literal lets the compiler fold the +8 field offset into the
 // pool word and load 0x03805214 instead).
 
-extern unsigned int OS_DisableIrqMask(unsigned int mask);
 extern void FUN_022c48e0(unsigned int mask);
-extern int OSi_UpdateVFrame(int line);
 
 typedef struct Alarm {
     void (*fn)(void *); /* 0x00 */
@@ -41,7 +41,6 @@ typedef struct AlarmList {
     Alarm *head; /* 0x0c */
     Alarm *tail; /* 0x10 */
 } AlarmList;
-
 
 extern AlarmList G_0380520c;
 

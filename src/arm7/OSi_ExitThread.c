@@ -4,9 +4,8 @@
 // Runs the current thread's destructor once, then tears the thread down.
 
 #include "include/os_thread_arm7.h"
-
-extern int OS_DisableInterrupts(void);
-extern void OSi_ExitThread_Destroy(void);
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 void OSi_ExitThread(void *arg)
 {

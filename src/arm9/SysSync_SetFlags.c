@@ -1,0 +1,15 @@
+// decomp: module=unk_autoload_0 addr=0x0232d260 name=SysSync_SetFlags
+#pragma thumb on
+#include "include/sys_sync.h"
+
+void SysSync_SetFlags(u32 mask)
+{
+    SysSyncFlags *sync = SYSSYNC_FLAGS;
+    u16 ime = REG_IME;
+    REG_IME = 0;
+    OS_LockByWord(SYSSYNC_LOCK_ID, &sync->lock, NULL);
+    sync->flags |= mask;
+    OS_UnLockByWord(SYSSYNC_LOCK_ID, &sync->lock, NULL);
+    (void)REG_IME;
+    REG_IME = ime;
+}

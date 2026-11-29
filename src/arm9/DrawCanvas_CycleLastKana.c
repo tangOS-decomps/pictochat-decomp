@@ -5,7 +5,6 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-
 void DrawCanvas_CycleLastKana(DrawCanvas *canvas)
 {
     u16 last = DrawCanvas_GetLastChar(canvas);

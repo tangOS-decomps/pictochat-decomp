@@ -1,8 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02320994 name=Sound_IsBusy
 #include "include/sound.h"
+#include "include/nitro/snd/snd.h"
 
 extern u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(int player);
-extern u32 SND_GetChannelStatus(void);
 
 BOOL Sound_IsBusy(void)
 {

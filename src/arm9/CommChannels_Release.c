@@ -1,12 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x02329c94 name=CommChannels_Release
 #include "include/comm_state.h"
+#include "include/nitro/os/alarm.h"
 
 #pragma thumb on
 
 #define CHANNEL_ENTRY_SIZE 16
 
 void CommChannel_Release(u8 *entry);
-void OS_CancelAlarm(void *alarm);
 
 void CommChannels_Release(void)
 {
