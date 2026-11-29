@@ -6,8 +6,6 @@
 
 #pragma thumb on
 
-BOOL FUN_023396c0(u32 sw, PMLEDStatus led, BOOL skip, BOOL isSync);
-
 u32 PMi_SendSleepStart(u16 trigger, u16 keyIntrData)
 {
     u32 data[2];
@@ -15,7 +13,7 @@ u32 PMi_SendSleepStart(u16 trigger, u16 keyIntrData)
     data[0] = SPI_PXI_START_BIT | SPI_PXI_END_BIT | (PM_PXI_COMMAND_SYNC << 8);
     PMi_SendPxiDataArray(data, 1);
 
-    while (FUN_023396c0(0, PM_LED_BLINK_HIGH, FALSE, TRUE) != TRUE) {
+    while (PMi_SetLCDPower(0, PM_LED_BLINK_HIGH, FALSE, TRUE) != TRUE) {
     }
 
     data[0] = SPI_PXI_START_BIT | (PM_PXI_COMMAND_SLEEP_START << 8) | (trigger & 0xff);

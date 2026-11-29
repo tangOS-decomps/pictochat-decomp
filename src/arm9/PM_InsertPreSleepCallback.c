@@ -7,5 +7,5 @@
 
 void PM_InsertPreSleepCallback(PMGenCallbackInfo *info, int priority)
 {
-    FUN_023397a8(&G_023c3564.preSleepList, info, priority, PMi_INSERT_AFTER_SAME);
+    PMi_InsertList(&G_023c3564.preSleepList, info, priority, PMi_INSERT_AFTER_SAME);
 }

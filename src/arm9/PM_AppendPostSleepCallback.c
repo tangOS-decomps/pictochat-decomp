@@ -7,5 +7,5 @@
 
 void PM_AppendPostSleepCallback(PMGenCallbackInfo *info)
 {
-    FUN_023397a8(&G_023c3564.postSleepList, info, PM_CALLBACK_PRIORITY_MAX, PMi_INSERT_AFTER_SAME);
+    PMi_InsertList(&G_023c3564.postSleepList, info, PM_CALLBACK_PRIORITY_MAX, PMi_INSERT_AFTER_SAME);
 }

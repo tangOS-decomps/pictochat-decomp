@@ -6,11 +6,9 @@
 
 #pragma thumb on
 
-BOOL FUN_02339794(void);
-
 u32 PM_SetAmp(u32 sw)
 {
-    if (FUN_02339794()) {
+    if (PM_GetLCDPower()) {
         return PM_SendUtilityCommand(PM_UTIL_SET_AMP, (u16)sw, NULL);
     }
     return PM_RESULT_SUCCESS;

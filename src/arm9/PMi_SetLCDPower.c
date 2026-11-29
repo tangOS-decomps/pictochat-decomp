@@ -19,9 +19,6 @@
 #define PMi_LCD_ON_FRAMES   2
 
 void OS_WaitVBlankIntr(void);
-u32 PM_SetLEDAsync(PMLEDStatus status, PMCallback callback, void *arg);
-u32 PM_SetLED(PMLEDStatus status);
-u32 PM_SetAmp(u32 sw);
 
 BOOL PMi_SetLCDPower(u32 sw, PMLEDStatus led, BOOL skip, BOOL isSync)
 {

@@ -7,5 +7,5 @@
 
 void PM_DeletePostSleepCallback(PMGenCallbackInfo *info)
 {
-    FUN_02339800(&G_023c3564.postSleepList, info);
+    PMi_DeleteList(&G_023c3564.postSleepList, info);
 }

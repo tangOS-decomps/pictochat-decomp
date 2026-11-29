@@ -2,7 +2,7 @@
 #pragma thumb on
 
 extern void OS_SpinWaitSysCycles(int value);
-extern int FUN_02339794(void);
+extern int PM_GetLCDPower(void);
 extern int FUN_02339374(int type, int value);
 extern int FUN_02339780(int value);
 
@@ -12,7 +12,7 @@ void FUN_023398b0(void)
     int value = 0;
 
     OS_SpinWaitSysCycles(0x360000);
-    if (FUN_02339794() == 1)
+    if (PM_GetLCDPower() == 1)
         return;
 
     while (FUN_02339374(type, value) != 0)

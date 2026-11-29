@@ -5,8 +5,6 @@
 
 #pragma thumb on
 
-u32 PM_SetLEDAsync(PMLEDStatus status, PMCallback callback, void *arg);
-
 u32 PM_SetLED(PMLEDStatus status)
 {
     u32 commandResult;

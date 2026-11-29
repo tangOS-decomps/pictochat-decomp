@@ -44,15 +44,6 @@ u16 OS_GetBootType(void);
 BOOL CTRDG_IsExisting(void);
 void OS_Halt(void);
 void OS_SpinWaitSysCycles(u32 cycles);
-void FUN_02339838(PMGenCallbackInfo *list);
-void PMi_SaveAndStopDma(void);
-u32 PMi_SendSleepStart(u16 trigger, u16 keyIntrData);
-BOOL FUN_023396c0(u32 sw, PMLEDStatus led, BOOL skip, BOOL isSync);
-BOOL FUN_02339794(void);
-u32 PM_GetBackLight(PMBackLightSwitch *top, PMBackLightSwitch *bottom);
-u32 PM_SetBackLight(PMLCDTarget target, PMBackLightSwitch sw);
-u32 PM_SetLED(PMLEDStatus status);
-u32 PM_ForceToPowerOff(void);
 
 static inline u32 OS_GetVBlankCount(void)
 {
@@ -93,7 +84,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u16 keyPattern)
     PMBackLightSwitch bottom;
     vu32 vcount;
 
-    FUN_02339838(G_023c3564.preSleepList);
+    PMi_ExecuteList(G_023c3564.preSleepList);
 
     // Only the PXI FIFO (and the OS tick) may wake the CPU from here on.
     prevIME = OS_DisableIrq();
@@ -119,7 +110,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u16 keyPattern)
 
     dispMode = reg_GX_DISPCNT;
     dbDispMode = reg_GXS_DB_DISPCNT;
-    lcdPowered = FUN_02339794();
+    lcdPowered = PM_GetLCDPower();
 
     while (PM_GetBackLight(&top, &bottom) != PM_RESULT_SUCCESS) {
     }
@@ -157,7 +148,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u16 keyPattern)
 
     if (!cardRemoved) {
         if (lcdPowered == TRUE) {
-            while (FUN_023396c0(PM_LCD_POWER_ON, PM_LED_ON, TRUE, TRUE) != TRUE) {
+            while (PMi_SetLCDPower(PM_LCD_POWER_ON, PM_LED_ON, TRUE, TRUE) != TRUE) {
             }
         } else {
             while (PM_SetLED(PM_LED_ON) != PM_RESULT_SUCCESS) {
@@ -178,5 +169,5 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u16 keyPattern)
         (void)PM_ForceToPowerOff();
     }
 
-    FUN_02339838(G_023c3564.postSleepList);
+    PMi_ExecuteList(G_023c3564.postSleepList);
 }
