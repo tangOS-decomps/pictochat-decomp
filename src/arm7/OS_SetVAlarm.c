@@ -7,8 +7,8 @@
 // the scheduler at OSi_InsertVAlarm.  Runs with interrupts masked throughout, and
 // traps through OS_Terminate if the block is null or still linked.
 
-extern unsigned int IRQ_Disable(void);
-extern unsigned int IRQ_Restore(unsigned int state);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int state);
 extern void OS_Terminate(void);
 extern int OSi_UpdateVFrame(int v);
 extern void OSi_InsertVAlarm(void *alarm, int mode);
@@ -29,7 +29,7 @@ typedef struct Alarm {
 void OS_SetVAlarm(Alarm *a, unsigned short line, unsigned short period,
                   void *handler, void *arg)
 {
-    unsigned int state = IRQ_Disable();
+    int state = OS_DisableInterrupts();
     int vcount;
     int frame;
 
@@ -50,5 +50,5 @@ void OS_SetVAlarm(Alarm *a, unsigned short line, unsigned short period,
     a->arg = arg;
     a->f24 = 0;
     OSi_InsertVAlarm(a, 0);
-    IRQ_Restore(state);
+    OS_RestoreInterrupts(state);
 }
