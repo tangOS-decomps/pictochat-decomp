@@ -12,7 +12,7 @@ extern void FUN_022c4714(void);
 extern void FUN_022c5f78(void);
 extern void FUN_022c6168(void);
 extern void FUN_022c638c(void);
-extern void FUN_022c4efc(void);
+extern void OS_InitThread(void);
 extern void FUN_022c6e50(void);
 extern void FUN_022c5a08(void);
 
@@ -24,7 +24,7 @@ void FUN_022c59c8(void) {
     FUN_022c5f78();
     FUN_022c6168();
     FUN_022c638c();
-    FUN_022c4efc();
+    OS_InitThread();
     FUN_022c6e50();
     FUN_022c5a08();
 }

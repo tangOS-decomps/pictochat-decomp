@@ -64,7 +64,7 @@ name=FUN_022c4c84 module=arm7 addr=0x022c4c84 size=0x78
 name=FUN_022c4cfc module=arm7 addr=0x022c4cfc size=0x58
 name=FUN_022c4d84 module=arm7 addr=0x022c4d84 size=0x5c
 name=FUN_022c4e28 module=arm7 addr=0x022c4e28 size=0xcc
-name=FUN_022c4efc module=arm7 addr=0x022c4efc size=0x104
+name=OS_InitThread module=arm7 addr=0x022c4efc size=0x104
 name=FUN_022c5038 module=arm7 addr=0x022c5038 size=0xf8
 name=FUN_022c5274 module=arm7 addr=0x022c5274 size=0x50
 name=FUN_022c52c8 module=arm7 addr=0x022c52c8 size=0x88
