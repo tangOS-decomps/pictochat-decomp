@@ -9,7 +9,6 @@
 
 void PXI_Init(void);
 void SVC_WaitByLoop(s32 count);
-void FUN_02339138(int tag, u32 data, BOOL err);
 
 void PM_Init(void)
 {
@@ -25,7 +24,7 @@ void PM_Init(void)
     while (!PXI_IsCallbackReady(PXI_FIFO_TAG_PM, PXI_PROC_ARM7)) {
         SVC_WaitByLoop(100);
     }
-    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_PM, (PXIFifoCallback)FUN_02339138);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_PM, (PXIFifoCallback)PMi_CommonCallback);
 
     G_023c3564.lcdOffCount = G_023c3564.lcdOnCount = HW_VBLANK_COUNT;
 }

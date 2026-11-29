@@ -15,7 +15,7 @@ u32 PM_SendUtilityCommandAsync(u32 number, u32 parameter, u16 *retValue, PMCallb
     G_023c3564.callbackArg = arg;
     G_023c3564.buffer = retValue;
 
-    FUN_02339454(SPI_PXI_START_BIT | (PM_PXI_COMMAND_UTILITY << 8) | (u8)number);
-    FUN_02339454(SPI_PXI_END_BIT | (1 << SPI_PXI_INDEX_SHIFT) | (u16)parameter);
+    PMi_SendPxiData(SPI_PXI_START_BIT | (PM_PXI_COMMAND_UTILITY << 8) | (u8)number);
+    PMi_SendPxiData(SPI_PXI_END_BIT | (1 << SPI_PXI_INDEX_SHIFT) | (u16)parameter);
     return PM_RESULT_SUCCESS;
 }

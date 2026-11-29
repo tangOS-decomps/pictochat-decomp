@@ -21,7 +21,7 @@ void PMi_SendPxiDataArray(u32 *data, int num)
         G_023c3564.callbackArg = (void *)&result;
 
         for (i = 0; i < num; i++) {
-            FUN_02339454(data[i]);
+            PMi_SendPxiData(data[i]);
         }
         while (result == PM_RESULT_NONE) {
         }
