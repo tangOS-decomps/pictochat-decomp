@@ -9,7 +9,7 @@
 void Comm_ClearBusy(void);
 BOOL Comm_HandleRequest(void);
 void Comm_SetState(int state);
-u8 FUN_02329dac(void);
+u8 CommChannels_GetRoom(void);
 BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
 void CommLink_Reset(void);
 
@@ -30,7 +30,7 @@ void Comm_OnLinkClosed(const CommCallbackArg *arg)
         G_023bd698.leaving = 0;
         if (G_023bd698.unk_2c != 0) {
             G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;
-            room = FUN_02329dac();
+            room = CommChannels_GetRoom();
             Comm_OpenRoom(room, TRUE, TRUE, 500 + (G_023bd698.randSeed % 200) * 2);
         } else {
             CommLink_Reset();
