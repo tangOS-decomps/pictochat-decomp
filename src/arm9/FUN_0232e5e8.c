@@ -2,8 +2,8 @@
 #pragma thumb on
 #pragma opt_propagation off
 
-extern void FUN_0232e260(void *dst, void *src);
-extern void FUN_0232e27c(void *dst, void *src);
+extern void NNSi_FndGetRegionOfMBlock(void *dst, void *src);
+extern void NNSi_FndRemoveMBlock(void *dst, void *src);
 extern void FUN_0232e514(void *dst, void *src);
 
 void FUN_0232e5e8(char *a, char *b)
@@ -17,7 +17,7 @@ void FUN_0232e5e8(char *a, char *b)
     q -= 0x10;
     p += 0x24;
 
-    FUN_0232e260(local, q);
-    FUN_0232e27c(p + 8, q);
+    NNSi_FndGetRegionOfMBlock(local, q);
+    NNSi_FndRemoveMBlock(p + 8, q);
     FUN_0232e514(p, local);
 }

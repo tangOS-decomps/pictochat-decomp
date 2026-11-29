@@ -553,10 +553,10 @@ name=NNS_FndGetPrevListObject module=unk_autoload_0 addr=0x0232e188 size=0xe
 name=FUN_0232e198 module=unk_autoload_0 addr=0x0232e198 size=0x3e
 name=NNSi_FndFindListContainHeap module=unk_autoload_0 addr=0x0232e1d8 size=0x18
 name=FUN_0232e1f4 module=unk_autoload_0 addr=0x0232e1f4 size=0x4e
-name=FUN_0232e250 module=unk_autoload_0 addr=0x0232e250 size=0x10
-name=FUN_0232e260 module=unk_autoload_0 addr=0x0232e260 size=0x1a
-name=FUN_0232e27c module=unk_autoload_0 addr=0x0232e27c size=0x1c
-name=FUN_0232e298 module=unk_autoload_0 addr=0x0232e298 size=0x20
+name=NNSi_FndFinalizeHeap module=unk_autoload_0 addr=0x0232e250 size=0x10
+name=NNSi_FndGetRegionOfMBlock module=unk_autoload_0 addr=0x0232e260 size=0x1a
+name=NNSi_FndRemoveMBlock module=unk_autoload_0 addr=0x0232e27c size=0x1c
+name=NNSi_FndInsertMBlock module=unk_autoload_0 addr=0x0232e298 size=0x20
 name=FUN_0232e2b8 module=unk_autoload_0 addr=0x0232e2b8 size=0x1a
 name=FUN_0232e2d4 module=unk_autoload_0 addr=0x0232e2d4 size=0x46
 name=FUN_0232e324 module=unk_autoload_0 addr=0x0232e324 size=0xee

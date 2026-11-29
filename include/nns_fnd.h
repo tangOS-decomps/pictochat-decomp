@@ -9,6 +9,10 @@
 #ifndef NULL
 #define NULL 0
 #endif
+#ifndef TRUE
+#define TRUE 1
+#define FALSE 0
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -27,6 +31,10 @@ typedef struct NNSFndList {
     u16 offset;             // 0x0a: where the NNSFndLink sits in each object
 } NNSFndList;
 
+// Bit-field helpers the NitroSystem sources use on attribute words.
+#define NNSi_FndGetBitValue(data, st, bits) (((data) >> (st)) & ((1 << (bits)) - 1))
+#define NNSi_FndSetBitValue(data, st, bits, val)                            do {                                                                        u32 maskBits = (u32)((1 << (bits)) - 1);                                u32 newData = (data) & ~(maskBits << (st));                             newData |= ((val) & maskBits) << (st);                                  (data) = (u16)newData;                                              } while (0)
+
 #define NNS_FND_OBJ_TO_LINK(list, obj) ((NNSFndLink *)((u32)(obj) + (list)->offset))
 
 // Common header at the start of every heap.
@@ -38,6 +46,44 @@ typedef struct NNSiFndHeapHead {
     void *heapEnd;          // 0x1c
     u32 attribute;          // 0x20
 } NNSiFndHeapHead;
+
+#define NNSI_HEAP_LINK_OFFSET ((u16)(u32)&((NNSiFndHeapHead *)0)->link)
+
+// Expanded heap: the heap head is followed by this, then the managed region.
+// Every block, free or used, starts with an NNSiFndExpHeapMBlockHead.
+typedef struct NNSiFndExpHeapMBlockHead NNSiFndExpHeapMBlockHead;
+
+struct NNSiFndExpHeapMBlockHead {
+    u16 signature;                          // 0x00: 'FR' free, 'UD' used
+    u16 attribute;                          // 0x02: groupID 0-7, alignment 8-14, allocDir 15
+    u32 blockSize;                          // 0x04: bytes after this header
+    NNSiFndExpHeapMBlockHead *pMBHeadPrev;  // 0x08
+    NNSiFndExpHeapMBlockHead *pMBHeadNext;  // 0x0c
+};
+
+typedef struct NNSiFndExpMBlockList {
+    NNSiFndExpHeapMBlockHead *head;
+    NNSiFndExpHeapMBlockHead *tail;
+} NNSiFndExpMBlockList;
+
+typedef struct NNSiFndExpHeapHead {
+    NNSiFndExpMBlockList mbFreeList;    // 0x00
+    NNSiFndExpMBlockList mbUsedList;    // 0x08
+    u16 groupID;                        // 0x10
+    u16 feature;                        // 0x12: bit 0 = alloc mode
+} NNSiFndExpHeapHead;
+
+typedef struct NNSiMemRegion {
+    void *start;
+    void *end;
+} NNSiMemRegion;
+
+#define NNS_FND_EXPHEAP_ALLOC_MODE_FIRST 0
+#define NNS_FND_EXPHEAP_ALLOC_MODE_NEAR 1
+
+#define NNSI_EXPHEAP_SIGNATURE 0x45585048   // 'EXPH'
+#define NNSI_EXPHEAP_FREE_SIGNATURE 0x4652  // 'FR'
+#define NNSI_EXPHEAP_USED_SIGNATURE 0x5544  // 'UD'
 
 void NNS_FndInitList(NNSFndList *list, u16 offset);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
@@ -51,10 +97,21 @@ void *NNS_FndGetPrevListObject(NNSFndList *list, void *object);
 void NNSi_FndSetFirstListObject(NNSFndList *list, void *object);
 NNSiFndHeapHead *NNSi_FndFindContainHeap(NNSFndList *list, const void *memBlock);
 NNSFndList *NNSi_FndFindListContainHeap(const void *memBlock);
+void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
+void NNSi_FndFinalizeHeap(NNSiFndHeapHead *heap);
+
+void NNSi_FndGetRegionOfMBlock(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block);
+NNSiFndExpHeapMBlockHead *NNSi_FndRemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block);
+NNSiFndExpHeapMBlockHead *NNSi_FndInsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target,
+                                               NNSiFndExpHeapMBlockHead *prev);
+NNSiFndExpHeapMBlockHead *NNSi_FndInitMBlock(const NNSiMemRegion *region, u16 signature);
+NNSiFndHeapHead *NNSi_FndInitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
 
 // Top-level heaps (the ones not created inside another heap).
 extern NNSFndList G_023be524;
 #define sRootList G_023be524
+extern int G_023be520;
+#define sRootListInitialized G_023be520
 
 #ifdef __cplusplus
 }

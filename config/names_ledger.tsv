@@ -25,3 +25,7 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232e188	FUN_0232e188	NNS_FndGetPrevListObject	sdk	NitroSystem fnd list.c: tail when object is NULL, else the link's prevObject.
 2026-11-29	unk_autoload_0	0x0232e1d8	FUN_0232e1d8	NNSi_FndFindListContainHeap	sdk	NitroSystem fnd heapcommon.c static FindListContainHeap: child list of the heap holding the block (NNSi_FndFindContainHeap from the root list G_023be524), else the root list.
 2026-11-29	unk_autoload_0	0x0232e000	FUN_0232e000	HitBoxTable_GetCount	coined	Returns the u16 count at +6 of the box table that HitBoxTable_FindAt loops over.
+2026-11-29	unk_autoload_0	0x0232e250	FUN_0232e250	NNSi_FndFinalizeHeap	sdk	NitroSystem fnd heapcommon.c: removes the heap from the list NNSi_FndFindListContainHeap finds for it.
+2026-11-29	unk_autoload_0	0x0232e260	FUN_0232e260	NNSi_FndGetRegionOfMBlock	sdk	NitroSystem fnd expheap.c static GetRegionOfMBlock: start = block minus its 7-bit alignment padding (attribute bits 8-14), end = block header + 0x10 + blockSize.
+2026-11-29	unk_autoload_0	0x0232e27c	FUN_0232e27c	NNSi_FndRemoveMBlock	sdk	NitroSystem fnd expheap.c static RemoveMBlock: unlinks a block (prev +8, next +0xc) from a head/tail block list, returns prev.
+2026-11-29	unk_autoload_0	0x0232e298	FUN_0232e298	NNSi_FndInsertMBlock	sdk	NitroSystem fnd expheap.c static InsertMBlock: links a block after prev (or at the head), returns it.
