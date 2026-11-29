@@ -1,0 +1,41 @@
+// decomp: module=unk_autoload_0 addr=0x0232aea0 name=Comm_OnLinkClosed
+#include "include/comm_state.h"
+
+#pragma thumb on
+
+#define RAND_MULTIPLIER 0x5eedf715
+#define RAND_INCREMENT  0x1b0cb173
+
+void FUN_02329bcc(void);
+BOOL Comm_HandleRequest(void);
+void FUN_02329bd8(int state);
+u8 FUN_02329dac(void);
+BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
+void CommLink_Reset(void);
+
+void Comm_OnLinkClosed(const CommCallbackArg *arg)
+{
+    int room;
+
+    if (arg->command == 1) {
+        FUN_02329bcc();
+    }
+    if (Comm_HandleRequest()) {
+        return;
+    }
+    if (arg->result == 0) {
+        FUN_02329bd8(1);
+        G_023bd698.aid = 0xffff;
+        G_023bd698.leaveRequested = 0;
+        G_023bd698.leaving = 0;
+        if (G_023bd698.unk_2c != 0) {
+            G_023bd698.randSeed = G_023bd698.randSeed * RAND_MULTIPLIER + RAND_INCREMENT;
+            room = FUN_02329dac();
+            Comm_OpenRoom(room, TRUE, TRUE, 500 + (G_023bd698.randSeed % 200) * 2);
+        } else {
+            CommLink_Reset();
+        }
+    } else {
+        FUN_02329bd8(12);
+    }
+}

@@ -1,0 +1,16 @@
+// decomp: module=unk_autoload_0 addr=0x023274b4 name=FUN_023274b4
+#include "include/name_tag_cache.h"
+
+#pragma thumb on
+#pragma optimize_for_size on
+
+void FUN_023274b4(void)
+{
+    int i;
+
+    FUN_0233746c(0, G_0239f4f8, sizeof(G_0239f4f8));
+    G_0239f4f4 = 0;
+    for (i = 0; i < SUB_TEXT_SLOT_COUNT; i++) {
+        TextSprite_Create(TextCanvas_GetSub(), &G_0239f4f8[i].sprite, G_0233b904, 1);
+    }
+}

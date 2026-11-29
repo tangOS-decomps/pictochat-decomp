@@ -1,0 +1,61 @@
+// decomp: module=unk_autoload_0 addr=0x02320c84 name=OamBuffer_AddSprite
+#pragma optimize_for_size on
+#include "include/sprite_anim.h"
+
+extern SpriteFrameSize *FUN_0232dff4(void *sprite, u32 frame);
+extern int FUN_0232df40(SpriteAnchor anchor, int width);
+extern int FUN_0232df74(SpriteAnchor anchor, int height);
+extern u16 FUN_0232dfc0(void *sprite, u32 frame);
+extern SpriteCell *FUN_0232dfd0(void *sprite, u32 frame);
+
+BOOL OamBuffer_AddSprite(void *sprite, SpriteAnim *anim, OamBuffer *buf, int frameNo, int x, int y,
+                  int palette, int objMode, int priority)
+{
+    SpriteAnimFrame *animFrame;
+    SpriteFrameSize *size;
+    u32 frame;
+    u32 charBase;
+    int cellCount;
+    SpriteCell *cell;
+    int i;
+    OamEntry *entry;
+
+    animFrame = &anim->frames[frameNo];
+    size = FUN_0232dff4(sprite, animFrame->frame);
+    x += FUN_0232df40(animFrame->x, size->width);
+    y += FUN_0232df74(animFrame->y, size->height);
+
+    frame = animFrame->frame;
+    cellCount = FUN_0232dfc0(sprite, frame);
+    cell = FUN_0232dfd0(sprite, frame);
+    FUN_0232dff4(sprite, frame);
+
+    charBase = 0;
+    for (i = 0; i < buf->charLoadCount; i++) {
+        if (buf->charLoads[i].charData == sprite) {
+            charBase = buf->charLoads[i].vramOffset >> 7;
+        }
+    }
+
+    for (i = 0; i < cellCount; i++, cell++) {
+        entry = &buf->entries[buf->entryCount];
+        *entry = cell->oam;
+        if ((int)entry->y + y >= 192) {
+            continue;
+        }
+        entry->attr2 = (entry->attr2 & ~0x3FF) | (cell->charNo + charBase);
+        entry->x += x;
+        entry->y += y;
+        if (palette >= 0) {
+            entry->palette = palette;
+        }
+        if (objMode >= 0) {
+            entry->objMode = objMode;
+        }
+        if (priority >= 0) {
+            entry->priority = priority;
+        }
+        buf->entryCount++;
+    }
+    return TRUE;
+}

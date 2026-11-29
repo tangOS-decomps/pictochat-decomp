@@ -1,0 +1,162 @@
+// decomp: module=unk_autoload_0 addr=0x02320000 name=NitroMain
+#include "include/nds/types.h"
+
+/* Touch-screen calibration points from the firmware user settings. */
+typedef struct {
+    u16 rawX1;
+    u16 rawY1;
+    u8 dx1;
+    u8 dy1;
+    u16 rawX2;
+    u16 rawY2;
+    u8 dx2;
+    u8 dy2;
+} TouchCalibrationPoints;
+
+#define USER_TOUCH_CALIBRATION ((TouchCalibrationPoints *)0x02FFFCD8)
+#define REG_IME (*(vu16 *)0x04000208)
+
+extern void FUN_0232d108(void *);
+extern void FUN_02331554(void);
+extern void FUN_02331c10(void);
+extern void FUN_02331d84(void);
+extern void System_InstallExceptionHandler(void);
+extern void FUN_02331dd4(void *alarm);
+extern void FUN_02336234(void);
+extern void FUN_02331ea8(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
+extern void FUN_02338c74(void);
+extern void FUN_0233702c(u32 banks);
+extern void FUN_0233746c(u32 value, void *dest, u32 size);
+extern void FUN_02337194(void);
+extern void FUN_02330728(u32 mask, void (*handler)(void));
+extern void FUN_023307d4(u32 mask);
+extern void _ZN3IRQ6EnableEv(void);
+extern void FUN_02336310(u32);
+extern void FUN_02339908(void);
+extern void System_InitState(void);
+extern void FUN_0232d3c8(void);
+extern void FUN_02322554(void);
+extern void System_CheckBootButtons(void);
+extern void FUN_0232d260(u32);
+extern void FUN_02331ef0(void *alarm);
+extern void FUN_02322c18(void);
+extern int FUN_0232d168(void);
+extern void Sleep_Init(void);
+extern void Font_InitAll(void);
+extern void FUN_02321c70(void);
+extern void Sound_Init(void);
+extern void FUN_023202b0(int mode);
+extern void FUN_0233219c(void *);
+extern void FUN_02322c1c(void);
+extern void FUN_02338df8(void *param, u16 rawX1, u16 rawY1, u8 dx1, u8 dy1, u16 rawX2, u16 rawY2, u8 dx2, u8 dy2);
+extern void FUN_02338cbc(void *param);
+extern void Input_EnableTouch(void);
+extern void Oam_FinishFrame(void);
+extern void TextCanvas_GetMain(void);
+extern void TextCanvas_LoadPendingSprites(void);
+extern void TextCanvas_GetSub(void);
+extern void System_UpdateFrame(void);
+extern void FUN_0232d250(void);
+extern void FUN_0232d238(void);
+extern void FUN_02320970(void);
+extern void FUN_02320190(void);
+extern void FUN_023201a8(void *);
+
+extern u8 G_02339f1c[];
+extern u8 G_0236a1a8[];
+extern u32 G_0236a1a0[];
+extern u8 G_0236a1d4[];
+
+void NitroMain(void)
+{
+    u8 calibration[8];
+    TouchCalibrationPoints *points;
+    int pending;
+    int nextMode;
+    int result;
+
+    FUN_0232d108(G_02339f1c);
+    FUN_02331554();
+    FUN_02331c10();
+    FUN_02331d84();
+    System_InstallExceptionHandler();
+    FUN_02331dd4(G_0236a1a8);
+    FUN_02336234();
+    FUN_02331ea8(G_0236a1a8, 0x2CBEF, FUN_023201a8, 0);
+    FUN_02338c74();
+
+    FUN_0233702c(0x1FF);
+    FUN_0233746c(0, (void *)0x06800000, 0xA4000);
+    FUN_02337194();
+    FUN_0233746c(0xC0, (void *)0x07000000, 0x400);
+    FUN_0233746c(0, (void *)0x05000000, 0x400);
+
+    FUN_02330728(1, FUN_02320190);
+    FUN_023307d4(1);
+    {
+        u16 prev = REG_IME;
+        REG_IME = 1;
+    }
+    _ZN3IRQ6EnableEv();
+
+    FUN_02336310(1);
+    FUN_02339908();
+    System_InitState();
+    FUN_0232d3c8();
+    FUN_02322554();
+    System_CheckBootButtons();
+    FUN_0232d260(0x10000);
+    FUN_02331ef0(G_0236a1a8);
+    FUN_02322c18();
+    FUN_0232d168();
+    Sleep_Init();
+    Font_InitAll();
+    FUN_02321c70();
+    Sound_Init();
+    FUN_023202b0(0);
+    G_0236a1a0[1] = 0;
+
+    nextMode = 2;
+    pending = 1;
+    FUN_0233219c(G_0236a1d4);
+    FUN_02322c1c();
+
+    points = USER_TOUCH_CALIBRATION;
+    FUN_02338df8(calibration, points->rawX1, points->rawY1, points->dx1, points->dy1,
+                 points->rawX2, points->rawY2, points->dx2, points->dy2);
+    FUN_02338cbc(calibration);
+    Input_EnableTouch();
+
+    for (;;) {
+        Oam_FinishFrame();
+        TextCanvas_GetMain();
+        TextCanvas_LoadPendingSprites();
+        TextCanvas_GetSub();
+        TextCanvas_LoadPendingSprites();
+        System_UpdateFrame();
+
+        result = FUN_0232d168();
+        if (result == 1) {
+            break;
+        }
+        if (result >= 2) {
+            FUN_023202b0(result);
+            pending = 1;
+            nextMode = 0;
+        }
+        if (pending && nextMode) {
+            if (nextMode == 2) {
+                FUN_0232d250();
+            }
+            pending = 0;
+        }
+        switch (nextMode) {
+        case 1:
+        case 2:
+        case 3:
+            FUN_0232d238();
+            break;
+        }
+        FUN_02320970();
+    }
+}

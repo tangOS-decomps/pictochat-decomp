@@ -1,0 +1,16 @@
+// decomp: module=unk_autoload_0 addr=0x0232c210 name=WM_Init
+#include "include/wm_system.h"
+
+#pragma thumb on
+
+u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 mask);
+
+u32 WM_Init(void *sysBuf, u16 dmaNo)
+{
+    u32 result = WMi_InitCore(sysBuf, dmaNo, 0xf00);
+
+    if (result == WM_ERRCODE_SUCCESS) {
+        G_023bd8a0.wm9buf->scanOnly = FALSE;
+    }
+    return result;
+}

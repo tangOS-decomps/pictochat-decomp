@@ -1,0 +1,31 @@
+// decomp: module=unk_autoload_0 addr=0x0232a264 name=CommLink_Init
+#include "include/comm_state.h"
+
+#pragma thumb on
+
+void CommPort_Init(u32 size);
+void CommSendQueue_Init(void);
+void FUN_02331dd4(void *alarm);
+u32 FUN_02331ca8(void);
+void CommLink_Reset(void);
+
+void CommLink_Init(void)
+{
+    if (CommAlloc_023bd5fc != NULL) {
+        G_023bd698.parentParam = CommAlloc_023bd5fc(0x40, 0x20);
+        G_023bd698.buf_34 = CommAlloc_023bd5fc(0x70, 0x20);
+        G_023bd698.bufSize_18 = 0x1840;
+        G_023bd698.buf_18 = CommAlloc_023bd5fc(G_023bd698.bufSize_18, 0x20);
+        G_023bd698.bufSize_28 = 0xe0;
+        G_023bd698.buf_28 = CommAlloc_023bd5fc(G_023bd698.bufSize_28, 0x20);
+        G_023bd698.buf_44 = CommAlloc_023bd5fc(0xc0, 0x20);
+        G_023bd698.buf_3c = CommAlloc_023bd5fc(0xc0, 0x20);
+        CommPort_Init(0x4000);
+        CommSendQueue_Init();
+    }
+    FUN_02331dd4(G_023bd728);
+    G_023bd698.unk_54 = 0;
+    FUN_02331dd4(G_023bd6fc);
+    G_023bd698.randSeed = FUN_02331ca8();
+    CommLink_Reset();
+}

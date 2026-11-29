@@ -1,0 +1,44 @@
+// decomp: module=unk_autoload_0 addr=0x02329d44 name=Comm_SelectChannel
+#include "include/comm_state.h"
+
+#pragma thumb on
+
+#define CHANNEL_BITS 16
+
+void FUN_02329bd8(int state);
+u16 FUN_0232ca20(void);
+void FUN_02329d24(u16 channel);
+void FUN_0232a4fc(u16 channel);
+
+void Comm_SelectChannel(int room)
+{
+    u16 mask;
+    int bit;
+    int channel;
+
+    if (FUN_0232996c() != 0 && FUN_0232996c() != 1) {
+        return;
+    }
+    mask = FUN_0232ca20();
+    if (mask != 0) {
+        bit = 0;
+        G_023bd60c.room = room;
+        if (room >= 3) {
+            room++;
+        }
+        do {
+            for (;;) {
+                if ((1 << bit) & mask) {
+                    channel = bit + 1;
+                    break;
+                }
+                bit = (bit + 1) & (CHANNEL_BITS - 1);
+            }
+            bit = channel & (CHANNEL_BITS - 1);
+        } while (--room >= 0);
+        FUN_02329d24(channel);
+        FUN_0232a4fc(channel);
+    } else {
+        FUN_02329bd8(14);
+    }
+}

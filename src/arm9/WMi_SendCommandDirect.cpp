@@ -1,0 +1,28 @@
+//cpp
+// decomp: module=unk_autoload_0 addr=0x0232c484 name=WMi_SendCommandDirect
+#include "include/wm_system.h"
+
+#pragma thumb on
+
+extern "C" {
+
+int WMi_SendCommandDirect(const void *data, u32 length)
+{
+    u16 *buffer;
+    int result;
+
+    buffer = WmGetCommandBuffer4Arm7();
+    if (buffer == NULL) {
+        return WM_ERRCODE_FIFO_ERROR;
+    }
+    FUN_02337584(data, buffer, length);
+    CP15::FlushDataCache((u32)buffer, length);
+    result = FUN_0233831c(PXI_FIFO_TAG_WM, (u32)buffer, FALSE);
+    FUN_02331244(G_023bd8b8, buffer, OS_MESSAGE_BLOCK);
+    if (result < 0) {
+        return WM_ERRCODE_FIFO_ERROR;
+    }
+    return WM_ERRCODE_OPERATING;
+}
+
+}
