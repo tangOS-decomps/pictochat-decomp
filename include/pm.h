@@ -1,0 +1,111 @@
+#ifndef PM_H
+#define PM_H
+
+// NitroSDK/TwlSDK power management, ARM9 side (pm.c). Every request goes to
+// the ARM7 over PXI tag 8 and finishes in PMi_CommonCallback.
+
+#include "include/game_common.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define PXI_FIFO_TAG_PM 8
+
+// Word layout of a PM PXI message.
+#define SPI_PXI_START_BIT        0x02000000
+#define SPI_PXI_END_BIT          0x01000000
+#define SPI_PXI_INDEX_SHIFT      16
+#define SPI_PXI_DATA_MASK        0xffff
+
+#define PM_PXI_COMMAND_SYNC          0x60
+#define PM_PXI_COMMAND_UTILITY       0x61
+#define PM_PXI_COMMAND_SLEEP_START   0x62
+#define PM_PXI_COMMAND_SLEEP_END     0x63
+
+// PM_PXI_COMMAND_UTILITY numbers.
+#define PM_UTIL_LED_ON                  1
+#define PM_UTIL_LED_BLINK_LOW_SPEED     2
+#define PM_UTIL_LED_BLINK_HIGH_SPEED    3
+#define PM_UTIL_LCD2_BACKLIGHT_ON       4
+#define PM_UTIL_LCD2_BACKLIGHT_OFF      5
+#define PM_UTIL_LCD1_BACKLIGHT_ON       6
+#define PM_UTIL_LCD1_BACKLIGHT_OFF      7
+#define PM_UTIL_LCD12_BACKLIGHT_ON      8
+#define PM_UTIL_LCD12_BACKLIGHT_OFF     9
+#define PM_UTIL_FORCE_POWER_OFF         14
+#define PM_UTIL_GET_STATUS              15
+#define PM_UTIL_SET_AMP                 16
+
+// What PM_UTIL_GET_STATUS reports in its result halfword.
+#define PM_UTIL_PARAM_BACKLIGHT         3
+#define PMIC_CTL_BKLT1                  0x04
+#define PMIC_CTL_BKLT2                  0x08
+
+#define PM_RESULT_SUCCESS   0
+#define PM_RESULT_BUSY      1
+#define PM_RESULT_ERROR     2
+#define PM_INVALID_COMMAND  0xffff
+
+// ARM7 is still working on the request; PMi_SendPxiDataArray spins on it.
+#define PM_RESULT_NONE 0xffff0000
+
+typedef enum {
+    PM_LED_NONE = 0,
+    PM_LED_ON = 1,
+    PM_LED_BLINK_HIGH = 2,
+    PM_LED_BLINK_LOW = 3
+} PMLEDStatus;
+
+typedef enum {
+    PM_LCD_TOP = 0,
+    PM_LCD_BOTTOM = 1,
+    PM_LCD_ALL = 2
+} PMLCDTarget;
+
+typedef enum {
+    PM_BACKLIGHT_OFF = 0,
+    PM_BACKLIGHT_ON = 1
+} PMBackLightSwitch;
+
+typedef void (*PMCallback)(u32 result, void *arg);
+
+// pm.c's statics, reached through one base address (0x023c3564).
+typedef struct PMWork {
+    u16 initialized;
+    u32 lcdOffCount;           // VBlank count when the LCDs last went off
+    u32 lcdOnCount;            // VBlank count when they last came on
+    u32 sleepEnd;              // set when the ARM7 reports sleep is over
+    u32 unk_10;
+    u32 amp;                   // amp setting restored after LCD power-up
+    u32 unk_18;
+    u32 dmaCnt[4];             // DMA control words saved before sleep
+    BOOL lock;                 // a request is in flight
+    PMCallback callback;
+    void *callbackArg;
+    u16 *buffer;               // where a utility command's result goes
+} PMWork;
+
+extern PMWork G_023c3564;
+
+// How the synchronous calls wait for the ARM7 (normally PMi_WaitBusy).
+extern void (*G_0236a180)(void);
+
+#define HW_VBLANK_COUNT (*(volatile u32 *)0x02FFFC3C)
+
+BOOL PMi_Lock(void);
+void PMi_WaitBusy(void);
+void PMi_ForceWaitBusy(void);
+void PMi_DummyCallback(u32 result, void *arg);
+void PMi_CallCallbackAndUnlock(u32 result);
+void PMi_SendPxiData(u32 data);
+void FUN_02339454(u32 data);
+void PMi_SendPxiDataArray(u32 *data, int num);
+u32 PM_SendUtilityCommandAsync(u32 number, u16 parameter, u16 *retValue, PMCallback callback, void *arg);
+u32 PM_SendUtilityCommand(u32 number, u16 parameter, u16 *retValue);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // PM_H
