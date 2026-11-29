@@ -5,7 +5,7 @@
 #pragma optimize_for_size on
 
 void FUN_02329858(void);
-void FUN_023298a0(void);
+void Comm_Release(void);
 void FUN_02329bd8(int unk);
 
 void FUN_02329780(void)
@@ -16,7 +16,7 @@ void FUN_02329780(void)
         return;
     }
     if (FUN_0232996c() == 11) {
-        FUN_023298a0();
+        Comm_Release();
         FUN_02329bd8(0);
         return;
     }

@@ -1,0 +1,27 @@
+// decomp: module=unk_autoload_0 addr=0x023297d8 name=Comm_StopAndWait
+#include "include/comm_state.h"
+
+#pragma thumb on
+#pragma optimize_for_size on
+
+#define COMM_STATE_IDLE 0
+#define COMM_STATE_STOPPED 11
+
+void FUN_0232a428(void);
+void FUN_023298d8(int unk);
+void FUN_0232987c(void);
+
+void Comm_StopAndWait(void)
+{
+    if (FUN_0232996c() == COMM_STATE_STOPPED) {
+        return;
+    }
+    FUN_0232a428();
+    FUN_023298d8(1);
+    if (FUN_0232996c() == COMM_STATE_IDLE) {
+        return;
+    }
+    FUN_0232987c();
+    while (FUN_0232996c() != COMM_STATE_STOPPED) {
+    }
+}

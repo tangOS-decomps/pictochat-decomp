@@ -12,7 +12,7 @@ void FUN_02331d84(void);
 BOOL FUN_02329a5c(void);
 void FUN_02329c14(int a, int b);
 void FUN_0232a264(void);
-void FUN_023298a0(void);
+void Comm_Release(void);
 
 BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, u32 align), void (*free)(void *block))
 {
@@ -30,7 +30,7 @@ BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, u32 align), void (*free)(void *
             FUN_0232a264();
             return TRUE;
         }
-        FUN_023298a0();
+        Comm_Release();
     }
     return FALSE;
 }
