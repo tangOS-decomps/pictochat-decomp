@@ -16,7 +16,10 @@ Sheet lines (tab separated, '#' comments and an `addr` header line skipped):
     addr<TAB>module<TAB>old_name<TAB>new_name<TAB>kind<TAB>evidence
 kind `kept` records a kept placeholder (evidence says what it waits on, 14.4.20):
 ledger only, nothing renamed. Every other kind (coined, sdk, msl, ...) is applied.
-A line whose row already has new_name is skipped as already applied.
+A line whose row already has new_name only rewrites leftover references to the
+old name (callers still using the placeholder, rulebook 10.1.20), or is skipped
+when there are none. Same for `rename.py FUN_<addr> <name>` when the marker or
+row at <addr> is already <name>: that is how stale caller names get finished.
 
 Refuses: a new name that already exists (marker, symbols.txt row, or any identifier
 in src/ or include/), a new name that is not a C identifier, an old name that is not
@@ -99,6 +102,16 @@ class Tree:
             if rx.search(self.text[p]):
                 return str(p.relative_to(S.REPO))
         return None
+
+    def finish(self, old, new, cpu):
+        """Rewrite leftover references to `old` once the function is already `new`."""
+        touched, rx = [], word_re(old)
+        for p in self.files_for(cpu):
+            nt = rx.sub(new, self.text[p])
+            if nt != self.text[p]:
+                self.text[p] = nt
+                touched.append(p)
+        return touched
 
     def rename(self, old, new, module=None, addr=None):
         """Apply one rename in memory. Returns (module, addr, touched paths)."""
@@ -264,13 +277,26 @@ def main():
         if it["addr"] is not None and key in seen_key:
             refused.append((it, f"function already renamed at {seen_key[key]}"))
             continue
+        if it["addr"] is None and re.search(r"_([0-9a-fA-F]{8})$", it["old"]):
+            a = int(it["old"][-8:], 16)
+            mods = {r["module"] for c in S.CPUS for r in tree.rows(c) if r["addr"] == a}
+            if len(mods) == 1:
+                it["addr"], it["module"] = a, mods.pop()
+                key = (it["module"], it["addr"])
         if it["addr"] is not None and it["module"]:
             cur = [r["name"] for r in tree.rows(S.cpu_of(it["module"]))
                    if r["module"] == it["module"] and r["addr"] == it["addr"]]
             cur += [m[3] for m in tree.markers() if (m[1], m[2]) == key]
             if it["new"] in cur and it["old"] not in cur:
-                skipped.append(it)
-                print(f"  {tag}SKIP    {it['old']} -> {it['new']} (already applied)")
+                touched = tree.finish(it["old"], it["new"], S.cpu_of(it["module"]))
+                if not touched:
+                    skipped.append(it)
+                    print(f"  {tag}SKIP    {it['old']} -> {it['new']} (already applied)")
+                    continue
+                applied.append(dict(it, kind=it["kind"] + "-callers"))
+                rel = ", ".join(str(p.relative_to(S.REPO)).replace("\\", "/") for p in touched)
+                print(f"  {tag}CALLERS {it['old']} -> {it['new']} (already the name at "
+                      f"{it['module']} 0x{it['addr']:08x}; stale references rewritten)\n          files: {rel}")
                 continue
         try:
             module, addr, touched, had_row = tree.rename(it["old"], it["new"], it["module"], it["addr"])
