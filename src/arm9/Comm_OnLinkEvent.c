@@ -6,15 +6,15 @@
 #define COMM_IND_STATE_PEER_CHANGED 0x15
 
 BOOL Comm_HandleRequest(void);
-BOOL FUN_0232ad80(void);
-void FUN_0232ad10(const CommCallbackArg *arg);
+BOOL CommLink_CheckLeaving(void);
+void Comm_OnHostPacket(const CommCallbackArg *arg);
 void Comm_OnControlPacket(const CommCallbackArg *arg);
 
 void Comm_OnLinkEvent(const CommCallbackArg *arg)
 {
     int state;
 
-    if (Comm_HandleRequest() || FUN_0232ad80()) {
+    if (Comm_HandleRequest() || CommLink_CheckLeaving()) {
         return;
     }
     state = FUN_0232996c();
@@ -23,7 +23,7 @@ void Comm_OnLinkEvent(const CommCallbackArg *arg)
     }
     if (arg->state == COMM_IND_STATE_PEER_CHANGED) {
         if (G_023bd698.aid != 0 && G_023bd698.aid < COMM_PEER_COUNT) {
-            FUN_0232ad10(arg);
+            Comm_OnHostPacket(arg);
         } else {
             Comm_OnControlPacket(arg);
         }

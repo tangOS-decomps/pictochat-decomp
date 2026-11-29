@@ -235,3 +235,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232ac90	FUN_0232ac90	Comm_OnPeerTablePacket	coined	copies the 8-byte control header, answers with CommLink_SendPeerTable and in state 10 moves to state 7
 2026-11-29	unk_autoload_0	0x0232acb8	FUN_0232acb8	Comm_OnConnected	coined	child connect result: state 8, stores our aid from the callback in link.aid, then FUN_0232b0d0
 2026-11-29	unk_autoload_0	0x0232acd8	FUN_0232acd8	Comm_OnDisconnected	coined	FUN_0232b9e4, clears the peer record (FUN_0232a648(0, NULL)); unless closing (unk_30) flags unk_14 in state 6 and restarts via Comm_BeginRequest(FUN_0232b270)
+2026-11-29	unk_autoload_0	0x0232ad10	FUN_0232ad10	Comm_OnHostPacket	coined	child-side port receive: peeks the packet kind; kind 4 (peer table from the host) goes to FUN_0232ad44, kinds 5 and 6 ignored
+2026-11-29	unk_autoload_0	0x0232ad44	FUN_0232ad44	Comm_OnHostPeerTable	coined	copies the host's 16-entry MAC table out of a kind-4 packet into G_023bd7b4, FUN_0232a9f8, and in state 8 or 9 moves to state 6
+2026-11-29	unk_autoload_0	0x0232ad80	FUN_0232ad80	CommLink_CheckLeaving	coined	TRUE while already leaving; if a leave was requested starts it (leaving = 1, FUN_0232b1c0) and returns TRUE; Comm_OnLinkEvent drops packets while this is TRUE

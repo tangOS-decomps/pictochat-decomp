@@ -24,7 +24,7 @@ void Comm_LeaveRoom(void)
     FUN_02331ef0(G_023bd728);
     FUN_02329d0c(0);
     if (FUN_0232996c() == 7) {
-        G_023bd698.unk_30 = 1;
+        G_023bd698.leaveRequested = 1;
         G_023bd698.unk_2c = 0;
     } else if (FUN_0232996c() != 0 && FUN_0232996c() != 1) {
         FUN_02329734();

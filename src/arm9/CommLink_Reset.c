@@ -15,8 +15,8 @@ void CommLink_Reset(void)
 
     G_023bd698.aid = 0xffff;
     G_023bd698.unk_38 = 0;
-    G_023bd698.unk_30 = 0;
-    G_023bd698.unk_40 = 0;
+    G_023bd698.leaveRequested = 0;
+    G_023bd698.leaving = 0;
     G_023bd698.unk_2c = 0;
     G_023bd698.unk_48 = 0;
     G_023bd698.unk_14 = 0;

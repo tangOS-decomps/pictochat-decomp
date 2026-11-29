@@ -12,7 +12,7 @@ void Comm_OnDisconnected(void)
 {
     FUN_0232b9e4();
     FUN_0232a648(0, NULL);
-    if (G_023bd698.unk_30 == 0) {
+    if (G_023bd698.leaveRequested == 0) {
         if (FUN_0232996c() == 6) {
             G_023bd698.unk_14 = 1;
         }

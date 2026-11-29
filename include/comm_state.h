@@ -180,11 +180,11 @@ typedef struct {
     u32 unk_24;
     void *buf_28;
     u32 unk_2c;
-    u32 unk_30;
+    u32 leaveRequested; /* 0x30 */
     void *buf_34;       /* 0x70 bytes */
     u32 unk_38;
     void *buf_3c;       /* 0xc0 bytes */
-    u32 unk_40;
+    u32 leaving;        /* 0x40 */
     void *buf_44;       /* 0xc0 bytes */
     u32 unk_48;
     u32 randSeed;       /* 0x4c */

@@ -392,9 +392,9 @@ name=FUN_0232acb4 module=unk_autoload_0 addr=0x0232acb4 size=0x2
 name=Comm_OnConnected module=unk_autoload_0 addr=0x0232acb8 size=0x16
 name=FUN_0232acd4 module=unk_autoload_0 addr=0x0232acd4 size=0x2
 name=Comm_OnDisconnected module=unk_autoload_0 addr=0x0232acd8 size=0x2e
-name=FUN_0232ad10 module=unk_autoload_0 addr=0x0232ad10 size=0x32
-name=FUN_0232ad44 module=unk_autoload_0 addr=0x0232ad44 size=0x38
-name=FUN_0232ad80 module=unk_autoload_0 addr=0x0232ad80 size=0x24
+name=Comm_OnHostPacket module=unk_autoload_0 addr=0x0232ad10 size=0x32
+name=Comm_OnHostPeerTable module=unk_autoload_0 addr=0x0232ad44 size=0x38
+name=CommLink_CheckLeaving module=unk_autoload_0 addr=0x0232ad80 size=0x24
 name=FUN_0232ada8 module=unk_autoload_0 addr=0x0232ada8 size=0x20
 name=FUN_0232ade8 module=unk_autoload_0 addr=0x0232ade8 size=0x22
 name=FUN_0232ae14 module=unk_autoload_0 addr=0x0232ae14 size=0x70

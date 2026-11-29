@@ -18,7 +18,7 @@ void Comm_OnChildLeft(const CommParentEventArg *arg)
     G_023bd698.unk_38 = 1;
     if (G_023bd698.memberCount <= 1) {
         FUN_02329bd8(2);
-        if (G_023bd698.unk_30 == 0) {
+        if (G_023bd698.leaveRequested == 0) {
             FUN_0232b9e4();
             Comm_BeginRequest(FUN_0232b270, FALSE);
         }

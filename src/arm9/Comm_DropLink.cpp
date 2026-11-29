@@ -24,10 +24,10 @@ void Comm_DropLink(void)
         G_023bd698.unk_14 = 0;
         FUN_02331ef0(G_023bd728);
         FUN_02329d0c(0);
-        G_023bd698.unk_30 = 1;
+        G_023bd698.leaveRequested = 1;
         G_023bd698.unk_2c = 0;
         IRQ::Restore(saved);
-        G_023bd698.unk_40 = 1;
+        G_023bd698.leaving = 1;
         FUN_0232b1c0();
     }
 }

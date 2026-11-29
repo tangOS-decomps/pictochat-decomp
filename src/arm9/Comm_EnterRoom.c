@@ -26,8 +26,8 @@ BOOL Comm_EnterRoom(int room, CommHost *host)
     FUN_02329d0c(0);
     G_023bd698.unk_54 = 0;
     FUN_02331ef0(G_023bd6fc);
-    G_023bd698.unk_30 = 0;
-    G_023bd698.unk_40 = 0;
+    G_023bd698.leaveRequested = 0;
+    G_023bd698.leaving = 0;
     FUN_023298d8(0);
     if (FUN_0232996c() == 1) {
         G_023bd698.randSeed = FUN_02331ca8();
