@@ -91,6 +91,18 @@ void FUN_02337454(const void *src, void *dst, u32 size);    // MIi_CpuCopy32
 BOOL FUN_02338a3c(void *file, s32 offset, int origin);      // FS_SeekFile
 s32 FUN_02338a54(void *file, void *dst, s32 len);           // FS_ReadFile
 
+void NNS_SndArcInitOnMemory(NNSSndArc *arc, void *data);
+NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
+NNSSndArc *NNS_SndArcGetCurrent(void);
+const NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(int seqArcNo);
+const NNSSndArcBankInfo *NNS_SndArcGetBankInfo(int bankNo);
+const NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(int waveArcNo);
+const NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(int playerNo);
+u32 NNS_SndArcGetFileSize(u32 fileId);
+s32 NNSi_SndArcReadFile(u32 fileId, void *buffer, s32 size, s32 offset);
+void *NNS_SndArcGetFileAddress(u32 fileId);
+void NNSi_SndArcSetFileAddress(u32 fileId, void *address);
+
 #ifdef __cplusplus
 }
 #endif

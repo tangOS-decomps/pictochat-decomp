@@ -55,3 +55,8 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0232f06c	FUN_0232f06c	NNSi_SndCaptureInit	sdk	NitroSystem snd capture.c: clears the capture-thread and capture active flags; NNS_SndInit calls it.
 2026-11-29	unk_autoload_0	0x02335e0c	FUN_02335e0c	_s32_div_f	coined	MSL ARM runtime signed divide: sign fix-up of both operands, then a computed jump into an unrolled shift-subtract chain; the compiler emits blx _s32_div_f for int division (NNSi_SndCaptureStart).
 2026-11-29	unk_autoload_0	0x02336018	FUN_02336018	_u32_div_f	coined	MSL ARM runtime unsigned divide entry: returns at once on a zero divisor, then falls into the shift-subtract body at 0x02336020; the compiler emits blx _u32_div_f for u32 division (NNSi_SndCaptureStart).
+2026-11-29	unk_autoload_0	0x0232f53c	FUN_0232f53c	NNS_SndArcSetCurrent	sdk	sndarc.c: stores the given archive as the current one (G_023bf010) and returns the previous one; NNS_SndArcInitOnMemory writes the same global.
+2026-11-29	unk_autoload_0	0x0232f54c	FUN_0232f54c	NNS_SndArcGetCurrent	sdk	sndarc.c: returns the current archive pointer G_023bf010.
+2026-11-29	unk_autoload_0	0x0232f688	FUN_0232f688	NNS_SndArcGetFileSize	sdk	sndarc.c: bounds-checked read of FAT entry fileId's size field (fat->files[i].size) of the current archive; 0 when out of range.
+2026-11-29	unk_autoload_0	0x0232f74c	FUN_0232f74c	NNS_SndArcGetFileAddress	sdk	sndarc.c: bounds-checked read of FAT entry fileId's in-memory address (files[i].mem), the field NNS_SndArcInitOnMemory fills; NULL when out of range.
+2026-11-29	unk_autoload_0	0x0232f76c	FUN_0232f76c	NNSi_SndArcSetFileAddress	sdk	sndarc.c: stores a loaded file's address into FAT entry fileId's mem field.
