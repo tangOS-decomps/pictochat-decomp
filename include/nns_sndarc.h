@@ -5,7 +5,7 @@
 // table and the info block, plus the "current archive" every NNS_SndArc call
 // works on.
 
-#include "include/nns_snd.h"
+#include "include/nns_sndheap.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -78,11 +78,79 @@ static inline void *NNSi_SndArcOffsetToPtr(const void *base, u32 offset)
     return offset == 0 ? NULL : (void *)((u8 *)base + offset);
 }
 
-// Records the info tables point at; only their addresses are used here.
-typedef struct NNSSndArcSeqArcInfo NNSSndArcSeqArcInfo;
-typedef struct NNSSndArcBankInfo NNSSndArcBankInfo;
-typedef struct NNSSndArcWaveArcInfo NNSSndArcWaveArcInfo;
-typedef struct NNSSndArcPlayerInfo NNSSndArcPlayerInfo;
+// Records the info tables point at.
+typedef struct NNSSndArcSeqArcInfo {
+    u32 fileId;                 // 0x00
+} NNSSndArcSeqArcInfo;
+
+#define SND_BANK_TO_WAVEARC_MAX 4
+
+typedef struct NNSSndArcBankInfo {
+    u32 fileId;                                 // 0x00
+    u16 waveArcNo[SND_BANK_TO_WAVEARC_MAX];     // 0x04: 0xffff = none
+} NNSSndArcBankInfo;
+
+#define NNS_SND_ARC_WAVEARC_SINGLE_LOAD 1       // load waves one by one
+
+typedef struct NNSSndArcWaveArcInfo {
+    u32 fileId:24;
+    u32 flags:8;
+} NNSSndArcWaveArcInfo;
+
+typedef struct NNSSndArcPlayerInfo {
+    u8 seqMax;                  // 0x00
+    u8 padding;
+    u16 allocChBitFlag;         // 0x02
+    u32 heapSize;               // 0x04: per sequence, 0 = no heap
+} NNSSndArcPlayerInfo;
+
+// What NNS_SndArcLoad* reads off sndarc.c's load flags.
+#define NNS_SND_ARC_LOAD_SEQ    (1 << 0)
+#define NNS_SND_ARC_LOAD_BANK   (1 << 1)
+#define NNS_SND_ARC_LOAD_WAVE   (1 << 2)
+#define NNS_SND_ARC_LOAD_SEQARC (1 << 3)
+
+enum {
+    NNS_SND_ARC_LOAD_SUCCESS = 0,
+    NNS_SND_ARC_LOAD_ERR_INVALID_BANK_NO = 4,
+    NNS_SND_ARC_LOAD_ERR_INVALID_WAVEARC_NO = 5,
+    NNS_SND_ARC_LOAD_ERR_NO_MEMORY_BANK = 8,
+    NNS_SND_ARC_LOAD_ERR_NO_MEMORY_WAVEARC = 9
+};
+
+// SDK sound data (SND bank and wave archive files).
+typedef struct SNDBinaryFileHeader {
+    char signature[4];          // 0x00
+    u16 byteOrder;              // 0x04
+    u16 version;                // 0x06
+    u32 fileSize;               // 0x08
+    u16 headerSize;             // 0x0c
+    u16 dataBlocks;             // 0x0e
+} SNDBinaryFileHeader;
+
+typedef struct SNDWaveArc {
+    SNDBinaryFileHeader fileHeader;     // 0x00
+    u8 blockHeader[8];                  // 0x10
+    u32 reserved[8];                    // 0x18
+    u32 waveCount;                      // 0x38
+    u32 waveOffset[1];                  // 0x3c: then, once loaded singly, the file offsets
+} SNDWaveArc;
+
+typedef struct SNDBankData SNDBankData;
+
+typedef struct SNDInstPos {
+    u32 prgNo;
+    u32 index;
+} SNDInstPos;
+
+#define SND_INST_PCM 1
+
+typedef struct SNDInstData {
+    u8 type;                    // 0x00
+    u8 padding;
+    u16 wave[2];                // 0x02: wave number, wave archive slot
+    u8 param[6];
+} SNDInstData;
 
 extern NNSSndArc *G_023bf010;
 #define sCurrent G_023bf010
@@ -90,6 +158,22 @@ extern NNSSndArc *G_023bf010;
 void FUN_02337454(const void *src, void *dst, u32 size);    // MIi_CpuCopy32
 BOOL FUN_02338a3c(void *file, s32 offset, int origin);      // FS_SeekFile
 s32 FUN_02338a54(void *file, void *dst, s32 len);           // FS_ReadFile
+
+void FUN_023314e8(void *start, u32 size);                  // DC_StoreRange
+void FUN_023374f0(void *dst, int value, u32 size);          // MI_CpuFill8
+void FUN_02337584(const void *src, void *dst, u32 size);    // MI_CpuCopy8
+void FUN_02337fa0(SNDBankData *bank, int index, SNDWaveArc *waveArc);    // SND_AssignWaveArc
+void FUN_02337894(void *start, void *end);                  // SND_InvalidateBankData
+void FUN_023378ac(void *start, void *end);                  // SND_InvalidateWaveData
+void FUN_02338020(SNDBankData *bank);                       // SND_DestroyBank
+void FUN_02338074(SNDWaveArc *waveArc);                     // SND_DestroyWaveArc
+u32 FUN_023381a8(const SNDWaveArc *waveArc);                // SND_GetWaveDataCount
+void FUN_023381ac(SNDWaveArc *waveArc, int index, const void *address);  // SND_SetWaveDataAddress
+const void *FUN_023381cc(const SNDWaveArc *waveArc, int index);         // SND_GetWaveDataAddress
+SNDInstPos FUN_023380a0(const SNDBankData *bank);           // SND_GetFirstInstDataPos
+BOOL FUN_023380b0(const SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);  // SND_GetNextInstData
+u32 OS_DisableInterrupts(void);
+u32 OS_RestoreInterrupts(u32 state);
 
 void NNS_SndArcInitOnMemory(NNSSndArc *arc, void *data);
 NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
@@ -102,6 +186,23 @@ u32 NNS_SndArcGetFileSize(u32 fileId);
 s32 NNSi_SndArcReadFile(u32 fileId, void *buffer, s32 size, s32 offset);
 void *NNS_SndArcGetFileAddress(u32 fileId);
 void NNSi_SndArcSetFileAddress(u32 fileId, void *address);
+
+// sndarc_loader.c
+int NNSi_SndArcLoadBank(int bankNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,
+                        SNDBankData **pData);
+int NNSi_SndArcLoadWaveArc(int waveArcNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,
+                           SNDWaveArc **pData);
+void *NNSi_SndArcLoadFile(u32 fileId, NNSSndHeapDisposeCallback callback, u32 data1, u32 data2,
+                          NNSSndHeapHandle heap);
+SNDBankData *NNSi_SndArcLoadBankFile(u32 fileId, NNSSndHeapHandle heap, BOOL bSetAddr);
+SNDWaveArc *NNSi_SndArcLoadWaveArcFile(u32 fileId, NNSSndHeapHandle heap, BOOL bSetAddr);
+SNDWaveArc *FUN_0232fb10(u32 fileId, NNSSndHeapHandle heap, BOOL bSetAddr);  // LoadWaveArcTable, not matched yet
+BOOL NNSi_SndArcLoadSingleWave(SNDWaveArc *waveArc, u32 index, u32 fileId, NNSSndHeapHandle heap);
+BOOL NNSi_SndArcLoadWaves(SNDWaveArc *waveArc, const SNDBankData *bank, int slot, u32 fileId,
+                          NNSSndHeapHandle heap);
+void FUN_0232fc14(void *mem, u32 size, u32 data1, u32 data2);
+void FUN_0232fc34(void *mem, u32 size, u32 data1, u32 data2);
+void FUN_0232fc68(void *mem, u32 size, u32 data1, u32 data2);
 
 #ifdef __cplusplus
 }
