@@ -1,5 +1,5 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x0232ade8 name=FUN_0232ade8
+// decomp: module=unk_autoload_0 addr=0x0232ade8 name=Comm_StartWMParent
 
 // Registers Comm_OnParentEvent through WM_StartParent, zeroing the field at
 // G_023bd698+0x58 before registering.
@@ -11,7 +11,7 @@ extern int WM_StartParent(void (*)(void), int);
 extern void Comm_SetState(int);
 extern void Comm_OnParentEvent(void);
 extern int G_023bd698[];
-void FUN_0232ade8(void)
+void Comm_StartWMParent(void)
 {
     if (Comm_HasFailed() == 0)
     {
