@@ -6,26 +6,35 @@ its author guessed, and plain C sat in .cpp files wrapped in extern "C". Both
 compile to the same bytes, which is why the byte gates never noticed, and both
 are the first thing a reader of the code notices. This check fails on them:
 
-  REDECL   a top-level prototype of a function some include/**/*.h already
-           declares. Include that header instead.
-  SDKDECL  a top-level prototype of a NitroSDK/NITRO-System function (OS_, MI_,
-           DC_, GX_, SND_, WM_, NNS_ ...) that no header declares yet. Add it to
-           the matching include/nitro/<area>/<topic>.h and include that.
+  REDECL   a prototype of a function some include/**/*.h already declares
+           (top level, static or inside a function body). Include that header.
+  SDKDECL  a prototype of a NitroSDK/NITRO-System function (OS_, MI_, DC_, GX_,
+           SND_, WM_, NNS_ ...) that no header declares yet. Add it to the
+           matching include/nitro/<area>/<topic>.h and include that.
+  EXTDATA  an `extern` of a global some header already declares. Include the
+           header and use its type; a local extern with a different type is a
+           private view of shared data.
+  NOHDR    a file defines a function (its `// decomp: name=` marker) that a
+           header declares, but does not include that header, so nothing checks
+           that the definition and the declaration agree.
   CPP      a .cpp file with nothing C++ in it (no class, namespace, template,
            operator, reference or ::). Plain C goes in a .c file, without //cpp
            and without extern "C".
   EXTERNC  extern "C" in a .c file, or //cpp at the top of a .c file.
   DUPTYPE  a struct, union or typedef a header already defines (a private copy of
-           OSAlarm, WMPortSendCallback ...), or a private u8/u16/u32/BOOL typedef.
-           Use the header's type; if it is wrong, fix the header. A local view
-           that the bytes really need (a volatile copy, say) is allowed when one
-           of the three lines above it says `check_decls: allow <why>`.
+           OSAlarm, WMPortSendCallback ...), or a private u8/u16/u32/BOOL typedef
+           outside include/nds/types.h. Use the header's type; if it is wrong,
+           fix the header.
+
+A declaration the bytes really need (a volatile view of a shared table, say) is
+allowed when one of the three lines above it says `check_decls: allow <why>`.
 
 Game functions without a header yet (Comm_*, FUN_*, ...) may still be declared
-where they are used; SDK functions may not.
+where they are used; SDK functions may not. Headers are checked too: a header
+that re-declares something another header already declares is a hit.
 
-    python tools/check_decls.py                  # every src file
-    python tools/check_decls.py --files a.c b.c  # just these
+    python tools/check_decls.py                  # every src file and header
+    python tools/check_decls.py --files a.c b.h  # just these
     python tools/check_decls.py --summary        # counts per rule only
 
 tools/pr_linkcheck.py runs check() on the files a PR touches and fails on any
@@ -39,14 +48,19 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 
 SDK_PREFIX = re.compile(
     r"^(OSi?|MIi?|DC|IC|SVC|GXi?|GXS|G2S?|G3|PXIi?|SNDi?|WMi?|WMSP|FSi?|CARDi?|CTRDGi?|PMi?|TP|"
-    r"RTCi?|CP|FX|MATH|SPI|NNSi?_[A-Za-z]+)_")
+    r"RTCi?|CP|FX|MATH|SPI|NNSi?)_")
 # One C declaration ending in `);` - return type, name, parameter list.
-DECL = re.compile(r"^\s*(?:extern\s+)?(?:const\s+|unsigned\s+|signed\s+|struct\s+|volatile\s+)*"
+DECL = re.compile(r"^\s*(?:(?:extern|static|inline)\s+)*(?:const\s+|unsigned\s+|signed\s+|struct\s+|volatile\s+)*"
                   r"[A-Za-z_]\w*[\s\*]+(?:const\s*\**\s*)?([A-Za-z_]\w*)\s*\(([^;{}]*)\)\s*;", re.S)
+# One extern data declaration: `extern <type> name[...];` with no parameter list.
+DATA = re.compile(r"^\s*extern\s+[^;(){}=]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*;", re.S)
 KEYWORDS = {"void", "int", "char", "short", "long", "unsigned", "signed", "const", "volatile",
-            "struct", "union", "enum", "return", "sizeof", "if", "while", "for", "switch"}
+            "struct", "union", "enum", "return", "sizeof", "if", "while", "for", "switch", "else",
+            "do", "case", "goto"}
 CPP_HINT = re.compile(r"::|\bclass\s+\w|\bnamespace\b|\btemplate\s*<|\boperator\b|\bnew\b|\bdelete\b"
                       r"|\b\w+\s*&\s*\w+\s*[,)]|\bthis\b")
+MARKER = re.compile(r"//\s*decomp:.*?\bname=(\w+)")
+INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
 
 
 def _strip_comments(text):
@@ -54,20 +68,18 @@ def _strip_comments(text):
     return re.sub(r"//[^\n]*", "", text)
 
 
-def top_level_decls(text):
-    """[(name, line_no)] of function prototypes outside any function body."""
+def _statements(text):
+    """[(stmt, start_line, depth)] for each `;`-terminated statement, with the brace depth it sits at.
+    Preprocessor lines are dropped; extern "C" { and namespace X { do not open a level."""
     code = _strip_comments(text)
-    out, depth, buf, start = [], 0, "", 1
-    line = 1
+    out, depth, buf, start, line = [], 0, "", 1, 1
     for ch in code:
         if ch == "\n":
             line += 1
-        if depth == 0:
-            if not buf.strip():
-                start = line
-            buf += ch
+        if not buf.strip():
+            start = line
+        buf += ch
         if ch == "{":
-            # extern "C" { and namespace X { do not open a body
             if depth == 0 and re.search(r'(extern\s+"C"|namespace\s+\w*)\s*\{$', buf):
                 buf = ""
                 continue
@@ -76,25 +88,77 @@ def top_level_decls(text):
         elif ch == "}":
             depth = max(0, depth - 1)
             buf = ""
-        elif ch == ";" and depth == 0:
+        elif ch == ";":
             stmt = "\n".join(l for l in buf.split("\n") if not l.strip().startswith("#"))
-            m = DECL.match(stmt)
-            if m and "=" not in stmt and m.group(1) not in KEYWORDS                     and not re.match(r"\s*typedef\b", stmt):
-                out.append((m.group(1), start))
+            out.append((stmt, start, depth))
             buf = ""
-        elif ch == "\n" and depth == 0 and buf.strip().startswith("#"):
+        elif ch == "\n" and buf.strip().startswith("#"):
             buf = ""
     return out
 
 
+def _decl_name(stmt):
+    m = DECL.match(stmt)
+    if m and "=" not in stmt and m.group(1) not in KEYWORDS and not re.match(r"\s*typedef\b", stmt):
+        # `return foo(x);` and `x = f(y);` inside a body are calls, not declarations
+        if not re.match(r"\s*(return|else|case|goto|do)\b", stmt):
+            return m.group(1)
+    return None
+
+
+def top_level_decls(text, inner=False):
+    """[(name, line_no)] of function prototypes outside any function body (or anywhere, if inner)."""
+    out = []
+    for stmt, start, depth in _statements(text):
+        if depth and not inner:
+            continue
+        name = _decl_name(stmt)
+        if name:
+            out.append((name, start))
+    return out
+
+
+def data_decls(text):
+    """[(name, line_no)] of `extern` data declarations (at any depth)."""
+    out = []
+    for stmt, start, depth in _statements(text):
+        if re.match(r"\s*extern\s", stmt) and "(" not in stmt:
+            m = DATA.match(stmt)
+            if m and m.group(1) not in KEYWORDS:
+                out.append((m.group(1), start))
+    return out
+
+
+def _headers():
+    return sorted((REPO / "include").rglob("*.h"))
+
+
+_IDX = {}
+
+
+def _index(kind):
+    """{name: first header} for kind 'func' (prototypes), 'data' (extern data) or 'type'."""
+    if kind not in _IDX:
+        idx = {}
+        for h in _headers():
+            rel = h.relative_to(REPO).as_posix()
+            text = h.read_text(encoding="utf-8", errors="ignore")
+            names = {"func": lambda: top_level_decls(text), "data": lambda: data_decls(text),
+                     "type": lambda: defined_types(text).items()}[kind]()
+            for name, _ in names:
+                idx.setdefault(name, rel)
+        _IDX[kind] = idx
+    return _IDX[kind]
+
+
 def header_index():
     """{function name: first header path that declares it}."""
-    idx = {}
-    for h in sorted((REPO / "include").rglob("*.h")):
-        rel = h.relative_to(REPO).as_posix()
-        for name, _ in top_level_decls(h.read_text(encoding="utf-8", errors="ignore")):
-            idx.setdefault(name, rel)
-    return idx
+    return _index("func")
+
+
+def type_index():
+    """{type name: first header that defines it}."""
+    return _index("type")
 
 
 TYPE_DEF = re.compile(r"\}\s*(\w+)\s*;|\btypedef\s+(?:struct|union|enum)\s+(\w+)\s+\w+\s*;"
@@ -104,53 +168,101 @@ BASIC_TYPES = {"u8", "u16", "u32", "u64", "s8", "s16", "s32", "s64", "vu8", "vu1
 
 
 def defined_types(text):
-    """{type name: line} for every struct/union/typedef name defined in `text`."""
+    """{type name: line} for every struct/union/typedef name defined at file scope in `text`."""
     code = _strip_comments(text)
+    # brace depth before each character
+    depth, d = [0] * (len(code) + 1), 0
+    for i, ch in enumerate(code):
+        depth[i] = d
+        if ch == "{":
+            d += 1
+        elif ch == "}":
+            d = max(0, d - 1)
+    depth[len(code)] = d
     out = {}
     for m in TYPE_DEF.finditer(code):
+        # `} name;` must close a file-scope definition; the others must start at file scope
+        at = m.start() + 1 if m.group(1) else m.start()
+        if depth[at] != 0:
+            continue
         name = next(g for g in m.groups() if g)
+        if name in KEYWORDS:
+            continue
         out.setdefault(name, code.count("\n", 0, m.start()) + 1)
     return out
 
 
-_TYPE_IDX = None
+_CLOSURE = {}
 
 
-def type_index():
-    """{type name: first header that defines it}."""
-    global _TYPE_IDX
-    if _TYPE_IDX is None:
-        _TYPE_IDX = {}
-        for h in sorted((REPO / "include").rglob("*.h")):
-            rel = h.relative_to(REPO).as_posix()
-            for name in defined_types(h.read_text(encoding="utf-8", errors="ignore")):
-                _TYPE_IDX.setdefault(name, rel)
-    return _TYPE_IDX
+def include_closure(path):
+    """Repo-relative paths of every header `path` includes, directly or through other headers."""
+    path = pathlib.Path(path)
+    key = path.as_posix()
+    if key in _CLOSURE:
+        return _CLOSURE[key]
+    _CLOSURE[key] = set()
+    seen = set()
+    try:
+        text = path.read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return seen
+    for inc in INCLUDE.findall(_strip_comments(text)):
+        for base in (REPO, REPO / "include", path.parent):
+            cand = (base / inc).resolve()
+            if cand.is_file():
+                try:
+                    rel = cand.relative_to(REPO).as_posix()
+                except ValueError:
+                    break
+                seen.add(rel)
+                seen |= include_closure(cand)
+                break
+    _CLOSURE[key] = seen
+    return seen
+
+
+def _allowed(lines, line):
+    return any("check_decls: allow" in l for l in lines[max(0, line - 4):line])
 
 
 def check(paths, idx=None):
     """[(path, line, rule, message)] for each file in `paths` (repo-relative or absolute)."""
     idx = header_index() if idx is None else idx
-    tidx = type_index()
+    didx, tidx = _index("data"), type_index()
     hits = []
     for p in paths:
         p = pathlib.Path(p)
         full = p if p.is_absolute() else REPO / p
         rel = full.relative_to(REPO).as_posix()
+        is_h = full.suffix == ".h"
         text = full.read_text(encoding="utf-8", errors="ignore")
-        for name, line in top_level_decls(text):
-            if name in idx:
-                hits.append((rel, line, "REDECL", f"{name} is declared in {idx[name]}; include it"))
-            elif SDK_PREFIX.match(name):
-                hits.append((rel, line, "SDKDECL", f"{name} is an SDK function; declare it in include/nitro/"))
         lines = text.split("\n")
+
+        def hit(line, rule, msg):
+            if not _allowed(lines, line):
+                hits.append((rel, line, rule, msg))
+
+        for name, line in top_level_decls(text, inner=not is_h):
+            if name in idx and idx[name] != rel:
+                hit(line, "REDECL", f"{name} is declared in {idx[name]}; include it")
+            elif name not in idx and SDK_PREFIX.match(name):
+                hit(line, "SDKDECL", f"{name} is an SDK function; declare it in include/nitro/")
+        for name, line in data_decls(text):
+            if name in didx and didx[name] != rel:
+                hit(line, "EXTDATA", f"{name} is declared in {didx[name]}; include it and use its type")
         for name, line in defined_types(text).items():
-            if any("check_decls: allow" in l for l in lines[max(0, line - 4):line]):
-                continue
-            if name in BASIC_TYPES:
-                hits.append((rel, line, "DUPTYPE", f"private typedef of {name}; include include/nds/types.h"))
-            elif name in tidx:
-                hits.append((rel, line, "DUPTYPE", f"{name} is defined in {tidx[name]}; use that one"))
+            if name in BASIC_TYPES and rel != "include/nds/types.h":
+                hit(line, "DUPTYPE", f"private typedef of {name}; include include/nds/types.h")
+            elif name in tidx and tidx[name] != rel and name not in BASIC_TYPES:
+                hit(line, "DUPTYPE", f"{name} is defined in {tidx[name]}; use that one")
+        if not is_h:
+            closure = include_closure(full)
+            for m in MARKER.finditer(text):
+                name = m.group(1)
+                if name in idx and idx[name] not in closure:
+                    hit(text.count("\n", 0, m.start()) + 1, "NOHDR",
+                        f"{name} is declared in {idx[name]} but this file does not include it")
         code = _strip_comments(text)
         if full.suffix == ".cpp" and not CPP_HINT.search(code.replace('extern "C"', "")):
             hits.append((rel, 1, "CPP", "nothing C++ in this file; make it a .c"))
@@ -164,8 +276,8 @@ def main():
     ap.add_argument("--files", nargs="*")
     ap.add_argument("--summary", action="store_true")
     args = ap.parse_args()
-    files = args.files or sorted(str(p) for d in ("arm9", "arm7")
-                                 for p in (REPO / "src" / d).glob("*.c*"))
+    files = args.files or (sorted(str(p) for d in ("arm9", "arm7") for p in (REPO / "src" / d).glob("*.c*"))
+                           + [str(h) for h in _headers()])
     hits = check(files)
     if args.summary:
         from collections import Counter
