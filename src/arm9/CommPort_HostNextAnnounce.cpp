@@ -25,7 +25,7 @@ void OSi_TerminateAfterExitHook(void);
 BOOL FUN_0232b7ec(CommRing *ring, void *dest, u32 size);
 CommStatus *Comm_GetStatusBuffer(void);
 void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
-void FUN_0232bf8c(void *arg);
+void CommPort_OnSendDone(void *arg);
 void FUN_0232becc(void);
 
 void CommPort_HostNextAnnounce(void)
@@ -52,7 +52,7 @@ void CommPort_HostNextAnnounce(void)
                 msg = (CommPortMsg *)G_023bd814.buf_c;
                 G_023bd814.peer = msg->sender;
                 G_023bd814.unk_18 = msg->size;
-                CommSendQueue_Add(COMM_PORT_ANNOUNCE, msg, sizeof(CommPortMsg), COMM_AID_ALL, FUN_0232bf8c);
+                CommSendQueue_Add(COMM_PORT_ANNOUNCE, msg, sizeof(CommPortMsg), COMM_AID_ALL, CommPort_OnSendDone);
                 return;
             }
             G_023bd814.unk_2c = 0;
@@ -65,7 +65,7 @@ void CommPort_HostNextAnnounce(void)
             G_023bd814.unk_20 = -1;
             return;
         }
-        CommSendQueue_Add(COMM_PORT_ANNOUNCE, msg, sizeof(CommPortMsg), COMM_AID_ALL, FUN_0232bf8c);
+        CommSendQueue_Add(COMM_PORT_ANNOUNCE, msg, sizeof(CommPortMsg), COMM_AID_ALL, CommPort_OnSendDone);
         if (G_023bd814.sending == 1) {
             G_023bd814.sending = 2;
             G_023bd814.peer = 0;

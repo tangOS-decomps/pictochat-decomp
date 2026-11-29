@@ -20,7 +20,7 @@ typedef struct {
 u16 CommLink_GetAid(void);
 void FUN_02337584(const void *src, void *dest, u32 size);
 void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
-void FUN_0232bf8c(void *arg);
+void CommPort_OnSendDone(void *arg);
 BOOL FUN_0232b794(CommRing *ring, const void *src, u32 size);
 void Comm_DropLink(void);
 void Comm_SetState(int state);
@@ -44,7 +44,7 @@ void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
         if (G_023bd814.unk_24 == 0) {
             G_023bd814.unk_24 = 1;
             FUN_02337584(arg->data, G_023bd814.buf_10, arg->length);
-            CommSendQueue_Add(COMM_PORT_RELAY, G_023bd814.buf_10, arg->length, COMM_AID_ALL, FUN_0232bf8c);
+            CommSendQueue_Add(COMM_PORT_RELAY, G_023bd814.buf_10, arg->length, COMM_AID_ALL, CommPort_OnSendDone);
             return;
         }
         if (!FUN_0232b794(&G_023bd854, arg->data, arg->length)) {

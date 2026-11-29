@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232bf8c name=FUN_0232bf8c
+// decomp: module=unk_autoload_0 addr=0x0232bf8c name=CommPort_OnSendDone
 
 // Completion callback for the bulk-transfer channel. On a data ack it either
 // re-sends the queued control block, finishes the transfer (notifying the
@@ -53,7 +53,7 @@ extern int CommLink_GetAid(void);
 extern void CommPort_HostNextAnnounce(void);
 extern void FUN_0232becc(void);
 
-void FUN_0232bf8c(struct Msg *msg)
+void CommPort_OnSendDone(struct Msg *msg)
 {
     struct Hdr hdr;
 
@@ -65,7 +65,7 @@ void FUN_0232bf8c(struct Msg *msg)
             G_023bd814.resend = 1;
             FUN_0232b7ec(G_023bd854, G_023bd814.buf, 0xac);
             FUN_02337584(G_023bd814.buf, &hdr, 0xc);
-            CommSendQueue_Add(0xe, G_023bd814.buf, 0xac, 0xffff, (void *)FUN_0232bf8c);
+            CommSendQueue_Add(0xe, G_023bd814.buf, 0xac, 0xffff, (void *)CommPort_OnSendDone);
             return;
         }
         if (G_023bd814.end == G_023bd814.cursor && G_023bd814.end != 0 &&
