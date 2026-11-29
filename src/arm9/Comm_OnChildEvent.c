@@ -15,7 +15,7 @@
 BOOL Comm_HandleRequest(void);
 void Comm_ScheduleReset(void);
 void Comm_SetState(int state);
-void FUN_0232acb4(const CommConnectArg *arg);
+void Comm_OnBeaconLost(const CommConnectArg *arg);
 void Comm_OnConnected(const CommConnectArg *arg);
 void FUN_0232acd4(const CommConnectArg *arg);
 void Comm_OnDisconnected(const CommConnectArg *arg);
@@ -34,7 +34,7 @@ void Comm_OnChildEvent(const CommConnectArg *arg)
     if (arg->result == 0) {
         switch (arg->state) {
         case COMM_EVENT_BEACON_LOST:
-            FUN_0232acb4(arg);
+            Comm_OnBeaconLost(arg);
             break;
         case COMM_EVENT_CONNECTED:
             Comm_OnConnected(arg);
