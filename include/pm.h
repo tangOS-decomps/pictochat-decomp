@@ -70,15 +70,25 @@ typedef enum {
 
 typedef void (*PMCallback)(u32 result, void *arg);
 
+// Hook run around sleep; lists are singly linked through next.
+typedef void (*PMGenCallback)(void *arg);
+
+typedef struct PMGenCallbackInfo {
+    PMGenCallback callback;
+    void *arg;
+    int priority;
+    struct PMGenCallbackInfo *next;
+} PMGenCallbackInfo;
+
 // pm.c's statics, reached through one base address (0x023c3564).
 typedef struct PMWork {
     u16 initialized;
     u32 lcdOffCount;           // VBlank count when the LCDs last went off
     u32 lcdOnCount;            // VBlank count when they last came on
     u32 sleepEnd;              // set when the ARM7 reports sleep is over
-    u32 unk_10;
+    PMGenCallbackInfo *preSleepList;
     u32 amp;                   // amp setting restored after LCD power-up
-    u32 unk_18;
+    PMGenCallbackInfo *postSleepList;
     u32 dmaCnt[4];             // DMA control words saved before sleep
     BOOL lock;                 // a request is in flight
     PMCallback callback;
