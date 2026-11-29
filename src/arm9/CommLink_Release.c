@@ -5,7 +5,7 @@
 
 void CommSendQueue_Release(void);
 void CommPort_Release(void);
-void FUN_0232c8c0(int state, int unk_1, int unk_2);
+void WM_SetPortCallback(int state, int unk_1, int unk_2);
 
 void CommLink_Release(void)
 {
@@ -19,5 +19,5 @@ void CommLink_Release(void)
         CommFree_023bd5ec(G_023bd698.buf_34);
         CommFree_023bd5ec(G_023bd698.parentParam);
     }
-    FUN_0232c8c0(12, 0, 0);
+    WM_SetPortCallback(12, 0, 0);
 }

@@ -11,7 +11,7 @@ void Melody_Init(void)
     for (i = 0; i < MELODY_NUM_PLAYERS; i++) {
         MelodyPlayer *player = &G_0238ee44[i];
 
-        FUN_0232e980(&player->soundHandle);
+        NNS_SndHandleInit(&player->soundHandle);
         player->startTime = 0;
         Melody_Clear(&player->melody, MELODY_MAX_NOTES);
     }

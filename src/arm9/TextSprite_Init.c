@@ -7,7 +7,7 @@
 
 extern MessageEntry *FUN_0232dfa8(void *messages, int id);
 extern const u16 *StringTable_GetString(int stringId);
-extern void FUN_0232e0ac(TextCanvas *canvas, TextSprite *sprite);
+extern void NNS_FndAppendListObject(TextCanvas *canvas, TextSprite *sprite);
 extern void MessageTable_MeasureText(void *messages, int id, int *x, int *y, int *width, int *height, const u16 *string);
 extern u32 Oam_GetObjSizeForArea(int width, int height);
 extern void Oam_GetObjDimensions(u32 objSize, int *width, int *height);
@@ -60,7 +60,7 @@ void TextSprite_Init(TextCanvas *canvas, TextSprite *sprite, void *messages, int
     sprite->height = (u8)height;
 
     if (allocate) {
-        FUN_0232e0ac(canvas, sprite);
+        NNS_FndAppendListObject(canvas, sprite);
         sprite->charNo = canvas->charBase2;
         sprite->objSize = Oam_GetObjSizeForArea(width, height);
         Oam_GetObjDimensions(sprite->objSize, &cellWidth, &cellHeight);

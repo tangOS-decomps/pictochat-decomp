@@ -8,9 +8,9 @@ extern "C" int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufS
 {
     int result;
     WMStartMPReq req;
-    WMStatus *status = FUN_0232c4d0()->status;
+    WMStatus *status = WMi_GetSystemWork()->status;
 
-    result = FUN_0232c520(2, WM_STATE_PARENT, WM_STATE_CHILD);
+    result = WMi_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     DC_InvalidateRange(&status->aid, 2);
@@ -32,7 +32,7 @@ extern "C" int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufS
             return WM_ERRCODE_INVALID_PARAM;
     }
 
-    FUN_0232c3bc(WM_APIID_START_MP, callback);
+    WMi_SetCallbackTable(WM_APIID_START_MP, callback);
     FUN_02337440(0, &req, sizeof(req));
     req.apiid = WM_APIID_START_MP;
     req.recvBuf = (u32 *)recvBuf;
@@ -41,7 +41,7 @@ extern "C" int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufS
     req.sendBufSize = sendBufSize;
     FUN_02337440(0, req.param, sizeof(req.param));
     FUN_02337454(tmpParam, &req.tmpParam, sizeof(req.tmpParam));
-    result = FUN_0232c484(&req, sizeof(req));
+    result = WMi_SendCommandDirect(&req, sizeof(req));
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     return WM_ERRCODE_OPERATING;

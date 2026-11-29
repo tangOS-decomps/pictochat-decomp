@@ -6,7 +6,7 @@
 extern u16 Input_GetTouchX(void);
 extern u16 Input_GetTouchY(void);
 extern TouchState Input_GetTouchState(void);
-extern int FUN_0232e004(const void *hitAreas, int x, int y);
+extern int HitBoxTable_FindAt(const void *hitAreas, int x, int y);
 extern void TouchButton_Reset(TouchButton *button);
 
 void TouchButton_Update(TouchButton *button, const void *hitAreas)
@@ -15,7 +15,7 @@ void TouchButton_Update(TouchButton *button, const void *hitAreas)
     int y = Input_GetTouchY();
 
     if (Input_GetTouchState() == TOUCH_STATE_PRESSED) {
-        int hit = FUN_0232e004(hitAreas, x, y);
+        int hit = HitBoxTable_FindAt(hitAreas, x, y);
         int state;
 
         button->current = hit;
@@ -28,12 +28,12 @@ void TouchButton_Update(TouchButton *button, const void *hitAreas)
         return;
     }
     if (button->pressed != TOUCH_BUTTON_NONE && Input_GetTouchState() == TOUCH_STATE_HELD) {
-        button->current = FUN_0232e004(hitAreas, x, y);
+        button->current = HitBoxTable_FindAt(hitAreas, x, y);
         button->state = button->pressed == button->current ? TOUCH_BUTTON_HELD_ON : TOUCH_BUTTON_HELD_OFF;
         return;
     }
     if (button->pressed != TOUCH_BUTTON_NONE && Input_GetTouchState() == TOUCH_STATE_RELEASED) {
-        button->current = FUN_0232e004(hitAreas, x, y);
+        button->current = HitBoxTable_FindAt(hitAreas, x, y);
         button->state = button->pressed == button->current ? TOUCH_BUTTON_RELEASED : TOUCH_BUTTON_HELD_OFF;
         return;
     }

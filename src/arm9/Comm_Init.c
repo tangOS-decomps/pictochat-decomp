@@ -7,8 +7,8 @@
 #define COMM_WORK_SIZE 0xf00
 #define COMM_WORK_ALIGN 0x20
 
-void FUN_02331c10(void);
-void FUN_02331d84(void);
+void OS_InitTick(void);
+void OS_InitAlarm(void);
 BOOL FUN_02329a5c(void);
 void CommChannels_Init(int a, int b);
 void CommLink_Init(void);
@@ -16,8 +16,8 @@ void Comm_Release(void);
 
 BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, u32 align), void (*free)(void *block))
 {
-    FUN_02331c10();
-    FUN_02331d84();
+    OS_InitTick();
+    OS_InitAlarm();
     G_023bd5e0.retryCount = 0;
     if (FUN_0232996c() == 0) {
         G_023bd5e0.unk_0 = unk;

@@ -8,7 +8,7 @@ u16 Kana_SwapInPair(KanaPair pair, u16 ch)
     int i;
 
     for (i = 0; i < 2; i++) {
-        const u16 *found = FUN_023346a8(pair[i], ch);
+        const u16 *found = wcschr(pair[i], ch);
 
         if (found != NULL) {
             u16 other = pair[1 - i][found - pair[i]];

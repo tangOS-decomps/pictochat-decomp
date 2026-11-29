@@ -127,7 +127,7 @@ static inline OSThread *OS_GetCurrentThread(void)
     return G_023c07e0.current;
 }
 
-u32 ARMProcessorMode(void);     // OS_GetProcMode
+u32 OS_GetProcMode(void);     // OS_GetProcMode
 int OS_SaveContext(OSContext *context);
 void OS_LoadContext(OSContext *context);
 void OS_InitContext(OSContext *context, void (*newpc)(void *), void *newsp);

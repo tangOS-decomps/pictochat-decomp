@@ -4,14 +4,14 @@
 #include "include/text_sprite.h"
 
 extern "C" {
-extern TextSprite *FUN_0232e178(TextCanvas *canvas, TextSprite *prev);
+extern TextSprite *NNS_FndGetNextListObject(TextCanvas *canvas, TextSprite *prev);
 extern void TextSprite_LoadCharacters(TextSprite *sprite);
 
 void TextCanvas_LoadPendingSprites(TextCanvas *canvas)
 {
     TextSprite *sprite = NULL;
 
-    while ((sprite = FUN_0232e178(canvas, sprite)) != NULL) {
+    while ((sprite = NNS_FndGetNextListObject(canvas, sprite)) != NULL) {
         if (!sprite->loaded) {
             TextSprite_LoadCharacters(sprite);
         }

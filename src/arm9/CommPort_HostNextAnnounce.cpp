@@ -21,7 +21,7 @@ typedef struct {
 } CommStatus;
 
 BOOL CommRing_IsEmpty(CommRing *ring);
-void FUN_02332274(void);
+void OSi_TerminateAfterExitHook(void);
 BOOL FUN_0232b7ec(CommRing *ring, void *dest, u32 size);
 CommStatus *Comm_GetStatusBuffer(void);
 void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
@@ -38,7 +38,7 @@ void CommPort_HostNextAnnounce(void)
         G_023bd814.unk_38 = COMM_PORT_BUSY_HOST;
         G_023bd814.unk_20 = -1;
         if (G_023bd814.unk_2c) {
-            FUN_02332274();
+            OSi_TerminateAfterExitHook();
         }
         G_023bd814.unk_2c = 1;
         FUN_0232b7ec(&G_023bd864, G_023bd814.buf_c, sizeof(CommPortMsg));

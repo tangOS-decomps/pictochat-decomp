@@ -17,7 +17,7 @@ extern GameHeap G_0238ef04;
 extern "C" {
 #endif
 /* Expanded-heap create, destroy and aligned allocate. */
-void *FUN_0232e5a0(void *start, u32 size, u16 options);
+void *NNS_FndCreateExpHeapEx(void *start, u32 size, u16 options);
 void FUN_0232e5c0(void *heap);
 void *FUN_0232e5c8(void *heap, u32 size, int alignment);
 

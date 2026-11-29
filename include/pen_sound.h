@@ -16,8 +16,8 @@ extern PenSound G_0239fe38;
 /* The same object; the sound calls reach it through a second symbol. */
 extern PenSound PenSound_0239fe38;
 
-void FUN_0232fdec(PenSound *sound, int player, int seq);
-void FUN_0232e9b8(PenSound *sound, int pitch, int unk);
-void FUN_0232e9ec(PenSound *sound, int trackMask, int volume);
+void NNS_SndArcPlayerStartSeqArc(PenSound *sound, int player, int seq);
+void NNS_SndPlayerMoveVolume(PenSound *sound, int pitch, int unk);
+void NNS_SndPlayerSetTrackPitch(PenSound *sound, int trackMask, int volume);
 
 #endif

@@ -4,7 +4,7 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-int FUN_0232ca3c(void);
+int WM_GetLinkLevel(void);
 
 int Comm_GetLinkLevel(void)
 {
@@ -12,7 +12,7 @@ int Comm_GetLinkLevel(void)
         return 5;
     }
     if (FUN_0232996c() == 7 || FUN_0232996c() == 6) {
-        switch (FUN_0232ca3c()) {
+        switch (WM_GetLinkLevel()) {
         case 0:
             return 0;
         case 1:

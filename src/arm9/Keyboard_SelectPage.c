@@ -4,7 +4,7 @@
 
 #pragma optimize_for_size on
 
-extern void FUN_02320978(int sound);
+extern void Sound_PlaySeq(int sound);
 
 void Keyboard_SelectPage(int index)
 {
@@ -16,5 +16,5 @@ void Keyboard_SelectPage(int index)
         pages[2] = KEYBOARD_PAGE_2;
     }
     Keyboard_LoadPage(pages[index]);
-    FUN_02320978(0x14);
+    Sound_PlaySeq(0x14);
 }

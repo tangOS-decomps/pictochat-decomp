@@ -10,14 +10,14 @@ typedef struct {
 #define USER_CONFIG ((UserConfig *)0x02FFFCE4)
 
 extern void FUN_0233746c(u32 value, void *dest, u32 size);
-extern void FUN_0232e084(TextCanvas *canvas, int);
+extern void NNS_FndInitList(TextCanvas *canvas, int);
 extern void StringTable_SetLanguage(int language);
 
 void TextCanvas_Init(TextCanvas *canvas, u32 charVramOffset)
 {
     u16 charBase;
 
-    FUN_0232e084(canvas, 0);
+    NNS_FndInitList(canvas, 0);
     StringTable_SetLanguage(USER_CONFIG->language);
     charBase = charVramOffset >> 7;
     canvas->charBase = charBase;

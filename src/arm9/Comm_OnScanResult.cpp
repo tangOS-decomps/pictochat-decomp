@@ -28,8 +28,8 @@ void FUN_0232b410(u8 *entry, int lifetime, const u8 *bssid, u16 tag, u16 linkLev
 void FUN_02329f90(void);
 /* Thumb veneer at 0x02329f88 that jumps to FUN_02329f90. */
 void FUN_02329f88(void *arg);
-void FUN_02331ef0(void *alarm);
-void FUN_02331ea8(void *alarm, u64 ticks, void (*handler)(void *arg), void *arg);
+void OS_CancelAlarm(void *alarm);
+void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *arg), void *arg);
 BOOL Comm_RunPhase(void);
 
 void Comm_OnScanResult(CommScanResult *result)
@@ -48,8 +48,8 @@ void Comm_OnScanResult(CommScanResult *result)
                 if (info->tag == COMM_TAG_JOIN_NOW) {
                     FUN_02329f90();
                 } else if (info->tag == COMM_TAG_JOIN_LATER && G_023bd60c.unk_14 == 0) {
-                    FUN_02331ef0(G_023bd60c.joinAlarm);
-                    FUN_02331ea8(G_023bd60c.joinAlarm, JOIN_LATER_DELAY, FUN_02329f88, NULL);
+                    OS_CancelAlarm(G_023bd60c.joinAlarm);
+                    OS_SetAlarm(G_023bd60c.joinAlarm, JOIN_LATER_DELAY, FUN_02329f88, NULL);
                     G_023bd60c.unk_14 = 1;
                 }
             }

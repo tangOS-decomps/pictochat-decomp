@@ -6,16 +6,16 @@
 extern "C" int WM_EndMP(WMCallbackFunc callback)
 {
     int result;
-    WMArm9Buf *p = FUN_0232c4d0();
+    WMArm9Buf *p = WMi_GetSystemWork();
 
-    result = FUN_0232c520(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
+    result = WMi_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     DC_InvalidateRange(&p->status->mp_flag, 4);
     if (p->status->mp_flag == 0)
         return WM_ERRCODE_ILLEGAL_STATE;
-    FUN_0232c3bc(WM_APIID_END_MP, callback);
-    result = FUN_0232c408(WM_APIID_END_MP, 0);
+    WMi_SetCallbackTable(WM_APIID_END_MP, callback);
+    result = WMi_SendCommand(WM_APIID_END_MP, 0);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     return WM_ERRCODE_OPERATING;

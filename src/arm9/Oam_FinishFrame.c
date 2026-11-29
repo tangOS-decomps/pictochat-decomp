@@ -4,8 +4,8 @@
 
 extern void FUN_0233746c(u32 value, void *dest, u32 size);
 extern void OamBuffer_PackAffine(OamEntry *dest, const OamAffine *src);
-extern void _ZN4CP1514FlushDataCacheEjj(const void *addr, u32 size);
-extern void FUN_0233210c(void);
+extern void DC_StoreRange(const void *addr, u32 size);
+extern void OS_WaitVBlankIntr(void);
 
 #define OAM_HIDDEN_FILL 0xC0
 
@@ -23,8 +23,8 @@ void Oam_FinishFrame(void)
         OamBuffer_PackAffine(&G_0236c8a8.sub.entries[i * 4], &G_0236c8a8.sub.affine[i]);
     }
 
-    _ZN4CP1514FlushDataCacheEjj(G_0236c8a8.main.entries, sizeof(G_0236c8a8.main.entries));
-    _ZN4CP1514FlushDataCacheEjj(G_0236c8a8.sub.entries, sizeof(G_0236c8a8.sub.entries));
+    DC_StoreRange(G_0236c8a8.main.entries, sizeof(G_0236c8a8.main.entries));
+    DC_StoreRange(G_0236c8a8.sub.entries, sizeof(G_0236c8a8.sub.entries));
     G_0236c8a8.transferPending = TRUE;
-    FUN_0233210c();
+    OS_WaitVBlankIntr();
 }

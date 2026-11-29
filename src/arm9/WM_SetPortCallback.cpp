@@ -29,17 +29,17 @@ int WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg)
         OS_GetMacAddress(cb_Port.macAddress);
     }
     e = OS_DisableInterrupts();
-    result = FUN_0232c4dc();
+    result = WMi_CheckInitialized();
     if (result != WM_ERRCODE_SUCCESS) {
         OS_RestoreInterrupts(e);
         return result;
     }
-    p = FUN_0232c4d0();
+    p = WMi_GetSystemWork();
     p->portCallbackTable[port] = callback;
     p->portCallbackArgument[port] = arg;
     if (callback != NULL) {
-        cb_Port.connectedAidBitmap = FUN_0232c85c();
-        cb_Port.myAid = FUN_0232c838();
+        cb_Port.connectedAidBitmap = WM_GetConnectedAIDs();
+        cb_Port.myAid = WM_GetAID();
         callback(&cb_Port);
     }
     OS_RestoreInterrupts(e);

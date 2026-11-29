@@ -2,7 +2,7 @@
 extern "C" {
 // decomp: module=arm7 addr=0x022c6d98 name=OS_GetProcMode
 // Cross-matched from sm64ds-decomp (https://github.com/tangosdev/sm64ds-decomp),
-// src/ARMProcessorMode.c (named ARMProcessorMode there). Compiles byte-identical here too (verified: tools/match.py
+// src/OS_GetProcMode.c (named OS_GetProcMode there). Compiles byte-identical here too (verified: tools/match.py
 // --func OS_GetProcMode --addr 0x022c6d98 --size 0xc --module arm7
 // --version dsi/1.3) - this is a compiler-runtime/SDK primitive (MSL or
 // NitroSDK/TwlSDK hardware abstraction layer) statically linked unchanged

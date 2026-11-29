@@ -23,8 +23,8 @@ void Melody_Update(void)
 
             if (note <= MELODY_NOTE_HIGHEST) {
                 Melody_SetNoteWait(i);
-                FUN_0232e94c(&player->soundHandle, 0);
-                FUN_0232fe40(&player->soundHandle, i, 0, 0x60, 0, 0);
+                NNS_SndPlayerStopSeq(&player->soundHandle, 0);
+                NNS_SndArcPlayerStartSeqArcEx(&player->soundHandle, i, 0, 0x60, 0, 0);
                 if (player->melody.flags & MELODY_FLAG_WOBBLE) {
                     s8 offset = (s8)((G_0238ee3c.time % player->wobblePhase & 3) - 2);
 
@@ -35,17 +35,17 @@ void Melody_Update(void)
                     else if (note > MELODY_NOTE_HIGHEST)
                         note = MELODY_NOTE_HIGHEST;
                 }
-                FUN_0232e9ec(&player->soundHandle, 1, note << 6);
+                NNS_SndPlayerSetTrackPitch(&player->soundHandle, 1, note << 6);
                 if (player->melody.flags & MELODY_FLAG_PAN)
-                    FUN_0232ea00(&player->soundHandle, 1, 0x28);
+                    NNS_SndPlayerSetTrackPan(&player->soundHandle, 1, 0x28);
             } else if (note == MELODY_NOTE_STOP) {
                 Melody_SetNoteWait(i);
-                FUN_0232e94c(&player->soundHandle, 0);
+                NNS_SndPlayerStopSeq(&player->soundHandle, 0);
             } else if (note == MELODY_NOTE_REST) {
                 Melody_SetNoteWait(i);
             } else if (note == MELODY_NOTE_END) {
                 player->playing = FALSE;
-                FUN_0232e94c(&player->soundHandle, 0);
+                NNS_SndPlayerStopSeq(&player->soundHandle, 0);
             }
         } else {
             player->wait--;

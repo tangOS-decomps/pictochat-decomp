@@ -5,8 +5,8 @@
 
 void CommPort_Init(u32 size);
 void CommSendQueue_Init(void);
-void FUN_02331dd4(void *alarm);
-u32 FUN_02331ca8(void);
+void OS_CreateAlarm(void *alarm);
+u32 OS_GetTick(void);
 void CommLink_Reset(void);
 
 void CommLink_Init(void)
@@ -23,9 +23,9 @@ void CommLink_Init(void)
         CommPort_Init(0x4000);
         CommSendQueue_Init();
     }
-    FUN_02331dd4(G_023bd728);
+    OS_CreateAlarm(G_023bd728);
     G_023bd698.unk_54 = 0;
-    FUN_02331dd4(G_023bd6fc);
-    G_023bd698.randSeed = FUN_02331ca8();
+    OS_CreateAlarm(G_023bd6fc);
+    G_023bd698.randSeed = OS_GetTick();
     CommLink_Reset();
 }

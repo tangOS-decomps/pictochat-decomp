@@ -53,11 +53,11 @@ extern MelodyPlayer G_0238ee44[MELODY_NUM_PLAYERS];
 #ifdef __cplusplus
 extern "C" {
 #endif
-void FUN_0232e980(u32 *handle);
-void FUN_0232e94c(u32 *handle, int fadeFrames);
-void FUN_0232e9ec(u32 *handle, int trackMask, int pitch);
-void FUN_0232ea00(u32 *handle, int trackMask, int pan);
-void FUN_0232fe40(u32 *handle, int player, int bank, int priority, int unk_4, int unk_5);
+void NNS_SndHandleInit(u32 *handle);
+void NNS_SndPlayerStopSeq(u32 *handle, int fadeFrames);
+void NNS_SndPlayerSetTrackPitch(u32 *handle, int trackMask, int pitch);
+void NNS_SndPlayerSetTrackPan(u32 *handle, int trackMask, int pan);
+void NNS_SndArcPlayerStartSeqArcEx(u32 *handle, int player, int bank, int priority, int unk_4, int unk_5);
 
 void Melody_Init(void);
 void Melody_Clear(Melody *melody, int length);

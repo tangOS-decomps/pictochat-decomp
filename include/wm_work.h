@@ -208,16 +208,16 @@ typedef struct WMPortRecvCallback {
 } WMPortRecvCallback;
 
 // Internal helpers that live below this lane's range (still placeholder names).
-WMArm9Buf *FUN_0232c4d0(void);                  // returns the WM work area
-int FUN_0232c4dc(void);                         // nonzero until WM is initialised
-int FUN_0232c520(int paramNum, ...);            // state check against a list
-void FUN_0232c3bc(int apiid, WMCallbackFunc callback);
-int FUN_0232c408(int apiid, int paramNum, ...); // posts a command to the ARM7
-int FUN_0232c210(void *wmSysBuf, int dmaNo);
+WMArm9Buf *WMi_GetSystemWork(void);                  // returns the WM work area
+int WMi_CheckInitialized(void);                         // nonzero until WM is initialised
+int WMi_CheckStateEx(int paramNum, ...);            // state check against a list
+void WMi_SetCallbackTable(int apiid, WMCallbackFunc callback);
+int WMi_SendCommand(int apiid, int paramNum, ...); // posts a command to the ARM7
+int WM_Init(void *wmSysBuf, int dmaNo);
 void FUN_0232c884(void);
-u16 FUN_0232c85c(void);                        // connected AID bitmap
-u16 FUN_0232c838(void);                        // own AID
-int FUN_0232c484(void *req, u32 size);         // posts a request record to the ARM7
+u16 WM_GetConnectedAIDs(void);                        // connected AID bitmap
+u16 WM_GetAID(void);                        // own AID
+int WMi_SendCommandDirect(void *req, u32 size);         // posts a request record to the ARM7
 
 // Not matched yet: plain byte fill and copy.
 void FUN_023374f0(void *dst, int value, u32 size);

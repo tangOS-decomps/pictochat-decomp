@@ -7,7 +7,7 @@
 #define TICKS_PER_64MS       0x82ea   /* (ticks << 6) / this = milliseconds */
 
 void FUN_0232aabc(void);
-u64 FUN_02331ca8(void);
+u64 OS_GetTick(void);
 void FUN_02329bd8(int state);
 void Comm_BeginRequest(CommCallback callback, BOOL force);
 void Comm_OnLinkClosed(void *arg);
@@ -21,7 +21,7 @@ void Comm_OnBeaconSent(const CommParentEventArg *arg)
     }
     FUN_0232aabc();
     if (FUN_0232996c() == 4) {
-        u64 elapsedMs = ((FUN_02331ca8() - *(u64 *)&G_023bd698.tickLo) << 6) / TICKS_PER_64MS;
+        u64 elapsedMs = ((OS_GetTick() - *(u64 *)&G_023bd698.tickLo) << 6) / TICKS_PER_64MS;
 
         if (elapsedMs > (s32)G_023bd698.unk_58) {
             FUN_02329bd8(2);

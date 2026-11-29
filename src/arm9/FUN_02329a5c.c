@@ -1,5 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x02329a5c name=FUN_02329a5c
-extern int FUN_0232ca9c(void *, void (*)(void), unsigned short);
+extern int WM_Initialize(void *, void (*)(void), unsigned short);
 extern void FUN_02329bd8(int);
 extern void FUN_02329a8c(void);
 
@@ -16,7 +16,7 @@ int FUN_02329a5c(void)
     int result;
 
     do {
-        result = FUN_0232ca9c(g->data, cb, g->version);
+        result = WM_Initialize(g->data, cb, g->version);
     } while (result == 4);
 
     if (result != 2) {

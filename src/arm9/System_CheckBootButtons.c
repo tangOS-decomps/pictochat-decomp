@@ -30,7 +30,7 @@ typedef struct {
 #define HOLD_FRAMES_MAX     30
 
 extern u16 Input_ReadPad(void);
-extern void FUN_0233210c(void);
+extern void OS_WaitVBlankIntr(void);
 
 static inline BOOL Boot_HasFlag(u32 mask)
 {
@@ -64,7 +64,7 @@ void System_CheckBootButtons(void)
         return;
     }
     for (frames = 0; keys & PAD_BUTTON_B; ) {
-        FUN_0233210c();
+        OS_WaitVBlankIntr();
         keys = Input_ReadPad();
         if (++frames >= HOLD_FRAMES_MAX) {
             state->flags |= 0x10;

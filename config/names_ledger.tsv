@@ -690,3 +690,133 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02334f98	FUN_02334f98	__fpclassifyd	sdk	
 2026-11-29	unk_autoload_0	0x02332e70	memset	__fill_mem	coined	aligns dst to 4, replicates the byte into a word, stores 32 bytes per pass, returns nothing: MSL __fill_mem; memset at 0x02332e10 calls it and returns dst
 2026-11-29	unk_autoload_0	0x02332e10	FUN_02332e10	memset	coined	passes dst, c, n to __fill_mem at 0x02332e70 and returns dst: MSL memset
+2026-11-29	unk_autoload_0	0x02320978	FUN_02320978	Sound_PlaySeq	coined-callers	FUN_0232fdec(&gSound.handle, player 0, arg): starts sequence arg on the shared handle
+2026-11-29	unk_autoload_0	0x0232517c	Palette_InitBounds	RepeatTimer_InitDefault	coined-callers	clears count and fired and sets the default repeat (first at 40 frames, then at 45); KeyRepeat_Init calls it. The old Palette name did not fit the body
+2026-11-29	unk_autoload_0	0x0232519c	Palette_StepAnimation	RepeatTimer_Step	coined-callers	count++, sets fired when count hits firstDelay or repeatAt, wraps count past repeatAt back to firstDelay + 1; KeyRepeat_Update calls it while keys are held
+2026-11-29	unk_autoload_0	0x023251c4	Palette_ResetState	RepeatTimer_Reset	coined-callers	clears count and fired
+2026-11-29	unk_autoload_0	0x023251e4	Palette_GetActiveColor	RepeatTimer_HasFired	coined-callers	returns the fired flag (+6) that RepeatTimer_Step sets
+2026-11-29	unk_autoload_0	0x0232c408	FUN_0232c408	WMi_SendCommand	coined-callers	NitroSDK WMi_SendCommand(command, paramNum, ...): takes an ARM7 command buffer (WmGetCommandBuffer4Arm7), writes the command id and paramNum word arguments, flushes 0x100 bytes, sends it over PXI tag 10 and returns the buffer to the queue; FIFO_ERROR (8) or OPERATING (2)
+2026-11-29	unk_autoload_0	0x0232c484	FUN_0232c484	WMi_SendCommandDirect	coined-callers	NitroSDK WMi_SendCommandDirect(data, length): copies a prepared request into an ARM7 command buffer, flushes it, sends over PXI tag 10, returns the buffer; FIFO_ERROR or OPERATING
+2026-11-29	unk_autoload_0	0x0232c520	FUN_0232c520	WMi_CheckStateEx	coined-callers	NitroSDK WMi_CheckStateEx(paramNum, ...): initialised check, then SUCCESS if the shared WMStatus state equals any of the listed states, else ILLEGAL_STATE; WM_Finish calls it with (1, READY)
+2026-11-29	unk_autoload_0	0x0232c210	FUN_0232c210	WM_Init	sdk-callers	NitroSDK WM_Init shape: calls the init core (0232c22c) with 0xf00, on success clears wm9buf scanOnly flag (+0x16)
+2026-11-29	unk_autoload_0	0x0232c3bc	FUN_0232c3bc	WMi_SetCallbackTable	sdk-callers	stores a callback into wm9buf->callbackTable[apiId] (0x18 + 4*id); NitroSDK WMi_SetCallbackTable
+2026-11-29	unk_autoload_0	0x0232c4d0	FUN_0232c4d0	WMi_GetSystemWork	sdk-callers	returns the wm9buf pointer from the WM system state; NitroSDK WMi_GetSystemWork
+2026-11-29	unk_autoload_0	0x0232c4dc	FUN_0232c4dc	WMi_CheckInitialized	sdk-callers	returns SUCCESS when the WM initialized flag is set, else ILLEGAL_STATE (3); NitroSDK WMi_CheckInitialized
+2026-11-29	unk_autoload_0	0x0232c838	FUN_0232c838	WM_GetAID	sdk-callers	returns wm9buf->myAid (0x150) under IRQ disable, 0 when WM is not set up; NitroSDK WM_GetAID
+2026-11-29	unk_autoload_0	0x0232c85c	FUN_0232c85c	WM_GetConnectedAIDs	sdk-callers	returns wm9buf->connectedAidBitmap (0x14c) as u16 under IRQ disable; NitroSDK WM_GetConnectedAIDs
+2026-11-29	unk_autoload_0	0x0232c8c0	FUN_0232c8c0	WM_SetPortCallback	sdk-callers	stores callback+arg in WM work portCallbackTable[port]/portCallbackArgument[port] under OS_DisableInterrupts, fires it once with a WM_APIID_PORT_RECV/PORT_INIT record
+2026-11-29	unk_autoload_0	0x0232ca20	FUN_0232ca20	WM_GetAllowedChannel	sdk-callers	0x8000 before WM init, else the u16 at HW_WM_CHANNEL_BUF 0x02fffcfa
+2026-11-29	unk_autoload_0	0x0232ca3c	FUN_0232ca3c	WM_GetLinkLevel	sdk-callers	switch on status state MP_PARENT (needs child_bitmap) / MP_CHILD / DCF_CHILD returns status linkLevel, else 0
+2026-11-29	unk_autoload_0	0x0232ca9c	FUN_0232ca9c	WM_Initialize	sdk-callers	tail-calls WMi_Initialize with miscFlags 0
+2026-11-29	unk_autoload_0	0x0232cb0c	FUN_0232cb0c	WM_End	sdk-callers	IDLE-state check, apiid 2 (END) callback + command, OPERATING on success
+2026-11-29	unk_autoload_0	0x0232cb34	FUN_0232cb34	WM_SetParentParameter	sdk-callers	validates WMParentParam (gameinfo ptr, KS-adjusted parent/child max sizes <= 512), stores 0x40-byte block + userGameInfo to memory, posts apiid 7
+2026-11-29	unk_autoload_0	0x0232cc30	FUN_0232cc30	WM_StartParent	sdk-callers	WMi_StartParentEx(callback, TRUE)
+2026-11-29	unk_autoload_0	0x0232cc3c	FUN_0232cc3c	WM_EndParent	sdk-callers	PARENT-state check, apiid 9 (END_PARENT)
+2026-11-29	unk_autoload_0	0x0232cc64	FUN_0232cc64	WM_StartScan	sdk-callers	IDLE/CLASS1/SCAN check, validates scanBuf and channel 1..14, builds 0x10-byte START_SCAN request (apiid 10) for the direct FIFO path
+2026-11-29	unk_autoload_0	0x0232cce8	FUN_0232cce8	WM_EndScan	sdk-callers	SCAN-state check, apiid 11 (END_SCAN)
+2026-11-29	unk_autoload_0	0x0232cd10	FUN_0232cd10	WM_StartConnectEx	sdk-callers	IDLE check, stores bss desc (length*2), clears AIDs, builds 0x28-byte START_CONNECT request (apiid 12) with ssid copy or zero fill, powerSave, authMode
+2026-11-29	unk_autoload_0	0x0232cd94	FUN_0232cd94	WM_Disconnect	sdk-callers	parent states need aid 1..15 present in child_bitmap (else NO_CHILD), child states need aid 0; posts apiid 13 with 1<<aid
+2026-11-29	unk_autoload_0	0x0232cf20	FUN_0232cf20	WM_StartMPEx	sdk-callers	fills a WMMPTmpParam (mask 0x1e03, +MAX_FREQUENCY when fixFreqMode) from its args and calls WMi_StartMPEx
+2026-11-29	unk_autoload_0	0x0232cf84	FUN_0232cf84	WM_SetMPDataToPortEx	sdk-callers	MP_PARENT/MP_CHILD check, parent needs a child in child_bitmap, rejects NULL/oversize/the MP send buffer itself, stores data and posts apiid 15 with 7 params incl. callback+arg
+2026-11-29	unk_autoload_0	0x0232d050	FUN_0232d050	WM_EndMP	sdk-callers	MP state check, ILLEGAL_STATE unless mp_flag, apiid 16
+2026-11-29	unk_autoload_0	0x0232d098	FUN_0232d098	WM_SetGameInfo	sdk-callers	PARENT/MP_PARENT check, copies <=112 bytes of game info into a static buffer, stores it, posts apiid 24 with ggid/tgid/attr
+2026-11-29	unk_autoload_0	0x0232d260	FUN_0232d260	SysSync_SetFlags	coined-callers	with IME off and lock 0x6e held on the word at 0x02fff888, ORs mask into the shared flag word 0x02fff890 (callers pass single bits: 0x8000 after user info load, 0x20000000 in the state machine)
+2026-11-29	unk_autoload_0	0x0232d3c8	FUN_0232d3c8	SysSync_WaitAndLoadUserInfo	coined-callers	spins SVC_WaitByLoop(0x1000) until shared flag 0x4000, calls 0232d2cc (user info load/defaults into 0x02fffc80), then sets flag 0x8000
+2026-11-29	unk_autoload_0	0x0232d108	FUN_0232d108	SysSync_Init	coined-callers	fills the ARM9 cache at 0x023be3e0 with the shared/user-info/boot-ID pointers, sets EXMEMCNT bit 15, WRAM bank 3, clears the 0x6c-byte shared block, stores the callback table, sets shared state 2 (replaces a wrong NONMATCHING draft)
+2026-11-29	unk_autoload_0	0x0232d168	FUN_0232d168	SysSync_Update	coined-callers	switch on shared state: 2 applies touch calibration and sets flag 0x20000000; 6 waits for flag 0x1000 then clears 0x02000000..0x022fffff; 8 waits for flag 0x08000000 then runs onHandOff (flag 0x80) or 02336310, sends command 9, returns 2/3
+2026-11-29	unk_autoload_0	0x0232d238	FUN_0232d238	SysSync_RequestFinish	coined-callers	sets flag 0x08000000 (what state 8 of SysSync_Update waits on) unless flag 8 is set
+2026-11-29	unk_autoload_0	0x0232d250	FUN_0232d250	SysSync_RequestHandOff	coined-callers	sets flags 0x80000080; bit 0x80 makes SysSync_Update call onHandOff
+2026-11-29	unk_autoload_0	0x023314e8	_ZN4CP1514FlushDataCacheEjj	DC_StoreRange	sdk-callers	mcr c7,c10,1 (clean only) per line over the range
+2026-11-29	unk_autoload_0	0x0233206c	_ZN3IRQ6EnableEv	OS_EnableInterrupts	sdk-callers	clears CPSR I bit, returns old I bit
+2026-11-29	unk_autoload_0	0x02332080	_ZN3IRQ7DisableEv	OS_DisableInterrupts	sdk-callers	sets CPSR I bit, returns old I bit
+2026-11-29	unk_autoload_0	0x02332094	_ZN3IRQ7RestoreEj	OS_RestoreInterrupts	sdk-callers	writes given I bit back into CPSR
+2026-11-29	unk_autoload_0	0x0232dc5c	FUN_0232dc5c	Font_DrawChar	coined-callers	Maps a character code to a glyph index (FUN_0232db60) and draws that glyph with FUN_0232dc8c at x,y in a colour; the string drawer FUN_0232dd40 does the same per character.
+2026-11-29	unk_autoload_0	0x0232de60	FUN_0232de60	Font_GetCharAdvance	coined-callers	High byte of the glyph's widths entry; the line measurer FUN_0232de74 and FUN_0232dd40 add it plus letter spacing to step x.
+2026-11-29	unk_autoload_0	0x0232def4	FUN_0232def4	Font_GetTextHeight	coined-callers	Starts at the font's 5-bit line height and adds height+line spacing per newline in the string; FUN_0232dd40 anchors the block vertically with it.
+2026-11-29	unk_autoload_0	0x0232df14	FUN_0232df14	Font_GetCharLeft	coined-callers	Low byte of the glyph's widths entry, same table as Font_GetCharAdvance; FUN_0232dd40 subtracts the same byte from x before drawing (left bearing).
+2026-11-29	unk_autoload_0	0x0232df40	FUN_0232df40	Font_GetStartX	coined-callers	Signed 12-bit position minus 0, half or all of a size by the 2-bit anchor; FUN_0232dd40 passes the horizontal align word and the widest line width.
+2026-11-29	unk_autoload_0	0x0232df74	FUN_0232df74	Font_GetStartY	coined-callers	Same body as Font_GetStartX; FUN_0232dd40 passes the vertical align word and the text height from Font_GetTextHeight.
+2026-11-29	unk_autoload_0	0x0232dec8	FUN_0232dec8	Font_GetTextWidth	coined-callers	Calls Font_MeasureLine until it returns NULL and keeps the largest width; FUN_0232dd40 anchors the block horizontally with it.
+2026-11-29	unk_autoload_0	0x0232df28	FUN_0232df28	Font_SetDefaultChar	coined-callers	Stores the glyph index of a code (FUN_0232db60) in font->defaultGlyph (+0x12), the index used for missing codes; returns whether it changed.
+2026-11-29	unk_autoload_0	0x0232dd40	FUN_0232dd40	Font_DrawString	coined-callers	Measures the text (Font_GetTextWidth/Font_GetTextHeight), places the block with Font_GetStartX/Y, then per character draws the glyph (FUN_0232dc8c) at x minus its left bearing, steps by advance+letter spacing, and on newline re-justifies the next line.
+2026-11-29	unk_autoload_0	0x0232e084	FUN_0232e084	NNS_FndInitList	sdk-callers	NitroSystem fnd list.c: clears head/tail/count and stores the link offset at +0xa; the list functions after it all reach the link through that offset.
+2026-11-29	unk_autoload_0	0x0232e178	FUN_0232e178	NNS_FndGetNextListObject	sdk-callers	NitroSystem fnd list.c: head when object is NULL, else the link's nextObject; FindContainHeap walks heaps with it.
+2026-11-29	unk_autoload_0	0x0232e0ac	FUN_0232e0ac	NNS_FndAppendListObject	sdk-callers	NitroSystem fnd list.c: links an object after the tail through the per-list link offset (first object via NNSi_FndSetFirstListObject).
+2026-11-29	unk_autoload_0	0x0232e004	FUN_0232e004	HitBoxTable_FindAt	coined-callers	Places each 6-byte box (two FontAlign words + width/height bytes) with Font_GetStartX/Y and returns the first index whose rectangle holds (x,y), else -1; called from touch code at 02321328 and 02327c9c..02327e20.
+2026-11-29	unk_autoload_0	0x0232e5a0	FUN_0232e5a0	NNS_FndCreateExpHeapEx	sdk-callers	NitroSystem fnd expheap.c: 4-byte aligns start/end, refuses < 0x4c bytes, else NNSi_FndInitExpHeap.
+2026-11-29	unk_autoload_0	0x0232e754	FUN_0232e754	NNS_SndInit	sdk-callers	NitroSystem snd main.c: once-only (flag +0xc of G_023be530), SND_Init, installs pre/post sleep callbacks via PM_Append*SleepCallback, inits resource manager, capture and players, masterPan = -1.
+2026-11-29	unk_autoload_0	0x0232e94c	FUN_0232e94c	NNS_SndPlayerStopSeq	sdk-callers	NitroSystem snd player.c: passes handle->player and the fade frames to NNSi_SndStopSeq.
+2026-11-29	unk_autoload_0	0x0232e980	FUN_0232e980	NNS_SndHandleInit	sdk-callers	NitroSystem snd player.c: handle->player = NULL.
+2026-11-29	unk_autoload_0	0x0232e998	FUN_0232e998	NNS_SndPlayerCountPlayingSeqByPlayerNo	sdk-callers	NitroSystem snd player.c: numObjects of the player number's sequence list (G_023be9c4 + n*0x24 + 8).
+2026-11-29	unk_autoload_0	0x0232e9ec	FUN_0232e9ec	NNS_SndPlayerSetTrackPitch	sdk-callers	NitroSystem snd player.c: forwards track mask and value to SND 02337730 for a valid handle.
+2026-11-29	unk_autoload_0	0x0232ea00	FUN_0232ea00	NNS_SndPlayerSetTrackPan	sdk-callers	NitroSystem snd player.c: forwards track mask and value to SND 02337740 for a valid handle.
+2026-11-29	unk_autoload_0	0x0232e9b8	FUN_0232e9b8	NNS_SndPlayerMoveVolume	sdk-callers	NitroSystem snd player.c: unless fading out, sets the volume fader to target<<8 over the given frames.
+2026-11-29	unk_autoload_0	0x0232f4ac	FUN_0232f4ac	NNS_SndArcInitOnMemory	sdk-callers	NitroSystem sndarc.c: copies the 0x30-byte SDAT header into the archive, turns the info, FAT and symbol offsets into pointers, points every FAT entry at its file inside the image, clears the open flag and makes it the current archive (G_023bf010).
+2026-11-29	unk_autoload_0	0x0232fd90	FUN_0232fd90	NNS_SndArcPlayerSetup	sdk-callers	sndarc_player.c: for each of the 32 players with archive info, sets the playable sequence count and allocatable channels and creates seqMax player heaps of heapSize from the given sound heap.
+2026-11-29	unk_autoload_0	0x0232fdec	FUN_0232fdec	NNS_SndArcPlayerStartSeqArc	sdk-callers	sndarc_player.c: looks up sequence archive seqArcNo and entry index, then starts it with the player, bank and priority stored with the entry.
+2026-11-29	unk_autoload_0	0x0232fe40	FUN_0232fe40	NNS_SndArcPlayerStartSeqArcEx	sdk-callers	sndarc_player.c: same, with playerNo, bankNo and playerPrio overrides; negative means use the stored value.
+2026-11-29	unk_autoload_0	0x023301a0	FUN_023301a0	SndEffect_Stop	coined-callers	Stops the capture-effect: turns surround decay back off when the type-1 effect is on, then NNS_SndCaptureStopEffect; the stop half of SndEffect_Start.
+2026-11-29	unk_autoload_0	0x0233016c	FUN_0233016c	SndEffect_Start	coined-callers	sets the effect type, then NNS_SndCaptureStartEffect on the buffer as PCM16 at 32000 Hz in 2 blocks with the effect capture callback (0x02330248) and the effect state as its argument.
+2026-11-29	unk_autoload_0	0x023307d4	FUN_023307d4	OS_EnableIrqMask	sdk-callers	IE |= mask with IME off, returns old IE
+2026-11-29	unk_autoload_0	0x02330728	FUN_02330728	OS_SetIrqFunction	sdk-callers	walks the IRQ mask bits; DMA0-3 and TIMER0-3 go to the SDK callback info table, the rest straight into the DTCM handler table
+2026-11-29	unk_autoload_0	0x02331230	FUN_02331230	OS_InitMessageQueue	sdk-callers	clears both thread queues, stores msgArray/msgCount, zeroes firstIndex/usedCount
+2026-11-29	unk_autoload_0	0x02331244	FUN_02331244	OS_SendMessage	sdk-callers	waits (if BLOCK) for space, appends at (first+used)%count, wakes receivers
+2026-11-29	unk_autoload_0	0x023312a0	FUN_023312a0	OS_ReceiveMessage	sdk-callers	waits (if BLOCK) for a message, pops msgArray[first], wakes senders; NNSi_SndCaptureStop drains its queue with it
+2026-11-29	unk_autoload_0	0x02331308	FUN_02331308	OS_JamMessage	sdk-callers	like OS_SendMessage but inserts at (first+count-1)%count, the front
+2026-11-29	unk_autoload_0	0x02331498	FUN_02331498	DC_FlushAll	sdk-callers	ARM asm: clean+invalidate (c7,c14,2) every set/way of the data cache with a write-buffer drain before each line
+2026-11-29	unk_autoload_0	0x02331504	FUN_02331504	DC_FlushRange	sdk-callers	ARM asm: clean+invalidate (c7,c14,1) the lines of [addr, addr+size); sound capture flushes its buffers with it
+2026-11-29	unk_autoload_0	0x02331554	FUN_02331554	OS_Init	sdk-callers	calls the OS init routines in order (OS_InitArena, OS_InitLock, OS_InitArenaEx, OS_InitIrqTable, OS_SetIrqStackChecker, ..., OS_InitThread, ...)
+2026-11-29	unk_autoload_0	0x02331a3c	FUN_02331a3c	OS_EnableUserExceptionHandlerOnDebugger	sdk-callers	if a debugger handler was found, points the vector at 0x02331940
+2026-11-29	unk_autoload_0	0x02331a58	FUN_02331a58	OS_SetUserExceptionHandler	sdk-callers	stores handler (+8) and arg (+4) in the os_exception.c statics G_023c0a40
+2026-11-29	unk_autoload_0	0x02331c10	FUN_02331c10	OS_InitTick	sdk-callers	one-shot: reserves timer 0, zeroes the 64-bit tick counter, starts timer 0 (control 0xc1) with OSi_CountUpTick (0x02331c68) as its IRQ handler
+2026-11-29	unk_autoload_0	0x02331ca8	FUN_02331ca8	OS_GetTick	sdk-callers	(overflow count << 16) | TM0CNT_L, counting a pending timer 0 overflow, with IRQs off
+2026-11-29	unk_autoload_0	0x02331d84	FUN_02331d84	OS_InitAlarm	sdk-callers	one-shot: reserves timer 1, empties the alarm queue (G_023c0af0+4), masks the timer 1 IRQ
+2026-11-29	unk_autoload_0	0x02331dac	FUN_02331dac	OS_EndAlarm	sdk-callers	unreserves timer 1 and clears the alarm-in-use flag with IRQs off
+2026-11-29	unk_autoload_0	0x02331dd4	FUN_02331dd4	OS_CreateAlarm	sdk-callers	clears alarm->handler and alarm->tag
+2026-11-29	unk_autoload_0	0x02331ea8	FUN_02331ea8	OS_SetAlarm	sdk-callers	terminates on a NULL or armed alarm, else sets handler/arg, period 0, and inserts it at now + tick
+2026-11-29	unk_autoload_0	0x02331ef0	FUN_02331ef0	OS_CancelAlarm	sdk-callers	unlinks an armed alarm from the queue (re-arming timer 1 for a new head), clears handler and period
+2026-11-29	unk_autoload_0	0x02331ff8	FUN_02331ff8	OS_SetAlarmTag	sdk-callers	alarm->tag (+8) = tag
+2026-11-29	unk_autoload_0	0x02331ffc	FUN_02331ffc	OS_CancelAlarms	sdk-callers	walks the alarm queue cancelling every alarm whose tag matches (tag 0 ignored)
+2026-11-29	unk_autoload_0	0x0233210c	FUN_0233210c	OS_WaitVBlankIntr	sdk-callers	SVC_WaitByLoop(1) then OS_WaitIrq(1, V-blank bit)
+2026-11-29	unk_autoload_0	0x0233219c	FUN_0233219c	OS_GetOwnerInfo	sdk-callers	copies language/colour/birthday/nickname/comment from the firmware user settings at 0x02fffc80 into an OSOwnerInfo, terminating both strings
+2026-11-29	unk_autoload_0	0x02332274	FUN_02332274	OSi_TerminateAfterExitHook	coined-callers	runs and clears a one-shot hook at 023c0b2c, then the halt loop at 02332290; called on fatal thread/alarm paths
+2026-11-29	unk_autoload_0	0x02331528	_ZN4CP1516DrainWriteBufferEv	DC_WaitWriteBufferEmpty	sdk-callers	mcr p15,0,r0,c7,c10,4 (drain write buffer); SDK name for that CP15 op
+2026-11-29	unk_autoload_0	0x02334610	FUN_02334610	wcscpy	sdk-callers	copies u16 chars up to and including the terminating 0, returns dst
+2026-11-29	unk_autoload_0	0x02334628	FUN_02334628	wcsncpy	sdk-callers	u16 version of strncpy: copies until 0 or n, pads the rest with zeros, returns dst
+2026-11-29	unk_autoload_0	0x0233465c	FUN_0233465c	wcscat	sdk-callers	finds the terminating 0 of dst, then copies src after it including the 0; returns dst
+2026-11-29	unk_autoload_0	0x02334680	FUN_02334680	wcsncmp	sdk-callers	compares up to n u16 chars, returns the difference of the first mismatch, 0 at a shared terminator or after n
+2026-11-29	unk_autoload_0	0x023346a8	FUN_023346a8	wcschr	sdk-callers	returns a pointer to the first u16 equal to c, or to the terminator when c is 0, else NULL
+2026-11-29	arm7	0x022c6d98	ARMProcessorMode	OS_GetProcMode	sdk-callers	Returns cpsr & 0x1f; OSi_RescheduleThread compares it with 0x12 (IRQ mode); NitroSDK OS_GetProcMode
+2026-11-29	arm7	0x022c6fc8	MultiStore_Int	MIi_CpuClear32	sdk-callers	Fills [dst, dst+size) with val one word at a time (stmltia loop); NitroSDK MIi_CpuClear32
+2026-11-29	itcm	0x01ff824c	FUN_01ff824c	FUN_01ff824c	kept	sends command 0x15 via FUN_02339250 and halts with IRQs off on failure; purpose waits on unk_autoload_0 0x02339250 (PXI command sender, unmatched) and 0x02339454
+2026-11-29	unk_autoload_0	0x023209c4	FUN_023209c4	FUN_023209c4	kept	FUN_023301a0 then FUN_0233016c(gSoundHeap,0x1000,1) and state NONE->IDLE_WATCH; runs after 10 quiet frames; purpose waits on unk_autoload_0 0x0233016c and 0x023301a0
+2026-11-29	unk_autoload_0	0x023209ec	FUN_023209ec	FUN_023209ec	kept	sets gSound.state=2 then tail-calls FUN_023301a0; purpose waits on unk_autoload_0 0x023301a0 and on callers (none in range)
+2026-11-29	unk_autoload_0	0x02321c60	FUN_02321c60	FUN_02321c60	kept	returns &G_0238db74[0] (font 0); fixed wrong global target; meaning waits on callers
+2026-11-29	unk_autoload_0	0x02321c68	FUN_02321c68	FUN_02321c68	kept	returns &G_0238db74[1] (font 1); fixed wrong global target; meaning waits on callers
+2026-11-29	unk_autoload_0	0x02322800	FUN_02322800	FUN_02322800	kept	sends tag 0x14 with (command<<8 | (u8)param) through 02339250; meaning waits on 02339250
+2026-11-29	unk_autoload_0	0x023245a0	FUN_023245a0	FUN_023245a0	kept	per-frame step: dialog update/draw plus redraws; once FUN_0232797c reports done it formats message FUN_023260bc with the owner nickname, shows it and resets 0x0239be50; meaning waits on FUN_0232797c and FUN_02325d28 (unk_autoload_0)
+2026-11-29	unk_autoload_0	0x02326470	FUN_02326470	FUN_02326470	kept	Sets ChatLog unk_28 (G_0239c930+0x28) to 0; meaning waits on its readers in the chat screen (unk_autoload_0 0x0232679c, 0x02326c9c)
+2026-11-29	unk_autoload_0	0x0232647c	FUN_0232647c	FUN_0232647c	kept	Sets ChatLog unk_28 to 20; pair of FUN_02326470, meaning waits on unk_autoload_0 0x0232679c/0x02326c9c
+2026-11-29	unk_autoload_0	0x023274b4	FUN_023274b4	FUN_023274b4	kept	Zeroes 16 x 0x94 slots at G_0239f4f8, clears G_0239f4f4, creates each slot's TextSprite (+0x50) on the sub TextCanvas with table G_0233b904; meaning waits on unk_autoload_0 0x023274f8
+2026-11-29	unk_autoload_0	0x02328e1c	FUN_02328e1c	FUN_02328e1c	kept	Registers heap alloc/free helpers (0x023230e0/0x023230f8) with FUN_023296d8, a callback with FUN_0232b9cc, clears buffers G_023a1500 (0x4000) and G_023a0f70 (0x580, flushed), then FUN_02329524; looks like the comm layer init, name waits on unk_autoload_0 0x023296d8/0x02329524
+2026-11-29	unk_autoload_0	0x02329734	FUN_02329734	FUN_02329734	kept	Sets CommState.unk_8; when state is 1 or 12/13/15+ calls FUN_023298c0, otherwise for states 2-10 sets request 1; name waits on what FUN_023298c0 and request 1 mean (unk_autoload_0 0x0232a264 state machine)
+2026-11-29	unk_autoload_0	0x02329780	FUN_02329780	FUN_02329780	kept	Clears CommState.unk_8; state 1 or 12/13/15+ calls FUN_02329858, state 11 calls FUN_023298a0 and FUN_02329bd8(0), states 2-10 set request 2; counterpart of FUN_02329734, name waits on unk_autoload_0 0x0232a264
+2026-11-29	unk_autoload_0	0x02329a3c	FUN_02329a3c	FUN_02329a3c	kept	returns byte 5 of the 8-byte record at +0x70 of a peer/beacon block, 0 for NULL; meaning waits on callers in unk_autoload_0 0x0232a000+
+2026-11-29	unk_autoload_0	0x0232a8b8	FUN_0232a8b8	FUN_0232a8b8	kept	kind-5 sibling of CommLink_SendPeerTable from buf_3c, guarded by unk_10, completion FUN_0232a928; meaning of kind 5 waits on FUN_0232a928 and the receive side
+2026-11-29	unk_autoload_0	0x0232c884	FUN_0232c884	FUN_0232c884	kept	stores FUN_0232c8b8 as WM system callback, clears +0xc, calls FUN_02339878(block,1000); waits on 02339878
+2026-11-29	unk_autoload_0	0x0232d36c	FUN_0232d36c	FUN_0232d36c	kept	passes user-info byte 0x02fffce7 in a 1-byte bitfield param to FUN_02339a24; purpose waits on unk_autoload_0 0x02339a24
+2026-11-29	unk_autoload_0	0x0232d3c4	FUN_0232d3c4	FUN_0232d3c4	kept	empty body; purpose waits on its callers (none matched)
+2026-11-29	unk_autoload_0	0x0232db10	FUN_0232db10	FUN_0232db10	kept	stores ptr,u16,u16,u16,ptr into a 0x10-byte record; purpose waits on its callers (none matched in range)
+2026-11-29	unk_autoload_0	0x0232dfa8	FUN_0232dfa8	FUN_0232dfa8	kept	Bounds-checked pointer to 12-byte entry idx after a count at +6; meaning waits on callers unk_autoload_0 0x023218cc/0x02321940/0x02321a6c.
+2026-11-29	unk_autoload_0	0x0232dfc0	FUN_0232dfc0	FUN_0232dfc0	kept	u16 at +4 of 6-byte entry idx in the table at offset +8; waits on caller unk_autoload_0 0x02320c84.
+2026-11-29	unk_autoload_0	0x0232dfd0	FUN_0232dfd0	FUN_0232dfd0	kept	Index from the +8 table used into 12-byte entries at offset +0xc; waits on caller unk_autoload_0 0x02320c84.
+2026-11-29	unk_autoload_0	0x0232dfe8	FUN_0232dfe8	FUN_0232dfe8	kept	Self-relative pointer from offset at +0x10; waits on caller unk_autoload_0 0x02320afc.
+2026-11-29	unk_autoload_0	0x0232dff0	FUN_0232dff0	FUN_0232dff0	kept	Returns the pointer at +0x14; waits on callers unk_autoload_0 0x023202b0/0x02320afc.
+2026-11-29	unk_autoload_0	0x0232dff4	FUN_0232dff4	FUN_0232dff4	kept	6-byte entry idx in the table at offset +8; waits on caller unk_autoload_0 0x02320c84.
+2026-11-29	unk_autoload_0	0x02331ad8	FUN_02331ad8	FUN_02331ad8	kept	ARM asm stub calling 02331aec (stores r0/ip state into 023c0a6c) then 02331b6c (mode switch to SYS, calls 023317a4); meaning waits on those two, unk_autoload_0.
+2026-11-29	arm7	0x022cfba4	FUN_022cfba4	FUN_022cfba4	kept	Posts a 0x40-byte request with command 0x185 to the task queue, reports queue-full (0x80/0x16) on failure; meaning of 0x185 waits on the request dispatcher arm7 0x022c1338 (parked)
+2026-11-29	arm7	0x022d3be8	FUN_022d3be8	FUN_022d3be8	kept	cancels and re-arms the alarm at 0x03807230 per mode 1/2; meaning waits on arm7 handlers 0x02307284 / 0x02306f48 and FUN_037cb0b8
+2026-11-29	arm7	0x022d3c98	FUN_022d3c98	FUN_022d3c98	kept	steps the stamp at 0x0380fff0 past the W_US counter and re-arms the alarm at 0x03807230; waits on handlers 0x023070ac / 0x0230716c and FUN_037cb0b8
+2026-11-29	arm7	0x022d7444	FUN_022d7444	FUN_022d7444	kept	sets bits 4/5 of work+0x33a and W reg 0x290; meaning of those bits waits on the unmatched callers of the FUN_022d7518 family
+2026-11-29	arm7	0x022dbc7c	FUN_022dbc7c	FUN_022dbc7c	kept	posts indication 0x86 with BSSID, seq and SSID; meaning of 0x86 waits on its unmatched callers and the ARM9 side that reads it
+2026-11-29	arm7	0x022deb1c	FUN_022deb1c	FUN_022deb1c	kept	writes 0xc0 to W 0xb4 and clears tx+0x50/+0x64 under the IRQ lock; meaning waits on FUN_022d80f8 (unmatched)

@@ -10,7 +10,7 @@
 void PenSound_Start(int seq)
 {
     G_0239fe38.frames = 0;
-    FUN_0232fdec(&PenSound_0239fe38, 0, seq);
+    NNS_SndArcPlayerStartSeqArc(&PenSound_0239fe38, 0, seq);
     switch (seq) {
     case PEN_SOUND_PEN:
         G_0239fe38.gain = 2;

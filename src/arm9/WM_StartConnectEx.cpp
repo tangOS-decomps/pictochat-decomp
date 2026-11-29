@@ -9,7 +9,7 @@ extern "C" int WM_StartConnectEx(WMCallbackFunc callback, const WMBssDesc *pInfo
     int result;
     WMStartConnectReq req;
 
-    result = FUN_0232c520(1, WM_STATE_IDLE);
+    result = WMi_CheckStateEx(1, WM_STATE_IDLE);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     if (pInfo == NULL)
@@ -17,11 +17,11 @@ extern "C" int WM_StartConnectEx(WMCallbackFunc callback, const WMBssDesc *pInfo
 
     DC_StoreRange((void *)pInfo, pInfo->length * 2);
     {
-        WMArm9Buf *p = FUN_0232c4d0();
+        WMArm9Buf *p = WMi_GetSystemWork();
         p->myAid = 0;
         p->connectedAidBitmap = 0;
     }
-    FUN_0232c3bc(WM_APIID_START_CONNECT, callback);
+    WMi_SetCallbackTable(WM_APIID_START_CONNECT, callback);
     req.apiid = WM_APIID_START_CONNECT;
     req.pInfo = pInfo;
     if (ssid != NULL)
@@ -30,7 +30,7 @@ extern "C" int WM_StartConnectEx(WMCallbackFunc callback, const WMBssDesc *pInfo
         FUN_023374f0(req.ssid, 0, sizeof(req.ssid));
     req.powerSave = powerSave;
     req.authMode = authMode;
-    result = FUN_0232c484(&req, sizeof(req));
+    result = WMi_SendCommandDirect(&req, sizeof(req));
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     return WM_ERRCODE_OPERATING;

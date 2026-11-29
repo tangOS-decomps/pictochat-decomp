@@ -17,7 +17,7 @@ extern u8 G_0233b4d8[];
 u16 Input_IsTouching(void);
 u16 Input_GetTouchX(void);
 u16 Input_GetTouchY(void);
-int FUN_0232e004(const void *layout, int x, int y);
+int HitBoxTable_FindAt(const void *layout, int x, int y);
 
 /*
  * Picks the sprite frame for a panel button: pressed while the touch that started
@@ -43,7 +43,7 @@ int ButtonPanel_GetButtonFrame(int button, BOOL selected)
 
     if (Input_IsTouching() && G_0239fe68.heldButton != BUTTON_NONE) {
         x = Input_GetTouchX();
-        if (button == FUN_0232e004(G_0233b4d8, x, Input_GetTouchY())) {
+        if (button == HitBoxTable_FindAt(G_0233b4d8, x, Input_GetTouchY())) {
             return pressed;
         }
         if (G_0239fe68.heldButton == button) {

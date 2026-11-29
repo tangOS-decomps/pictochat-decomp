@@ -25,7 +25,7 @@ void FUN_023381f8(void);
 BOOL FUN_023382f8(int tag, int proc);
 void FUN_023371e4(u16 dmaNo, void *dest, u32 data, u32 size, int unk);
 void WmClearFifoRecvFlag(void);
-void FUN_02331230(void *queue, void *msgArray, int count);
+void OS_InitMessageQueue(void *queue, void *msgArray, int count);
 void FUN_023382ac(int tag, void *callback);
 void FUN_0232c570(void);
 
@@ -76,11 +76,11 @@ u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize)
         G_023bd8a0.wm9buf->portCallbackArg[port] = NULL;
     }
 
-    FUN_02331230(G_023bd8b8, G_023bd8d8, WM_ARM7_CMD_BUF_COUNT);
+    OS_InitMessageQueue(G_023bd8b8, G_023bd8d8, WM_ARM7_CMD_BUF_COUNT);
     for (i = 0; i < WM_ARM7_CMD_BUF_COUNT; i++) {
         G_023bd960[i][0] = 0x8000;
         CP15::FlushDataCache((u32)G_023bd960[i], 2);
-        FUN_02331244(G_023bd8b8, G_023bd960[i], OS_MESSAGE_BLOCK);
+        OS_SendMessage(G_023bd8b8, G_023bd960[i], OS_MESSAGE_BLOCK);
     }
 
     FUN_023382ac(PXI_FIFO_TAG_WM, (void *)FUN_0232c570);

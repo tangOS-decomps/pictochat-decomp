@@ -3,13 +3,13 @@
 
 #pragma thumb on
 
-void FUN_02331ffc(int lockId);
+void OS_CancelAlarms(int lockId);
 
 void CommChannel_Release(CommChannel *channel)
 {
     channel->hostCount = 0;
     channel->capacity = 0;
-    FUN_02331ffc(channel->id + 0x80);
+    OS_CancelAlarms(channel->id + 0x80);
     if (CommFree_023bd5ec != NULL) {
         CommFree_023bd5ec(channel->hosts);
         CommFree_023bd5ec(channel->alarms);

@@ -5,9 +5,9 @@
 
 extern "C" int WM_GetMPSendBufferSize(void)
 {
-    WMArm9Buf *p = FUN_0232c4d0();
+    WMArm9Buf *p = WMi_GetSystemWork();
 
-    if (FUN_0232c520(2, WM_STATE_PARENT, WM_STATE_CHILD) != WM_ERRCODE_SUCCESS)
+    if (WMi_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD) != WM_ERRCODE_SUCCESS)
         return 0;
     DC_InvalidateRange(&p->status->mp_flag, 4);
     if (p->status->mp_flag == 1)

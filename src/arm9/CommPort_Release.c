@@ -3,13 +3,13 @@
 
 #pragma thumb on
 
-void FUN_0232c8c0(int port, void (*callback)(void), int unk);
+void WM_SetPortCallback(int port, void (*callback)(void), int unk);
 void CommRing_Release(CommRing *ring);
 
 void CommPort_Release(void)
 {
-    FUN_0232c8c0(13, NULL, 0);
-    FUN_0232c8c0(14, NULL, 0);
+    WM_SetPortCallback(13, NULL, 0);
+    WM_SetPortCallback(14, NULL, 0);
     CommRing_Release(&G_023bd854);
     CommRing_Release(&G_023bd864);
     if (CommFree_023bd5ec != NULL) {

@@ -6,7 +6,7 @@
 #define CHANNEL_BITS 16
 
 void FUN_02329bd8(int state);
-u16 FUN_0232ca20(void);
+u16 WM_GetAllowedChannel(void);
 void FUN_02329d24(u16 channel);
 void FUN_0232a4fc(u16 channel);
 
@@ -19,7 +19,7 @@ void Comm_SelectChannel(int room)
     if (FUN_0232996c() != 0 && FUN_0232996c() != 1) {
         return;
     }
-    mask = FUN_0232ca20();
+    mask = WM_GetAllowedChannel();
     if (mask != 0) {
         bit = 0;
         G_023bd60c.room = room;

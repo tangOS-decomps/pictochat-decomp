@@ -11,7 +11,7 @@ void FlushDataCache(u32 addr, u32 size);
 extern "C" {
 
 void FUN_0233746c(u32 value, void *dest, u32 size);
-void FUN_02331dd4(void *alarm);
+void OS_CreateAlarm(void *alarm);
 
 void CommChannel_Init(CommChannel *channel, int id, int capacity)
 {
@@ -29,7 +29,7 @@ void CommChannel_Init(CommChannel *channel, int id, int capacity)
         FUN_0233746c(0, channel->hosts, size);
         CP15::FlushDataCache((u32)channel->hosts, size);
         for (i = 0; i < capacity; i++) {
-            FUN_02331dd4(channel->alarms + i * COMM_ALARM_SIZE);
+            OS_CreateAlarm(channel->alarms + i * COMM_ALARM_SIZE);
         }
     }
 }

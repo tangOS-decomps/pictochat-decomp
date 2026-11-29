@@ -33,7 +33,7 @@ void DrawCanvas_DropChar(DrawCanvas *canvas, u16 ch, int x, int y)
     int left;
     int top;
 
-    left = x - (int)FUN_0232de60(FUN_02321c60(), ch) / 2 - 1;
+    left = x - (int)Font_GetCharAdvance(FUN_02321c60(), ch) / 2 - 1;
     top = y - 8;
     if (IsInTextArea(left, top)) {
         DrawCanvas_OverlayPixels((u8 *)canvas->layers[0].pixels, (u8 *)canvas->layers[1].pixels, canvas->bufferSize);

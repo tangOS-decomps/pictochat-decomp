@@ -15,7 +15,7 @@ typedef struct {
 CommPeer *Comm_FindPeer(const u8 *macAddress);
 void *FUN_023260bc(void);
 void *FUN_02329994(void);
-void FUN_02334628(u16 *dest, const u16 *src, u32 length);
+void wcsncpy(u16 *dest, const u16 *src, u32 length);
 int TextLayout_DrawText(u16 *out, u32 format, const u16 *name);
 int TextLayout_SetFont(u16 *out, const u16 *name);
 void FUN_02326488(const u16 *text, int kind);
@@ -46,7 +46,7 @@ void Comm_RegisterPeer(const u8 *macAddress, const CommProfile *profile, BOOL jo
     ClockDate today;
 
     if (peer == NULL) {
-        FUN_02334628(name, profile->name, 10);
+        wcsncpy(name, profile->name, 10);
         text[0] = 0;
         TextLayout_DrawText(&text[1], *(u32 *)FUN_023260bc(), name);
         if (joined && !IsOwnMac(macAddress)) {

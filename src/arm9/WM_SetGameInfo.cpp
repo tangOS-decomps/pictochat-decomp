@@ -12,7 +12,7 @@ extern "C" int WM_SetGameInfo(WMCallbackFunc callback, const u16 *userGameInfo, 
 {
     int result;
 
-    result = FUN_0232c520(2, WM_STATE_PARENT, WM_STATE_MP_PARENT);
+    result = WMi_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_MP_PARENT);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     if (userGameInfo == NULL)
@@ -22,8 +22,8 @@ extern "C" int WM_SetGameInfo(WMCallbackFunc callback, const u16 *userGameInfo, 
 
     FUN_02337424(userGameInfo, wmGameInfoBuf, userGameInfoSize);
     DC_StoreRange(wmGameInfoBuf, userGameInfoSize);
-    FUN_0232c3bc(WM_APIID_SET_GAMEINFO, callback);
-    result = FUN_0232c408(WM_APIID_SET_GAMEINFO, 5, wmGameInfoBuf, userGameInfoSize, ggid, tgid, attr);
+    WMi_SetCallbackTable(WM_APIID_SET_GAMEINFO, callback);
+    result = WMi_SendCommand(WM_APIID_SET_GAMEINFO, 5, wmGameInfoBuf, userGameInfoSize, ggid, tgid, attr);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     return WM_ERRCODE_OPERATING;

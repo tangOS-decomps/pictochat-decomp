@@ -9,7 +9,7 @@ int WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam *pparam)
 {
     int result;
 
-    result = FUN_0232c520(1, WM_STATE_IDLE);
+    result = WMi_CheckStateEx(1, WM_STATE_IDLE);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     if (pparam == NULL)
@@ -21,11 +21,11 @@ int WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam *pparam)
         return WM_ERRCODE_INVALID_PARAM;
 
     WmCheckParentParameter(pparam);
-    FUN_0232c3bc(WM_APIID_SET_P_PARAM, callback);
+    WMi_SetCallbackTable(WM_APIID_SET_P_PARAM, callback);
     DC_StoreRange((void *)pparam, sizeof(WMParentParam));
     if (pparam->userGameInfoLength != 0)
         DC_StoreRange(pparam->userGameInfo, pparam->userGameInfoLength);
-    result = FUN_0232c408(WM_APIID_SET_P_PARAM, 1, pparam);
+    result = WMi_SendCommand(WM_APIID_SET_P_PARAM, 1, pparam);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     return WM_ERRCODE_OPERATING;

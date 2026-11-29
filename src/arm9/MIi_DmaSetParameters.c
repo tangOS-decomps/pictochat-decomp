@@ -1,8 +1,8 @@
 // decomp: module=itcm addr=0x01ff81b4 name=MIi_DmaSetParameters
 #include "include/nds/types.h"
 
-extern u32 _ZN3IRQ7DisableEv(void);
-extern void _ZN3IRQ7RestoreEj(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 state);
 
 #define REG_DMA0SAD_ADDR 0x040000B0
 #define REG_DMA0FILL_ADDR (REG_DMA0SAD_ADDR + 0x30)
@@ -21,7 +21,7 @@ void MIi_DmaSetParameters(u32 dmaNo, u32 src, u32 dest, u32 ctrl, u32 mode)
     u32 dummyRead;
 
     if (!noLock) {
-        irqState = _ZN3IRQ7DisableEv();
+        irqState = OS_DisableInterrupts();
     }
 
     regs = (vu32 *)(REG_DMA0SAD_ADDR + dmaNo * 12);
@@ -49,7 +49,7 @@ void MIi_DmaSetParameters(u32 dmaNo, u32 src, u32 dest, u32 ctrl, u32 mode)
     }
 
     if (!noLock) {
-        _ZN3IRQ7RestoreEj(irqState);
+        OS_RestoreInterrupts(irqState);
     }
 
     if (dummyRead) {

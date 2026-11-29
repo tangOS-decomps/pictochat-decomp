@@ -24,7 +24,7 @@ extern const u16 *G_0233af0c[4];
 #ifdef __cplusplus
 extern "C" {
 #endif
-const u16 *FUN_023346a8(const u16 *string, u16 ch);
+const u16 *wcschr(const u16 *string, u16 ch);
 
 u16 Kana_ToggleSmall(u16 ch);
 u16 FUN_02323e60(u16 ch);

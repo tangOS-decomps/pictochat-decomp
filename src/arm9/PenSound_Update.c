@@ -24,7 +24,7 @@ void PenSound_Update(int speed)
     } else {
         pitch = (speed - PEN_SPEED_SLOW) * 3 + 0x40;
     }
-    FUN_0232e9b8(&PenSound_0239fe38, pitch, 0);
+    NNS_SndPlayerMoveVolume(&PenSound_0239fe38, pitch, 0);
 
     volume = G_0239fe38.gain * ((speed - PEN_SPEED_MID) * 5);
     G_0239fe38.targetVolume = volume;
@@ -32,5 +32,5 @@ void PenSound_Update(int speed)
         volume = G_0239fe38.volume + (volume - G_0239fe38.volume) / 2;
     }
     G_0239fe38.volume = volume;
-    FUN_0232e9ec(&PenSound_0239fe38, PEN_TRACKS_ALL, volume);
+    NNS_SndPlayerSetTrackPitch(&PenSound_0239fe38, PEN_TRACKS_ALL, volume);
 }

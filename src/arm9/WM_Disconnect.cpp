@@ -6,9 +6,9 @@
 extern "C" int WM_Disconnect(WMCallbackFunc callback, u16 aid)
 {
     int result;
-    WMArm9Buf *p = FUN_0232c4d0();
+    WMArm9Buf *p = WMi_GetSystemWork();
 
-    result = FUN_0232c520(5, WM_STATE_PARENT, WM_STATE_MP_PARENT, WM_STATE_CHILD,
+    result = WMi_CheckStateEx(5, WM_STATE_PARENT, WM_STATE_MP_PARENT, WM_STATE_CHILD,
                           WM_STATE_MP_CHILD, WM_STATE_DCF_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
@@ -22,8 +22,8 @@ extern "C" int WM_Disconnect(WMCallbackFunc callback, u16 aid)
         if (aid != 0)
             return WM_ERRCODE_INVALID_PARAM;
     }
-    FUN_0232c3bc(WM_APIID_DISCONNECT, callback);
-    result = FUN_0232c408(WM_APIID_DISCONNECT, 1, 1 << aid);
+    WMi_SetCallbackTable(WM_APIID_DISCONNECT, callback);
+    result = WMi_SendCommand(WM_APIID_DISCONNECT, 1, 1 << aid);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     return WM_ERRCODE_OPERATING;

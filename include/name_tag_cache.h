@@ -37,7 +37,7 @@ TextCanvas *TextCanvas_GetMain(void);
 TextCanvas *TextCanvas_GetSub(void);
 void TextSprite_Create(TextCanvas *canvas, TextSprite *sprite, void *messages, int id);
 void TextSprite_SetText(TextSprite *sprite, const u16 *string);
-int FUN_02334680(const u16 *a, const u16 *b, u32 length);
+int wcsncmp(const u16 *a, const u16 *b, u32 length);
 void FUN_023374b8(const void *src, void *dest, u32 size);
 void FUN_0233746c(u32 value, void *dest, u32 size);
 

@@ -11,7 +11,7 @@ void Restore(u32 saved);
 
 extern "C" {
 
-void FUN_02331ef0(void *alarm);
+void OS_CancelAlarm(void *alarm);
 void FUN_02329d0c(int unk);
 void FUN_02329734(void);
 void Comm_WaitForReady(int unk);
@@ -21,7 +21,7 @@ void Comm_LeaveRoom(void)
     u32 saved = IRQ::Disable();
 
     G_023bd698.unk_14 = 0;
-    FUN_02331ef0(G_023bd728);
+    OS_CancelAlarm(G_023bd728);
     FUN_02329d0c(0);
     if (FUN_0232996c() == 7) {
         G_023bd698.leaveRequested = 1;

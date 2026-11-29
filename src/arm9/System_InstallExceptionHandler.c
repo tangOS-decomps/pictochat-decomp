@@ -3,18 +3,18 @@
 
 #pragma optimize_for_size on
 
-extern void FUN_02331a3c(void);
-extern void FUN_02331a58(void (*handler)(u32 context, void *arg), void *arg);
-extern void FUN_02331498(void);
-extern void _ZN4CP1516DrainWriteBufferEv(void);
+extern void OS_EnableUserExceptionHandlerOnDebugger(void);
+extern void OS_SetUserExceptionHandler(void (*handler)(u32 context, void *arg), void *arg);
+extern void DC_FlushAll(void);
+extern void DC_WaitWriteBufferEmpty(void);
 
 /* Empty handler that sits just before this function (0x02322d88). */
 extern void FUN_02322d88(u32 context, void *arg);
 
 void System_InstallExceptionHandler(void)
 {
-    FUN_02331a3c();
-    FUN_02331a58(FUN_02322d88, NULL);
-    FUN_02331498();
-    _ZN4CP1516DrainWriteBufferEv();
+    OS_EnableUserExceptionHandlerOnDebugger();
+    OS_SetUserExceptionHandler(FUN_02322d88, NULL);
+    DC_FlushAll();
+    DC_WaitWriteBufferEmpty();
 }

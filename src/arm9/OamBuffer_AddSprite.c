@@ -3,8 +3,8 @@
 #include "include/sprite_anim.h"
 
 extern SpriteFrameSize *FUN_0232dff4(void *sprite, u32 frame);
-extern int FUN_0232df40(SpriteAnchor anchor, int width);
-extern int FUN_0232df74(SpriteAnchor anchor, int height);
+extern int Font_GetStartX(SpriteAnchor anchor, int width);
+extern int Font_GetStartY(SpriteAnchor anchor, int height);
 extern u16 FUN_0232dfc0(void *sprite, u32 frame);
 extern SpriteCell *FUN_0232dfd0(void *sprite, u32 frame);
 
@@ -22,8 +22,8 @@ BOOL OamBuffer_AddSprite(void *sprite, SpriteAnim *anim, OamBuffer *buf, int fra
 
     animFrame = &anim->frames[frameNo];
     size = FUN_0232dff4(sprite, animFrame->frame);
-    x += FUN_0232df40(animFrame->x, size->width);
-    y += FUN_0232df74(animFrame->y, size->height);
+    x += Font_GetStartX(animFrame->x, size->width);
+    y += Font_GetStartY(animFrame->y, size->height);
 
     frame = animFrame->frame;
     cellCount = FUN_0232dfc0(sprite, frame);

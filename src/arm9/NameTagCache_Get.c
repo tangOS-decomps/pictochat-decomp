@@ -10,7 +10,7 @@ TextSprite *NameTagCache_Get(const u16 *name)
     int i;
 
     for (i = 0; i < NAME_TAG_CACHE_SIZE; i++) {
-        if (FUN_02334680(G_0239f15c[i].name, name, NAME_TAG_NAME_LENGTH) == 0) {
+        if (wcsncmp(G_0239f15c[i].name, name, NAME_TAG_NAME_LENGTH) == 0) {
             tag = &G_0239f15c[i];
             goto found;
         }

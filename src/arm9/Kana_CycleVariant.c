@@ -15,7 +15,7 @@ u16 Kana_CycleVariant(u16 ch)
         return ch;
 
     for (table = 0; table < KANA_VARIANT_TABLES; table++) {
-        const u16 *found = FUN_023346a8(G_0233af0c[table], ch);
+        const u16 *found = wcschr(G_0233af0c[table], ch);
 
         if (found != NULL) {
             index = found - G_0233af0c[table];

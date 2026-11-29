@@ -5,7 +5,7 @@
 
 static inline BOOL Kana_Contains(const u16 *string, u16 ch)
 {
-    return FUN_023346a8(string, ch) != NULL ? TRUE : FALSE;
+    return wcschr(string, ch) != NULL ? TRUE : FALSE;
 }
 
 u16 Kana_ToggleSmall(u16 ch)

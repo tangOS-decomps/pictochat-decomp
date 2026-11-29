@@ -16,8 +16,8 @@ void DrawCanvas_TypeChar(DrawCanvas *canvas, u16 ch)
     u16 length;
     u16 line;
 
-    width = FUN_0232de60(FUN_02321c60(), ch);
-    offset = FUN_0232df14(FUN_02321c60(), ch);
+    width = Font_GetCharAdvance(FUN_02321c60(), ch);
+    offset = Font_GetCharLeft(FUN_02321c60(), ch);
 
     if (width + canvas->lines[canvas->currentLine].x > TEXT_RIGHT_EDGE && !DrawCanvas_NewLine(canvas)) {
         return;
@@ -27,7 +27,7 @@ void DrawCanvas_TypeChar(DrawCanvas *canvas, u16 ch)
     canvas->lines[canvas->currentLine].chars[length] = ch;
 
     line = canvas->currentLine;
-    FUN_0232dc5c(FUN_02321c60(), &canvas->layers[1].target,
+    Font_DrawChar(FUN_02321c60(), &canvas->layers[1].target,
                  canvas->lines[line].x + TEXT_LAYER_LEFT - offset,
                  canvas->textTop + line * TEXT_LINE_HEIGHT, ch, 1);
     canvas->lines[canvas->currentLine].x += width + 1;

@@ -25,5 +25,5 @@ void DrawCanvas_OverlayPixels(u8 *dest, const u8 *src, int size)
         out++;
         src++;
     }
-    FUN_02331504(dest, size);
+    DC_FlushRange(dest, size);
 }

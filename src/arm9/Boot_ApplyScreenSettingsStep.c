@@ -24,9 +24,9 @@ static inline u32 UserConfig_GetBacklight(void)
 extern int FUN_02322800(int, u16, void (*callback)(int, int), int arg);
 extern UnkStatus *System_GetState(void);
 extern int FUN_02339318(int, int, void (*callback)(int, int), int arg);
-extern void FUN_02331dac(void);
-extern void FUN_02331ef0(void *alarm);
-extern void FUN_02331ea8(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
+extern void OS_EndAlarm(void);
+extern void OS_CancelAlarm(void *alarm);
+extern void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
 extern void FUN_023202a4(void *arg);
 
 extern u8 G_0236a1a8[];
@@ -55,7 +55,7 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
         }
         case 2:
             G_0236a1a0[0] = 1;
-            FUN_02331dac();
+            OS_EndAlarm();
             break;
         }
     } else {
@@ -64,7 +64,7 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
     }
 
     if (retry) {
-        FUN_02331ef0(G_0236a1a8);
-        FUN_02331ea8(G_0236a1a8, 0x20B, FUN_023202a4, (void *)step);
+        OS_CancelAlarm(G_0236a1a8);
+        OS_SetAlarm(G_0236a1a8, 0x20B, FUN_023202a4, (void *)step);
     }
 }

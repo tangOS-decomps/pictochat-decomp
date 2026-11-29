@@ -12,7 +12,7 @@ typedef enum {
 } SoundState;
 
 typedef struct {
-    u32 handle;         /* sequence handle, set up by FUN_0232e980 */
+    u32 handle;         /* sequence handle, set up by NNS_SndHandleInit */
     u32 idleFrames;
     SoundState state;
 } SoundContext;

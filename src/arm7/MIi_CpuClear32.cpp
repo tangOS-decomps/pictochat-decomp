@@ -2,8 +2,8 @@
 extern "C" {
 // decomp: module=arm7 addr=0x022c6fc8 name=MIi_CpuClear32
 // Cross-matched from sm64ds-decomp (https://github.com/tangosdev/sm64ds-decomp),
-// src/MultiStore_Int.c (named MultiStore_Int there). Compiles byte-identical here too (verified: tools/match.py
-// --func MultiStore_Int --addr 0x022c6fc8 --size 0x14 --module arm7
+// src/MIi_CpuClear32.c (named MIi_CpuClear32 there). Compiles byte-identical here too (verified: tools/match.py
+// --func MIi_CpuClear32 --addr 0x022c6fc8 --size 0x14 --module arm7
 // --version dsi/1.3) - this is a compiler-runtime/SDK primitive (MSL or
 // NitroSDK/TwlSDK hardware abstraction layer) statically linked unchanged
 // across both projects, not game-specific code. See notes/cross-project-matching.md.

@@ -5,9 +5,9 @@
 
 extern "C" int WM_GetLinkLevel(void)
 {
-    WMArm9Buf *p = FUN_0232c4d0();
+    WMArm9Buf *p = WMi_GetSystemWork();
 
-    if (FUN_0232c4dc() != WM_ERRCODE_SUCCESS)
+    if (WMi_CheckInitialized() != WM_ERRCODE_SUCCESS)
         return 0;
     DC_InvalidateRange(&p->status->state, 2);
     switch (p->status->state) {

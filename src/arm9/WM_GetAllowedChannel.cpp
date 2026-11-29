@@ -10,7 +10,7 @@
 
 extern "C" u16 WM_GetAllowedChannel(void)
 {
-    if (FUN_0232c4dc() != WM_ERRCODE_SUCCESS)
+    if (WMi_CheckInitialized() != WM_ERRCODE_SUCCESS)
         return WM_GET_ALLOWED_CHANNEL_BEFORE_INIT;
     return *(u16 *)HW_WM_CHANNEL_BUF;
 }

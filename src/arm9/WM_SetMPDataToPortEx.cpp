@@ -8,9 +8,9 @@ extern "C" int WM_SetMPDataToPortEx(WMCallbackFunc callback, void *arg, const u1
 {
     int result;
     u16 childBitmap = 1;
-    WMStatus *status = FUN_0232c4d0()->status;
+    WMStatus *status = WMi_GetSystemWork()->status;
 
-    result = FUN_0232c520(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
+    result = WMi_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     DC_InvalidateRange(&status->aid, 2);
@@ -32,7 +32,7 @@ extern "C" int WM_SetMPDataToPortEx(WMCallbackFunc callback, void *arg, const u1
         return WM_ERRCODE_INVALID_PARAM;
 
     DC_StoreRange((void *)sendData, sendDataSize);
-    result = FUN_0232c408(WM_APIID_SET_MP_DATA, 7, sendData, sendDataSize, destBitmap, port, prio,
+    result = WMi_SendCommand(WM_APIID_SET_MP_DATA, 7, sendData, sendDataSize, destBitmap, port, prio,
                           callback, arg);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
