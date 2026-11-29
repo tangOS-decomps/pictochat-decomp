@@ -1,0 +1,42 @@
+// decomp: module=unk_autoload_0 addr=0x023301bc name=SndEffect_SetType
+#include "include/snd_effect.h"
+
+#define SURROUND_DECAY 0x3000
+
+void SndEffect_SetType(int type)
+{
+    u32 enabled;
+
+    if (type == sSndEffect.type)
+        return;
+
+    if (sSndEffect.type == SND_EFFECT_TYPE_1)
+        FUN_0233791c(0);
+
+    enabled = OS_DisableInterrupts();
+    FUN_0233740c(0, sSndEffect.work, sizeof(sSndEffect.work));
+    sSndEffect.type = type;
+
+    switch (type) {
+    case SND_EFFECT_TYPE_1:
+        sSndEffect.process = FUN_0233029c;
+        break;
+    case SND_EFFECT_TYPE_2:
+        sSndEffect.process = FUN_023303cc;
+        break;
+    case SND_EFFECT_TYPE_3:
+        sSndEffect.process = FUN_02330518;
+        break;
+    case SND_EFFECT_NONE:
+        sSndEffect.process = FUN_02330298;
+        break;
+    default:
+        sSndEffect.process = FUN_02330298;
+        break;
+    }
+
+    OS_RestoreInterrupts(enabled);
+
+    if (type == SND_EFFECT_TYPE_1)
+        FUN_0233791c(SURROUND_DECAY);
+}

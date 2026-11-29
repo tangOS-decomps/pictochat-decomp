@@ -667,7 +667,7 @@ name=FUN_023300ec module=unk_autoload_0 addr=0x023300ec size=0x1c
 name=FUN_02330108 module=unk_autoload_0 addr=0x02330108 size=0x44
 name=FUN_0233014c module=unk_autoload_0 addr=0x0233014c size=0x1a
 name=FUN_0233016c module=unk_autoload_0 addr=0x0233016c size=0x2c
-name=FUN_023301a0 module=unk_autoload_0 addr=0x023301a0 size=0x16
+name=SndEffect_Stop module=unk_autoload_0 addr=0x023301a0 size=0x16
 name=FUN_023301bc module=unk_autoload_0 addr=0x023301bc size=0x6c
 name=FUN_0233029c module=unk_autoload_0 addr=0x0233029c size=0x128
 name=NNS_SndSeqArcGetSeqInfo module=unk_autoload_0 addr=0x02330558 size=0x2a
