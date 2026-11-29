@@ -10,3 +10,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	arm7	0x022c7204	FUN_022c7204	MI_SwapWord	sdk	swp of a word: stores the new value and returns the old one; OSi_DoTryLockByWord uses it on lockFlag
 2026-11-28	arm7	0x022c4efc	FUN_022c4efc	OS_InitThread	sdk	once-only: makes the launcher thread (prio 0x10) current, sets its stack bounds and check words 0xd73bfdf7/0xfbdd37bb, publishes the thread info at 0x02ffffa4, creates the idle thread at prio 0x1f then 0x20 (NitroSDK os_thread)
 2026-11-28	arm7	0x022c52c8	FUN_022c52c8	OS_WakeupThread	sdk	Unlinks every thread from the queue, sets state READY, clears queue/link fields, then reschedules; NitroSDK OS_WakeupThread
+2026-11-28	arm7	0x022c5628	FUN_022c5628	OS_SaveContext	sdk	Stores cpsr, SVC sp and r0-lr into the context, sets saved r0=1 and returns 0; NitroSDK OS_SaveContext
+2026-11-28	arm7	0x022c565c	FUN_022c565c	OS_LoadContext	sdk	Restores spsr, sp, lr and r0-lr from the context with ldm ^ and returns into it; NitroSDK OS_LoadContext

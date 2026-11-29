@@ -74,8 +74,8 @@ name=FUN_022c5504 module=arm7 addr=0x022c5504 size=0x28
 name=FUN_022c554c module=arm7 addr=0x022c554c size=0x34
 name=FUN_022c5584 module=arm7 addr=0x022c5584 size=0x34
 name=FUN_022c55bc module=arm7 addr=0x022c55bc size=0x6c
-name=FUN_022c5628 module=arm7 addr=0x022c5628 size=0x34
-name=FUN_022c565c module=arm7 addr=0x022c565c size=0x2c
+name=OS_SaveContext module=arm7 addr=0x022c5628 size=0x34
+name=OS_LoadContext module=arm7 addr=0x022c565c size=0x2c
 name=FUN_022c56b0 module=arm7 addr=0x022c56b0 size=0x8c
 name=FUN_022c573c module=arm7 addr=0x022c573c size=0x9c
 name=FUN_022c57d8 module=arm7 addr=0x022c57d8 size=0x74

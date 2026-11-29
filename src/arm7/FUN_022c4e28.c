@@ -7,9 +7,9 @@
 // pending-switch halfword at G_03804f84 and leaves. Otherwise it picks the
 // next runnable node (FUN_022c537c), and if that differs from the current one
 // and the current node is either already in state 2 or successfully saved by
-// FUN_022c5628, runs the two switch hooks (G_03804f68.hook / G_03804f84.hook,
+// OS_SaveContext, runs the two switch hooks (G_03804f68.hook / G_03804f84.hook,
 // both called with (current, next)), publishes `next` at G_03804f68+0x20 and
-// resumes it via FUN_022c565c.
+// resumes it via OS_LoadContext.
 //
 // FUN_022c6d98 is the ARMProcessorMode() accessor landed as
 // src/arm7/ARMProcessorMode_022c6d98.cpp; the reloc slot is wildcarded so the
@@ -45,8 +45,8 @@ extern Pend4e28 G_03804f84;
 
 extern int FUN_022c6d98(void);
 extern Node4e28 *FUN_022c537c(void);
-extern int FUN_022c5628(Node4e28 *node);
-extern void FUN_022c565c(Node4e28 *node);
+extern int OS_SaveContext(Node4e28 *node);
+extern void OS_LoadContext(Node4e28 *node);
 
 void FUN_022c4e28(void)
 {
@@ -72,7 +72,7 @@ void FUN_022c4e28(void)
     }
 
     if (cur->state != 2) {
-        if (FUN_022c5628(cur) != 0) {
+        if (OS_SaveContext(cur) != 0) {
             return;
         }
     }
@@ -87,5 +87,5 @@ void FUN_022c4e28(void)
     }
 
     G_03804f68.running = next;
-    FUN_022c565c(next);
+    OS_LoadContext(next);
 }

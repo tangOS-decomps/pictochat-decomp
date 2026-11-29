@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c565c name=FUN_022c565c
+// decomp: module=arm7 addr=0x022c565c name=OS_LoadContext
 // flags: -O4,s -noThumb
 //
 // Exception-return / context-restore primitive.  Takes the saved context block
@@ -13,9 +13,9 @@
 // transcription of a compiled function.  Counts as matched under the
 // asm-primitive policy - cf. src/arm7/_ZN3IRQ10DisableAllEv_022c6d6c.cpp.
 
-extern void FUN_022c565c(void *ctx);
+extern void OS_LoadContext(void *ctx);
 
-asm void FUN_022c565c(void *ctx)
+asm void OS_LoadContext(void *ctx)
 {
     mrs     r1, cpsr
     bic     r1, r1, #0x1f

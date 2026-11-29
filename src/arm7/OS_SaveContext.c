@@ -1,9 +1,9 @@
 //cpp
 extern "C" {
-// decomp: module=arm7 addr=0x022c5628 name=FUN_022c5628
+// decomp: module=arm7 addr=0x022c5628 name=OS_SaveContext
 // flags: -noThumb
 
-asm int FUN_022c5628(void *ctx)
+asm int OS_SaveContext(void *ctx)
 {
     add r1, r0, #0
     mrs r2, cpsr
