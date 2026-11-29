@@ -116,7 +116,7 @@ name=ButtonBar_EnableItem1 module=unk_autoload_0 addr=0x023224e0 size=0x16
 name=ButtonBar_DisableItem1 module=unk_autoload_0 addr=0x023224fc size=0x16
 name=ButtonBar_Activate module=unk_autoload_0 addr=0x02322518 size=0x8
 name=ButtonBar_Deactivate module=unk_autoload_0 addr=0x02322524 size=0x8
-name=FUN_02322530 module=unk_autoload_0 addr=0x02322530 size=0x16
+name=System_InitState module=unk_autoload_0 addr=0x02322530 size=0x16
 name=System_GetState module=unk_autoload_0 addr=0x0232254c size=0x4
 name=FUN_02322554 module=unk_autoload_0 addr=0x02322554 size=0x16c
 name=Input_ReadPad module=unk_autoload_0 addr=0x023226d4 size=0x2e

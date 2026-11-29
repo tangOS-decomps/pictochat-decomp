@@ -33,7 +33,7 @@ extern void FUN_023307d4(u32 mask);
 extern void _ZN3IRQ6EnableEv(void);
 extern void FUN_02336310(u32);
 extern void FUN_02339908(void);
-extern void FUN_02322530(void);
+extern void System_InitState(void);
 extern void FUN_0232d3c8(void);
 extern void FUN_02322554(void);
 extern void FUN_0232270c(void);
@@ -101,7 +101,7 @@ void NitroMain(void)
 
     FUN_02336310(1);
     FUN_02339908();
-    FUN_02322530();
+    System_InitState();
     FUN_0232d3c8();
     FUN_02322554();
     FUN_0232270c();
