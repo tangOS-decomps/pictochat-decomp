@@ -1,9 +1,9 @@
-// decomp: module=unk_autoload_0 addr=0x02322940 name=Clock_ResetAlarms
+// decomp: module=unk_autoload_0 addr=0x02322940 name=Sleep_Init
 #include "include/sleep.h"
 
 #pragma optimize_for_size on
 
-void Clock_ResetAlarms(void)
+void Sleep_Init(void)
 {
     SleepState *state = &G_0238eda0;
 
