@@ -21,7 +21,7 @@ static inline u32 UserConfig_GetBacklight(void)
     return USER_CONFIG->backlight;
 }
 
-extern int FUN_02322800(int, u16, void (*callback)(int, int), int arg);
+extern int PMi_WriteRegisterAsync(int, u16, void (*callback)(int, int), int arg);
 extern UnkStatus *System_GetState(void);
 extern int FUN_02339318(int, int, void (*callback)(int, int), int arg);
 extern void OS_EndAlarm(void);
@@ -39,7 +39,7 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
     if (result == 0) {
         switch (step) {
         case 0:
-            if (FUN_02322800(4, UserConfig_GetBacklight(), Boot_ApplyScreenSettingsStep, 1)) {
+            if (PMi_WriteRegisterAsync(4, UserConfig_GetBacklight(), Boot_ApplyScreenSettingsStep, 1)) {
                 retry = 1;
             }
             break;
