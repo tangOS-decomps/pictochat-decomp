@@ -1,7 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02329a5c name=Comm_InitializeWM
 extern int WM_Initialize(void *, void (*)(void), unsigned short);
 extern void Comm_SetState(int);
-extern void FUN_02329a8c(void);
+extern void Comm_OnInitialized(void);
 
 typedef struct {
     unsigned short version;
@@ -11,7 +11,7 @@ typedef struct {
 
 int Comm_InitializeWM(void)
 {
-    void (*cb)(void) = FUN_02329a8c;
+    void (*cb)(void) = Comm_OnInitialized;
     G_023BD5E0 *g = (G_023BD5E0 *)0x023BD5E0;
     int result;
 

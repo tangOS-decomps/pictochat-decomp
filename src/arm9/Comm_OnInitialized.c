@@ -1,10 +1,10 @@
-// decomp: module=unk_autoload_0 addr=0x02329a8c name=FUN_02329a8c
+// decomp: module=unk_autoload_0 addr=0x02329a8c name=Comm_OnInitialized
 #include "include/comm_state.h"
 
 void Comm_SetState(int state);
 u8 *Comm_GetStatusBuffer(void);
 
-void FUN_02329a8c(const CommCallbackArg *arg)
+void Comm_OnInitialized(const CommCallbackArg *arg)
 {
     if (arg->result == 0) {
         u8 *mac;
