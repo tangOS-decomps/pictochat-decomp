@@ -11,8 +11,11 @@ turned up as a DSi system utility.
 ## Status
 
 <!-- progress:start -->
-**780 / 1551 functions matched (50.3%)**  `[##########----------]`  (9 more parked NONMATCHING - logic-correct, not byte-exact)
-43400 / 167020 bytes (26.0%)
+**788 / 1551 functions matched (50.8%)**  `[##########----------]`  (9 more parked NONMATCHING - logic-correct, not byte-exact)
+43928 / 167020 bytes (26.3%)
+
+**51 / 1551 functions named (3.3%)**  `[--------------------]`
+1394 / 167020 bytes (0.8%) under a real name in config/**/symbols.txt
 <!-- progress:end -->
 
 (regenerate with `python tools/progress.py --write-readme`; needs a local
