@@ -12,9 +12,15 @@ already publishes as unmatched-function context: boundaries and addresses, not c
     python tools/gen_symbols.py --check    # verify committed symbols match the export
 
 Run it (or --check) whenever the Ghidra export changes, then commit the two files.
+
+Names: the export only knows placeholders (FUN_xxxxxxxx). A row that already carries
+any other name in the committed table (written by tools/sync_names.py or tools/rename.py)
+keeps that name when its module+addr is still in the export, so regenerating never
+throws names away. Placeholder rows take the export's name.
 """
 import argparse
 import pathlib
+import re
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -22,6 +28,7 @@ CONFIG = REPO / "config"
 
 sys.path.insert(0, str(REPO / "tools"))
 import funcs as F  # noqa: E402
+import symnames as S  # noqa: E402
 
 # ARM9 hosts four modules (main/itcm/unk_autoload_0/unk_autoload_2), ARM7 one; src/ is
 # split by CPU, so the symbols files are too - one per CPU, module named per line.
@@ -35,13 +42,18 @@ def render(cpu: str) -> str:
         (f for f in F.load_funcs() if f["cpu"] == cpu and f.get("module")),
         key=lambda f: f["addr"],
     )
+    _, old = S.read_symbols(cpu)
+    # keep every name that is not a bare Ghidra default (FUN_<addr>), so tool-made
+    # names such as msl_runtime_02339e6c survive too and gen/sync never flip-flop
+    kept = {(r["module"], r["addr"]): r["name"] for r in old
+            if not re.fullmatch(r"(?:FUN|thunk_FUN|LAB|sub)_[0-9a-fA-F]{8}", r["name"])}
     lines = [
         "# name / module / addr / size for every Ghidra-known function on this CPU.",
         "# Boundaries only (no bytes); regenerate with tools/gen_symbols.py.",
     ]
     for f in rows:
         lines.append(
-            f"name={f['name']} module={f['module']} "
+            f"name={kept.get((f['module'], f['addr']), f['name'])} module={f['module']} "
             f"addr=0x{f['addr']:08x} size=0x{f['size']:x}"
         )
     return "\n".join(lines) + "\n"

@@ -11,6 +11,35 @@ is the subset that's genuinely portable and useful at this project's size:
 free-match generators, iteration aids, and the permuter bridge. This doc is
 the map of what exists and when to reach for each one.
 
+## What the gates check (updated 2026-11-28)
+
+- Byte compare (`match.py`, `fdiff.py`, `verify_batch.py`, `pr_linkcheck.py`):
+  every byte except the bytes a relocation occupies. Until 2026-11-28 whole
+  words were wildcarded, and a Thumb BL at a 2-mod-4 offset touches two words,
+  so 8 bytes went unchecked per such call. That let two files "match" that do
+  not (FUN_02331ad8: a 12-byte Thumb object, every word wildcarded, against ARM
+  code; FUN_02321fbc: an extra `ldr` beside a BL). The note further down that
+  the old alignment fix "can only have caused false rejections" was wrong.
+- Relocation targets: `tools/reloccheck.py --files <paths> | --base <commit> |
+  --all`. Per marker it finds the object function that byte-matches, then checks
+  every ARM b/bl/blx, Thumb bl/blx/b and pool word (ABS32 + addend, Thumb bit
+  tolerated) against the ROM. Names resolve via same-object functions, src
+  markers, symbols.txt, build/reloc_linkmap.json (link names seen on earlier
+  runs), an 8-hex address suffix, then a unique Class::Method key. Local data
+  (string literals, statics) is checked by content. Verdicts: TARGETS-OK,
+  WRONG-TARGET, UNRESOLVED (some slot unknown, none wrong), NOMATCH.
+- `verify_batch.py` and `pr_linkcheck.py` print that verdict beside the byte
+  verdict; WRONG-TARGET fails (verify_batch does not bank it), UNRESOLVED warns.
+  `pr_linkcheck.py` checks every marker in a file and no longer skips a named
+  marker for being absent from symbols.txt (module+addr is enough).
+- Not checked: a placeholder name that resolves by its address after the real
+  function got a new name (rulebook 10.1.20). Only a full link would catch it;
+  `rename.py` updates callers in the same step so it should not arise.
+- Names: `sync_names.py` (markers -> symbols.txt), `rename.py` (one rename or a
+  sheet, ledger in config/names_ledger.tsv), `progress.py` second bar = rows of
+  symbols.txt whose name is not a placeholder (`symnames.is_placeholder`).
+  `gen_symbols.py` keeps every non-default name when regenerating.
+
 ## The order to reach for things
 
 1. **`tools/sync_ledger.py --apply`** - run this first, always, after cloning
@@ -418,6 +447,10 @@ encoding was being byte-compared against a placeholder, guaranteeing a
 spurious 1-word mismatch no matter how correct the C was. `extract_func()`
 now adds both `o & ~3` and `(o+3) & ~3` per relocation, covering both
 words a straddling reloc can touch.
+
+(Superseded 2026-11-28: wildcarding the second word made 4 non-relocation
+bytes unchecked, which DID cause false acceptances; the gates now wildcard only
+the relocation's own bytes. See "What the gates check" at the top.)
 
 This can only have caused **false rejections**, never false acceptances -
 wildcarding too little makes the check stricter, not more lenient, so
@@ -1160,7 +1193,8 @@ you haven't cracked yet belongs in the normal matching loop, not here.
 
 ## tools/progress.py
 
-Regenerates the README's progress bar. Matched-function *count* is always
+Regenerates the README's progress block: the matched bar and, from
+config/**/symbols.txt alone, the named bar (rulebook 14.4.18). Matched-function *count* is always
 computable from committed `src/` alone; the total/percentage needs a local
 `extracted/pictochat_funcs.json` (the Ghidra function cache), since this
 project's `config/` never finished generating (unlike sm64ds-decomp, whose

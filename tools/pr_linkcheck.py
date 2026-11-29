@@ -11,13 +11,16 @@ itcm, unk_autoload_0, unk_autoload_2), and the header comment -- not the
 filename -- is the reliable symbol name (some files are named
 `<mangled-name>_<addr>.cpp`, not `<mangled-name>.cpp`).
 
-Unlike the sm64ds-decomp version, this CANNOT check relocation *destinations*:
-that needs config/**/relocs.txt, which doesn't exist yet for this title
-(`dsd init` doesn't complete here -- see config/README.md). So a function can
-compile byte-identical with a relocation slot pointed at the WRONG callee/
-global and this tool will still call it VERIFIED. It only proves the
-instruction words and reloc *positions* match, not reloc *targets*. Revisit
-once relocs.txt exists (tools/relocs.py would need porting too).
+The byte compare wildcards relocation slots, so on its own it cannot see a call
+to the wrong callee or a load of the wrong global. Every byte-identical function
+is therefore also run through tools/reloccheck.py, which decodes what the ROM
+holds at each relocation slot and compares it with the address the referenced
+symbol names (markers, symbols.txt, address-suffixed names, local data content).
+WRONG-TARGET fails the file; UNRESOLVED (a slot nothing could resolve) is shown
+as a warning in the detail column and does not fail.
+
+Every `// decomp:` marker in a file is checked, not only the first, and a marker
+whose name is not in symbols.txt is still checked when its module+addr is.
 
 Usage:
   python tools/pr_linkcheck.py                          # local branch vs origin/main
@@ -38,12 +41,24 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import match as M  # noqa: E402
+import reloccheck as RC  # noqa: E402
 from elftools.elf.elffile import ELFFile  # noqa: E402
 
 _HEADER_RE = re.compile(
     r"^//\s*decomp:\s*module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+name=(\S+)", re.MULTILINE)
 _SYM_LINE_RE = re.compile(
     r"^name=(\S+)\s+module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+size=0x([0-9a-fA-F]+)")
+
+
+def build_addr_index():
+    """{(module, addr)} of every function in config/*/symbols.txt."""
+    out = set()
+    for sf in glob.glob(str(REPO / "config" / "*" / "symbols.txt")):
+        for line in open(sf, encoding="utf-8"):
+            m = _SYM_LINE_RE.match(line.strip())
+            if m:
+                out.add((m.group(2), int(m.group(3), 16)))
+    return out
 
 
 def build_symbol_index():
@@ -79,7 +94,8 @@ def changed_src_files(args):
     keep = []
     for p in paths:
         p = p.strip()
-        if p.startswith("src/") and (p.endswith(".c") or p.endswith(".cpp")):
+        # an explicit --files list may name a scratch copy outside src/
+        if (p.startswith("src/") or args.files) and (p.endswith(".c") or p.endswith(".cpp")):
             keep.append(p)
     return keep
 
@@ -136,19 +152,31 @@ def resolve_flags(cfile: pathlib.Path, src_text: str, module: str) -> list[str]:
     return [flags]
 
 
+_ADDRS = None
+_RINDEX = None
+
+
 def check_file(path: str, idx: dict):
+    """One report per distinct `// decomp:` marker in the file."""
     cfile = REPO / path
     try:
         src_text = cfile.read_text(encoding="utf-8")
     except OSError as e:
-        return {"file": path, "symbol": None, "verdict": "UNRESOLVED",
-                "detail": f"cannot read file: {e}"}
+        return [{"file": path, "symbol": None, "verdict": "UNRESOLVED",
+                 "detail": f"cannot read file: {e}"}]
+    mks = RC.markers(src_text)
+    if not mks:
+        return [{"file": path, "symbol": None, "verdict": "UNRESOLVED",
+                 "detail": "no `// decomp: module=... addr=... name=...` header"}]
+    cache = {}
+    return [check_marker(path, cfile, src_text, module, addr, name, idx, cache)
+            for module, addr, name in mks]
 
-    header = _HEADER_RE.search(src_text)
-    if not header:
-        return {"file": path, "symbol": None, "verdict": "UNRESOLVED",
-                "detail": "no `// decomp: module=... addr=... name=...` header"}
-    module, addr, name = header.group(1), int(header.group(2), 16), header.group(3)
+
+def check_marker(path, cfile, src_text, module, addr, name, idx, cache):
+    global _ADDRS, _RINDEX
+    if _ADDRS is None:
+        _ADDRS = build_addr_index()
 
     if "// NONMATCHING:" in src_text:
         # Parked by tools/nonmatching.py: a logic-correct decompilation that is
@@ -158,7 +186,7 @@ def check_file(path: str, idx: dict):
         return {"file": path, "symbol": name, "verdict": "PARKED",
                 "detail": "parked `// NONMATCHING:` - not expected to reproduce byte-for-byte"}
 
-    if name not in idx:
+    if name not in idx and (module, addr) not in _ADDRS:
         # Not fatal -- Ghidra's boundary table isn't the size source of truth
         # (see below), just a sanity check that this isn't a typo'd/hallucinated
         # symbol name with no basis in the analysis at all.
@@ -182,7 +210,9 @@ def check_file(path: str, idx: dict):
         if found:
             break
         for version in M.PINNED:
-            obj = M.compile_c(cfile, version, flags)
+            if (version, flags) not in cache:
+                cache[(version, flags)] = M.compile_c(cfile, version, flags)
+            obj = cache[(version, flags)]
             if obj is None:
                 continue
             any_compiled = True
@@ -206,7 +236,7 @@ def check_file(path: str, idx: dict):
                     ok, ndiff = M.compare(cand_target, cand_code, cand_relocs, verbose=False)
                     extra = f"header names '{name}' but the object links as '{cand_name}'"
                     if best is None or ndiff < best[0]:
-                        best = (ndiff, version, flags, cand_name, cand_code, cand_relocs, cand_target, ok, extra)
+                        best = (ndiff, version, flags, cand_name, cand_code, cand_relocs, cand_target, ok, extra, obj)
                     if ok:
                         found = True
                         break
@@ -220,7 +250,7 @@ def check_file(path: str, idx: dict):
                 return {"file": path, "symbol": name, "verdict": "UNRESOLVED", "detail": str(e)}
             ok, ndiff = M.compare(target, code, relocs, verbose=False)
             if best is None or ndiff < best[0]:
-                best = (ndiff, version, flags, name, code, relocs, target, ok, "")
+                best = (ndiff, version, flags, name, code, relocs, target, ok, "", obj)
             if ok:
                 found = True
                 break
@@ -251,24 +281,39 @@ def check_file(path: str, idx: dict):
         return {"file": path, "symbol": name, "verdict": "COMPILE-FAIL",
                 "detail": "compiled, but no emitted symbol matched the header name or the target address"}
 
-    ndiff, version, flags, resolved_name, code, relocs, target, ok, extra = best
+    ndiff, version, flags, resolved_name, code, relocs, target, ok, extra, obj = best
     verdict = "VERIFIED" if ok else "NO-REPRO"
     detail_bits = [extra] if extra else []
+    reloc = None
     if not ok:
         detail_bits.append(f"{ndiff} word(s) differ from the extracted binary (closest: {version}, `{flags}`)")
-    return {"file": path, "symbol": resolved_name, "verdict": verdict,
+    else:
+        # Bytes matched with reloc slots wildcarded: now check where they point.
+        if _RINDEX is None:
+            _RINDEX = RC.Index()
+        elf = ELFFile(io.BytesIO(obj))
+        fsym = next((f for f in RC.obj_functions(elf) if f[0] == resolved_name), None)
+        if fsym is not None:
+            rv = RC.check_function(elf, fsym, module, addr, _RINDEX, {resolved_name: addr})
+            reloc = rv["verdict"]
+            if reloc != "TARGETS-OK":
+                detail_bits.append(RC.summary_line(rv))
+            if reloc == "WRONG-TARGET":
+                verdict = "WRONG-TARGET"
+    return {"file": path, "symbol": resolved_name, "verdict": verdict, "reloc": reloc,
             "detail": "; ".join(detail_bits), "addr": f"0x{addr:08x}", "module": module}
 
 
 _LABEL = {
-    "VERIFIED":     "✅ verified (compile + byte-identical; reloc *targets* not checked)",
+    "VERIFIED":     "✅ verified (compile + byte-identical; reloc targets checked, warnings in detail)",
+    "WRONG-TARGET": "bytes match but a call/branch/pool word points at the wrong address",
     "NO-REPRO":     "❌ near-miss (does NOT reproduce the binary)",
     "COMPILE-FAIL": "❌ compile failed",
     "UNRESOLVED":   "🔶 unresolved (no header / not in symbols.txt)",
     "PARKED":       "⏸️ parked NONMATCHING (logic-correct, not byte-exact by declaration)",
     "NO-TOOLCHAIN": "❌ could not validate (no pinned mwccarm on the build box)",
 }
-_FAIL = {"NO-REPRO", "COMPILE-FAIL", "NO-TOOLCHAIN"}
+_FAIL = {"NO-REPRO", "COMPILE-FAIL", "NO-TOOLCHAIN", "WRONG-TARGET"}
 
 
 def render_md(reports, bad):
@@ -293,9 +338,8 @@ def render_md(reports, bad):
             bits.append(f"{n_unres} unresolved")
         out.append(f"**{n} changed file(s): " + ", ".join(bits) + ".**")
     out.append("")
-    out.append("_Relocation **destinations** are not yet verified for this repo "
-                "(no config/**/relocs.txt) -- only instruction words and reloc "
-                "**positions**. See tools/pr_linkcheck.py docstring._")
+    out.append("_Relocation targets are checked by tools/reloccheck.py: WRONG-TARGET "
+                "fails, UNRESOLVED slots are listed as warnings in the detail column._")
     out += ["", "| File | Symbol | Result | Detail |", "|---|---|---|---|"]
     for r in reports:
         out.append(f"| `{r['file']}` | `{r['symbol'] or '?'}` | "
@@ -324,13 +368,14 @@ def main():
     print(f"link-checking {len(files)} changed src file(s) ...\n")
     reports, bad = [], []
     for path in files:
-        rep = check_file(path, idx)
-        reports.append(rep)
-        mark = {"VERIFIED": "ok     ", "NO-REPRO": "NOREPRO", "COMPILE-FAIL": "FAIL   ",
-                "UNRESOLVED": "?      "}.get(rep["verdict"], rep["verdict"])
-        print(f"  {mark} {path}  ({rep['symbol'] or '?'})" + (f" -- {rep['detail']}" if rep['detail'] else ""))
-        if rep["verdict"] in _FAIL:
-            bad.append((path, rep["verdict"]))
+        for rep in check_file(path, idx):
+            reports.append(rep)
+            mark = {"VERIFIED": "ok     ", "NO-REPRO": "NOREPRO", "COMPILE-FAIL": "FAIL   ",
+                    "UNRESOLVED": "?      ", "WRONG-TARGET": "WRONGTG"}.get(rep["verdict"], rep["verdict"])
+            rv = f" [relocs {rep['reloc']}]" if rep.get("reloc") else ""
+            print(f"  {mark} {path}  ({rep['symbol'] or '?'}){rv}" + (f" -- {rep['detail']}" if rep['detail'] else ""))
+            if rep["verdict"] in _FAIL:
+                bad.append((path, rep["verdict"]))
 
     if args.json:
         pathlib.Path(args.json).write_text(json.dumps(reports, indent=1))
