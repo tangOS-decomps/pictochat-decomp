@@ -102,3 +102,10 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0233178c	FUN_0233178c	OS_SetArenaHi	coined	
 2026-11-29	unk_autoload_0	0x02331798	FUN_02331798	OS_SetArenaLo	coined	
 2026-11-29	unk_autoload_0	0x02331554	FUN_02331554	OS_Init	coined	
+2026-11-29	unk_autoload_0	0x023317c4	FUN_023317c4	OS_EnableICacheForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x023317d4	FUN_023317d4	OS_DisableICacheForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x023317e4	FUN_023317e4	OS_EnableDCacheForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x023317f4	FUN_023317f4	OS_DisableDCacheForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x02331804	FUN_02331804	OS_SetDPermissionsForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x02331818	FUN_02331818	OS_EnableWriteBufferForProtectionRegion	coined	
+2026-11-29	unk_autoload_0	0x02331828	FUN_02331828	OS_DisableWriteBufferForProtectionRegion	coined	

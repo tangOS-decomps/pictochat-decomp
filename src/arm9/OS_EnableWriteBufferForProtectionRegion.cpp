@@ -1,11 +1,11 @@
 //cpp
-// decomp: module=unk_autoload_0 addr=0x02331818 name=FUN_02331818
+// decomp: module=unk_autoload_0 addr=0x02331818 name=OS_EnableWriteBufferForProtectionRegion
 // flags: -noThumb
 
 // Sets the given bits in CP15 c3,c0,0 - the domain access control register.
-// See FUN_023317c4.
+// See OS_EnableICacheForProtectionRegion.
 
-extern "C" void FUN_02331818(unsigned int mask) {
+extern "C" void OS_EnableWriteBufferForProtectionRegion(unsigned int mask) {
     unsigned int v;
     asm { mrc p15,0,v,c3,c0,0 }
     asm { orr v,v,mask }
