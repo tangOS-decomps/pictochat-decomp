@@ -7,7 +7,7 @@
 #define SEND_GROUPS     5
 #define SEND_GROUP_BITS 3
 
-BOOL FUN_0232b794(CommRing *ring, const void *src, u32 size);
+BOOL CommRing_Push(CommRing *ring, const void *src, u32 size);
 void Comm_DropLink(void);
 void Comm_SetState(int state);
 void CommSendQueue_Pump(void);
@@ -31,7 +31,7 @@ BOOL CommSendQueue_Add(u16 port, void *data, u16 size, u16 aidMask, void *arg)
             } else {
                 item.arg = NULL;
             }
-            if (!FUN_0232b794(&G_023bd878, &item, sizeof(item))) {
+            if (!CommRing_Push(&G_023bd878, &item, sizeof(item))) {
                 Comm_DropLink();
                 Comm_SetState(12);
             }
@@ -39,7 +39,7 @@ BOOL CommSendQueue_Add(u16 port, void *data, u16 size, u16 aidMask, void *arg)
     } else {
         item.aidMask = 1;
         item.arg = arg;
-        if (!FUN_0232b794(&G_023bd878, &item, sizeof(item))) {
+        if (!CommRing_Push(&G_023bd878, &item, sizeof(item))) {
             Comm_SetState(12);
         }
     }

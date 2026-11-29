@@ -4,7 +4,7 @@
 #pragma thumb on
 
 u16 CommLink_GetAid(void);
-BOOL FUN_0232b794(CommRing *ring, const void *src, u32 size);
+BOOL CommRing_Push(CommRing *ring, const void *src, u32 size);
 void Comm_DropLink(void);
 void Comm_SetState(int state);
 void CommPort_HostNextAnnounce(void);
@@ -14,7 +14,7 @@ void CommPort_OnHostData(const CommPortRecvArg *arg)
     if (CommLink_GetAid() != 0) {
         return;
     }
-    if (!FUN_0232b794(&G_023bd864, arg->data, arg->length)) {
+    if (!CommRing_Push(&G_023bd864, arg->data, arg->length)) {
         Comm_DropLink();
         Comm_SetState(12);
         return;
