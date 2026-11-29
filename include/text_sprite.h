@@ -1,0 +1,25 @@
+#ifndef TEXT_SPRITE_H
+#define TEXT_SPRITE_H
+
+#include "include/text_canvas.h"
+
+/* A line of text rendered into a TextCanvas and shown as a grid of OBJ cells. */
+typedef struct TextSprite {
+    u8 unk_0[8];            /* 0x00: canvas list link */
+    u16 width;              /* 0x08: text size in pixels */
+    u16 height;             /* 0x0a */
+    u16 cellWidth;          /* 0x0c */
+    u16 cellHeight;         /* 0x0e */
+    u32 objSize;            /* 0x10: OBJ shape | size attribute bits of one cell */
+    u16 charNo;             /* 0x14: first OBJ char name in VRAM */
+    u16 palette;            /* 0x16 */
+    u16 cellsX;             /* 0x18 */
+    u16 cellsY;             /* 0x1a */
+    u16 stringId;           /* 0x1c: 0xFFFF when the message table is used */
+    u16 messageId;          /* 0x1e */
+    void *messages;         /* 0x20 */
+    TextCanvas *canvas;     /* 0x24 */
+    u8 loaded;              /* 0x28: characters are in VRAM */
+} TextSprite;
+
+#endif

@@ -21,3 +21,15 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-28	unk_autoload_0	0x023212f8	FUN_023212f8	Input_GetTouchX	coined	returns the last touched x
 2026-11-28	unk_autoload_0	0x02321304	FUN_02321304	Input_GetTouchY	coined	returns the last touched y
 2026-11-28	unk_autoload_0	0x02321310	FUN_02321310	Input_EnableTouch	coined	sets input.touchEnabled = TRUE; NitroMain calls it right after loading the touch calibration
+2026-11-28	unk_autoload_0	0x0232131c	FUN_0232131c	TouchButton_Reset	coined	clears pressed/current to -1 and state; called before TouchButton_Update each screen
+2026-11-28	unk_autoload_0	0x02321328	FUN_02321328	TouchButton_Update	coined	tracks which button id the stylus pressed, whether it is still over it (HELD_ON/HELD_OFF) and RELEASED, from Input_GetTouchState
+2026-11-28	unk_autoload_0	0x023213c4	FUN_023213c4	TouchButton_WasTapped	coined	returns state==RELEASED && current==id: stylus lifted while still over button id
+2026-11-28	unk_autoload_0	0x023213d8	FUN_023213d8	TouchButton_GetState	coined	returns the TouchButton state if button id is the pressed one, else -1
+2026-11-28	unk_autoload_0	0x02321480	FUN_02321480	Math_AbsDiff	coined	returns |a-b|; TiledBitmap_DrawLine uses it to pick the major axis
+2026-11-28	unk_autoload_0	0x0232148c	FUN_0232148c	TiledBitmap_DrawLine	coined	steps the major axis one pixel at a time with a 20.12 fixed-point minor step, calling the 4bpp SetPixel at 02321408
+2026-11-28	unk_autoload_0	0x0232153c	FUN_0232153c	TiledBitmap_FillRect	coined	draws horizontal lines for each y from top to bottom via TiledBitmap_DrawLine
+2026-11-28	unk_autoload_0	0x02321568	FUN_02321568	BgScreenBuffer_Load	coined	switch on BG plane bit 1/2/4/8 and loads the 0x600-byte screen buffer G_0236d534 with the matching per-plane loader
+2026-11-28	unk_autoload_0	0x023215c8	FUN_023215c8	BgScreenBuffer_Get	coined	returns the shared screen buffer G_0236d534
+2026-11-28	unk_autoload_0	0x023215d0	FUN_023215d0	TextCanvas_GetMain	coined	sets isMainScreen=1 and pixels=G_0236db74 on canvas G_0236db34.main and returns it
+2026-11-28	unk_autoload_0	0x023215e4	FUN_023215e4	TextCanvas_GetSub	coined	same as TextCanvas_GetMain for the sub canvas with pixels=G_0237db74
+2026-11-28	unk_autoload_0	0x02321600	FUN_02321600	TextCanvas_Init	coined	resets canvas via 0232e084, applies user language, sets charBase from VRAM offset>>7, clears 0x10000-byte pixel buffer

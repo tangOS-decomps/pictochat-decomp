@@ -6,18 +6,18 @@
 
 #pragma thumb on
 extern "C" {
-extern int FUN_023215c8(void);
+extern int BgScreenBuffer_Get(void);
 extern void FUN_0233746c(int, int, int);
 extern void FUN_023314e8(int, int);
-extern void FUN_02321568(int);
+extern void BgScreenBuffer_Load(int);
 void FUN_02321db4(void)
 {
     int v;
     *(unsigned short *)0x0400100e = (*(unsigned short *)0x0400100e & 0x43) | 0x810;
-    v = FUN_023215c8();
+    v = BgScreenBuffer_Get();
     FUN_0233746c(0x8e008e, v, 0x600);
-    v = FUN_023215c8();
+    v = BgScreenBuffer_Get();
     FUN_023314e8(v, 0x600);
-    FUN_02321568(8);
+    BgScreenBuffer_Load(8);
 }
 }

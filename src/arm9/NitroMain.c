@@ -52,9 +52,9 @@ extern void FUN_02338df8(void *param, u16 rawX1, u16 rawY1, u8 dx1, u8 dy1, u16 
 extern void FUN_02338cbc(void *param);
 extern void Input_EnableTouch(void);
 extern void Oam_FinishFrame(void);
-extern void FUN_023215d0(void);
+extern void TextCanvas_GetMain(void);
 extern void FUN_02321770(void);
-extern void FUN_023215e4(void);
+extern void TextCanvas_GetSub(void);
 extern void FUN_02322b90(void);
 extern void FUN_0232d250(void);
 extern void FUN_0232d238(void);
@@ -129,9 +129,9 @@ void NitroMain(void)
 
     for (;;) {
         Oam_FinishFrame();
-        FUN_023215d0();
+        TextCanvas_GetMain();
         FUN_02321770();
-        FUN_023215e4();
+        TextCanvas_GetSub();
         FUN_02321770();
         FUN_02322b90();
 
