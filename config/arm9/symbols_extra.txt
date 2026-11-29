@@ -122,7 +122,6 @@ name=FUN_02332d56 module=unk_autoload_0 addr=0x02332d56 size=0x4 mode=thumb why=
 name=FUN_02332d5c module=unk_autoload_0 addr=0x02332d5c size=0x26 mode=thumb why=new-gap
 name=FUN_02332ee4 module=unk_autoload_0 addr=0x02332ee4 size=0x3a4 mode=thumb why=export-size-short: internal branch past 0x362
 name=FUN_02334500 module=unk_autoload_0 addr=0x02334500 size=0x26 mode=thumb why=new-data+ptr
-name=FUN_0233497a module=unk_autoload_0 addr=0x0233497a size=0x4 mode=thumb why=new-gap
 name=FUN_02335be4 module=unk_autoload_0 addr=0x02335be4 size=0x10 mode=arm why=new-gap
 name=FUN_02335bf4 module=unk_autoload_0 addr=0x02335bf4 size=0x1b0 mode=arm why=new-entry
 name=FUN_02336d70 module=unk_autoload_0 addr=0x02336d70 size=0x94 mode=thumb why=new-ptr
