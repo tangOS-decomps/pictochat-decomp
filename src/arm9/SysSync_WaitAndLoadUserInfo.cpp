@@ -12,6 +12,6 @@ extern "C" void SysSync_WaitAndLoadUserInfo(void)
             SVC_WaitByLoop(0x1000);
         } while (!(SYSSYNC_SHARED->flags & 0x4000));
     }
-    FUN_0232d2cc();
+    SysSync_LoadUserInfo();
     SysSync_SetFlags(0x8000);
 }

@@ -33,6 +33,7 @@ typedef struct SysSyncShared {
     vu32 unk_24;            // 0x24
     OSLockWord lock;        // 0x28: guards flags
     vu32 flags;             // 0x30
+    u8 unk_34[0x38];
 } SysSyncShared;
 
 // The lock and the flag word it guards, as one unit.
@@ -56,11 +57,74 @@ typedef struct SysSyncLocal {
 
 extern SysSyncLocal sysSyncLocal;
 
+// Copy of the NVRAM user settings the system leaves at 0x02fffc80.
+typedef struct UserInfoFlags {
+    u16 language : 3;
+    u16 gbaScreen : 1;
+    u16 backlightLevel : 2;
+    u16 autoBoot : 1;
+    u16 unk_7 : 2;
+    u16 settingsLost : 1;
+    u16 unk_10 : 6;
+} UserInfoFlags;
+
+typedef struct UserInfo {
+    u8 version;             // 0x00
+    u8 unk_01;
+    u8 favoriteColor;       // 0x02
+    u8 birthMonth;          // 0x03
+    u8 birthDay;            // 0x04
+    u8 unk_05[0x5f];
+    UserInfoFlags flags;    // 0x64
+    u8 unk_66[0xa];
+} UserInfo;
+
+#define USER_INFO ((UserInfo *)0x02fffc80)
+
+// Card pull-out check: the card's chip ID is re-read and compared with the
+// one recorded at boot (0x027ff800).
+typedef struct CardCheck {
+    u32 state;              // 0: idle, 1: ID command sent
+    u32 romCtrl;            // extra REG_CARD_CTRL bits for the command
+    u16 lockID;
+    u16 removed;
+} CardCheck;
+
+extern CardCheck cardCheck;
+
+#define REG_CARD_CTRL (*(vu32 *)0x040001a4)
+#define REG_CARD_DATA (*(vu32 *)0x04100010)
+#define BOOT_CARD_ID (*(u32 *)0x027ff800)
+
 void SysSync_SetFlags(u32 mask);
 void SysSync_ClearFlags(u32 mask);
 void SysSync_ReadShared(void);
 void SysSync_ApplyTouchCalibration(void);
-void FUN_0232d2cc(void);
+void SysSync_LoadUserInfo(void);
+int SysSync_IsCardCheckEnabled(void);
+int Nvram_ReadUserInfo(UserInfo *dst);
+void Card_SendChipIdCommand(void);
+void Card_SetCommand(const u32 *command);
+
+void msl_stub_023371d8(u8 mode);   // selects the shared WRAM bank mapping
+void SVC_FastCopy(const void *src, void *dst, u32 control);
+void SVC_CpuSet(const void *src, void *dst, u32 control);
+void SVC_WaitByLoop(s32 count);
+
+typedef struct SysSyncCallbacks {
+    void (*onHandOff)(void);
+} SysSyncCallbacks;
+
+extern SysSyncCallbacks *sysSyncCallbacks;
+
+void FUN_0232d36c(void);
+void SysSync_SendCommand(u32 command);
+int Card_IsCheckBusy(void);
+u16 Card_PollRemoved(void);
+void Card_WaitCheckIdle(void);
+void FUN_02336310(int arg);
+void FUN_0233746c(u32 value, void *dst, u32 size);  // 32-byte block fill
+void _ZN4CP1514FlushDataCacheEv(void);               // write back the whole data cache
 
 int FUN_02330938(int lockID, OSLockWord *lock, void (*ctrlFunc)(void));    // lock by word
 int FUN_02330998(int lockID, OSLockWord *lock, void (*ctrlFunc)(void));    // unlock by word
