@@ -418,7 +418,7 @@ name=FUN_0232b68c module=unk_autoload_0 addr=0x0232b68c size=0x4
 name=FUN_0232b690 module=unk_autoload_0 addr=0x0232b690 size=0x14
 name=FUN_0232b6a4 module=unk_autoload_0 addr=0x0232b6a4 size=0x8
 name=FUN_0232b6b0 module=unk_autoload_0 addr=0x0232b6b0 size=0x28
-name=FUN_0232b6d8 module=unk_autoload_0 addr=0x0232b6d8 size=0x6c
+name=CommChannel_ArmHostAlarms module=unk_autoload_0 addr=0x0232b6d8 size=0x6c
 name=CommRing_Init module=unk_autoload_0 addr=0x0232b74c size=0x26
 name=CommRing_Release module=unk_autoload_0 addr=0x0232b778 size=0x16
 name=FUN_0232b794 module=unk_autoload_0 addr=0x0232b794 size=0x58

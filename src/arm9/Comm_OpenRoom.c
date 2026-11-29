@@ -9,7 +9,7 @@ void FUN_023298d8(int unk);
 void Comm_SelectChannel(int room);
 void FUN_02329bd8(int state);
 void FUN_0232b6b0(u8 *entry);
-void FUN_0232b6d8(u8 *entry, int timeout);
+void CommChannel_ArmHostAlarms(u8 *entry, int timeout);
 void FUN_02329d0c(int unk);
 void FUN_02331ef0(void *alarm);
 void FUN_0232a0b8(void);
@@ -23,7 +23,7 @@ BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c)
         if (unk_1c != 0) {
             FUN_0232b6b0(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE);
         } else {
-            FUN_0232b6d8(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE, 500);
+            CommChannel_ArmHostAlarms(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE, 500);
             FUN_02329d0c(0);
         }
         G_023bd60c.phase = 0;
