@@ -8,12 +8,12 @@ typedef struct UnkParam_02339a24 {
     u32 unk_8 : 24;
 } UnkParam_02339a24;
 
-extern "C" void FUN_02339a24(UnkParam_02339a24 *param);
+extern "C" void RTCi_SetRegAdjust(UnkParam_02339a24 *param);
 
 extern "C" void FUN_0232d36c(void)
 {
     UnkParam_02339a24 param;
 
     param.value = *(u8 *)0x02fffce7;
-    FUN_02339a24(&param);
+    RTCi_SetRegAdjust(&param);
 }

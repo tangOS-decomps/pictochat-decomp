@@ -130,8 +130,8 @@ int Nvram_ReadUserInfo(UserInfo *dst);
 void Card_SendChipIdCommand(void);
 void Card_SetCommand(const u32 *command);
 
-void msl_stub_023371d8(u8 mode);   // selects the shared WRAM bank mapping
-void SVC_FastCopy(const void *src, void *dst, u32 control);
+void MI_SetWramBank(u8 mode);   // selects the shared WRAM bank mapping
+void SVC_CpuSetFast(const void *src, void *dst, u32 control);
 void SVC_CpuSet(const void *src, void *dst, u32 control);
 void SVC_WaitByLoop(s32 count);
 
@@ -147,8 +147,8 @@ void SysSync_SendCommand(u32 command);
 int Card_IsCheckBusy(void);
 u16 Card_PollRemoved(void);
 void Card_WaitCheckIdle(void);
-void FUN_02336310(int arg);
-void FUN_0233746c(u32 value, void *dst, u32 size);  // 32-byte block fill
+void GX_VBlankIntr(int arg);
+void MIi_CpuClearFast(u32 value, void *dst, u32 size);  // 32-byte block fill
 void DC_StoreAll(void);
 void DC_InvalidateRange(void *start, u32 size);
 

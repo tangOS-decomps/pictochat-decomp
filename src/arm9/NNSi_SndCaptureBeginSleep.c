@@ -10,8 +10,8 @@ void NNSi_SndCaptureBeginSleep(void *arg)
     if (!info->active)
         return;
 
-    FUN_02337784(info->chBitMask, info->capBitMask, info->alarmNo >= 0 ? 1 << info->alarmNo : 0, 0);
-    commandTag = FUN_02337cac();
-    FUN_02337b54(SND_COMMAND_BLOCK);
-    FUN_02337c68(commandTag);
+    SND_StopTimer(info->chBitMask, info->capBitMask, info->alarmNo >= 0 ? 1 << info->alarmNo : 0, 0);
+    commandTag = SND_GetCurrentCommandTag();
+    SND_FlushCommand(SND_COMMAND_BLOCK);
+    SND_WaitForCommandProc(commandTag);
 }

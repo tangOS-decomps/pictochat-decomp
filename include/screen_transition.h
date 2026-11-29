@@ -23,7 +23,7 @@ extern "C" {
 #endif
 u16 Math_RatioFx4(int numerator, int denominator);
 u16 Math_RemainingRatioFx4(int value, int total);
-void FUN_02336428(vu16 *reg, int plane1, int plane2, int ev1, int ev2);
+void G2x_SetBlendAlpha_(vu16 *reg, int plane1, int plane2, int ev1, int ev2);
 #ifdef __cplusplus
 }
 #endif

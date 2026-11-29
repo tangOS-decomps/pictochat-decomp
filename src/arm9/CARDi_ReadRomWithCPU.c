@@ -18,7 +18,7 @@ extern CARDiRomStatics G_023c10c4;
 extern u32 G_023c1100[CARD_ROM_PAGE_SIZE / sizeof(u32)];
 
 void CARDi_StartReadPage(u32 offset);
-void FUN_02337584(const void *src, void *dst, u32 size);
+void MI_CpuCopy8(const void *src, void *dst, u32 size);
 
 // The CARD library was built with loop rotation off.
 #pragma opt_rotateloops off
@@ -65,7 +65,7 @@ int CARDi_ReadRomWithCPU(void *userdata, void *buffer, u32 offset, u32 length)
             len = CARD_ROM_PAGE_SIZE - mod;
             if (length <= len)
                 len = length;
-            FUN_02337584((u8 *)G_023c1100 + mod, buffer, len);
+            MI_CpuCopy8((u8 *)G_023c1100 + mod, buffer, len);
         }
         buffer = (u8 *)buffer + len;
         length -= len;

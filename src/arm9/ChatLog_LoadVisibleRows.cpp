@@ -20,11 +20,11 @@ extern "C" {
 
 int ChatLog_IndexToPosition(int index);
 int ChatLog_PrevIndex(int index);
-void FUN_02336c1c(const void *src, u32 offset, u32 size);
-void FUN_02336ac8(const void *src, u32 offset, u32 size);
-u8 *FUN_023366e8(void);
-u8 *FUN_023364f0(void);
-void FUN_0233746c(u32 value, void *dest, u32 size);
+void GX_LoadBG1Char(const void *src, u32 offset, u32 size);
+void GX_LoadBG2Scr(const void *src, u32 offset, u32 size);
+u8 *G2_GetBG1CharPtr(void);
+u8 *G2_GetBG2ScrPtr(void);
+void MIi_CpuClearFast(u32 value, void *dest, u32 size);
 
 void ChatLog_LoadVisibleRows(void)
 {
@@ -38,12 +38,12 @@ void ChatLog_LoadVisibleRows(void)
     for (row = 0; row < VISIBLE_ROWS; row++) {
         if (position >= 0) {
             CP15::FlushDataCache((u32)(images + index * ROW_CHAR_BYTES), ROW_CHAR_BYTES);
-            FUN_02336c1c(images + index * ROW_CHAR_BYTES, (24 - row) * ROW_CHAR_BYTES, ROW_CHAR_BYTES);
+            GX_LoadBG1Char(images + index * ROW_CHAR_BYTES, (24 - row) * ROW_CHAR_BYTES, ROW_CHAR_BYTES);
             CP15::FlushDataCache((u32)(maps + index * ROW_MAP_BYTES), ROW_MAP_BYTES);
-            FUN_02336ac8(maps + index * ROW_MAP_BYTES, (24 - row) * ROW_MAP_BYTES, ROW_MAP_BYTES);
+            GX_LoadBG2Scr(maps + index * ROW_MAP_BYTES, (24 - row) * ROW_MAP_BYTES, ROW_MAP_BYTES);
         } else {
-            FUN_0233746c(0, FUN_023366e8() + (24 - row) * ROW_CHAR_BYTES, ROW_CHAR_BYTES);
-            FUN_0233746c(0, FUN_023364f0() + (24 - row) * ROW_MAP_BYTES, ROW_MAP_BYTES);
+            MIi_CpuClearFast(0, G2_GetBG1CharPtr() + (24 - row) * ROW_CHAR_BYTES, ROW_CHAR_BYTES);
+            MIi_CpuClearFast(0, G2_GetBG2ScrPtr() + (24 - row) * ROW_MAP_BYTES, ROW_MAP_BYTES);
         }
         index = ChatLog_PrevIndex(index);
         position--;

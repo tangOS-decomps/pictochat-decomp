@@ -8,9 +8,9 @@ extern void MIi_UncompressBackward(void);
 extern void do_autoload(void);
 extern void init_cp15(void);
 extern void OS_IrqHandler(void);
-extern void FUN_023361fc(void);
+extern void _fp_init(void);
 extern void NitroStartUp(void);
-extern void FUN_02336200(void);
+extern void __call_static_initializers(void);
 extern void NitroMain(void);
 
 asm void _start(void)
@@ -82,9 +82,9 @@ flush_bss:
     add     r1, r1, #0x3c
     ldr     r0, =OS_IrqHandler
     str     r0, [r1]
-    bl      FUN_023361fc
+    bl      _fp_init
     bl      NitroStartUp
-    blx     FUN_02336200
+    blx     __call_static_initializers
     ldr     r1, =NitroMain
     ldr     lr, =0x023FEE00
     bx      r1

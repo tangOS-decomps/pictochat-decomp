@@ -2,7 +2,7 @@
 #include "include/sound.h"
 
 extern u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(int player);
-extern u32 FUN_02337ed0(void);
+extern u32 SND_GetChannelStatus(void);
 
 BOOL Sound_IsBusy(void)
 {
@@ -13,7 +13,7 @@ BOOL Sound_IsBusy(void)
         playing += NNS_SndPlayerCountPlayingSeqByPlayerNo(player);
     }
 
-    if ((FUN_02337ed0() & 0xFFF5) || playing) {
+    if ((SND_GetChannelStatus() & 0xFFF5) || playing) {
         return TRUE;
     }
     return FALSE;

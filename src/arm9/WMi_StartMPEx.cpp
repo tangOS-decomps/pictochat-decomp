@@ -33,14 +33,14 @@ extern "C" int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufS
     }
 
     WMi_SetCallbackTable(WM_APIID_START_MP, callback);
-    FUN_02337440(0, &req, sizeof(req));
+    MIi_CpuClear32(0, &req, sizeof(req));
     req.apiid = WM_APIID_START_MP;
     req.recvBuf = (u32 *)recvBuf;
     req.recvBufSize = recvBufSize / 2;
     req.sendBuf = (u32 *)sendBuf;
     req.sendBufSize = sendBufSize;
-    FUN_02337440(0, req.param, sizeof(req.param));
-    FUN_02337454(tmpParam, &req.tmpParam, sizeof(req.tmpParam));
+    MIi_CpuClear32(0, req.param, sizeof(req.param));
+    MIi_CpuCopy32(tmpParam, &req.tmpParam, sizeof(req.tmpParam));
     result = WMi_SendCommandDirect(&req, sizeof(req));
     if (result != WM_ERRCODE_SUCCESS)
         return result;

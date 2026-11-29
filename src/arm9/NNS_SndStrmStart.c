@@ -3,10 +3,10 @@
 
 void NNS_SndStrmStart(NNSSndStrm *stream)
 {
-    FUN_02337768(stream->chBitFlag, 0, 1 << stream->alarmNo, 0);
+    SND_StartTimer(stream->chBitFlag, 0, 1 << stream->alarmNo, 0);
     if (!stream->startFlag) {
-        FUN_0233984c(&stream->preSleepCallback);
-        FUN_02339864(&stream->postSleepCallback);
+        PM_PrependPreSleepCallback(&stream->preSleepCallback);
+        PM_AppendPostSleepCallback(&stream->postSleepCallback);
         stream->startFlag = TRUE;
     }
 }

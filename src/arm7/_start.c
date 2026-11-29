@@ -6,7 +6,7 @@
 extern void do_autoload(void);
 extern void detect_main_memory_size(void);
 extern unsigned int G_022c0234[];  /* crt0 module params (_start_ModuleParams) */
-extern unsigned char G_022c024c[];  /* end of the static image (SDK_STATIC_BSS_END) */
+extern unsigned char Boot_CopyWords[];  /* end of the static image (SDK_STATIC_BSS_END) */
 extern void FUN_037f800c(void);  /* main entry, Thumb, in WRAM */
 
 asm void _start(void)
@@ -17,7 +17,7 @@ asm void _start(void)
 
         // Clear ARM7 WRAM from the end of the static image (or its base) up to
         // the stack area at 0x0380ff00.
-        ldr     r1, =G_022c024c
+        ldr     r1, =Boot_CopyWords
         mov     r0, #0x03800000
         cmp     r0, r1
         movpl   r1, r0

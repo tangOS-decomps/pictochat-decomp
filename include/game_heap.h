@@ -18,8 +18,8 @@ extern "C" {
 #endif
 /* Expanded-heap create, destroy and aligned allocate. */
 void *NNS_FndCreateExpHeapEx(void *start, u32 size, u16 options);
-void FUN_0232e5c0(void *heap);
-void *FUN_0232e5c8(void *heap, u32 size, int alignment);
+void NNS_FndDestroyExpHeap(void *heap);
+void *NNS_FndAllocFromExpHeapEx(void *heap, u32 size, int alignment);
 
 void Heap_Init(void);
 void Heap_Destroy(void);

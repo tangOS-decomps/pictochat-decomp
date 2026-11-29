@@ -10,7 +10,7 @@ void FlushDataCache(u32 addr, u32 size);
 
 extern "C" {
 
-void FUN_0233746c(u32 value, void *dest, u32 size);
+void MIi_CpuClearFast(u32 value, void *dest, u32 size);
 void OS_CreateAlarm(void *alarm);
 
 void CommChannel_Init(CommChannel *channel, int id, int capacity)
@@ -26,7 +26,7 @@ void CommChannel_Init(CommChannel *channel, int id, int capacity)
         size = capacity * sizeof(CommHost);
         channel->hosts = (CommHost *)CommAlloc_023bd5fc(size, 0x20);
         channel->alarms = (u8 *)CommAlloc_023bd5fc(capacity * COMM_ALARM_SIZE, 0x20);
-        FUN_0233746c(0, channel->hosts, size);
+        MIi_CpuClearFast(0, channel->hosts, size);
         CP15::FlushDataCache((u32)channel->hosts, size);
         for (i = 0; i < capacity; i++) {
             OS_CreateAlarm(channel->alarms + i * COMM_ALARM_SIZE);

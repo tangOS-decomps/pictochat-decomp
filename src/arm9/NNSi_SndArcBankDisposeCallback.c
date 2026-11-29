@@ -4,6 +4,6 @@
 void NNSi_SndArcBankDisposeCallback(void *mem, u32 size, u32 data1, u32 data2)
 {
     NNSi_SndArcDisposeFileAddress(mem, (NNSSndArc *)data1, data2);
-    FUN_02337894(mem, (u8 *)mem + size);
-    FUN_02338020(mem);
+    SND_InvalidateBank(mem, (u8 *)mem + size);
+    SND_DestroyBank(mem);
 }

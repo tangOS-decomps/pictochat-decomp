@@ -8,7 +8,7 @@ void NameTagCache_Init(void)
 {
     int i;
 
-    FUN_0233746c(0, G_0239f15c, sizeof(G_0239f15c));
+    MIi_CpuClearFast(0, G_0239f15c, sizeof(G_0239f15c));
     for (i = 0; i < NAME_TAG_CACHE_SIZE; i++) {
         TextSprite_Create(TextCanvas_GetMain(), &G_0239f15c[i].sprite, G_0233b99c, 1);
     }

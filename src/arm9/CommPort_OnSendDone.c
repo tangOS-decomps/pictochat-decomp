@@ -42,7 +42,7 @@ extern char *G_02369d04;        /* pool 0x0232c094 */
 
 extern int CommRing_IsEmpty(void *);
 extern void CommRing_Pop(void *, void *, int);
-extern void FUN_02337584(const void *src, void *dst, int len);
+extern void MI_CpuCopy8(const void *src, void *dst, int len);
 extern void CommSendQueue_Add(int, void *, u16, int, void *);
 extern int CommLink_GetAid(void);
 extern void CommPort_HostNextAnnounce(void);
@@ -59,7 +59,7 @@ void CommPort_OnSendDone(struct Msg *msg)
                 return;
             G_023bd814.resend = 1;
             CommRing_Pop(G_023bd854, G_023bd814.buf, 0xac);
-            FUN_02337584(G_023bd814.buf, &hdr, 0xc);
+            MI_CpuCopy8(G_023bd814.buf, &hdr, 0xc);
             CommSendQueue_Add(0xe, G_023bd814.buf, 0xac, 0xffff, (void *)CommPort_OnSendDone);
             return;
         }
@@ -79,7 +79,7 @@ void CommPort_OnSendDone(struct Msg *msg)
             return;
         }
         if (CommLink_GetAid() == 0) {
-            FUN_02337584(msg->data, &hdr, 0xc);
+            MI_CpuCopy8(msg->data, &hdr, 0xc);
             G_023bd814.base = hdr.cursor;
         }
         FUN_0232becc();

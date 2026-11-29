@@ -15,7 +15,7 @@ extern "C" void SysSync_Init(SysSyncCallbacks *callbacks)
     sysSyncLocal.shared = SYSSYNC_SHARED;
     sysSyncLocal.userInfo = (void *)0x02fffc80;
     REG_EXMEMCNT |= 0x8000;
-    msl_stub_023371d8(3);
+    MI_SetWramBank(3);
     zero = 0;  // fill source for the clear below
     SVC_CpuSetFast(&zero, SYSSYNC_SHARED, 0x01000000 | sizeof(SysSyncShared) / 4);
     sysSyncCallbacks = callbacks;

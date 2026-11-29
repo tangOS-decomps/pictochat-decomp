@@ -6,7 +6,7 @@
 void Heap_Destroy(void)
 {
     if (G_0238ef04.heap != NULL) {
-        FUN_0232e5c0(G_0238ef04.heap);
+        NNS_FndDestroyExpHeap(G_0238ef04.heap);
         G_0238ef04.heap = NULL;
     }
 }

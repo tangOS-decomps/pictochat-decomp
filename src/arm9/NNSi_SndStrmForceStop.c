@@ -9,14 +9,14 @@ void NNSi_SndStrmForceStop(NNSSndStrm *stream)
     u32 commandTag;
 
     if (stream->startFlag) {
-        FUN_02337784(stream->chBitFlag, 0, 1 << stream->alarmNo, 0);
-        FUN_02339890(&stream->preSleepCallback);
-        FUN_023398a0(&stream->postSleepCallback);
+        SND_StopTimer(stream->chBitFlag, 0, 1 << stream->alarmNo, 0);
+        PM_DeletePreSleepCallback(&stream->preSleepCallback);
+        PM_DeletePostSleepCallback(&stream->postSleepCallback);
         stream->startFlag = FALSE;
 
-        commandTag = FUN_02337cac();
-        FUN_02337b54(SND_COMMAND_BLOCK);
-        FUN_02337c68(commandTag);
+        commandTag = SND_GetCurrentCommandTag();
+        SND_FlushCommand(SND_COMMAND_BLOCK);
+        SND_WaitForCommandProc(commandTag);
     }
     NNSi_SndStrmShutdown(stream);
 }

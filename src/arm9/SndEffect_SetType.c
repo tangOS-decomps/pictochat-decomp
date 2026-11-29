@@ -14,10 +14,10 @@ void SndEffect_SetType(int type)
         return;
 
     if (sSndEffect.type == SND_EFFECT_TYPE_1)
-        FUN_0233791c(0);
+        SND_SetSurroundDecay(0);
 
     enabled = OS_DisableInterrupts();
-    FUN_0233740c(0, sSndEffect.work, sizeof(sSndEffect.work));
+    MIi_CpuClear16(0, sSndEffect.work, sizeof(sSndEffect.work));
     sSndEffect.type = type;
 
     switch (type) {
@@ -41,5 +41,5 @@ void SndEffect_SetType(int type)
     OS_RestoreInterrupts(enabled);
 
     if (type == SND_EFFECT_TYPE_1)
-        FUN_0233791c(SURROUND_DECAY);
+        SND_SetSurroundDecay(SURROUND_DECAY);
 }

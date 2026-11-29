@@ -33,9 +33,9 @@ extern ColorCycleState G_0238ede0;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void FUN_02336404(vu16 *reg, int brightness);
+void GXx_SetMasterBrightness_(vu16 *reg, int brightness);
 int FUN_02334564(char *buffer, const char *format, ...);
-void FUN_02328e04(int paletteNumber);
+void ColorCycle_LoadColor(int paletteNumber);
 #ifdef __cplusplus
 }
 #endif

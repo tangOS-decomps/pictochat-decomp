@@ -19,8 +19,8 @@ u8 *DrawCanvas_FindUsedBands(u8 *pixels, int *bandCount, BOOL skipNameTag)
     int nameTagSize = ((NameTag_GetWidth() & ~7) + DRAW_AREA_LEFT) / 8 * 32;
 
     if (skipNameTag) {
-        FUN_0233746c(0, pixels, nameTagSize);
-        FUN_0233746c(0, pixels + CANVAS_TILE_ROW_SIZE, nameTagSize);
+        MIi_CpuClearFast(0, pixels, nameTagSize);
+        MIi_CpuClearFast(0, pixels + CANVAS_TILE_ROW_SIZE, nameTagSize);
     }
 
     *bandCount = CANVAS_BAND_COUNT;

@@ -24,5 +24,5 @@ extern "C" void DrawCanvas_InitScreenMap(void)
         }
     }
     CP15::FlushDataCache((u32)G_0239c114, sizeof(G_0239c114));
-    FUN_02336a84(G_0239c114, 0, sizeof(G_0239c114));
+    GXS_LoadBG1Scr(G_0239c114, 0, sizeof(G_0239c114));
 }

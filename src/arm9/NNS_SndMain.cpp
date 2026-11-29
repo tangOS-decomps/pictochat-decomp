@@ -9,10 +9,10 @@ extern "C" void NNSi_SndArcStrmMain(void);
 // streams, then send the commands they queued.
 extern "C" void NNS_SndMain(void)
 {
-    while (FUN_02337a28(SND_COMMAND_NOBLOCK) != NULL) {
+    while (SND_RecvCommandReply(SND_COMMAND_NOBLOCK) != NULL) {
     }
     NNSi_SndPlayerMain();
     NNSi_SndCaptureMain();
     NNSi_SndArcStrmMain();
-    FUN_02337b54(SND_COMMAND_NOBLOCK);
+    SND_FlushCommand(SND_COMMAND_NOBLOCK);
 }

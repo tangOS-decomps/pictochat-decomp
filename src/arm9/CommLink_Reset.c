@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void FUN_023374f0(void *dest, u8 value, u32 size);
+void MI_CpuFill8(void *dest, u8 value, u32 size);
 void CommPort_Reset(void);
 void CommSendQueue_Clear(void);
 
@@ -28,7 +28,7 @@ void CommLink_Reset(void)
     G_023bd698.tickLo = 0;
     G_023bd698.tickHi = 0;
     G_023bd698.unk_58 = 0;
-    FUN_023374f0(&zero, 0, sizeof(zero));
+    MI_CpuFill8(&zero, 0, sizeof(zero));
     for (i = 0; i < COMM_PEER_COUNT; i++) {
         none = zero;
         G_023bd7b4[i] = none;

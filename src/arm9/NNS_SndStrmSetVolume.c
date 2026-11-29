@@ -8,8 +8,8 @@ void NNS_SndStrmSetVolume(NNSSndStrm *stream, int volume)
     stream->volume = volume;
     for (i = 0; i < stream->numChannels; i++) {
         int chNo = stream->chNo[i];
-        int chVolume = FUN_02337f4c(stream->volume + sStrmChannel[chNo].volume);
+        int chVolume = SND_CalcChannelVolume(stream->volume + sStrmChannel[chNo].volume);
 
-        FUN_02337848(1 << chNo, chVolume & 0xff, chVolume >> 8);
+        SND_SetChannelVolume(1 << chNo, chVolume & 0xff, chVolume >> 8);
     }
 }

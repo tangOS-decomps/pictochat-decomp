@@ -8,9 +8,9 @@
 extern u16 G_023c0b10;
 #define OSi_IsInitReset G_023c0b10
 
-void FUN_023381f8(void);                                    // PXI_Init
-BOOL FUN_023382f8(int tag, int proc);                       // PXI_IsCallbackReady
-void FUN_023382ac(int tag, void (*callback)(u32 tag, u32 data, BOOL err));  // PXI_SetFifoRecvCallback
+void PXI_Init(void);                                    // PXI_Init
+BOOL PXI_IsCallbackReady(int tag, int proc);                       // PXI_IsCallbackReady
+void PXI_SetFifoRecvCallback(int tag, void (*callback)(u32 tag, u32 data, BOOL err));  // PXI_SetFifoRecvCallback
 void OSi_CommonCallback(u32 tag, u32 data, BOOL err);
 
 // Waits for the ARM7 side of the OS PXI channel and listens on it for the
@@ -21,8 +21,8 @@ void OS_InitReset(void)
         return;
 
     OSi_IsInitReset = TRUE;
-    FUN_023381f8();
-    while (!FUN_023382f8(PXI_FIFO_TAG_OS, PXI_PROC_ARM7))
+    PXI_Init();
+    while (!PXI_IsCallbackReady(PXI_FIFO_TAG_OS, PXI_PROC_ARM7))
         ;
-    FUN_023382ac(PXI_FIFO_TAG_OS, OSi_CommonCallback);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_OS, OSi_CommonCallback);
 }

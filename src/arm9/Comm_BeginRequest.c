@@ -4,7 +4,7 @@
 #pragma thumb on
 
 void Comm_ForceState(int unk);
-int FUN_0232cae8(CommCallback callback);
+int WM_Reset(CommCallback callback);
 void Comm_SetState(int state);
 
 void Comm_BeginRequest(CommCallback callback, BOOL force)
@@ -19,7 +19,7 @@ void Comm_BeginRequest(CommCallback callback, BOOL force)
     } else if (Comm_GetState() >= 12) {
         return;
     }
-    result = FUN_0232cae8(callback);
+    result = WM_Reset(callback);
     G_023bd5e0.unk_10 = 1;
     if (result != 2) {
         Comm_SetState(12);

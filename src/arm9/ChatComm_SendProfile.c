@@ -33,8 +33,8 @@ BOOL CommPort_CanSend(void);
 void DC_StoreRange(const void *start, u32 size);
 const u8 *Comm_GetMacAddress(void);
 BOOL CommPort_Send(const void *data, u32 size);
-void FUN_0233746c(u32 value, void *dest, u32 size);
-void FUN_02337584(const void *src, void *dest, u32 size);
+void MIi_CpuClearFast(u32 value, void *dest, u32 size);
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void wcsncpy(u16 *dest, const u16 *src, u32 length);
 u16 *Owner_LoadNickname(void);
 u16 *Owner_LoadComment(void);
@@ -46,8 +46,8 @@ BOOL ChatComm_SendProfile(BOOL leaving)
 
     if (CommPort_CanSend()) {
         packet = (ProfilePacket *)G_023a1500;
-        FUN_0233746c(0, packet, COMM_BUFFER_SIZE);
-        FUN_02337584(Comm_GetMacAddress(), packet->macAddress, sizeof(packet->macAddress));
+        MIi_CpuClearFast(0, packet, COMM_BUFFER_SIZE);
+        MI_CpuCopy8(Comm_GetMacAddress(), packet->macAddress, sizeof(packet->macAddress));
         packet->type = PACKET_PROFILE;
         if (leaving) {
             packet->joining = FALSE;

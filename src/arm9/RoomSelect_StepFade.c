@@ -22,7 +22,7 @@ BOOL RoomSelect_StepFade(void)
 
     fadeIn = Math_RatioFx4(G_0239be54.fadeStep, FADE_STEPS);
     fadeOut = Math_RemainingRatioFx4(G_0239be54.fadeStep, FADE_STEPS);
-    FUN_02336428(REG_DB_BLDCNT, BLEND_PLANE_OBJ, BLEND_PLANE_BGS, fadeOut, fadeIn);
+    G2x_SetBlendAlpha_(REG_DB_BLDCNT, BLEND_PLANE_OBJ, BLEND_PLANE_BGS, fadeOut, fadeIn);
     ButtonBar_Update();
     Dialog_Update();
     FUN_02325040();

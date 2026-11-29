@@ -31,7 +31,7 @@ typedef struct NNSSndHeap {
     NNSFndList sectionList;             // 0x04
 } NNSSndHeap;
 
-void FUN_0232e708(NNSiFndHeapHead *frmHeap);       // NNS_FndDestroyFrmHeap (no symbol row)
+void NNS_FndDestroyFrmHeap(NNSiFndHeapHead *frmHeap);       // NNS_FndDestroyFrmHeap (no symbol row)
 
 BOOL NNSi_SndHeapInit(NNSSndHeap *heap, NNSiFndHeapHead *frmHeap);
 BOOL NNSi_SndHeapNewSection(NNSSndHeap *heap);

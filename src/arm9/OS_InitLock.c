@@ -22,7 +22,7 @@ void OS_InitLock(void)
 
     ((u32 *)HW_LOCK_ID_FLAG_MAIN)[0] = 0xffffffff;
     ((u32 *)HW_LOCK_ID_FLAG_MAIN)[1] = 0xffff0000;
-    FUN_02337440(0, (void *)HW_SHARED_LOCK_BUF, HW_CTRDG_LOCK_BUF - HW_SHARED_LOCK_BUF);
+    MIi_CpuClear32(0, (void *)HW_SHARED_LOCK_BUF, HW_CTRDG_LOCK_BUF - HW_SHARED_LOCK_BUF);
 
     // Hand the card and cartridge buses to the ARM7.
     reg_MI_EXMEMCNT |= REG_MI_EXMEMCNT_CP_MASK;

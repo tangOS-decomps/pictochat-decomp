@@ -13,14 +13,14 @@ void FlushDataCache(u32 addr, u32 size);
 }
 
 extern "C" {
-extern void FUN_0233740c(u16 value, void *dest, u32 size);
+extern void MIi_CpuClear16(u16 value, void *dest, u32 size);
 
 void Keyboard_BuildScreenMap(u16 *screen, int palette, int firstTile)
 {
     int col;
     int row;
 
-    FUN_0233740c(KEYBOARD_BLANK_TILE, screen, 0x800);
+    MIi_CpuClear16(KEYBOARD_BLANK_TILE, screen, 0x800);
     for (row = 0; row < KEYBOARD_ROWS; row++) {
         for (col = 0; col < KEYBOARD_COLUMNS; col++)
             screen[row * SCREEN_WIDTH_TILES + col] = (palette << 12) | (firstTile + row * KEYBOARD_COLUMNS + col);

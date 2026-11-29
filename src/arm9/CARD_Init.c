@@ -7,7 +7,7 @@
 extern u32 G_023c10d0;
 
 u32 OS_GetBootType(void);
-void FUN_02337584(const void *src, void *dst, u32 size);    // MI_CpuCopy8
+void MI_CpuCopy8(const void *src, void *dst, u32 size);    // MI_CpuCopy8
 void CARDi_ResetLockOwner(void);
 void CARDi_TaskThread(void *arg);
 void CARDi_InitCommand(void);
@@ -26,7 +26,7 @@ void CARD_Init(void)
 
     // Keep a copy of the ROM header from the boot card.
     if (OS_GetBootType() == OS_BOOTTYPE_ROM)
-        FUN_02337584((void *)0x02fffe00, (void *)0x02fffa80, 0x160);
+        MI_CpuCopy8((void *)0x02fffe00, (void *)0x02fffa80, 0x160);
 
     cmn->src = 0;
     cmn->dst = 0;

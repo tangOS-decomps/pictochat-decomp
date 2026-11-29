@@ -15,7 +15,7 @@ int WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg)
     WMPortRecvCallback cb_Port;
 
     if (callback != NULL) {
-        FUN_023374f0(&cb_Port, 0, sizeof(WMPortRecvCallback));
+        MI_CpuFill8(&cb_Port, 0, sizeof(WMPortRecvCallback));
         cb_Port.apiid = WM_APIID_PORT_RECV;
         cb_Port.errcode = WM_ERRCODE_SUCCESS;
         cb_Port.state = WM_STATECODE_PORT_INIT;

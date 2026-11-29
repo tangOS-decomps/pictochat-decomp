@@ -24,12 +24,12 @@ void DrawCanvas_InitScreenMap(void);
 void DrawCanvas_UploadDisplay(DrawCanvas *canvas);
 void DrawCanvas_DropChar(DrawCanvas *canvas, u16 ch, int x, int y);
 void FUN_02323510(int x, int y, int unk);
-void FUN_02336ce8(const void *src, u32 offset, u32 size);
-void FUN_02336b0c(const void *src, u32 offset, u32 size);
-void FUN_02336d2c(const void *src, u32 offset, u32 size);
-void FUN_02336800(const void *src, u32 offset, u32 size);
-void *FUN_0233665c(void);
-void FUN_0233740c(u16 value, void *dest, u32 size);
+void GXS_LoadBG2Char(const void *src, u32 offset, u32 size);
+void GXS_LoadBG2Scr(const void *src, u32 offset, u32 size);
+void GXS_LoadBG3Char(const void *src, u32 offset, u32 size);
+void GXS_LoadBGPltt(const void *src, u32 offset, u32 size);
+void *G2S_GetBG3ScrPtr(void);
+void MIi_CpuClear16(u16 value, void *dest, u32 size);
 
 void DrawCanvas_SetupScreen(void)
 {
@@ -39,12 +39,12 @@ void DrawCanvas_SetupScreen(void)
 
     FUN_02323510(KEYBOARD_X, KEYBOARD_Y, 0);
     Keyboard_SetCallback((KeyboardCallback)DrawCanvas_DropChar, &G_023a0098);
-    FUN_02336ce8(Keyboard_GetObjCharData(), 0, Keyboard_GetObjCharDataSize());
+    GXS_LoadBG2Char(Keyboard_GetObjCharData(), 0, Keyboard_GetObjCharDataSize());
     Keyboard_BuildScreenMap(G_023a070c, KEYBOARD_BG_PALETTE, 0);
-    FUN_02336b0c(G_023a070c, 0, BG_SCREEN_SIZE);
+    GXS_LoadBG2Scr(G_023a070c, 0, BG_SCREEN_SIZE);
 
-    FUN_02336d2c(G_02343b64, 0, G_02343d44 - G_02343b64);
-    FUN_0233740c(CANVAS_BG_FILL, FUN_0233665c(), BG_SCREEN_SIZE);
-    FUN_02336800(G_023486e4, 0, G_023488e4 - G_023486e4);
-    FUN_02336800(G_0233b4ac, 0, 2);
+    GXS_LoadBG3Char(G_02343b64, 0, G_02343d44 - G_02343b64);
+    MIi_CpuClear16(CANVAS_BG_FILL, G2S_GetBG3ScrPtr(), BG_SCREEN_SIZE);
+    GXS_LoadBGPltt(G_023486e4, 0, G_023488e4 - G_023486e4);
+    GXS_LoadBGPltt(G_0233b4ac, 0, 2);
 }

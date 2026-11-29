@@ -2,10 +2,10 @@
 #pragma optimize_for_size on
 #include "include/oam_buffer.h"
 
-extern void *FUN_0232dfe8(void *charData);
-extern u32 FUN_0232dff0(void *charData);
-extern void FUN_02336940(const void *src, u32 offset, u32 size);
-extern void FUN_0233697c(const void *src, u32 offset, u32 size);
+extern void *CharData_GetPixels(void *charData);
+extern u32 CharData_GetSize(void *charData);
+extern void GX_LoadOBJ(const void *src, u32 offset, u32 size);
+extern void GXS_LoadOBJ(const void *src, u32 offset, u32 size);
 
 void OamBuffer_LoadCharacters(OamBuffer *buf, void *charData)
 {
@@ -13,11 +13,11 @@ void OamBuffer_LoadCharacters(OamBuffer *buf, void *charData)
     buf->charLoads[buf->charLoadCount].vramOffset = buf->charVramOffset;
 
     if (buf == &G_0236c8a8.main) {
-        FUN_02336940(FUN_0232dfe8(charData), buf->charVramOffset, FUN_0232dff0(charData));
+        GX_LoadOBJ(CharData_GetPixels(charData), buf->charVramOffset, CharData_GetSize(charData));
     } else {
-        FUN_0233697c(FUN_0232dfe8(charData), buf->charVramOffset, FUN_0232dff0(charData));
+        GXS_LoadOBJ(CharData_GetPixels(charData), buf->charVramOffset, CharData_GetSize(charData));
     }
 
-    buf->charVramOffset += FUN_0232dff0(charData);
+    buf->charVramOffset += CharData_GetSize(charData);
     buf->charLoadCount++;
 }

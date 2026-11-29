@@ -3,14 +3,14 @@
 
 #pragma thumb on
 
-void FUN_02337584(const void *src, void *dest, u32 size);
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 u8 Comm_GetBeaconMemberCount(const u8 *beacon)
 {
     u8 info[8];
 
     if (beacon != NULL) {
-        FUN_02337584(beacon + 0x70, info, sizeof(info));
+        MI_CpuCopy8(beacon + 0x70, info, sizeof(info));
         return info[5];
     }
     return 0;

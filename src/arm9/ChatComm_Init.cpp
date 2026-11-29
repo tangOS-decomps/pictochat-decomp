@@ -21,16 +21,16 @@ void Heap_Free(void *block);
 void ChatComm_OnReceive(void);
 void Comm_Init(int unk, void *(*alloc)(u32), void (*free)(void *));
 void CommPort_SetReceiveCallback(void (*callback)(void));
-void FUN_0233746c(u32 value, void *dest, u32 size);
+void MIi_CpuClearFast(u32 value, void *dest, u32 size);
 void FUN_02329524(void);
 
 void ChatComm_Init(void)
 {
     Comm_Init(2, Heap_AllocAligned, Heap_Free);
     CommPort_SetReceiveCallback(ChatComm_OnReceive);
-    FUN_0233746c(0, G_023a1500, sizeof(G_023a1500));
+    MIi_CpuClearFast(0, G_023a1500, sizeof(G_023a1500));
     G_023a0f0c = 0;
-    FUN_0233746c(0, G_023a0f70, sizeof(G_023a0f70));
+    MIi_CpuClearFast(0, G_023a0f70, sizeof(G_023a0f70));
     CP15::FlushDataCache((u32)G_023a0f70, sizeof(G_023a0f70));
     FUN_02329524();
 }

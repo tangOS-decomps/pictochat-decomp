@@ -214,17 +214,17 @@ int WMi_CheckStateEx(int paramNum, ...);            // state check against a lis
 void WMi_SetCallbackTable(int apiid, WMCallbackFunc callback);
 int WMi_SendCommand(int apiid, int paramNum, ...); // posts a command to the ARM7
 int WM_Init(void *wmSysBuf, int dmaNo);
-void FUN_0232c884(void);
+void WMi_RegisterExitCallback(void);
 u16 WM_GetConnectedAIDs(void);                        // connected AID bitmap
 u16 WM_GetAID(void);                        // own AID
 int WMi_SendCommandDirect(void *req, u32 size);         // posts a request record to the ARM7
 
 // Not matched yet: plain byte fill and copy.
-void FUN_023374f0(void *dst, int value, u32 size);
-void FUN_02337584(const void *src, void *dst, u32 size);
-void FUN_02337440(u32 value, void *dst, u32 size);
-void FUN_02337454(const void *src, void *dst, u32 size);
-void FUN_02337424(const void *src, void *dst, u32 size);
+void MI_CpuFill8(void *dst, int value, u32 size);
+void MI_CpuCopy8(const void *src, void *dst, u32 size);
+void MIi_CpuClear32(u32 value, void *dst, u32 size);
+void MIi_CpuCopy32(const void *src, void *dst, u32 size);
+void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 // WM functions in this lane's range.
 int WMi_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo, u32 miscFlags);

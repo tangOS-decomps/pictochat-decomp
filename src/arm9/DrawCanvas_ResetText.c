@@ -8,8 +8,8 @@ void DrawCanvas_ResetText(DrawCanvas *canvas, int firstLineX, int top)
 {
     int i;
 
-    FUN_0233746c(0, canvas->lines, sizeof(canvas->lines));
-    FUN_0233746c(0, canvas->layers[1].pixels, canvas->bufferSize);
+    MIi_CpuClearFast(0, canvas->lines, sizeof(canvas->lines));
+    MIi_CpuClearFast(0, canvas->layers[1].pixels, canvas->bufferSize);
     canvas->lines[0].x = firstLineX;
     for (i = 1; i < TEXT_LINE_COUNT; i++) {
         canvas->lines[i].x = TEXT_LINE_INDENT;

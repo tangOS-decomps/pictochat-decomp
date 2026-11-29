@@ -44,7 +44,7 @@ typedef struct Base {
 
 extern void func_037c62c0(int n);
 extern void WlWork_DropLink(void);
-extern void FUN_022db684(void);
+extern void WlMlme_StepAssoc(void);
 
 int WlMlme_Assoc(Req *req, Rep *rep)
 {
@@ -81,6 +81,6 @@ int WlMlme_Assoc(Req *req, Rep *rep)
     cmd->req = req;
     cmd->rep = rep;
     cmd->cmd = 0x50;
-    FUN_022db684();
+    WlMlme_StepAssoc();
     return 0x80;
 }

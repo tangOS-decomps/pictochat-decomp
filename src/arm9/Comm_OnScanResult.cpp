@@ -22,7 +22,7 @@ typedef struct {
     u16 linkLevel;      /* 0x12 */
 } CommScanResult;
 
-void FUN_02337584(const void *src, void *dest, u32 size);
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
 BOOL Comm_AcceptHost(void *bss, const CommGameInfo *info);
 void FUN_0232b410(u8 *entry, int lifetime, const u8 *bssid, u16 tag, u16 linkLevel, void *bss);
 void CommChannels_EndJoinWait(void);
@@ -39,7 +39,7 @@ void Comm_OnScanResult(CommScanResult *result)
 
     CP15::InvalidateDataCache((u32)G_023bd60c.scanBuf, 0xc0);
     if (((u16 *)G_023bd60c.scanBuf)[0x3c / 2] != 0) {
-        FUN_02337584((u8 *)G_023bd60c.scanBuf + 0x50, info, sizeof(buffer));
+        MI_CpuCopy8((u8 *)G_023bd60c.scanBuf + 0x50, info, sizeof(buffer));
         CP15::FlushDataCache((u32)info, sizeof(buffer));
         if (Comm_AcceptHost(result, info)) {
             FUN_0232b410(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE, HOST_LIFETIME,

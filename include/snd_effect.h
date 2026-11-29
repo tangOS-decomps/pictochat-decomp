@@ -35,14 +35,14 @@ extern SndEffect G_02369d18;
 #define sSndEffect G_02369d18
 
 // Process functions and the capture callback (no symbol rows yet except 0x0233029c).
-void FUN_02330248(void *bufL, void *bufR, u32 len, int format, void *arg);
-void FUN_02330298(void *bufL, void *bufR, u32 len, SndEffect *effect);
-void FUN_0233029c(void *bufL, void *bufR, u32 len, SndEffect *effect);
+void SndEffect_OnCapture(void *bufL, void *bufR, u32 len, int format, void *arg);
+void SndEffect_ProcessNone(void *bufL, void *bufR, u32 len, SndEffect *effect);
+void SndEffect_ProcessSurround(void *bufL, void *bufR, u32 len, SndEffect *effect);
 void FUN_023303cc(void *bufL, void *bufR, u32 len, SndEffect *effect);
 void FUN_02330518(void *bufL, void *bufR, u32 len, SndEffect *effect);
 
-void FUN_0233791c(int decay);                           // SND_SetSurroundDecay (command 22)
-void FUN_0233740c(u32 value, void *dst, u32 size);      // MI_CpuFill-style clear
+void SND_SetSurroundDecay(int decay);                           // SND_SetSurroundDecay (command 22)
+void MIi_CpuClear16(u32 value, void *dst, u32 size);      // MI_CpuFill-style clear
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);
 void NNS_SndCaptureStopEffect(void);

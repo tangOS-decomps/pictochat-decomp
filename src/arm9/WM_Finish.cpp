@@ -28,7 +28,7 @@ extern WMSystemState G_023bd8a0;
 int WMi_CheckInitialized(void);
 int WMi_CheckStateEx(int count, ...);
 void WmClearFifoRecvFlag(void);
-void FUN_023382ac(int tag, void *callback);
+void PXI_SetFifoRecvCallback(int tag, void *callback);
 
 int WM_Finish(void)
 {
@@ -45,7 +45,7 @@ int WM_Finish(void)
         return result;
     }
     WmClearFifoRecvFlag();
-    FUN_023382ac(PXI_FIFO_TAG_WM, NULL);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_WM, NULL);
     G_023bd8a0.wm9buf = NULL;
     G_023bd8a0.initialized = 0;
     IRQ::Restore(saved);

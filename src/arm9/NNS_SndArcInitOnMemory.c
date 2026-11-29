@@ -5,7 +5,7 @@ void NNS_SndArcInitOnMemory(NNSSndArc *arc, void *data)
 {
     u32 i;
 
-    FUN_02337454(data, &arc->header, sizeof(NNSSndArcHeader));
+    MIi_CpuCopy32(data, &arc->header, sizeof(NNSSndArcHeader));
 
     arc->info = (NNSSndArcInfo *)NNSi_SndArcOffsetToPtr(data, arc->header.infoOffset);
     arc->fat = (NNSSndArcFat *)NNSi_SndArcOffsetToPtr(data, arc->header.fatOffset);

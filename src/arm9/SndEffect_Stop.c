@@ -4,7 +4,7 @@
 void SndEffect_Stop(void)
 {
     if (sSndEffect.type == SND_EFFECT_TYPE_1)
-        FUN_0233791c(0);
+        SND_SetSurroundDecay(0);
 
     NNS_SndCaptureStopEffect();
 }

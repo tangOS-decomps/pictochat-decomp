@@ -8,7 +8,7 @@ BOOL NNS_SndLockChannel(u32 chBitFlag)
     if (chBitFlag & sSndResource.lockChannel)
         return FALSE;
 
-    FUN_02337818(chBitFlag, 0);
+    SND_LockChannel(chBitFlag, 0);
     sSndResource.lockChannel |= chBitFlag;
     return TRUE;
 }

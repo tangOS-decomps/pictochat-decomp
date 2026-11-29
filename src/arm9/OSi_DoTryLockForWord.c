@@ -11,7 +11,7 @@ s32 OSi_DoTryLockForWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void),
     else
         enabled = OS_DisableInterrupts();
 
-    lastLockFlag = (s32)FUN_023376b4(lockID, &lockp->lockFlag);
+    lastLockFlag = (s32)MI_SwapWord(lockID, &lockp->lockFlag);
     if (lastLockFlag == OS_UNLOCK_ID) {
         if (ctrlFuncp)
             ctrlFuncp();

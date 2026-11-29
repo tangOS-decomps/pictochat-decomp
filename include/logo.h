@@ -38,10 +38,10 @@ extern const u8 G_0233a11c[0x24];       // Huffman header and tree of the logo s
 extern const MIReadStreamCallbacks G_0233a108;
 #define logoStreamCallbacks G_0233a108
 
-void SVC_IsDebuggerPresent(const void *srcp, void *destp, const MIUnpackBitsParam *paramp);   // swi 0x10, BitUnPack
-void SVC_CustomCall(const void *srcp, void *destp, u8 *tableBufp, const MIReadStreamCallbacks *callbacks);  // swi 0x13, Huffman from device
-void FUN_02337424(const void *src, void *dst, u32 size);    // 16-bit CPU copy
-void FUN_023374b8(const void *src, void *dst, u32 size);    // 32-byte block copy
+void SVC_UnpackBits(const void *srcp, void *destp, const MIUnpackBitsParam *paramp);   // swi 0x10, BitUnPack
+void SVC_UncompressHuffmanFromDevice(const void *srcp, void *destp, u8 *tableBufp, const MIReadStreamCallbacks *callbacks);  // swi 0x13, Huffman from device
+void MIi_CpuCopy16(const void *src, void *dst, u32 size);    // 16-bit CPU copy
+void MIi_CpuCopyFast(const void *src, void *dst, u32 size);    // 32-byte block copy
 
 void Logo_UnfilterDiff16(const void *srcp, void *destp);
 void FUN_0232da34(const void *logo, void *dst, void *work);   // Logo_Unpack once matched (parked)

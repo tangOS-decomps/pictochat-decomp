@@ -37,7 +37,7 @@ typedef struct Base {
 
 extern unsigned short WlMem_ReadByte(unsigned char *src);
 extern unsigned int WlParam_IsChannelEnabled(unsigned int channel);
-extern void FUN_022db874(void);
+extern void WlMlme_StepMeasureChannel(void);
 
 int WlMlme_MeasureChannel(Req *req, Rep *rep)
 {
@@ -79,6 +79,6 @@ int WlMlme_MeasureChannel(Req *req, Rep *rep)
     cmd->rep = rep;
     cmd->cmd = 0x80;
     rep->resultCode = 0x80;
-    FUN_022db874();
+    WlMlme_StepMeasureChannel();
     return 0x80;
 }

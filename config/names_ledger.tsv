@@ -915,3 +915,168 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02332274	FUN_02332274	OSi_TerminateAfterExitHook	coined-callers	
 2026-11-29	unk_autoload_0	0x02334610	FUN_02334610	wcscpy	coined-callers	
 2026-11-29	unk_autoload_0	0x02334628	FUN_02334628	wcsncpy	coined-callers	
+2026-11-29	unk_autoload_0	0x02321c60	FUN_02321c60	Font_GetCanvasFont	coined-callers	Returns &fonts[0] of the table Font_InitAll fills (G_0238db74); DrawCanvas_Init, DrawCanvas_TypeChar and DrawCanvas_DropChar draw and measure with it
+2026-11-29	unk_autoload_0	0x02328e04	FUN_02328e04	ColorCycle_LoadColor	coined-callers	Copies the 2-byte colour G_023486e4[index] to palette offset 0xb8 via FUN_02336880; ColorCycle_Apply calls it with the cycling palette number
+2026-11-29	unk_autoload_0	0x02329994	FUN_02329994	Comm_GetMacAddress	coined-callers	Returns &CommState.macAddress (0x023bd604) or NULL while state is 0; Comm_SendDrawing and FUN_02328ea8 copy it into packets
+2026-11-29	unk_autoload_0	0x02329d0c	FUN_02329d0c	CommChannels_SetHostFilter	coined-callers	Stores the host filter callback at CommChannels+0x20 with interrupts disabled; Comm_OpenRoom, Comm_EnterRoom and Comm_LeaveRoom set it
+2026-11-29	unk_autoload_0	0x0232b690	FUN_0232b690	CommChannel_GetHost	coined-callers	Returns &channel->hosts[i] (0xe0-byte CommHost) or NULL when i > hostCount; Comm_JoinBestHost and Comm_FindHost walk hosts with it
+2026-11-29	unk_autoload_0	0x0232c884	FUN_0232c884	WMi_RegisterExitCallback	coined-callers	called once from WMi_Initialize; fills G_023bd8a0 with WMi_OnExit and a NULL arg, then inserts the block into the list at 0x023c3574 with priority 1000 via FUN_02339878
+2026-11-29	unk_autoload_0	0x02322da8	FUN_02322da8	FUN_02322da8	kept	Returns word +0x34 of the lone global 0x0238edf8 (no other code references that block); waits on unk_autoload_0 FUN_02323840 (0x02323840, only caller) and whatever writes 0x0238ee2c
+2026-11-29	unk_autoload_0	0x023260bc	FUN_023260bc	FUN_023260bc	kept	Returns &G_0239c92c (app state +0x18, zeroed 4 bytes by the main loop); callers pass *it to TextLayout_DrawGlyph and TextLayout_SetLineHeight, meaning unclear; waits on unk_autoload_0 FUN_02324608 0x02324608 and FUN_02324b10 0x02324b10
+2026-11-29	unk_autoload_0	0x02326470	FUN_02326470	FUN_02326470	kept	Zeroes ChatLog +0x28 (init value 20 in FUN_02326140); no matched reader; waits on unk_autoload_0 FUN_0232679c 0x0232679c and FUN_02326c9c 0x02326c9c
+2026-11-29	unk_autoload_0	0x0232647c	FUN_0232647c	FUN_0232647c	kept	Sets ChatLog +0x28 to 20 (SubScreenBlend_StepBack and the sleep callback call it); waits on unk_autoload_0 FUN_0232679c 0x0232679c and FUN_02326c9c 0x02326c9c
+2026-11-29	unk_autoload_0	0x02324f84	FUN_02324f84	FUN_02324f84	kept	Returns RoomSelect state == 1 (meaning of state 1 unknown, 2..4 are full/failed/rejected); waits on unk_autoload_0 FUN_02324b10 0x02324b10 (room select update)
+2026-11-29	unk_autoload_0	0x02329270	FUN_02329270	FUN_02329270	kept	Pure table map 0..5 -> 0,1,2,3,3,0; meaning depends on the callers; waits on unk_autoload_0 FUN_02324b10 0x02324b10 and FUN_02326c9c 0x02326c9c
+2026-11-29	unk_autoload_0	0x02329a08	FUN_02329a08	FUN_02329a08	kept	Returns byte +0xa of a record (0..3 passed through, else or NULL -> 5); waits on unk_autoload_0 FUN_02324b10 0x02324b10 (only caller, feeds it to FUN_02329270)
+2026-11-29	unk_autoload_0	0x0232cae8	FUN_0232cae8	WM_Reset	sdk-callers	WMi_CheckIdle, registers callback for apiid 1 (RESET), posts command 1, returns OPERATING; sits between WMi_Initialize and WM_End as in wm_standard.c; Comm_BeginRequest calls it with its callback
+2026-11-29	unk_autoload_0	0x0232daa8	FUN_0232daa8	Font_Init	coined-callers	fills a Font from a glyph block (count, size, widths, bitmaps, words per glyph) and a character map (code list and range list at the offsets stored at map+8); Font_InitAll calls it for the four fonts at 0x0238db74
+2026-11-29	unk_autoload_0	0x0232db10	FUN_0232db10	FontCanvas_Init	coined-callers	stores pixels, width, height, locked flag and the font table into a FontCanvas-plus-fonts record; DrawCanvas_Init and TextCanvas_DrawMessage set up their draw targets with it
+2026-11-29	unk_autoload_0	0x0232dfa8	FUN_0232dfa8	MessageTable_GetEntry	coined-callers	returns &entries[id] (12-byte records at +8) or NULL when id is outside 0..count (u16 at +6); MessageTable_MeasureText and TextCanvas_DrawMessage fetch the MessageEntry for a message id with it
+2026-11-29	unk_autoload_0	0x0232dfc0	FUN_0232dfc0	SpriteData_GetCellCount	coined-callers	u16 at +4 of the 6-byte frame record frame in the table at sprite+frameOffset(+8); OamBuffer_AddSprite uses it as the number of cells to emit
+2026-11-29	unk_autoload_0	0x0232dfd0	FUN_0232dfd0	SpriteData_GetCells	coined-callers	cell table at sprite+cellOffset(+0xc) indexed by the frame record's first-cell u16 (+2), 12-byte cells; OamBuffer_AddSprite walks the returned SpriteCell run
+2026-11-29	unk_autoload_0	0x0232dfe8	FUN_0232dfe8	CharData_GetPixels	coined-callers	returns block + offset stored at +0x10; OamBuffer_LoadCharacters copies from it to OBJ VRAM
+2026-11-29	unk_autoload_0	0x0232dff0	FUN_0232dff0	CharData_GetSize	coined-callers	returns the word at +0x14; OamBuffer_LoadCharacters passes it as the copy size and advances charVramOffset by it
+2026-11-29	unk_autoload_0	0x0232dff4	FUN_0232dff4	SpriteData_GetFrame	coined-callers	returns the 6-byte frame record frame from the table at sprite+frameOffset(+8); OamBuffer_AddSprite reads its width/height for anchoring
+2026-11-29	unk_autoload_0	0x0232fb10	FUN_0232fb10	NNSi_SndArcLoadWaveArcTable	sdk-callers	sndarc_loader.c LoadWaveArcTable: reads the 0x3c-byte wave archive header, allocates header + 2*waveCount words with NNSi_SndArcWaveArcTableDisposeCallback, copies the offset table to the second half and clears the first; NNSi_SndArcLoadWaveArc calls it for single-load wave archives (static in the SDK, NNSi_ prefix kept as in the neighbouring coined loader names)
+2026-11-29	unk_autoload_0	0x0232ff20	FUN_0232ff20	NNSi_SndArcStrmMain	sdk-callers	NitroSystem sndarc stream per-frame update: walks the 4 stream players, starts requested streams, sums the decibel terms (volume, fader, second volume) into NNS_SndStrmSetVolume, stops on finished fade; NNS_SndMain calls it after NNSi_SndCaptureMain
+2026-11-29	unk_autoload_0	0x0232e5c0	FUN_0232e5c0	NNS_FndDestroyExpHeap	sdk-callers	tail-calls NNSi_FndFinalizeHeap; Heap_Destroy frees the game exp heap with it
+2026-11-29	unk_autoload_0	0x0232e5c8	FUN_0232e5c8	NNS_FndAllocFromExpHeapEx	sdk-callers	size 0->1, round to 4, alignment sign picks AllocFromHead/AllocFromTail; Heap_Alloc calls it with align 4
+2026-11-29	unk_autoload_0	0x0232e708	FUN_0232e708	NNS_FndDestroyFrmHeap	sdk-callers	tail-calls NNSi_FndFinalizeHeap; NNS_SndHeapDestroy destroys its frame heap with it
+2026-11-29	unk_autoload_0	0x0232e7d4	FUN_0232e7d4	NNSi_SndBeginSleep	sdk-callers	NNS_SndInit installs it as preSleepCallback; stops capture and channels, waits on command tag
+2026-11-29	unk_autoload_0	0x0232e7fc	FUN_0232e7fc	NNSi_SndEndSleep	sdk-callers	NNS_SndInit installs it as postSleepCallback; calls capture end-sleep
+2026-11-29	unk_autoload_0	0x0232ec24	FUN_0232ec24	NNSi_SndPlayerFreeSeqPlayer	sdk-callers	calls NNSi_SndShutdownPlayer; StartSeqArc frees the player on failure
+2026-11-29	unk_autoload_0	0x02330248	FUN_02330248	SndEffect_OnCapture	coined-callers	capture callback SndEffect_Start hands to NNS_SndCaptureStartEffect; runs preHook, effect->process, postHook, then DC_FlushRange on both blocks
+2026-11-29	unk_autoload_0	0x02330298	FUN_02330298	SndEffect_ProcessNone	coined-callers	empty process func SndEffect_SetType installs for SND_EFFECT_NONE and unknown types
+2026-11-29	unk_autoload_0	0x0233029c	FUN_0233029c	SndEffect_ProcessSurround	coined-callers	SndEffect_SetType installs it for type 1 (with SND surround decay); adds the L-R side signal from two samples back to L, subtracts it from R, clamped, carrying 2 samples of history in the work area
+2026-11-29	unk_autoload_0	0x023309f0	FUN_023309f0	OS_TryLockByWord	sdk-callers	calls OSi_DoTryLockForWord(id, lockp, func, FALSE); OS_TryLockCard uses it with the card lock word
+2026-11-29	unk_autoload_0	0x02330a34	FUN_02330a34	OSi_AllocateCartridgeBus	sdk-callers	clears EXMEMCNT bit 7 (slot-2 bus to ARM9); OS_TryLockCartridge passes it as ctrlFunc
+2026-11-29	unk_autoload_0	0x02330a44	FUN_02330a44	OSi_FreeCartridgeBus	sdk-callers	sets EXMEMCNT bit 7; OS_UnlockCartridge passes it
+2026-11-29	unk_autoload_0	0x02330a7c	FUN_02330a7c	OSi_AllocateCardBus	sdk-callers	clears EXMEMCNT bit 11 (card bus to ARM9); OS_TryLockCard passes it
+2026-11-29	unk_autoload_0	0x02330a90	FUN_02330a90	OSi_FreeCardBus	sdk-callers	sets EXMEMCNT bit 11; OS_UnlockCard passes it
+2026-11-29	unk_autoload_0	0x02331080	FUN_02331080	OSi_IdleThreadProc	sdk-callers	OS_EnableInterrupts then OS_Halt forever; OS_InitThread creates the idle thread with it
+2026-11-29	unk_autoload_0	0x02331940	FUN_02331940	OSi_DebuggerExceptionHandler	sdk-callers	ARM asm exception entry OS_EnableUserExceptionHandlerOnDebugger installs; skips breakpoint opcodes, shows context via OSi_GetAndDisplayContext, then jumps to OSi_DebuggerHandler
+2026-11-29	unk_autoload_0	0x02331a64	FUN_02331a64	OSi_ExceptionHandler	sdk-callers	ARM asm exception entry OS_InitException installs; calls debugger handler if any, else OSi_GetAndDisplayContext on abort/undef and spins
+2026-11-29	unk_autoload_0	0x02331c68	FUN_02331c68	OSi_CountUpTick	sdk-callers	timer-0 IRQ: OSi_TickCounter++, restarts TM0 when OSi_NeedResetTimer, re-arms via OSi_EnterTimerCallback; OS_InitTick installs it
+2026-11-29	unk_autoload_0	0x02331f44	FUN_02331f44	OSi_AlarmHandler	sdk-callers	ARM asm stmfd/bl OSi_ArrangeTimer/ldmfd/bx lr; OSi_SetTimer hands it to OSi_EnterTimerCallback for timer 1
+2026-11-29	unk_autoload_0	0x02332d32	SVC_FastCopy	SVC_CpuSetFast	sdk-callers	Thumb stub: swi 0xc (CpuFastSet); SysSync callers pass a 0x01000000 fill control word
+2026-11-29	unk_autoload_0	0x02332d42	SVC_IsDebuggerPresent	SVC_UnpackBits	sdk-callers	Thumb stub: swi 0x10 (BitUnPack); logo.h already declares it with MIUnpackBitsParam
+2026-11-29	unk_autoload_0	0x02332d4e	SVC_CustomCall	SVC_UncompressHuffmanFromDevice	sdk-callers	Thumb stub: swi 0x13 (Huffman by callback); logo.h declares it with MIReadStreamCallbacks
+2026-11-29	arm7	0x022c1ce4	FUN_022c1ce4	WlIntr_Beacon	coined-callers	acks W_IF bit 14 (beacon timeslot, between WlIntr_PreBeacon=bit15 and WlIntr_PostBeacon); per mode stamps the beacon frame / re-arms W_POST_BEACON / flushes TX via WlTx_FlushSlots or restarts ready TX slots with WlTask_Add(0,0xe)
+2026-11-29	arm7	0x022c2134	FUN_022c2134	WlIntr_RxCountInc	coined-callers	acks W_IF bit 2 (RX statistics increment) and reads W_RXSTAT_INC_IF; resets W_WEP_CNT on a stalled TX request and repairs the RX write pointer; sits with the other WlIntr_ handlers
+2026-11-29	arm7	0x022c2bd0	FUN_022c2bd0	WlIntr_RxStart	coined-callers	acks W_IF bit 6 (RX start); WlIntr_Dispatch calls it; inspects the incoming frame header through WlRx_WrapAddr and cancels the TX reply for a 0x228 MP poll that leaves our AID out
+2026-11-29	unk_autoload_0	0x023361fc	FUN_023361fc	_fp_init	sdk-callers	empty ARM hook; crt0 _start calls it first, before NitroStartUp (NitroSDK crt0 order)
+2026-11-29	unk_autoload_0	0x02336200	FUN_02336200	__call_static_initializers	sdk-callers	walks the null-terminated ctor table at 0x02001094 calling each entry; crt0 _start calls it after NitroStartUp
+2026-11-29	unk_autoload_0	0x0233621c	FUN_0233621c	Mem_ZeroBytes	coined-callers	zero-fills n bytes and returns the buffer (null/zero-count safe); FUN_023202b0 clears a 0x102-byte stack buffer with it
+2026-11-29	unk_autoload_0	0x02336234	FUN_02336234	GX_Init	sdk-callers	powers the 2D engines (POWCNT 0x20e|1), GX_InitGXState, takes a VRAM lock ID, clears DISPCNT/BG regs by DMA or CPU fill, sets BG2/3 PA/PD=0x100; NitroMain calls it at start
+2026-11-29	unk_autoload_0	0x02336310	FUN_02336310	GX_VBlankIntr	sdk-callers	sets or clears DISPSTAT bit 3 (VBlank IRQ enable) and returns the old bit
+2026-11-29	unk_autoload_0	0x02336334	FUN_02336334	GX_DispOff	sdk-callers	parks DISPCNT mode bits in gx.c bss, clears them and the isDispOn flag
+2026-11-29	unk_autoload_0	0x023371e4	FUN_023371e4	MIi_DmaFill32	sdk-callers	waits for the DMA channel, MIi_DmaSetParameters with a fixed-source 32-bit fill control (enable flag picks start/no-start), waits again; GX_Init clears display registers with it
+2026-11-29	unk_autoload_0	0x02337440	FUN_02337440	MIi_CpuClear32	sdk-callers	stmltia word-fill loop (value, dest, bytes); GX_Init clears display registers with it when no DMA channel is set
+2026-11-29	unk_autoload_0	0x02336404	FUN_02336404	GXx_SetMasterBrightness_	sdk-callers	writes a MASTER_BRIGHT reg: 0 off, +n brighten bit 14, -n darken bit 15; Fade_Update and the room-select fade call it
+2026-11-29	unk_autoload_0	0x02336428	FUN_02336428	G2x_SetBlendAlpha_	sdk-callers	one 32-bit store of BLDCNT alpha effect (bit 6) plus planes and BLDALPHA ev1/ev2; SubScreenBlend_* call it
+2026-11-29	unk_autoload_0	0x02336444	SetPacketHeader	G2x_SetBlendBrightness_	sdk-callers	BLDCNT brighten 0x80 / darken 0xc0 with the plane, BLDY magnitude at +4; SubScreen_SetDimmed passes REG_DB_BLDCNT (old name was a guess)
+2026-11-29	unk_autoload_0	0x023364f0	FUN_023364f0	G2_GetBG2ScrPtr	sdk-callers	switch on DISPCNT BG mode: text/affine modes give BG2CNT screen base + DISPCNT screen offset, mode 5 bitmap BG2 gives base*0x4000, mode 6 the VRAM base
+2026-11-29	unk_autoload_0	0x0233665c	FUN_0233665c	G2S_GetBG3ScrPtr	sdk-callers	sub-engine G2_GetBG3ScrPtr on DB_BG3CNT
+2026-11-29	unk_autoload_0	0x023366e8	FUN_023366e8	G2_GetBG1CharPtr	sdk-callers	same on BG1CNT
+2026-11-29	unk_autoload_0	0x02336800	FUN_02336800	GXS_LoadBGPltt	sdk-callers	same to 0x05000400
+2026-11-29	unk_autoload_0	0x02336880	FUN_02336880	GXS_LoadOBJPltt	sdk-callers	same to 0x05000600
+2026-11-29	unk_autoload_0	0x023368c0	FUN_023368c0	GX_LoadOAM	sdk-callers	32-bit copy to 0x07000000+offset, DMA when size>0x30
+2026-11-29	unk_autoload_0	0x02336900	FUN_02336900	GXS_LoadOAM	sdk-callers	same to 0x07000400; Oam_TransferPending calls it
+2026-11-29	unk_autoload_0	0x02336940	FUN_02336940	GX_LoadOBJ	sdk-callers	32-bit copy to 0x06400000+offset
+2026-11-29	unk_autoload_0	0x0233697c	FUN_0233697c	GXS_LoadOBJ	sdk-callers	32-bit copy to 0x06600000+offset
+2026-11-29	unk_autoload_0	0x023369fc	FUN_023369fc	GXS_LoadBG0Scr	sdk-callers	16-bit copy to G2S_GetBG0ScrPtr()+offset
+2026-11-29	unk_autoload_0	0x02336a84	FUN_02336a84	GXS_LoadBG1Scr	sdk-callers	16-bit copy to G2S_GetBG1ScrPtr()+offset
+2026-11-29	unk_autoload_0	0x02336ac8	FUN_02336ac8	GX_LoadBG2Scr	sdk-callers	16-bit copy to G2_GetBG2ScrPtr()+offset
+2026-11-29	unk_autoload_0	0x02336b0c	FUN_02336b0c	GXS_LoadBG2Scr	sdk-callers	16-bit copy to G2S_GetBG2ScrPtr()+offset
+2026-11-29	unk_autoload_0	0x02336b94	FUN_02336b94	GXS_LoadBG3Scr	sdk-callers	16-bit copy to G2S_GetBG3ScrPtr()+offset
+2026-11-29	unk_autoload_0	0x02336c1c	FUN_02336c1c	GX_LoadBG1Char	sdk-callers	32-bit copy to G2_GetBG1CharPtr()+offset
+2026-11-29	unk_autoload_0	0x02336c60	FUN_02336c60	GXS_LoadBG1Char	sdk-callers	32-bit copy to G2S_GetBG1CharPtr()+offset
+2026-11-29	unk_autoload_0	0x02336ce8	FUN_02336ce8	GXS_LoadBG2Char	sdk-callers	32-bit copy to G2S_GetBG2CharPtr()+offset
+2026-11-29	unk_autoload_0	0x02336d2c	FUN_02336d2c	GXS_LoadBG3Char	sdk-callers	32-bit copy to G2S_GetBG3CharPtr()+offset
+2026-11-29	unk_autoload_0	0x02337424	FUN_02337424	MIi_CpuCopy16	sdk-callers	the CPU 16-bit copy every GX palette/screen loader falls back to (src, dest, size)
+2026-11-29	unk_autoload_0	0x0233702c	FUN_0233702c	GX_SetBankForLCDC	sdk-callers	ORs the banks into gGXState.lcdc and remaps them to LCDC via the VRAMCNT LCDC helper; NitroMain calls it
+2026-11-29	unk_autoload_0	0x02337194	FUN_02337194	GX_DisableBankForLCDC	sdk-callers	tail-calls the static disable-bank helper (0x023370e8) on &gGXState.lcdc; NitroMain calls it
+2026-11-29	unk_autoload_0	0x023371d8	msl_stub_023371d8	MI_SetWramBank	sdk-callers	writes its byte argument to WRAMCNT 0x04000247; SysSync_Init calls it (old name said MSL, it is the MI register setter)
+2026-11-29	unk_autoload_0	0x023372b0	FUN_023372b0	MIi_DmaCopy16	sdk-callers	same with 16-bit copy control; GX palette/screen loaders call it
+2026-11-29	unk_autoload_0	0x023373a8	FUN_023373a8	MI_StopAllDma	sdk-callers	MI_StopDma on channels 0-3
+2026-11-29	unk_autoload_0	0x0233740c	FUN_0233740c	MIi_CpuClear16	sdk-callers	halfword fill loop (value, dest, bytes)
+2026-11-29	unk_autoload_0	0x02337454	FUN_02337454	MIi_CpuCopy32	sdk-callers	ldmltia/stmltia one-word copy loop (src, dest, size); GX OAM/OBJ/char loaders fall back to it
+2026-11-29	unk_autoload_0	0x0233746c	FUN_0233746c	MIi_CpuClearFast	sdk-callers	8-register stm burst fill of 32-byte blocks then single words (data, dest, size)
+2026-11-29	unk_autoload_0	0x023374b8	FUN_023374b8	MIi_CpuCopyFast	sdk-callers	8-register ldm/stm burst copy of 32-byte blocks then single words (src, dest, size)
+2026-11-29	unk_autoload_0	0x023374f0	FUN_023374f0	MI_CpuFill8	sdk-callers	byte fill (dest, data, size) through aligned halfword/word stores with read-modify-write of odd edge bytes
+2026-11-29	unk_autoload_0	0x02337584	FUN_02337584	MI_CpuCopy8	sdk-callers	byte copy (src, dest, size) through halfword/word moves, shift-merge path when src/dest parity differs
+2026-11-29	unk_autoload_0	0x023376b4	FUN_023376b4	MI_SwapWord	sdk-callers	swp of a word with memory under one instruction, NitroSDK MI_SwapWord
+2026-11-29	unk_autoload_0	0x023376bc	FUN_023376bc	MI_Init	sdk-callers	calls MI_SetWramBank-style init then MI_StopAllDma style setup, NitroSDK MI_Init called from OS_Init path
+2026-11-29	unk_autoload_0	0x023376cc	FUN_023376cc	SND_StopSeq	sdk-callers	PushCommand_impl(SND_COMMAND_STOP_SEQ=1, playerNo); called by NNS_SndPlayer stop path
+2026-11-29	unk_autoload_0	0x023376e0	FUN_023376e0	SND_PrepareSeq	sdk-callers	PushCommand_impl(2, playerNo, seqBase, seqOffset, bankInfo); NNS seq start path
+2026-11-29	unk_autoload_0	0x023376fc	FUN_023376fc	SND_StartPreparedSeq	sdk-callers	PushCommand_impl(3, playerNo) after SND_PrepareSeq in NNS player start
+2026-11-29	unk_autoload_0	0x02337710	FUN_02337710	SND_SetPlayerVolume	sdk-callers	SNDi_SetPlayerParam(player, offset 6, volume, 2 bytes)
+2026-11-29	unk_autoload_0	0x02337720	FUN_02337720	SND_SetPlayerChannelPriority	sdk-callers	SNDi_SetPlayerParam(player, offset 4, prio, 1 byte)
+2026-11-29	unk_autoload_0	0x02337730	FUN_02337730	SND_SetTrackPitch	sdk-callers	SNDi_SetTrackParam(..., offset 0xc, pitch, 2 bytes)
+2026-11-29	unk_autoload_0	0x02337740	FUN_02337740	SND_SetTrackPan	sdk-callers	SNDi_SetTrackParam(..., offset 9, pan, 1 byte)
+2026-11-29	unk_autoload_0	0x02337750	FUN_02337750	SND_SetTrackAllocatableChannel	sdk-callers	SNDi_SetTrackParam-style command 0xc with channel mask
+2026-11-29	unk_autoload_0	0x02337768	FUN_02337768	SND_StartTimer	sdk-callers	PushCommand_impl(12, chMask, capMask, alarmMask, flags)
+2026-11-29	unk_autoload_0	0x02337784	FUN_02337784	SND_StopTimer	sdk-callers	bumps alarm ids for each set alarm bit then PushCommand_impl(13, ...), mirrors SND_StartTimer
+2026-11-29	unk_autoload_0	0x023377c4	FUN_023377c4	SND_SetupCapture	sdk-callers	packs capture format/loop/dest into a PushCommand_impl(0x10, ...) word set
+2026-11-29	unk_autoload_0	0x023377f4	FUN_023377f4	SND_SetupAlarm	sdk-callers	PushCommand_impl(0x11, alarmNo, tick, period, id)
+2026-11-29	unk_autoload_0	0x02337818	FUN_02337818	SND_LockChannel	sdk-callers	PushCommand_impl(0x1a, chMask, flags)
+2026-11-29	unk_autoload_0	0x02337830	FUN_02337830	SND_UnlockChannel	sdk-callers	PushCommand_impl(0x1b, chMask, flags)
+2026-11-29	unk_autoload_0	0x02337848	FUN_02337848	SND_SetChannelVolume	sdk-callers	PushCommand_impl(0x13, chMask, volume, shift)
+2026-11-29	unk_autoload_0	0x02337860	FUN_02337860	SND_SetupChannelPcm	sdk-callers	PushCommand_impl(14, ch|timer<<16, data, vol/shift/len, loop/format/pan/start) packing
+2026-11-29	unk_autoload_0	0x02337894	FUN_02337894	SND_InvalidateBank	sdk-callers	PushCommand_impl(0x1e, start, end)
+2026-11-29	unk_autoload_0	0x023378ac	FUN_023378ac	SND_InvalidateWave	sdk-callers	PushCommand_impl(0x1f, start, end)
+2026-11-29	unk_autoload_0	0x023378c4	FUN_023378c4	SND_SetOutputSelector	sdk-callers	PushCommand_impl(0x1c, left|right<<.. mixer selectors)
+2026-11-29	unk_autoload_0	0x0233791c	FUN_0233791c	SND_SetSurroundDecay	sdk-callers	PushCommand_impl(0x20, decay)
+2026-11-29	unk_autoload_0	0x02337958	FUN_02337958	SND_Init	sdk-callers	once-guard then SND_CommandInit and SND_AlarmInit; called by NNS_SndInit
+2026-11-29	unk_autoload_0	0x02337a28	FUN_02337a28	SND_RecvCommandReply	sdk-callers	spins on SNDi_GetFinishedCommandTag vs queued lists, returns finished list to free list
+2026-11-29	unk_autoload_0	0x02337b54	FUN_02337b54	SND_FlushCommand	sdk-callers	DC_FlushRange(sCommandArray) then PXI_SendWordByFifo(tag 7, reserveList), queues it in sCommandMesgBuffer
+2026-11-29	unk_autoload_0	0x02337c68	FUN_02337c68	SND_WaitForCommandProc	sdk-callers	IsFinishedCommandTag / drain replies / RequestCommandProc / block until the tag is done
+2026-11-29	unk_autoload_0	0x02337cac	FUN_02337cac	SND_GetCurrentCommandTag	sdk-callers	returns finishedTag when the reserve list is empty, else currentTag, interrupts off
+2026-11-29	unk_autoload_0	0x02337ccc	FUN_02337ccc	SND_IsFinishedCommandTag	sdk-callers	wrap-safe compare of tag against finishedTag (0x80000000 window)
+2026-11-29	unk_autoload_0	0x02337eb4	FUN_02337eb4	SND_GetPlayerStatus	sdk-callers	DC_InvalidateRange then read SNDi_SharedWork->playerStatus (+4)
+2026-11-29	unk_autoload_0	0x02337ed0	FUN_02337ed0	SND_GetChannelStatus	sdk-callers	DC_InvalidateRange then read SNDi_SharedWork->channelStatus (+8, u16)
+2026-11-29	unk_autoload_0	0x02337f4c	FUN_02337f4c	SND_CalcChannelVolume	sdk-callers	clamps dB to -723..0, table lookup plus shift 0-3 at -60/-120/-240
+2026-11-29	unk_autoload_0	0x02338020	FUN_02338020	SND_DestroyBank	sdk-callers	unlinks the bank's 4 waveArcLink entries from their archives
+2026-11-29	unk_autoload_0	0x02338074	FUN_02338074	SND_DestroyWaveArc	sdk-callers	clears every link on waveArc->topLink chain, DC_StoreRange each
+2026-11-29	unk_autoload_0	0x023380a0	FUN_023380a0	SND_GetFirstInstDataPos	sdk-callers	returns SNDInstPos {0, 0} by value
+2026-11-29	unk_autoload_0	0x023381ac	FUN_023381ac	SND_SetWaveDataAddress	sdk-callers	waveArc->waveOffset[index] = address, store-range that word, under SND mutex
+2026-11-29	unk_autoload_0	0x023381cc	FUN_023381cc	SND_GetWaveDataAddress	sdk-callers	waveOffset below 0x02000000 is file-relative, else absolute; NULL for 0
+2026-11-29	unk_autoload_0	0x023381f8	FUN_023381f8	PXI_Init	sdk-callers	tail call to PXI_InitFifo
+2026-11-29	unk_autoload_0	0x023382ac	FUN_023382ac	PXI_SetFifoRecvCallback	sdk-callers	stores callback, sets/clears tag bit in pxiHandleChecker[ARM9]
+2026-11-29	unk_autoload_0	0x023382f8	FUN_023382f8	PXI_IsCallbackReady	sdk-callers	tests tag bit in pxiHandleChecker[proc]; used by SNDi_InitPXI with ARM7
+2026-11-29	unk_autoload_0	0x0233831c	FUN_0233831c	PXI_SendWordByFifo	sdk-callers	packs tag:5 err:1 data:26 and writes REG_PXI_SEND_FIFO with full/error checks
+2026-11-29	unk_autoload_0	0x023380b0	FUN_023380b0	SND_GetNextInstData	sdk-callers	walks bank->instOffset by SNDInstPos, expanding drum sets and key splits into SNDInstData
+2026-11-29	unk_autoload_0	0x02338a3c	FUN_02338a3c	FS_SeekFile	sdk-callers	FSArgumentForSeekFile on stack, FSi_SendCommand(file, SEEKFILE=14, TRUE)
+2026-11-29	unk_autoload_0	0x02338a54	FUN_02338a54	FS_ReadFile	sdk-callers	FSArgumentForReadFile on stack, FSi_SendCommand(READFILE=0, TRUE), returns length or -1 on INVALID_PARAMETER
+2026-11-29	unk_autoload_0	0x02338a88	FUN_02338a88	CP_SaveContext	sdk-callers	copies DIV/SQRT registers from 0x04000290 into a context (called while saving a thread context)
+2026-11-29	unk_autoload_0	0x02338ac8	FUN_02338ac8	CPi_RestoreContext	sdk-callers	inverse of CP_SaveContext: writes the saved DIV/SQRT operands and control back to 0x04000280..
+2026-11-29	unk_autoload_0	0x02338c74	FUN_02338c74	TP_Init	sdk-callers	tp.c: PXI_Init, field resets, PXI_IsCallbackReady(6,ARM7) spin, SetFifoRecvCallback(6)
+2026-11-29	unk_autoload_0	0x02338cbc	FUN_02338cbc	TP_SetCalibrateParam	sdk-callers	tp.c: NULL clears calibrate_flg, 0x10000000/dotSize through the CP divider
+2026-11-29	unk_autoload_0	0x02338d6c	FUN_02338d6c	TP_RequestSamplingAsync	sdk-callers	tp.c: PXI_SendWordByFifo(6, START|END|SAMPLING), err/command_flg bit 0
+2026-11-29	unk_autoload_0	0x02338dcc	FUN_02338dcc	TP_WaitRawResult	sdk-callers	tp.c: TP_WaitBusy(SAMPLING), err_flg check, copies tpState.buf
+2026-11-29	unk_autoload_0	0x02338df8	FUN_02338df8	TP_CalcCalibrateParam	sdk-callers	tp.c: two-point calibration, raw<0x1000, LCD<256/192, s16 range checks
+2026-11-29	unk_autoload_0	0x02338f74	FUN_02338f74	TP_GetCalibratedPoint	sdk-callers	tp.c: ((raw<<2)-x0)*xDotSizeInv>>22 with 0..255/0..191 clamps
+2026-11-29	unk_autoload_0	0x023390dc	FUN_023390dc	PM_Init	sdk-callers	pm.c: PXI_Init, IsCallbackReady(8) spin with SVC_WaitByLoop(100), SetFifoRecvCallback(8)
+2026-11-29	unk_autoload_0	0x02339250	FUN_02339250	PM_SendUtilityCommandAsync	sdk-callers	pm.c: UTILITY (0x61) with number, parameter, retValue, callback
+2026-11-29	unk_autoload_0	0x02339318	FUN_02339318	PM_SetBackLightAsync	sdk-callers	target top/bottom/all x on/off -> utility 6/7, 4/5, 8/9
+2026-11-29	unk_autoload_0	0x023393e0	FUN_023393e0	PM_ForceToPowerOff	sdk-callers	retries PMi_ForceToPowerOff until success
+2026-11-29	unk_autoload_0	0x0233984c	FUN_0233984c	PM_PrependPreSleepCallback	sdk-callers	InsertList(preSleep, info, -255, before-same)
+2026-11-29	unk_autoload_0	0x02339864	FUN_02339864	PM_AppendPostSleepCallback	sdk-callers	InsertList(postSleep, info, 255, after-same)
+2026-11-29	unk_autoload_0	0x02339878	FUN_02339878	PM_InsertPreSleepCallback	sdk-callers	InsertList(preSleep, info, priority, after-same)
+2026-11-29	unk_autoload_0	0x02339890	FUN_02339890	PM_DeletePreSleepCallback	sdk-callers	DeleteList(preSleep, info) tail stub
+2026-11-29	unk_autoload_0	0x023398a0	FUN_023398a0	PM_DeletePostSleepCallback	sdk-callers	DeleteList(postSleep, info) tail stub
+2026-11-29	unk_autoload_0	0x023398f4	FUN_023398f4	PMi_MarkLCDOn	coined-callers	pm.c: pmWork.lcdOnCount = VBlank count; only reached through a pointer (census new-ptr)
+2026-11-29	unk_autoload_0	0x02339908	FUN_02339908	RTC_Init	sdk-callers	rtc api.c: init flag, clear lock/callback/interrupt/buffers, PXI tag 5 hook
+2026-11-29	unk_autoload_0	0x0233999c	FUN_0233999c	RTC_GetDateTime	sdk-callers	sync: commonResult = Async(..., RtcGetResultCallback), RtcWaitBusy
+2026-11-29	unk_autoload_0	0x02339a24	FUN_02339a24	RTCi_SetRegAdjust	sdk-callers	sync wrapper
+2026-11-29	unk_autoload_0	0x02339ac0	FUN_02339ac0	RTC_SetAlarmStatus	sdk-callers	sync wrapper
+2026-11-29	arm7	0x022d2ad8	FUN_022d2ad8	WMSP_IndicateDisconnectionFromMyself	sdk-callers	posts START_PARENT(8)/START_CONNECT(0xc) callback with state 0x1a (DISCONNECTED_FROM_MYSELF) and reason 0xf001; called from WMSP_EndParent
+2026-11-29	arm7	0x022d5e9c	FUN_022d5e9c	WMSP_InitStatus	coined-callers	called from WMSP_Initialize and WMSP_Enable: cancels any live MP session, clears and reloads the shared status block and V-alarm, then marks the state ready
+2026-11-29	arm7	0x022d6158	FUN_022d6158	WMSP_InitWlDevice	coined-callers	called from WMSP_Initialize and WMSP_PowerOn: runs the WL device bring-up requests in order, returning the failing stage's command code and status
+2026-11-29	arm7	0x022d6bec	FUN_022d6bec	WlWork_GetThread	coined-callers	returns work+0x18, the thread WlWork_Init creates and wakes; FUN_022ce658 passes it to the thread-priority call
+2026-11-29	arm7	0x022d8b80	FUN_022d8b80	WlWork_SetAlarmUs	coined	unmatched (parked, 5 words), name only; microsecond twin of WlWork_SetAlarm on the +0x634 alarm
+2026-11-29	arm7	0x022db684	FUN_022db684	WlMlme_StepAssoc	coined-callers	matched; assoc task (2,3): 0x50 send frame from FUN_022df73c + alarm -> 0x51; 0x53 finish (FUN_022decf0/FUN_022dec8c/FUN_022df00c) and WlTask_CompleteRequest
+2026-11-29	arm7	0x022db780	FUN_022db780	WlMlme_StepReAssoc	coined-callers	matched; reassoc task (2,4): 0x60 send frame from FUN_022df7e4 + alarm -> 0x61; 0x63 finish
+2026-11-29	arm7	0x022db874	FUN_022db874	WlMlme_StepMeasureChannel	coined-callers	matched; measure task (2,5): 0x80 save BB 0x13/0x35 + WlParam_SetCcaModeEdTh, 0x81 next channel + power force + alarm, 0x82 sample 0x0480819c bit0, 0x83 store channel|busy%<<8, 0x84 restore and complete
+2026-11-29	arm7	0x022c024c	G_022c024c	Boot_CopyWords	coined-callers	
+2026-11-29	unk_autoload_0	0x02336840	func_02336840	GX_LoadOBJPltt	coined-callers	

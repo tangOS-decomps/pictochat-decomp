@@ -9,7 +9,7 @@ typedef struct {
 
 #define USER_CONFIG ((UserConfig *)0x02FFFCE4)
 
-extern void FUN_0233746c(u32 value, void *dest, u32 size);
+extern void MIi_CpuClearFast(u32 value, void *dest, u32 size);
 extern void NNS_FndInitList(TextCanvas *canvas, int);
 extern void StringTable_SetLanguage(int language);
 
@@ -22,5 +22,5 @@ void TextCanvas_Init(TextCanvas *canvas, u32 charVramOffset)
     charBase = charVramOffset >> 7;
     canvas->charBase = charBase;
     canvas->charBase2 = charBase;
-    FUN_0233746c(0, canvas->pixels, TEXT_CANVAS_BUFFER_SIZE);
+    MIi_CpuClearFast(0, canvas->pixels, TEXT_CANVAS_BUFFER_SIZE);
 }

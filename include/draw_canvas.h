@@ -43,7 +43,7 @@ typedef struct {
     u16 unk_9 : 7;
 } DrawPen;
 
-/* Target for glyph drawing, set up by FUN_0232db10. */
+/* Target for glyph drawing, set up by FontCanvas_Init. */
 typedef struct {
     TiledBitmap bitmap;
     u16 unk_8;
@@ -123,13 +123,13 @@ void PenSound_Update(int distance);
 int DrawCanvas_IsInDrawArea(int x, int y);
 int DrawCanvas_AbsDiff(int a, int b);
 int Math_Distance(int x0, int y0, int x1, int y1);
-Font *FUN_02321c60(void);
-void FUN_0232db10(GlyphTarget *target, u16 *pixels, u16 width, u16 height, int unk, Font *fonts);
-void FUN_0233746c(u32 value, void *dest, u32 size);
-void FUN_023374f0(void *dest, u8 value, u32 size);
+Font *Font_GetCanvasFont(void);
+void FontCanvas_Init(GlyphTarget *target, u16 *pixels, u16 width, u16 height, int unk, Font *fonts);
+void MIi_CpuClearFast(u32 value, void *dest, u32 size);
+void MI_CpuFill8(void *dest, u8 value, u32 size);
 void DC_FlushRange(void *start, u32 size);
-void FUN_02336c60(const void *src, u32 offset, u32 size);
-void FUN_02336a84(const void *src, u32 offset, u32 size);
+void GXS_LoadBG1Char(const void *src, u32 offset, u32 size);
+void GXS_LoadBG1Scr(const void *src, u32 offset, u32 size);
 int NameTag_GetWidth(void);
 void DrawCanvas_ResetText(DrawCanvas *canvas, int firstLineX, int top);
 u32 Font_GetCharAdvance(Font *font, u16 ch);

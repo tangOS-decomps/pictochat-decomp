@@ -10,13 +10,13 @@ void NNSi_SndCaptureStop(void)
         return;
 
     hasAlarm = info->alarmNo >= 0;
-    FUN_02337784(info->chBitMask, info->capBitMask, hasAlarm ? 1 << info->alarmNo : 0, 0);
+    SND_StopTimer(info->chBitMask, info->capBitMask, hasAlarm ? 1 << info->alarmNo : 0, 0);
 
     if (hasAlarm) {
-        u32 commandTag = FUN_02337cac();
+        u32 commandTag = SND_GetCurrentCommandTag();
 
-        FUN_02337b54(SND_COMMAND_BLOCK);
-        FUN_02337c68(commandTag);
+        SND_FlushCommand(SND_COMMAND_BLOCK);
+        SND_WaitForCommandProc(commandTag);
         // Drop callbacks still queued for the effect thread.
         while (OS_ReceiveMessage(sCaptureMesgQ, NULL, 0)) {
         }
@@ -29,7 +29,7 @@ void NNSi_SndCaptureStop(void)
     if (hasAlarm)
         NNSi_SndFreeAlarm(info->alarmNo);
     if (info->type == NNS_SND_CAPTURE_TYPE_EFFECT)
-        FUN_023378c4(0, 0, 0, 0);
+        SND_SetOutputSelector(0, 0, 0, 0);
 
     info->active = FALSE;
 }

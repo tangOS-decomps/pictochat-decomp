@@ -22,17 +22,17 @@ extern void OS_InitTick(void);
 extern void OS_InitAlarm(void);
 extern void System_InstallExceptionHandler(void);
 extern void OS_CreateAlarm(void *alarm);
-extern void FUN_02336234(void);
+extern void GX_Init(void);
 extern void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
-extern void FUN_02338c74(void);
-extern void FUN_0233702c(u32 banks);
-extern void FUN_0233746c(u32 value, void *dest, u32 size);
-extern void FUN_02337194(void);
+extern void TP_Init(void);
+extern void GX_SetBankForLCDC(u32 banks);
+extern void MIi_CpuClearFast(u32 value, void *dest, u32 size);
+extern void GX_DisableBankForLCDC(void);
 extern void OS_SetIrqFunction(u32 mask, void (*handler)(void));
 extern void OS_EnableIrqMask(u32 mask);
 extern void OS_EnableInterrupts(void);
-extern void FUN_02336310(u32);
-extern void FUN_02339908(void);
+extern void GX_VBlankIntr(u32);
+extern void RTC_Init(void);
 extern void System_InitState(void);
 extern void SysSync_WaitAndLoadUserInfo(void);
 extern void FUN_02322554(void);
@@ -48,8 +48,8 @@ extern void Sound_Init(void);
 extern void FUN_023202b0(int mode);
 extern void OS_GetOwnerInfo(void *);
 extern void Boot_EmptyHookLate(void);
-extern void FUN_02338df8(void *param, u16 rawX1, u16 rawY1, u8 dx1, u8 dy1, u16 rawX2, u16 rawY2, u8 dx2, u8 dy2);
-extern void FUN_02338cbc(void *param);
+extern void TP_CalcCalibrateParam(void *param, u16 rawX1, u16 rawY1, u8 dx1, u8 dy1, u16 rawX2, u16 rawY2, u8 dx2, u8 dy2);
+extern void TP_SetCalibrateParam(void *param);
 extern void Input_EnableTouch(void);
 extern void Oam_FinishFrame(void);
 extern void TextCanvas_GetMain(void);
@@ -81,15 +81,15 @@ void NitroMain(void)
     OS_InitAlarm();
     System_InstallExceptionHandler();
     OS_CreateAlarm(G_0236a1a8);
-    FUN_02336234();
+    GX_Init();
     OS_SetAlarm(G_0236a1a8, 0x2CBEF, Boot_WaitAndApplyScreenSettings, 0);
-    FUN_02338c74();
+    TP_Init();
 
-    FUN_0233702c(0x1FF);
-    FUN_0233746c(0, (void *)0x06800000, 0xA4000);
-    FUN_02337194();
-    FUN_0233746c(0xC0, (void *)0x07000000, 0x400);
-    FUN_0233746c(0, (void *)0x05000000, 0x400);
+    GX_SetBankForLCDC(0x1FF);
+    MIi_CpuClearFast(0, (void *)0x06800000, 0xA4000);
+    GX_DisableBankForLCDC();
+    MIi_CpuClearFast(0xC0, (void *)0x07000000, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
 
     OS_SetIrqFunction(1, Boot_VBlankIntr);
     OS_EnableIrqMask(1);
@@ -99,8 +99,8 @@ void NitroMain(void)
     }
     OS_EnableInterrupts();
 
-    FUN_02336310(1);
-    FUN_02339908();
+    GX_VBlankIntr(1);
+    RTC_Init();
     System_InitState();
     SysSync_WaitAndLoadUserInfo();
     FUN_02322554();
@@ -122,9 +122,9 @@ void NitroMain(void)
     Boot_EmptyHookLate();
 
     points = USER_TOUCH_CALIBRATION;
-    FUN_02338df8(calibration, points->rawX1, points->rawY1, points->dx1, points->dy1,
+    TP_CalcCalibrateParam(calibration, points->rawX1, points->rawY1, points->dx1, points->dy1,
                  points->rawX2, points->rawY2, points->dx2, points->dy2);
-    FUN_02338cbc(calibration);
+    TP_SetCalibrateParam(calibration);
     Input_EnableTouch();
 
     for (;;) {

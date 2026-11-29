@@ -157,7 +157,7 @@ NNSiFndHeapHead *NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFla
 void *NNS_FndAllocFromFrmHeapEx(NNSiFndHeapHead *heap, u32 size, int alignment);
 void NNS_FndFreeToFrmHeap(NNSiFndHeapHead *heap, int mode);
 
-void FUN_02337440(u32 value, void *dst, u32 size);    // MIi_CpuClear32, not matched yet
+void MIi_CpuClear32(u32 value, void *dst, u32 size);    // MIi_CpuClear32, not matched yet
 
 // Small helpers the expanded-heap code inlines.
 #define NNSI_EXPHEAP_MIN_FREE_BLOCK_SIZE 4
@@ -223,7 +223,7 @@ static inline u16 GetAllocMode(NNSiFndExpHeapHead *expHeap)
 static inline void FillAllocMemory(NNSiFndHeapHead *heap, void *address, u32 size)
 {
     if ((u16)NNSi_FndGetBitValue(heap->attribute, 0, 8) & NNS_FND_HEAP_OPT_0_CLEAR)
-        FUN_02337440(0, address, size);
+        MIi_CpuClear32(0, address, size);
 }
 
 static inline void SetAllocDirForMBlock(NNSiFndExpHeapMBlockHead *block, u16 direction)

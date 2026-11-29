@@ -13,5 +13,5 @@ extern "C" void Logo_Decode(const void *logo, void *dst, u32 color, void *buffer
 
     logoUnpackParam.destOffset = color - 1;
     FUN_0232da34(logo, buffer, work);
-    FUN_023374b8(buffer, dst, LOGO_TILE_BYTES);
+    MIi_CpuCopyFast(buffer, dst, LOGO_TILE_BYTES);
 }

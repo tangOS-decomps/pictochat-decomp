@@ -7,7 +7,7 @@
 #define COMM_PACKET_SIZE 0xc0
 
 void Comm_SetGameInfo(u16 tag, u8 unk_5);
-void FUN_0233746c(u32 value, void *dest, u32 size);
+void MIi_CpuClearFast(u32 value, void *dest, u32 size);
 u32 CommLink_NextRandom(void);
 
 void Comm_SetupParentParam(void)
@@ -15,7 +15,7 @@ void Comm_SetupParentParam(void)
     G_023bd698.memberCount = 1;
     Comm_SetGameInfo(COMM_TAG_JOIN_LATER, G_023bd698.memberCount);
     G_023bd698.gameInfoLength = sizeof(CommGameInfo);
-    FUN_0233746c(0, G_023bd698.parentParam, sizeof(CommParentParam));
+    MIi_CpuClearFast(0, G_023bd698.parentParam, sizeof(CommParentParam));
     G_023bd698.parentParam->ggid = 0;
     G_023bd698.parentParam->entryFlag = 1;
     G_023bd698.parentParam->maxEntry = COMM_MAX_ENTRY;

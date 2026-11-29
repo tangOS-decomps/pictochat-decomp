@@ -6,7 +6,7 @@
 #define COMM_IND_PORT_RECV 0x15
 
 BOOL Comm_HandleRequest(void);
-void FUN_02337584(const void *src, void *dest, u32 size);
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void CommPort_OnHostData(const CommPortRecvArg *arg, const CommPortMsg *msg);
 void FUN_0232ba7c(const CommPortRecvArg *arg, const CommPortMsg *msg);
 void CommPort_OnTransferDone(const CommPortRecvArg *arg, const CommPortMsg *msg);
@@ -20,10 +20,10 @@ void CommPort_OnControlRecv(const CommPortRecvArg *arg)
         return;
     }
     if (arg->result == 0 && arg->length != 0 && arg->state == COMM_IND_PORT_RECV) {
-        FUN_02337584(arg->data, &peek, sizeof(peek));
+        MI_CpuCopy8(arg->data, &peek, sizeof(peek));
     }
     if (arg->result == 0 && arg->length != 0 && arg->state == COMM_IND_PORT_RECV) {
-        FUN_02337584(arg->data, &msg, sizeof(msg));
+        MI_CpuCopy8(arg->data, &msg, sizeof(msg));
         switch (msg.kind) {
         case COMM_PORT_MSG_DATA:
             CommPort_OnHostData(arg, &msg);

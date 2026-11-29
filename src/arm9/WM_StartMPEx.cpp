@@ -10,7 +10,7 @@ extern "C" int WM_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSi
 {
     WMMPTmpParam tmpParam;
 
-    FUN_02337440(0, &tmpParam, sizeof(tmpParam));
+    MIi_CpuClear32(0, &tmpParam, sizeof(tmpParam));
     tmpParam.mask = WM_MP_PARAM_MIN_FREQUENCY | WM_MP_PARAM_FREQUENCY |
                     WM_MP_PARAM_DEFAULT_RETRY_COUNT | WM_MP_PARAM_MIN_POLL_BMP_MODE |
                     WM_MP_PARAM_SINGLE_PACKET_MODE | WM_MP_PARAM_IGNORE_FATAL_ERROR_MODE;

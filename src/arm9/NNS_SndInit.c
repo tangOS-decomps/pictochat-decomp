@@ -10,14 +10,14 @@ void NNS_SndInit(void)
         return;
     sSndMain.initialized = TRUE;
 
-    FUN_02337958();
+    SND_Init();
 
     sSndMain.preSleepCallback.callback = NNSi_SndBeginSleep;
     sSndMain.preSleepCallback.arg = NULL;
     sSndMain.postSleepCallback.callback = NNSi_SndEndSleep;
     sSndMain.postSleepCallback.arg = NULL;
-    FUN_0233984c(&sSndMain.preSleepCallback);
-    FUN_02339864(&sSndMain.postSleepCallback);
+    PM_PrependPreSleepCallback(&sSndMain.preSleepCallback);
+    PM_AppendPostSleepCallback(&sSndMain.postSleepCallback);
 
     NNSi_SndInitResourceMgr();
     NNSi_SndCaptureInit();

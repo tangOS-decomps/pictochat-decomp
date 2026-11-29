@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void FUN_02338a88(void *cpContext);     // CP_SaveContext
+void CP_SaveContext(void *cpContext);     // CP_SaveContext
 
 #pragma thumb off
 
@@ -15,7 +15,7 @@ asm int OS_SaveContext(OSContext *context)
 {
     stmfd sp!, {r0, lr}
     add r0, r0, #0x48           // divider/sqrt unit state
-    ldr r1, =FUN_02338a88
+    ldr r1, =CP_SaveContext
     blx r1
     ldmfd sp!, {r0, lr}
 

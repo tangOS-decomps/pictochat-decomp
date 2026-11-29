@@ -162,9 +162,9 @@ void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
 void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
 OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback);
-void FUN_02331080(void *arg);   // OSi_IdleThreadProc (no symbols.txt row)
+void OSi_IdleThreadProc(void *arg);   // OSi_IdleThreadProc (no symbols.txt row)
 void OS_SetThreadDestructor(OSThread *thread, void (*destructor)(void *));
-void FUN_02337440(u32 value, void *dst, u32 size);      // MIi_CpuClear32
+void MIi_CpuClear32(u32 value, void *dst, u32 size);      // MIi_CpuClear32
 OSThread *OS_SelectThread(void);
 int OS_SetThreadPriority(OSThread *thread, u32 prio);
 

@@ -3,12 +3,12 @@
 
 #define PXI_FIFO_TAG_CTRDG 13
 
-int FUN_0233831c(int fifoTag, u32 data, int err);      // PXI_SendWordByFifo, nonzero on failure
+int PXI_SendWordByFifo(int fifoTag, u32 data, int err);      // PXI_SendWordByFifo, nonzero on failure
 void SVC_WaitByLoop(s32 count);
 
 // Sends one word to the ARM7's Game Pak handler, retrying until the FIFO takes it.
 void CTRDGi_SendtoPxi(u32 data)
 {
-    while (FUN_0233831c(PXI_FIFO_TAG_CTRDG, data, 0) != 0)
+    while (PXI_SendWordByFifo(PXI_FIFO_TAG_CTRDG, data, 0) != 0)
         SVC_WaitByLoop(1);
 }

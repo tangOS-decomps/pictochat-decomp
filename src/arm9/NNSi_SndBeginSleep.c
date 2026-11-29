@@ -10,8 +10,8 @@ void NNSi_SndBeginSleep(void *arg)
     u32 commandTag;
 
     NNSi_SndCaptureBeginSleep();
-    FUN_02337784(0, 0, 0, 0);
-    commandTag = FUN_02337cac();
-    FUN_02337b54(SND_COMMAND_BLOCK);
-    FUN_02337c68(commandTag);
+    SND_StopTimer(0, 0, 0, 0);
+    commandTag = SND_GetCurrentCommandTag();
+    SND_FlushCommand(SND_COMMAND_BLOCK);
+    SND_WaitForCommandProc(commandTag);
 }

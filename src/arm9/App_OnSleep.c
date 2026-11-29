@@ -15,7 +15,7 @@ typedef struct {
 
 extern AppState G_0239c914;
 
-extern void FUN_02336334(void);   /* GX_DispOff */
+extern void GX_DispOff(void);   /* GX_DispOff */
 extern BOOL ButtonBar_ItemHasString(int stringId, int index);
 extern void FUN_02324608(BOOL fromChat);
 extern void FUN_0232647c(void);
@@ -25,7 +25,7 @@ extern void Comm_StopAndWait(void);
 
 void App_OnSleep(void *arg)
 {
-    FUN_02336334();
+    GX_DispOff();
     REG_DB_DISPCNT &= ~0x10000;
     REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | (0 << 8);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | (0 << 8);

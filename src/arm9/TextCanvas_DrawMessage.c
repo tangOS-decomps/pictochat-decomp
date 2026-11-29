@@ -10,9 +10,9 @@ typedef struct {
 } GlyphTarget;
 
 extern Font *Font_GetTable(void);
-extern MessageEntry *FUN_0232dfa8(void *messages, int id);
-extern void FUN_0233746c(u32 value, void *dest, u32 size);
-extern void FUN_0232db10(GlyphTarget *target, u8 *pixels, u16 width, u16 height, int unk, Font *fonts);
+extern MessageEntry *MessageTable_GetEntry(void *messages, int id);
+extern void MIi_CpuClearFast(u32 value, void *dest, u32 size);
+extern void FontCanvas_Init(GlyphTarget *target, u8 *pixels, u16 width, u16 height, int unk, Font *fonts);
 extern void Font_DrawString(Font *font, GlyphTarget *target, SpriteAnchor x, SpriteAnchor y,
                          int spacingX, int spacingY, const u16 *string, int color);
 
@@ -29,11 +29,11 @@ int TextCanvas_DrawMessage(TextCanvas *canvas, void *messages, int id, int origi
     GlyphTarget target;
     int textColor;
 
-    FUN_0232dfa8(messages, id);
-    FUN_0233746c(0, canvas->pixels + offset, width * height / 2);
-    FUN_0232db10(&target, canvas->pixels + offset, width, height, 0, fonts);
+    MessageTable_GetEntry(messages, id);
+    MIi_CpuClearFast(0, canvas->pixels + offset, width * height / 2);
+    FontCanvas_Init(&target, canvas->pixels + offset, width, height, 0, fonts);
 
-    entry = FUN_0232dfa8(messages, id);
+    entry = MessageTable_GetEntry(messages, id);
     anchorX = entry->x;
     anchorX.offset -= scrollX + originX;
     anchorY = entry->y;

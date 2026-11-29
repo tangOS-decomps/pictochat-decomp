@@ -20,7 +20,7 @@ extern void FUN_037cb534(int token);    // leave slot-table critical section
 extern void *WlReq_MlmeDeauth(void *work, const void *mac, int reason);
 extern void *FUN_022cfda4(void *work, int mode);
 extern void *FUN_022d08d4(void *work);
-extern void FUN_022d2ad8(int what, unsigned short slot, const void *mac);
+extern void WMSP_IndicateDisconnectionFromMyself(int what, unsigned short slot, const void *mac);
 extern void WMSP_ReplyEndParentError(int code, unsigned short status);
 extern void FUN_022ce784(void);
 extern void FUN_037cb820(void *dst, int fill, unsigned int size);
@@ -106,7 +106,7 @@ void WMSP_EndParent(void)
                 b->linked = b->linked & ~(1 << i);
                 b->seen[i] = 0;
                 FUN_037cb534(token);
-                FUN_022d2ad8(1, (unsigned short)i, mac);
+                WMSP_IndicateDisconnectionFromMyself(1, (unsigned short)i, mac);
             } else {
                 FUN_037cb534(token);
             }

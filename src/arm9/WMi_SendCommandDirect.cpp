@@ -15,9 +15,9 @@ int WMi_SendCommandDirect(const void *data, u32 length)
     if (buffer == NULL) {
         return WM_ERRCODE_FIFO_ERROR;
     }
-    FUN_02337584(data, buffer, length);
+    MI_CpuCopy8(data, buffer, length);
     CP15::FlushDataCache((u32)buffer, length);
-    result = FUN_0233831c(PXI_FIFO_TAG_WM, (u32)buffer, FALSE);
+    result = PXI_SendWordByFifo(PXI_FIFO_TAG_WM, (u32)buffer, FALSE);
     OS_SendMessage(G_023bd8b8, buffer, OS_MESSAGE_BLOCK);
     if (result < 0) {
         return WM_ERRCODE_FIFO_ERROR;

@@ -40,7 +40,7 @@ typedef struct Base {
     Cmd cmd;                        /* +0x404 */
 } Base;
 
-extern void FUN_022db780(void);
+extern void WlMlme_StepReAssoc(void);
 
 int WlMlme_ReAssoc(Req *req, Rep *rep)
 {
@@ -76,6 +76,6 @@ int WlMlme_ReAssoc(Req *req, Rep *rep)
     cmd->req = req;
     cmd->rep = rep;
     cmd->cmd = 0x60;
-    FUN_022db780();
+    WlMlme_StepReAssoc();
     return 0x80;
 }

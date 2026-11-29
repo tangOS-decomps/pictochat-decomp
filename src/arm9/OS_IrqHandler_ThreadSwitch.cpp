@@ -4,8 +4,8 @@ extern "C" {
 
 extern char G_03000060[];       /* OSi_IrqThreadQueue */
 extern char G_023c07e0[];       /* OSThreadInfo */
-void FUN_02338a88(void *context);
-void FUN_02338ac8(void *context);
+void CP_SaveContext(void *context);
+void CPi_RestoreContext(void *context);
 
 asm void OS_IrqHandler_ThreadSwitch(void)
 {
@@ -71,7 +71,7 @@ save_context:
     stmdb   sp!, {r0, r1}
     add     r0, r0, #0
     add     r0, r0, #0x48
-    ldr     r1, =FUN_02338a88
+    ldr     r1, =CP_SaveContext
     blx     r1
     ldmia   sp!, {r0, r1}
     ldmib   sp!, {r2, r3}
@@ -85,7 +85,7 @@ save_context:
     stmdb   sp!, {r1}
     add     r0, r1, #0
     add     r0, r0, #0x48
-    ldr     r1, =FUN_02338ac8
+    ldr     r1, =CPi_RestoreContext
     blx     r1
     ldmia   sp!, {r1}
     ldr     sp, [r1, #0x44]

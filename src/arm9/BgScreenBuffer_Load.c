@@ -8,25 +8,25 @@
 #define BG_PLANE_3 8
 
 extern u16 G_0236d534[0x300];
-extern void FUN_023369fc(const void *src, u32 offset, u32 size);
-extern void FUN_02336a84(const void *src, u32 offset, u32 size);
-extern void FUN_02336b0c(const void *src, u32 offset, u32 size);
-extern void FUN_02336b94(const void *src, u32 offset, u32 size);
+extern void GXS_LoadBG0Scr(const void *src, u32 offset, u32 size);
+extern void GXS_LoadBG1Scr(const void *src, u32 offset, u32 size);
+extern void GXS_LoadBG2Scr(const void *src, u32 offset, u32 size);
+extern void GXS_LoadBG3Scr(const void *src, u32 offset, u32 size);
 
 void BgScreenBuffer_Load(int plane)
 {
     switch (plane) {
     case BG_PLANE_0:
-        FUN_023369fc(G_0236d534, 0, sizeof(G_0236d534));
+        GXS_LoadBG0Scr(G_0236d534, 0, sizeof(G_0236d534));
         break;
     case BG_PLANE_1:
-        FUN_02336a84(G_0236d534, 0, sizeof(G_0236d534));
+        GXS_LoadBG1Scr(G_0236d534, 0, sizeof(G_0236d534));
         break;
     case BG_PLANE_2:
-        FUN_02336b0c(G_0236d534, 0, sizeof(G_0236d534));
+        GXS_LoadBG2Scr(G_0236d534, 0, sizeof(G_0236d534));
         break;
     case BG_PLANE_3:
-        FUN_02336b94(G_0236d534, 0, sizeof(G_0236d534));
+        GXS_LoadBG3Scr(G_0236d534, 0, sizeof(G_0236d534));
         break;
     }
 }

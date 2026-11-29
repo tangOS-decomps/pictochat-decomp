@@ -5,5 +5,5 @@
 
 void *Heap_Alloc(u32 size)
 {
-    return FUN_0232e5c8(G_0238ef04.heap, size, 4);
+    return NNS_FndAllocFromExpHeapEx(G_0238ef04.heap, size, 4);
 }

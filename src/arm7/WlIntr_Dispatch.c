@@ -6,13 +6,13 @@
 // order, then sets bit 24 of the ARM7 status word at 0x0380fff8 on the way out.
 
 extern void WlIntr_TxStart(void);
-extern void FUN_022c2bd0(void);
+extern void WlIntr_RxStart(void);
 extern void WlIntr_PreBeacon(void);
-extern void FUN_022c1ce4(void);
+extern void WlIntr_Beacon(void);
 extern void WlIntr_PostBeacon(void);
 extern void FUN_00dd506c(void);
 extern void WlIntr_TxErrorCount(void);
-extern void FUN_022c2134(void);
+extern void WlIntr_RxCountInc(void);
 extern void FUN_022c2518(void);
 extern void WlIntr_CountOverflow(void);
 extern void WlIntr_TxEnd(void);
@@ -32,13 +32,13 @@ void WlIntr_Dispatch(void)
             WlIntr_TxStart();
         }
         if (pend & 0x0040) {
-            FUN_022c2bd0();
+            WlIntr_RxStart();
         }
         if (pend & 0x8000) {
             WlIntr_PreBeacon();
         }
         if (pend & 0x4000) {
-            FUN_022c1ce4();
+            WlIntr_Beacon();
         }
         if (pend & 0x2000) {
             WlIntr_PostBeacon();
@@ -50,7 +50,7 @@ void WlIntr_Dispatch(void)
             WlIntr_TxErrorCount();
         }
         if (pend & 0x0004) {
-            FUN_022c2134();
+            WlIntr_RxCountInc();
         }
         if (pend & 0x0001) {
             FUN_022c2518();

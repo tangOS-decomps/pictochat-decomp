@@ -7,8 +7,8 @@
 #define KEYBOARD_ROWS 11
 #define TILE_BYTES 32
 
-extern void FUN_02337454(const void *src, void *dest, u32 size);
-extern void FUN_02337440(u32 value, void *dest, u32 size);
+extern void MIi_CpuCopy32(const void *src, void *dest, u32 size);
+extern void MIi_CpuClear32(u32 value, void *dest, u32 size);
 
 void Keyboard_BuildCharacters(u8 *dest, const u8 *tiles, const u8 *map)
 {
@@ -17,10 +17,10 @@ void Keyboard_BuildCharacters(u8 *dest, const u8 *tiles, const u8 *map)
 
     for (row = 0; row < KEYBOARD_ROWS; row++) {
         for (col = 0; col < KEYBOARD_COLUMNS; col++) {
-            FUN_02337454(tiles + *map * TILE_BYTES, dest, TILE_BYTES);
+            MIi_CpuCopy32(tiles + *map * TILE_BYTES, dest, TILE_BYTES);
             dest += TILE_BYTES;
             map++;
         }
     }
-    FUN_02337440(0, dest, TILE_BYTES);
+    MIi_CpuClear32(0, dest, TILE_BYTES);
 }

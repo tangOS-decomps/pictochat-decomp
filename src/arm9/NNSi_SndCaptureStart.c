@@ -1,11 +1,11 @@
 // decomp: module=unk_autoload_0 addr=0x0232f0d0 name=NNSi_SndCaptureStart
 #include "include/nns_snd.h"
 
-void FUN_02337860(int chNo, int format, void *data, int loop, int loopStart, int loopLen,
+void SND_SetupChannelPcm(int chNo, int format, void *data, int loop, int loopStart, int loopLen,
                   int volume, int shift, int timer, int pan);    // SND_SetupChannelPcm
-void FUN_023377c4(int capture, int format, void *buffer, u32 length, BOOL repeat,
+void SND_SetupCapture(int capture, int format, void *buffer, u32 length, BOOL repeat,
                   int in, int out);                               // SND_SetupCapture
-void FUN_023377f4(int alarmNo, u32 tick, u32 period, void (*callback)(void *), void *arg);  // SND_SetupAlarm
+void SND_SetupAlarm(int alarmNo, u32 tick, u32 period, void (*callback)(void *), void *arg);  // SND_SetupAlarm
 enum { SND_WAVE_FORMAT_PCM8 = 0, SND_WAVE_FORMAT_PCM16 = 1 };
 enum { SND_CAPTURE_FORMAT_PCM16 = 0, SND_CAPTURE_FORMAT_PCM8 = 1 };
 
@@ -76,18 +76,18 @@ BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int for
         return FALSE;
     }
 
-    FUN_02337860(1, waveFormat, bufL, repeat ? 1 : 2, 0, bufSize >> 2, volume, 0, timer, panL);
-    FUN_023377c4(0, capFormat, bufL, bufSize >> 2, repeat, capIn, capOut);
-    FUN_02337860(3, waveFormat, bufR, repeat ? 1 : 2, 0, bufSize >> 2, volume, 0, timer, panR);
-    FUN_023377c4(1, capFormat, bufR, bufSize >> 2, repeat, capIn, capOut);
+    SND_SetupChannelPcm(1, waveFormat, bufL, repeat ? 1 : 2, 0, bufSize >> 2, volume, 0, timer, panL);
+    SND_SetupCapture(0, capFormat, bufL, bufSize >> 2, repeat, capIn, capOut);
+    SND_SetupChannelPcm(3, waveFormat, bufR, repeat ? 1 : 2, 0, bufSize >> 2, volume, 0, timer, panR);
+    SND_SetupCapture(1, capFormat, bufR, bufSize >> 2, repeat, capIn, capOut);
 
     if (alarmNo >= 0)
-        FUN_023377f4(alarmNo, period + offset, period, NNSi_SndCaptureAlarmCallback, info);
+        SND_SetupAlarm(alarmNo, period + offset, period, NNSi_SndCaptureAlarmCallback, info);
 
     if (type == NNS_SND_CAPTURE_TYPE_EFFECT)
-        FUN_023378c4(1, 2, 1, 1);
+        SND_SetOutputSelector(1, 2, 1, 1);
 
-    FUN_02337768(chBitMask, capBitMask, alarmNo >= 0 ? 1 << alarmNo : 0, 0);
+    SND_StartTimer(chBitMask, capBitMask, alarmNo >= 0 ? 1 << alarmNo : 0, 0);
 
     info->active = TRUE;
     info->type = type;

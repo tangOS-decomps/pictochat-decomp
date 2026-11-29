@@ -37,7 +37,7 @@ extern OSTickStatics G_023c0ae0;
 extern vu16 G_023c0adc;
 #define OSi_TimerReserved G_023c0adc
 
-void FUN_02331c68(void);    // OSi_CountUpTick (no symbols.txt row)
+void OSi_CountUpTick(void);    // OSi_CountUpTick (no symbols.txt row)
 
 void OSi_SetTimerReserved(int timerNum);
 void OSi_UnsetTimerReserved(int timerNum);

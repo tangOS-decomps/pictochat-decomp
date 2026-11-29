@@ -3,5 +3,5 @@
 
 void *Heap_AllocAligned(u32 size, int alignment)
 {
-    return FUN_0232e5c8(G_0238ef04.heap, size, alignment);
+    return NNS_FndAllocFromExpHeapEx(G_0238ef04.heap, size, alignment);
 }

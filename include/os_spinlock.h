@@ -54,15 +54,15 @@ s32 OS_TryLockCartridge(u16 lockID);
 s32 OS_GetLockID(void);
 
 // Functions in this module with no symbols.txt row yet.
-s32 FUN_023309f0(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));  // OS_TryLockByWord
-void FUN_02330a7c(void);    // OSi_AllocateCardBus
-void FUN_02330a90(void);    // OSi_FreeCardBus
-void FUN_02330a34(void);    // OSi_AllocateCartridgeBus
-void FUN_02330a44(void);    // OSi_FreeCartridgeBus
+s32 OS_TryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));  // OS_TryLockByWord
+void OSi_AllocateCardBus(void);    // OSi_AllocateCardBus
+void OSi_FreeCardBus(void);    // OSi_FreeCardBus
+void OSi_AllocateCartridgeBus(void);    // OSi_AllocateCartridgeBus
+void OSi_FreeCartridgeBus(void);    // OSi_FreeCartridgeBus
 
 // ARM routines further up the module, still placeholder names.
-u32 FUN_023376b4(u32 value, vu32 *addr);                // MI_SwapWord
-void FUN_02337440(u32 value, void *dst, u32 size);      // MIi_CpuClear32
+u32 MI_SwapWord(u32 value, vu32 *addr);                // MI_SwapWord
+void MIi_CpuClear32(u32 value, void *dst, u32 size);      // MIi_CpuClear32
 void SVC_WaitByLoop(s32 count);
 
 u32 OS_DisableInterrupts(void);

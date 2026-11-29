@@ -8,13 +8,13 @@
 void NNSi_SndPlayerMain(void)
 {
     NNSSndSeqPlayer *next;
-    u32 playerStatus = FUN_02337eb4();
+    u32 playerStatus = SND_GetPlayerStatus();
     NNSSndSeqPlayer *seqPlayer = (NNSSndSeqPlayer *)NNS_FndGetNextListObject(&sPrioList, NULL);
 
     while (seqPlayer != NULL) {
         next = (NNSSndSeqPlayer *)NNS_FndGetNextListObject(&sPrioList, seqPlayer);
 
-        if (!seqPlayer->activeFlag && FUN_02337ccc(seqPlayer->commandTag))
+        if (!seqPlayer->activeFlag && SND_IsFinishedCommandTag(seqPlayer->commandTag))
             seqPlayer->activeFlag = TRUE;
 
         if (seqPlayer->activeFlag && !(playerStatus & (1 << seqPlayer->playerNo))) {
@@ -36,7 +36,7 @@ void NNSi_SndPlayerMain(void)
                 volume = SND_VOLUME_MAX;
 
             if (volume != seqPlayer->outVolume) {
-                FUN_02337710(seqPlayer->playerNo, volume);
+                SND_SetPlayerVolume(seqPlayer->playerNo, volume);
                 seqPlayer->outVolume = volume;
             }
 
@@ -45,7 +45,7 @@ void NNSi_SndPlayerMain(void)
                 NNSi_SndForceStopSeq(seqPlayer);
 
             if (seqPlayer->startFlag) {
-                FUN_023376fc(seqPlayer->playerNo);
+                SND_StartPreparedSeq(seqPlayer->playerNo);
                 seqPlayer->startFlag = FALSE;
             }
         }

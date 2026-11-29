@@ -22,7 +22,7 @@ void Comm_ResetPeers(BOOL leave)
     if (leave) {
         Comm_LeaveRoom();
     }
-    FUN_0233746c(0, G_023a0f70, sizeof(G_023a0f70));
+    MIi_CpuClearFast(0, G_023a0f70, sizeof(G_023a0f70));
     CP15::FlushDataCache((u32)G_023a0f70, sizeof(G_023a0f70));
     FUN_02329524();
 }

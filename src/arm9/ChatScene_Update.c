@@ -205,11 +205,11 @@ extern void Font_DrawString(int, void *, struct Coord, struct Coord, int, int, u
 extern int HitBoxTable_FindAt(void *, int, int);
 extern void wcscpy(u16 *, int);
 extern void wcsncpy(u16 *, u16 *, int);
-extern void FUN_0233621c(void *, int);
-extern void FUN_0233746c(int, void *, int);
-extern void FUN_023374b8(void *, void *, int);
-extern void FUN_02336880(void *, int, int);
-extern void FUN_023393e0(void);
+extern void Mem_ZeroBytes(void *, int);
+extern void MIi_CpuClearFast(int, void *, int);
+extern void MIi_CpuCopyFast(void *, void *, int);
+extern void GXS_LoadOBJPltt(void *, int, int);
+extern void PM_ForceToPowerOff(void);
 
 void ChatScene_Update(void)
 {
@@ -239,12 +239,12 @@ void ChatScene_Update(void)
             Sound_PlaySeq(0x28);
             SubScreen_LoadColorPalette(G_0239fe68.unk2c);
             view.v[0].y.a = view.v[0].x.a = view.v[0].y.b = view.v[0].x.b = 0;
-            FUN_0233746c(0, G_023a0098.f38, G_023a0098.f44);
+            MIi_CpuClearFast(0, G_023a0098.f38, G_023a0098.f44);
             line0[13] = 0;
-            FUN_0233746c(0, names, 0x1b);
+            MIi_CpuClearFast(0, names, 0x1b);
             src = G_0239fe68.unk28;
             dst = names;
-            FUN_0233746c(0, names, 0x36);
+            MIi_CpuClearFast(0, names, 0x36);
             while (*src != 0 && src < G_0239fe68.unk28 + 26) {
                 *dst = *src;
                 src++;
@@ -266,7 +266,7 @@ void ChatScene_Update(void)
             Sound_PlaySeq(0x28);
             SubScreen_LoadColorPalette(Owner_GetFavoriteColor());
             TextSprite_SetText(&G_023a060c, Owner_LoadNickname());
-            FUN_0233746c(0, G_023a0098.f38, G_023a0098.f44);
+            MIi_CpuClearFast(0, G_023a0098.f38, G_023a0098.f44);
             G_0239fe68.sel = -1;
             G2S_SetWndOutsidePlane(0x1f, 1);
             G2S_SetWndOBJInsidePlane(0x1f, 1);
@@ -281,7 +281,7 @@ void ChatScene_Update(void)
             break;
         case 4:
             view.v[1].y.a = view.v[1].x.a = view.v[1].y.b = view.v[1].x.b = 0;
-            FUN_0233746c(0, app->f38, app->f44);
+            MIi_CpuClearFast(0, app->f38, app->f44);
             view.v[1].y.v = 0x1a;
             view.v[1].x.v = 2;
             switch (Comm_GetState()) {
@@ -306,7 +306,7 @@ void ChatScene_Update(void)
             break;
         case 6:
             G_0239fe68.sel = -1;
-            FUN_0233746c(0, app->f38, app->f44);
+            MIi_CpuClearFast(0, app->f38, app->f44);
             G2S_SetWndOutsidePlane(0x1f, 1);
             G2S_SetWndOBJInsidePlane(0x1f, 1);
             *(u16 *)0x04001050 = 0;
@@ -454,8 +454,8 @@ void ChatScene_Update(void)
             Dialog_RefreshLabels();
             TextLayout_SetLineHeight(G_0239fe98, *FUN_023260bc());
             Dialog_ShowText(0x39, 2, G_0239fe98);
-            FUN_02336880(G_02348d44, 0x60, 0x20);
-            FUN_02336880(&G_023490e4[((struct Nibbles8 *)0x02FFFC82)->lo * 0x20], 0x1e0, 0x20);
+            GXS_LoadOBJPltt(G_02348d44, 0x60, 0x20);
+            GXS_LoadOBJPltt(&G_023490e4[((struct Nibbles8 *)0x02FFFC82)->lo * 0x20], 0x1e0, 0x20);
             G_0239fe68.state = 2;
             Sound_PlaySeq(0x1a);
         } else if (keys & 0x400) {
@@ -557,7 +557,7 @@ void ChatScene_Update(void)
         case 3:
             if (id == G_0239fe68.sel && id == 0x10) {
                 if (Comm_GetFailureKind() == 2) {
-                    FUN_023393e0();
+                    PM_ForceToPowerOff();
                 } else {
                     G_0239fe68.state = 10;
                 }
@@ -567,7 +567,7 @@ void ChatScene_Update(void)
         }
         if (Input_GetTrigger(1) != 0) {
             if (Comm_GetFailureKind() == 2) {
-                FUN_023393e0();
+                PM_ForceToPowerOff();
             } else {
                 G_0239fe68.state = 10;
             }
@@ -583,8 +583,8 @@ void ChatScene_Update(void)
             G_0239fe68.timer = G_0239fe68.timer + 1;
             if (G_0239fe68.timer > 0x16) {
                 G_0239fe68.state = G_0239fe68.next;
-                FUN_02336880(G_02348944, 0x60, 0x20);
-                FUN_02336880(G_02348ac4, 0x1e0, 0x20);
+                GXS_LoadOBJPltt(G_02348944, 0x60, 0x20);
+                GXS_LoadOBJPltt(G_02348ac4, 0x1e0, 0x20);
                 break;
             }
         }
@@ -689,7 +689,7 @@ void ChatScene_Update(void)
     }
     OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 9, id);
     tbl0 = G_0233a0f0;
-    FUN_0233621c(&tbl1, 0xc);
+    Mem_ZeroBytes(&tbl1, 0xc);
     if (((struct Bits3 *)0x02FFFCE4)->lo == 0) {
         tbl = &tbl0;
     } else {
@@ -734,10 +734,10 @@ void ChatScene_Update(void)
         DrawCanvas_UpdatePen(app, 0);
     }
     if (G_0239fe68.state == 0 || G_0239fe68.state == 7) {
-        FUN_023374b8(app->f10, app->f3c, app->f44);
+        MIi_CpuCopyFast(app->f10, app->f3c, app->f44);
         DrawCanvas_OverlayPixels(app->f3c, app->f24, app->f44);
-        FUN_023374b8(app->f3c, app->f40, app->f44);
+        MIi_CpuCopyFast(app->f3c, app->f40, app->f44);
     } else if (G_0239fe68.state != 2) {
-        FUN_023374b8(app->f38, app->f40, app->f44);
+        MIi_CpuCopyFast(app->f38, app->f40, app->f44);
     }
 }

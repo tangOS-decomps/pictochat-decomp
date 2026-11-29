@@ -10,7 +10,7 @@ typedef struct {
 
 int Comm_GetState(void);
 void CommChannels_SetHostFilter(BOOL (*filter)(void *bss));
-void FUN_02337584(const void *src, void *dest, u32 size);
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void CommLink_SendPeerTable(void);
 u16 CommLink_DumpPeerTable(void);
 void CommLink_ClearPeerTable(void);
@@ -22,7 +22,7 @@ void CommLink_OnRejoinAlarm(void *arg)
     G_023bd698.unk_14 = 0;
     CommChannels_SetHostFilter(NULL);
     if (G_023bd698.aid == 0 && Comm_GetState() == 7) {
-        FUN_02337584(G_023bd754, G_023bd7b4, sizeof(G_023bd7b4));
+        MI_CpuCopy8(G_023bd754, G_023bd7b4, sizeof(G_023bd7b4));
         CommLink_SendPeerTable();
         CommLink_DumpPeerTable();
         return;

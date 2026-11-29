@@ -35,7 +35,7 @@ typedef struct OSNitroUserInfo {
 } OSNitroUserInfo;
 
 #define OS_NITRO_USER_INFO ((OSNitroUserInfo *)0x02fffc80)
-void FUN_02337424(const void *src, void *dst, u32 size);
+void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 void OS_GetOwnerInfo(OSOwnerInfo *info)
 {
@@ -47,8 +47,8 @@ void OS_GetOwnerInfo(OSOwnerInfo *info)
     info->birthdayDay = src->birthdayDay;
     info->nickNameLength = src->nickNameLength;
     info->commentLength = src->commentLength;
-    FUN_02337424(src->nickName, info->nickName, OS_OWNERINFO_NICKNAME_MAX * sizeof(u16));
-    FUN_02337424(src->comment, info->comment, OS_OWNERINFO_COMMENT_MAX * sizeof(u16));
+    MIi_CpuCopy16(src->nickName, info->nickName, OS_OWNERINFO_NICKNAME_MAX * sizeof(u16));
+    MIi_CpuCopy16(src->comment, info->comment, OS_OWNERINFO_COMMENT_MAX * sizeof(u16));
     info->nickName[OS_OWNERINFO_NICKNAME_MAX] = 0;
     info->comment[OS_OWNERINFO_COMMENT_MAX] = 0;
 }

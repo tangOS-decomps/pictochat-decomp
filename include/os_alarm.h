@@ -45,7 +45,7 @@ extern OSAlarmStatics G_023c0af0;
 #define OS_TIMER_1 1
 #define OS_IE_TIMER1 (1 << 4)
 
-void FUN_02331f44(void *arg);   // OSi_AlarmHandler (no symbols.txt row)
+void OSi_AlarmHandler(void *arg);   // OSi_AlarmHandler (no symbols.txt row)
 
 void OS_InitAlarm(void);
 void OS_EndAlarm(void);

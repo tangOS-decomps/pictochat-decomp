@@ -7,7 +7,7 @@ extern "C" void NNSi_SndForceStopSeq(NNSSndSeqPlayer *seqPlayer)
 {
     // A fade-out was in progress: silence it before the hard stop.
     if (seqPlayer->status == NNS_SND_SEQ_PLAYER_STATUS_FADEOUT)
-        FUN_02337710(seqPlayer->playerNo, SND_VOLUME_DB_MIN);
-    FUN_023376cc(seqPlayer->playerNo);
+        SND_SetPlayerVolume(seqPlayer->playerNo, SND_VOLUME_DB_MIN);
+    SND_StopSeq(seqPlayer->playerNo);
     NNSi_SndShutdownPlayer(seqPlayer);
 }

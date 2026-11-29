@@ -17,8 +17,8 @@ void Fade_Update(void)
     else if (mode == FADE_TO_WHITE)
         brightness = (G_0238ede0.fadeTimer << 4) / G_0233ae40.duration;
 
-    FUN_02336404(REG_MASTER_BRIGHT, brightness);
-    FUN_02336404(REG_MASTER_BRIGHT_SUB, brightness);
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_SUB, brightness);
 
     if (G_0238ede0.fadeTimer == G_0233ae40.duration)
         G_0233ae40.mode = FADE_NONE;

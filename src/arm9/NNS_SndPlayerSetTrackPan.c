@@ -5,5 +5,5 @@
 void NNS_SndPlayerSetTrackPan(NNSSndHandle *handle, u32 trackBitMask, int pan)
 {
     if (NNS_SndHandleIsValid(handle))
-        FUN_02337740(handle->player->playerNo, trackBitMask, pan);
+        SND_SetTrackPan(handle->player->playerNo, trackBitMask, pan);
 }

@@ -37,8 +37,8 @@ extern "C" SNDWaveArc *NNSi_SndArcLoadWaveArcTable(u32 fileId, NNSSndHeapHandle 
         readSize = NNSi_SndArcReadFile(fileId, waveArc, tableSize + WAVEARC_HEADER_SIZE, 0);
         if (readSize != tableSize + WAVEARC_HEADER_SIZE)
             return NULL;
-        FUN_02337584(waveArc->waveOffset, &waveArc->waveOffset[waveArc->waveCount], tableSize);
-        FUN_023374f0(waveArc->waveOffset, 0, tableSize);
+        MI_CpuCopy8(waveArc->waveOffset, &waveArc->waveOffset[waveArc->waveCount], tableSize);
+        MI_CpuFill8(waveArc->waveOffset, 0, tableSize);
         DC_StoreRange(waveArc, allocSize);
         if (bSetAddr)
             NNSi_SndArcSetFileAddress(fileId, waveArc);

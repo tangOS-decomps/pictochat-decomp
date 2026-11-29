@@ -10,14 +10,14 @@ struct State_0232b6b0 {
 };
 extern "C" {
 extern void CommChannel_CancelAlarms(State_0232b6b0 *);
-extern void FUN_0233746c(int, void *, unsigned int);
+extern void MIi_CpuClearFast(int, void *, unsigned int);
 extern void DC_StoreRange(void *, unsigned int);
 void CommChannel_Clear(State_0232b6b0 *state)
 {
     CommChannel_CancelAlarms(state);
     state->active = 0;
     unsigned int size = state->count * 0xe0;
-    FUN_0233746c(0, state->buffer, size);
+    MIi_CpuClearFast(0, state->buffer, size);
     DC_StoreRange(state->buffer, state->count * 0xe0);
 }
 }

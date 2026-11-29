@@ -51,7 +51,7 @@ extern CommQueue G_023bd5c0;
 extern CommPeer G_023a0f70[COMM_PEER_COUNT];
 
 int memcmp(const void *a, const void *b, u32 size);
-void FUN_0233746c(u32 value, void *dest, u32 size);
+void MIi_CpuClearFast(u32 value, void *dest, u32 size);
 
 #ifdef __cplusplus
 }

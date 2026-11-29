@@ -18,7 +18,7 @@ typedef struct {
 } CommChunkHeader;
 
 u16 CommLink_GetAid(void);
-void FUN_02337584(const void *src, void *dest, u32 size);
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
 void CommPort_OnSendDone(void *arg);
 BOOL CommRing_Push(CommRing *ring, const void *src, u32 size);
@@ -33,8 +33,8 @@ void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
     if (arg->length == 0) {
         return;
     }
-    FUN_02337584(arg->data, &header, sizeof(header));
-    FUN_02337584((u8 *)arg->data + sizeof(header), G_023bd814.buf_30 + header.offset, header.size);
+    MI_CpuCopy8(arg->data, &header, sizeof(header));
+    MI_CpuCopy8((u8 *)arg->data + sizeof(header), G_023bd814.buf_30 + header.offset, header.size);
 
     if (CommLink_GetAid() == 0) {
         if (G_023bd814.unk_20 == header.offset) {
@@ -43,7 +43,7 @@ void CommPort_OnChunkRecv(const CommPortRecvArg *arg)
         G_023bd814.unk_20 = header.offset;
         if (G_023bd814.unk_24 == 0) {
             G_023bd814.unk_24 = 1;
-            FUN_02337584(arg->data, G_023bd814.buf_10, arg->length);
+            MI_CpuCopy8(arg->data, G_023bd814.buf_10, arg->length);
             CommSendQueue_Add(COMM_PORT_RELAY, G_023bd814.buf_10, arg->length, COMM_AID_ALL, CommPort_OnSendDone);
             return;
         }

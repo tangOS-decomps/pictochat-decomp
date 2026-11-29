@@ -8,7 +8,7 @@ void SubTextSlot_InitAll(void)
 {
     int i;
 
-    FUN_0233746c(0, G_0239f4f8, sizeof(G_0239f4f8));
+    MIi_CpuClearFast(0, G_0239f4f8, sizeof(G_0239f4f8));
     G_0239f4f4 = 0;
     for (i = 0; i < SUB_TEXT_SLOT_COUNT; i++) {
         TextSprite_Create(TextCanvas_GetSub(), &G_0239f4f8[i].sprite, G_0233b904, 1);

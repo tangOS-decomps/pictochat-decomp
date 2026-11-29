@@ -25,9 +25,9 @@ extern "C" int WM_StartConnectEx(WMCallbackFunc callback, const WMBssDesc *pInfo
     req.apiid = WM_APIID_START_CONNECT;
     req.pInfo = pInfo;
     if (ssid != NULL)
-        FUN_02337584(ssid, req.ssid, sizeof(req.ssid));
+        MI_CpuCopy8(ssid, req.ssid, sizeof(req.ssid));
     else
-        FUN_023374f0(req.ssid, 0, sizeof(req.ssid));
+        MI_CpuFill8(req.ssid, 0, sizeof(req.ssid));
     req.powerSave = powerSave;
     req.authMode = authMode;
     result = WMi_SendCommandDirect(&req, sizeof(req));

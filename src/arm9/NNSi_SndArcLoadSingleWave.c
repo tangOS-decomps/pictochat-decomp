@@ -9,7 +9,7 @@ BOOL NNSi_SndArcLoadSingleWave(SNDWaveArc *waveArc, u32 index, u32 fileId, NNSSn
     u32 size;
     void *wave;
 
-    if (FUN_023381cc(waveArc, index) != NULL)
+    if (SND_GetWaveDataAddress(waveArc, index) != NULL)
         return TRUE;
 
     waveCount = GetContextField14(waveArc);
@@ -30,6 +30,6 @@ BOOL NNSi_SndArcLoadSingleWave(SNDWaveArc *waveArc, u32 index, u32 fileId, NNSSn
         return FALSE;
 
     DC_StoreRange(wave, size);
-    FUN_023381ac(waveArc, index, wave);
+    SND_SetWaveDataAddress(waveArc, index, wave);
     return TRUE;
 }

@@ -21,12 +21,12 @@ extern "C" {
 extern u8 G_023bd8d8[];         /* message slots for the free-buffer queue */
 extern u16 G_023bd960[WM_ARM7_CMD_BUF_COUNT][WM_APIFIFO_BUF_SIZE / 2];
 
-void FUN_023381f8(void);
-BOOL FUN_023382f8(int tag, int proc);
-void FUN_023371e4(u16 dmaNo, void *dest, u32 data, u32 size, int unk);
+void PXI_Init(void);
+BOOL PXI_IsCallbackReady(int tag, int proc);
+void MIi_DmaFill32(u16 dmaNo, void *dest, u32 data, u32 size, int unk);
 void WmClearFifoRecvFlag(void);
 void OS_InitMessageQueue(void *queue, void *msgArray, int count);
-void FUN_023382ac(int tag, void *callback);
+void PXI_SetFifoRecvCallback(int tag, void *callback);
 void FUN_0232c570(void);
 
 u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize)
@@ -52,14 +52,14 @@ u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize)
         return WM_ERRCODE_INVALID_PARAM;
     }
 
-    FUN_023381f8();
-    if (!FUN_023382f8(PXI_FIFO_TAG_WM, 1)) {
+    PXI_Init();
+    if (!PXI_IsCallbackReady(PXI_FIFO_TAG_WM, 1)) {
         IRQ::Restore(saved);
         return WM_ERRCODE_WM_DISABLE;
     }
 
     CP15::InvalidateDataCache((u32)sysBuf, bufSize);
-    FUN_023371e4(dmaNo, sysBuf, 0, bufSize, 1);
+    MIi_DmaFill32(dmaNo, sysBuf, 0, bufSize, 1);
 
     G_023bd8a0.wm9buf = (WMArm9Buf *)sysBuf;
     ((WMArm9Buf *)sysBuf)->arm7buf = (u8 *)sysBuf + 0x200;
@@ -83,7 +83,7 @@ u32 WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize)
         OS_SendMessage(G_023bd8b8, G_023bd960[i], OS_MESSAGE_BLOCK);
     }
 
-    FUN_023382ac(PXI_FIFO_TAG_WM, (void *)FUN_0232c570);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_WM, (void *)FUN_0232c570);
     G_023bd8a0.initialized = TRUE;
     IRQ::Restore(saved);
     return WM_ERRCODE_SUCCESS;

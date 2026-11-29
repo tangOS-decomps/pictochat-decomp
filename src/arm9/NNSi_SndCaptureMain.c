@@ -22,7 +22,7 @@ void NNSi_SndCaptureMain(void)
 
     volume = NNSi_SndFaderGet(fader) >> 8;
     if (volume != info->volume) {
-        FUN_02337848(info->chBitMask, volume, 0);
+        SND_SetChannelVolume(info->chBitMask, volume, 0);
         info->volume = volume;
     }
 }

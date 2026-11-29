@@ -9,8 +9,8 @@ void FlushDataCache(u32 addr, u32 size);
 
 extern "C" {
 extern void Oam_GetObjDimensions(u32 objSize, int *width, int *height);
-extern void FUN_02336940(const void *src, u32 offset, u32 size);
-extern void FUN_0233697c(const void *src, u32 offset, u32 size);
+extern void GX_LoadOBJ(const void *src, u32 offset, u32 size);
+extern void GXS_LoadOBJ(const void *src, u32 offset, u32 size);
 
 void TextSprite_LoadCharacters(TextSprite *sprite)
 {
@@ -24,9 +24,9 @@ void TextSprite_LoadCharacters(TextSprite *sprite)
     size = width * height * sprite->cellsX * sprite->cellsY / 2;
     CP15::FlushDataCache((u32)(sprite->canvas->pixels + srcOffset), size);
     if (sprite->canvas->isMainScreen) {
-        FUN_02336940(sprite->canvas->pixels + srcOffset, destOffset, size);
+        GX_LoadOBJ(sprite->canvas->pixels + srcOffset, destOffset, size);
     } else {
-        FUN_0233697c(sprite->canvas->pixels + srcOffset, destOffset, size);
+        GXS_LoadOBJ(sprite->canvas->pixels + srcOffset, destOffset, size);
     }
     sprite->loaded = TRUE;
 }

@@ -36,14 +36,14 @@ extern struct State G_0239fe68;
 #define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
 #define REG_DB_BG0OFS  (*(volatile int *)0x04001010)
 
-extern void FUN_0233746c(int, void *, int);
+extern void MIi_CpuClearFast(int, void *, int);
 extern void Keyboard_CancelPress(void);
 extern void RepeatTimer_InitDefault(void *);
-extern void FUN_02336880(void *, int, int);
+extern void GXS_LoadOBJPltt(void *, int, int);
 extern int Owner_GetFavoriteColor(void);
 extern void SubScreen_LoadColorPalette(void);
-extern void FUN_02336800(void *, int, int);
-extern void FUN_023369fc(void *, int, int);
+extern void GXS_LoadBGPltt(void *, int, int);
+extern void GXS_LoadBG0Scr(void *, int, int);
 extern void *Oam_GetSubBuffer(void);
 extern void OamBuffer_Reset(void *);
 extern void OamBuffer_LoadCharacters(void *, void *);
@@ -62,20 +62,20 @@ extern void Dialog_InitSprites(void *);
 
 void ChatScene_Init(void)
 {
-    FUN_0233746c(0, G_0239fe78, 0x20);
+    MIi_CpuClearFast(0, G_0239fe78, 0x20);
     Keyboard_CancelPress();
     G_0239fe68.f20 = -1;
     RepeatTimer_InitDefault(G_0239fe80);
-    FUN_02336880(G_023488e4, 0, G_endB_02348ae4 - G_023488e4);
-    FUN_02336880(G_02348d24, 0x40, 0x20);
+    GXS_LoadOBJPltt(G_023488e4, 0, G_endB_02348ae4 - G_023488e4);
+    GXS_LoadOBJPltt(G_02348d24, 0x40, 0x20);
     Owner_GetFavoriteColor();
     SubScreen_LoadColorPalette();
-    FUN_02336800(G_023486e4, 0, G_endA_023488e4 - G_023486e4);
-    FUN_02336800(G_0233b4ac, 0, 2);
-    FUN_02336800(G_02348704, 5 << 6, 0x16);
-    FUN_02336800(&G_02348ae4[Owner_GetFavoriteColor() * 16] + 6, 0x156, 0xa);
+    GXS_LoadBGPltt(G_023486e4, 0, G_endA_023488e4 - G_023486e4);
+    GXS_LoadBGPltt(G_0233b4ac, 0, 2);
+    GXS_LoadBGPltt(G_02348704, 5 << 6, 0x16);
+    GXS_LoadBGPltt(&G_02348ae4[Owner_GetFavoriteColor() * 16] + 6, 0x156, 0xa);
     REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & 0x43) | 4);
-    FUN_023369fc(G_023464e4, 0, G_02346ce4 - G_023464e4);
+    GXS_LoadBG0Scr(G_023464e4, 0, G_02346ce4 - G_023464e4);
     REG_DB_BG0OFS = 0;
     OamBuffer_Reset(Oam_GetSubBuffer());
     OamBuffer_LoadCharacters(Oam_GetSubBuffer(), G_0235ed70);

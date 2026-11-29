@@ -4,7 +4,7 @@
 // Under an IRQ-disable/restore bracket: calls func_037c9d2c(), then
 // func_037c9b84() three times with a mix of fixed string/address constants
 // and 3 adjacent ConnMgr fields (+0x584/+0x588/+0x58c) - the middle call's
-// first argument is FUN_022d6bec()'s return value - then func_037c9d64().
+// first argument is WlWork_GetThread()'s return value - then func_037c9d64().
 //
 // History: was parked NONMATCHING on the grounds that the target reloads the
 // ConnMgr base pool constant fresh before each of the 3 field accesses (3
@@ -29,14 +29,14 @@ extern int func_037cb520(void);
 extern void func_037cb534(int state);
 extern void func_037c9d2c(void);
 extern void func_037c9b84(void *a, unsigned int b);
-extern char *FUN_022d6bec(void);
+extern char *WlWork_GetThread(void);
 extern void func_037c9d64(void);
 
 void FUN_022ce658(void) {
     int state = func_037cb520();
     func_037c9d2c();
     func_037c9b84((void *)0x03807090, G_023190dc.f58c);
-    char *r = FUN_022d6bec();
+    char *r = WlWork_GetThread();
     func_037c9b84(r, G_023190dc.f588);
     func_037c9b84((void *)0x03807134, G_023190dc.f584);
     func_037c9d64();

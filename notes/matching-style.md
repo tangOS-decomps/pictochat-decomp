@@ -56,6 +56,27 @@ FUN_<addr>(void* self, ...)` with `self` as an explicit first parameter
 lands in the same register (`this`'s implicit slot under the Itanium ABI)
 and compiles identically. Prefer that over inventing a placeholder class.
 
+## Calls into code that runs from a copy
+
+Some code is copied at boot and runs somewhere other than where it sits in the ROM
+(the arm7 block from 0x022c0570 runs at its ROM address plus 0x01537a90, the
+Reset/Boot block at ROM plus 0x0154f3b4, and a few arm7 tail calls land in a copy
+0x332b0 above the real callee). A call or pointer to such a copy targets the run
+address, so the extern is named after that address (`FUN_037fxxxx`, or `L_<addr>`
+for a return address held in a pool word) with a comment naming the real function.
+A direct `bl` between functions of the same copied block still uses the ROM name.
+reloccheck has no veneer support either: a call that goes through a linker veneer
+names the veneer's own `FUN_<addr>`, even for compiler runtime helpers.
+
+## Functions missing from the table
+
+config/<cpu>/symbols.txt started as a Ghidra export, which skipped tail-call stubs,
+functions reached only through pointers, SVC stubs and much of the arm7 sound code.
+`tools/census.py` finds them and `--extra` writes config/<cpu>/symbols_extra.txt,
+which tools/funcs.py and tools/gen_symbols.py merge in. Re-run it before trusting the
+function count. Not every hit is a function: 0x0233497a (the dead epilogue of
+__dorounddecup) was dropped by hand, so check new rows before committing them.
+
 ## C++ Demangling & Class Indexing Tools
 
 See `notes/cpp-naming-guide.md` for full details on Itanium C++ name mangling,

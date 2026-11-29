@@ -11,6 +11,6 @@ void Sleep_Init(void)
     state->onSleep = NULL;
     state->onWake = NULL;
     state->alarmStatus = 0;
-    FUN_02339ac0(0, &G_0238eda0.alarmStatus);
-    FUN_02339ac0(1, &G_0238eda0.alarmStatus);
+    RTC_SetAlarmStatus(0, &G_0238eda0.alarmStatus);
+    RTC_SetAlarmStatus(1, &G_0238eda0.alarmStatus);
 }

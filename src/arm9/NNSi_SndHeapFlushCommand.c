@@ -7,7 +7,7 @@
 // dispose callback released is no longer in use.
 void NNSi_SndHeapFlushCommand(void)
 {
-    u32 tag = FUN_02337cac();
-    FUN_02337b54(SND_COMMAND_BLOCK);
-    FUN_02337c68(tag);
+    u32 tag = SND_GetCurrentCommandTag();
+    SND_FlushCommand(SND_COMMAND_BLOCK);
+    SND_WaitForCommandProc(tag);
 }

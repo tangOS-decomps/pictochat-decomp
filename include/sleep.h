@@ -19,7 +19,7 @@ extern SleepState G_0238eda0;
 extern "C" {
 #endif
 /* RTC alarm status write that waits for the answer. */
-int FUN_02339ac0(int channel, u32 *status);
+int RTC_SetAlarmStatus(int channel, u32 *status);
 #ifdef __cplusplus
 }
 #endif

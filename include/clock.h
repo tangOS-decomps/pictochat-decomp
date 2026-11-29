@@ -28,7 +28,7 @@ extern ClockCache G_0238edc4;
 extern "C" {
 #endif
 /* RTC date and time read that waits for the answer (0 means success). */
-int FUN_0233999c(ClockDate *date, ClockTime *time);
+int RTC_GetDateTime(ClockDate *date, ClockTime *time);
 
 void FUN_02322ba8(void);
 void Clock_GetTime(ClockTime *out);

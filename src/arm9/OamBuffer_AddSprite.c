@@ -2,11 +2,11 @@
 #pragma optimize_for_size on
 #include "include/sprite_anim.h"
 
-extern SpriteFrameSize *FUN_0232dff4(void *sprite, u32 frame);
+extern SpriteFrameSize *SpriteData_GetFrame(void *sprite, u32 frame);
 extern int Font_GetStartX(SpriteAnchor anchor, int width);
 extern int Font_GetStartY(SpriteAnchor anchor, int height);
-extern u16 FUN_0232dfc0(void *sprite, u32 frame);
-extern SpriteCell *FUN_0232dfd0(void *sprite, u32 frame);
+extern u16 SpriteData_GetCellCount(void *sprite, u32 frame);
+extern SpriteCell *SpriteData_GetCells(void *sprite, u32 frame);
 
 BOOL OamBuffer_AddSprite(void *sprite, SpriteAnim *anim, OamBuffer *buf, int frameNo, int x, int y,
                   int palette, int objMode, int priority)
@@ -21,14 +21,14 @@ BOOL OamBuffer_AddSprite(void *sprite, SpriteAnim *anim, OamBuffer *buf, int fra
     OamEntry *entry;
 
     animFrame = &anim->frames[frameNo];
-    size = FUN_0232dff4(sprite, animFrame->frame);
+    size = SpriteData_GetFrame(sprite, animFrame->frame);
     x += Font_GetStartX(animFrame->x, size->width);
     y += Font_GetStartY(animFrame->y, size->height);
 
     frame = animFrame->frame;
-    cellCount = FUN_0232dfc0(sprite, frame);
-    cell = FUN_0232dfd0(sprite, frame);
-    FUN_0232dff4(sprite, frame);
+    cellCount = SpriteData_GetCellCount(sprite, frame);
+    cell = SpriteData_GetCells(sprite, frame);
+    SpriteData_GetFrame(sprite, frame);
 
     charBase = 0;
     for (i = 0; i < buf->charLoadCount; i++) {

@@ -3,7 +3,7 @@
 // flags: -noThumb
 //
 // Saves the DIV/SQRT hardware-unit register context. FUN_02331148 calls this
-// while saving a CPU context, and FUN_02338ac8 is its inverse restore primitive.
+// while saving a CPU context, and CPi_RestoreContext is its inverse restore primitive.
 // The block transfers and fixed hardware-register ordering are the primitive's
 // specification, so this is kept in its original assembly form.
 extern "C" asm void CP_SaveContext(void *out)

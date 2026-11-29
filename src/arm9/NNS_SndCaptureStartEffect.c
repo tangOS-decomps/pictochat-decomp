@@ -9,7 +9,7 @@ BOOL NNS_SndCaptureStartEffect(void *buffer, u32 bufSize, int format, int sample
     if (sCaptureInfo.active)
         return FALSE;
 
-    FUN_02337440(0, buffer, bufSize);
+    MIi_CpuClear32(0, buffer, bufSize);
     DC_FlushRange(buffer, bufSize);
 
     return NNSi_SndCaptureStart(NNS_SND_CAPTURE_TYPE_EFFECT, buffer, (u8 *)buffer + bufSize / 2,

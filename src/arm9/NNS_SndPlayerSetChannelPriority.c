@@ -5,5 +5,5 @@
 void NNS_SndPlayerSetChannelPriority(NNSSndHandle *handle, int prio)
 {
     if (NNS_SndHandleIsValid(handle))
-        FUN_02337720(handle->player->playerNo, prio);
+        SND_SetPlayerChannelPriority(handle->player->playerNo, prio);
 }

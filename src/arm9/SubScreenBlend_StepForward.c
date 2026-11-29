@@ -19,12 +19,12 @@ BOOL SubScreenBlend_StepForward(void)
         REG_DB_DISPCNT = (REG_DB_DISPCNT & ~DISPCNT_LAYER_MASK) | DISPCNT_LAYERS_BG0_BG3;
         fadeOut = Math_RemainingRatioFx4(G_0239be50, TRANSITION_HALF);
         fadeIn = Math_RatioFx4(G_0239be50, TRANSITION_HALF);
-        FUN_02336428(REG_DB_BLDCNT, BLEND_PLANE_BG0, BLEND_PLANE_BG3, fadeIn, fadeOut);
+        G2x_SetBlendAlpha_(REG_DB_BLDCNT, BLEND_PLANE_BG0, BLEND_PLANE_BG3, fadeIn, fadeOut);
     } else {
         REG_DB_DISPCNT = (REG_DB_DISPCNT & ~DISPCNT_LAYER_MASK) | DISPCNT_LAYERS_BG0_BG1_BG2_OBJ;
         fadeOut = Math_RemainingRatioFx4(G_0239be50 - TRANSITION_HALF, TRANSITION_HALF);
         fadeIn = Math_RatioFx4(G_0239be50 - TRANSITION_HALF, TRANSITION_HALF);
-        FUN_02336428(REG_DB_BLDCNT, BLEND_PLANE_BG1_BG2_OBJ, BLEND_PLANE_BG0, fadeIn, fadeOut);
+        G2x_SetBlendAlpha_(REG_DB_BLDCNT, BLEND_PLANE_BG1_BG2_OBJ, BLEND_PLANE_BG0, fadeIn, fadeOut);
     }
     FUN_02326470();
     ChatScene_Update();

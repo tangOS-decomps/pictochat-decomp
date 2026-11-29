@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void FUN_02337584(const void *src, void *dest, u32 size);
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void Comm_OnHostPeerTable(const void *data);
 
 void Comm_OnHostPacket(const CommPortRecvArg *arg)
@@ -11,7 +11,7 @@ void Comm_OnHostPacket(const CommPortRecvArg *arg)
     u16 head[2];
 
     if (arg->length != 0) {
-        FUN_02337584(arg->data, head, sizeof(head));
+        MI_CpuCopy8(arg->data, head, sizeof(head));
         switch (head[0]) {
         case 4:
             Comm_OnHostPeerTable(arg->data);

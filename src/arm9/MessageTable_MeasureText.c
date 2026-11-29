@@ -2,7 +2,7 @@
 #pragma optimize_for_size on
 #include "include/message_table.h"
 
-extern MessageEntry *FUN_0232dfa8(void *messages, int id);
+extern MessageEntry *MessageTable_GetEntry(void *messages, int id);
 extern Font *Font_GetTable(void);
 extern int Font_GetTextWidth(Font *font, const u16 *string, int spacing);
 extern int Font_GetTextHeight(Font *font, const u16 *string, int spacing);
@@ -11,7 +11,7 @@ extern int Font_GetStartY(SpriteAnchor anchor, int height);
 
 void MessageTable_MeasureText(void *messages, int id, int *x, int *y, int *width, int *height, const u16 *string)
 {
-    MessageEntry *entry = FUN_0232dfa8(messages, id);
+    MessageEntry *entry = MessageTable_GetEntry(messages, id);
 
     *width = Font_GetTextWidth(&Font_GetTable()[entry->font], string, entry->spacingX);
     *height = Font_GetTextHeight(&Font_GetTable()[entry->font], string, entry->spacingY);

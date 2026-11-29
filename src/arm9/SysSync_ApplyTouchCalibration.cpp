@@ -20,15 +20,15 @@ typedef struct TPCalibrateParam {
 #define USER_INFO_TP_DX2 (*(u8 *)0x02fffce2)
 #define USER_INFO_TP_DY2 (*(u8 *)0x02fffce3)
 
-extern "C" int FUN_02338df8(TPCalibrateParam *param, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1,
+extern "C" int TP_CalcCalibrateParam(TPCalibrateParam *param, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1,
                             u16 rawX2, u16 rawY2, u16 dx2, u16 dy2);
-extern "C" void FUN_02338cbc(const TPCalibrateParam *param);
+extern "C" void TP_SetCalibrateParam(const TPCalibrateParam *param);
 
 extern "C" void SysSync_ApplyTouchCalibration(void)
 {
     TPCalibrateParam param;
 
-    FUN_02338df8(&param, USER_INFO_TP_RAW_X1, USER_INFO_TP_RAW_Y1, USER_INFO_TP_DX1, USER_INFO_TP_DY1,
+    TP_CalcCalibrateParam(&param, USER_INFO_TP_RAW_X1, USER_INFO_TP_RAW_Y1, USER_INFO_TP_DX1, USER_INFO_TP_DY1,
                  USER_INFO_TP_RAW_X2, USER_INFO_TP_RAW_Y2, USER_INFO_TP_DX2, USER_INFO_TP_DY2);
-    FUN_02338cbc(&param);
+    TP_SetCalibrateParam(&param);
 }

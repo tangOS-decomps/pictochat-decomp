@@ -7,7 +7,7 @@
 #define RAND_INCREMENT  0x1b0cb173
 #define COMM_TAG_KEEP   0xe34d
 
-void FUN_02337584(const void *src, void *dest, u32 size);
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
 u8 CommChannels_GetRoom(void);
 
 void Comm_SetGameInfo(u16 tag, u8 unk_5)
@@ -15,7 +15,7 @@ void Comm_SetGameInfo(u16 tag, u8 unk_5)
     CommGameInfo info;
 
     if (tag == COMM_TAG_KEEP) {
-        FUN_02337584(G_023bd698.buf_34, &info, sizeof(info));
+        MI_CpuCopy8(G_023bd698.buf_34, &info, sizeof(info));
     } else {
         info.tag = tag;
     }
@@ -24,5 +24,5 @@ void Comm_SetGameInfo(u16 tag, u8 unk_5)
     info.room = CommChannels_GetRoom();
     info.unk_5 = unk_5;
     info.version = COMM_GAME_INFO_VERSION;
-    FUN_02337584(&info, G_023bd698.buf_34, sizeof(info));
+    MI_CpuCopy8(&info, G_023bd698.buf_34, sizeof(info));
 }

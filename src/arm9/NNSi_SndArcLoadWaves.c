@@ -6,13 +6,13 @@
 BOOL NNSi_SndArcLoadWaves(SNDWaveArc *waveArc, const SNDBankData *bank, int slot, u32 fileId,
                           NNSSndHeapHandle heap)
 {
-    SNDInstPos pos = FUN_023380a0(bank);
+    SNDInstPos pos = SND_GetFirstInstDataPos(bank);
     SNDInstData inst;
 
     if (bank == NULL)
         return FALSE;
 
-    while (FUN_023380b0(bank, &inst, &pos)) {
+    while (SND_GetNextInstData(bank, &inst, &pos)) {
         if (inst.type == SND_INST_PCM && slot == inst.wave[1]) {
             if (!NNSi_SndArcLoadSingleWave(waveArc, inst.wave[0], fileId, heap))
                 return FALSE;

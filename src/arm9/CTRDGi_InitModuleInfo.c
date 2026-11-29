@@ -27,8 +27,8 @@ typedef struct CTRDGRomHeader {
 extern u8 G_023c1340[0xc0];
 #define CTRDG_HEADER_COPY ((CTRDGRomHeader *)G_023c1340)
 
-void FUN_023372b0(u32 dmaNo, const void *src, void *dst, u32 size, u32 unk);
-void FUN_02337454(const void *src, void *dst, u32 size);    // MIi_CpuCopy32
+void MIi_DmaCopy16(u32 dmaNo, const void *src, void *dst, u32 size, u32 unk);
+void MIi_CpuCopy32(const void *src, void *dst, u32 size);    // MIi_CpuCopy32
 void DC_InvalidateRange(void *start, u32 size);
 void DC_FlushAll(void);
 void CTRDGi_SendtoPxi(u32 data);
@@ -67,7 +67,7 @@ void CTRDGi_InitModuleInfo(void)
     CTRDGi_ChangeLatestAccessCycle(&cycle);
     reg_MI_EXMEMCNT = (u16)(reg_MI_EXMEMCNT & ~REG_MI_EXMEMCNT_IFM_MASK);
     DC_InvalidateRange((void *)((u32)G_023c1340 + 0x80), 0x40);
-    FUN_023372b0(1, (void *)0x08000080, (void *)((u32)G_023c1340 + 0x80), 0x40, 1);
+    MIi_DmaCopy16(1, (void *)0x08000080, (void *)((u32)G_023c1340 + 0x80), 0x40, 1);
     reg_MI_EXMEMCNT = (u16)((reg_MI_EXMEMCNT & ~REG_MI_EXMEMCNT_IFM_MASK) | (ifm << REG_MI_EXMEMCNT_IFM_SHIFT));
     CTRDGi_RestoreAccessCycle(&cycle);
     CTRDGi_UnlockByProcessor(G_023c1310.lockID, &lock);
@@ -86,7 +86,7 @@ void CTRDGi_InitModuleInfo(void)
     }
 
     // Hand the ARM7 a buffer and wait for it to fill it in.
-    FUN_02337454((void *)0xffff0020, G_023c1340 + 4, 0x9c);
+    MIi_CpuCopy32((void *)0xffff0020, G_023c1340 + 4, 0x9c);
     DC_FlushAll();
     CTRDGi_SendtoPxi(CTRDG_PXI_COMMAND_INIT_MODULE_INFO | ((((u32)G_023c1340 - 0x02000000) >> 5) << 6));
     while (CTRDGi_ModuleInfoReady != 1)

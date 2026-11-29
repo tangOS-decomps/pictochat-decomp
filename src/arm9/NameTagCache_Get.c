@@ -26,7 +26,7 @@ TextSprite *NameTagCache_Get(const u16 *name)
     tag = &G_0239f15c[0];
 
 fill:
-    FUN_023374b8(name, tag, sizeof(tag->name));
+    MIi_CpuCopyFast(name, tag, sizeof(tag->name));
     TextSprite_SetText(&tag->sprite, tag->name);
     tag->used = TRUE;
 

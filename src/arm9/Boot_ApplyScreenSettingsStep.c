@@ -23,7 +23,7 @@ static inline u32 UserConfig_GetBacklight(void)
 
 extern int PMi_WriteRegisterAsync(int, u16, void (*callback)(int, int), int arg);
 extern UnkStatus *System_GetState(void);
-extern int FUN_02339318(int, int, void (*callback)(int, int), int arg);
+extern int PM_SetBackLightAsync(int, int, void (*callback)(int, int), int arg);
 extern void OS_EndAlarm(void);
 extern void OS_CancelAlarm(void *alarm);
 extern void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
@@ -48,7 +48,7 @@ void Boot_ApplyScreenSettingsStep(int result, int step)
             if (System_GetState()->unk_4) {
                 screen = USER_CONFIG->gbaScreen;
             }
-            if (FUN_02339318(screen, 1, Boot_ApplyScreenSettingsStep, 2)) {
+            if (PM_SetBackLightAsync(screen, 1, Boot_ApplyScreenSettingsStep, 2)) {
                 retry = 1;
             }
             break;

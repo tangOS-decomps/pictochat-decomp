@@ -8,7 +8,7 @@ extern "C" {
 
 u32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(u32 saved);
-void FUN_02337584(const void *src, void *dest, u32 size);
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 BOOL CommRing_Pop(CommIrqRing *ring, void *dest, u32 size)
 {
@@ -18,7 +18,7 @@ BOOL CommRing_Pop(CommIrqRing *ring, void *dest, u32 size)
         OS_RestoreInterrupts(saved);
         return FALSE;
     }
-    FUN_02337584(ring->data + ring->itemSize * ring->head, dest, size);
+    MI_CpuCopy8(ring->data + ring->itemSize * ring->head, dest, size);
     ring->head = (ring->head + 1) & (ring->count - 1);
     OS_RestoreInterrupts(saved);
     return TRUE;

@@ -5,7 +5,7 @@
 
 #define STRING_ID_NONE 0xFFFF
 
-extern MessageEntry *FUN_0232dfa8(void *messages, int id);
+extern MessageEntry *MessageTable_GetEntry(void *messages, int id);
 extern const u16 *StringTable_GetString(int stringId);
 extern void NNS_FndAppendListObject(TextCanvas *canvas, TextSprite *sprite);
 extern void MessageTable_MeasureText(void *messages, int id, int *x, int *y, int *width, int *height, const u16 *string);
@@ -31,7 +31,7 @@ void TextSprite_Init(TextCanvas *canvas, TextSprite *sprite, void *messages, int
     int charNo;
 
     if (stringId == STRING_ID_NONE) {
-        MessageEntry *entry = FUN_0232dfa8(messages, id);
+        MessageEntry *entry = MessageTable_GetEntry(messages, id);
         if (entry->stringOffset != 0) {
             text = (const u16 *)((u8 *)messages + entry->stringOffset);
         } else {
@@ -53,7 +53,7 @@ void TextSprite_Init(TextCanvas *canvas, TextSprite *sprite, void *messages, int
     sprite->stringId = stringId;
     sprite->messageId = id;
     sprite->loaded = FALSE;
-    sprite->palette = FUN_0232dfa8(messages, id)->palette;
+    sprite->palette = MessageTable_GetEntry(messages, id)->palette;
     sprite->x = x;
     sprite->y = y;
     sprite->width = (u8)width;

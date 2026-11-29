@@ -37,8 +37,8 @@ extern OSExceptionStatics G_023c0a40;
 #define OSi_UserExceptionHandler G_023c0a40.userExceptionHandler
 
 // ARM entry points with no symbols.txt rows yet.
-void FUN_02331940(void);    // OSi_ExceptionHandler (debugger-aware entry)
-void FUN_02331a64(void);    // OSi_ExceptionHandler
+void OSi_DebuggerExceptionHandler(void);    // OSi_ExceptionHandler (debugger-aware entry)
+void OSi_ExceptionHandler(void);    // OSi_ExceptionHandler
 
 void OS_InitException(void);
 void OS_EnableUserExceptionHandlerOnDebugger(void);

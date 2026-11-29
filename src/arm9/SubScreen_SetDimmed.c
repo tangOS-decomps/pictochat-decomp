@@ -14,7 +14,7 @@
 
 void G2S_SetWndOutsidePlane(int planes, BOOL effect);
 void G2S_SetWndOBJInsidePlane(int planes, BOOL effect);
-void SetPacketHeader(volatile u16 *blendReg, int planes, int brightness);
+void G2x_SetBlendBrightness_(volatile u16 *blendReg, int planes, int brightness);
 
 /* Darkens the whole sub screen except what the OBJ window covers. */
 void SubScreen_SetDimmed(BOOL dim)
@@ -23,7 +23,7 @@ void SubScreen_SetDimmed(BOOL dim)
         REG_DB_DISPCNT = (REG_DB_DISPCNT & ~DISPCNT_WINDOW_MASK) | DISPCNT_OBJ_WINDOW;
         G2S_SetWndOutsidePlane(PLANE_ALL, TRUE);
         G2S_SetWndOBJInsidePlane(PLANE_ALL, FALSE);
-        SetPacketHeader(&REG_DB_BLDCNT, BLEND_PLANES_ALL, DIM_BRIGHTNESS);
+        G2x_SetBlendBrightness_(&REG_DB_BLDCNT, BLEND_PLANES_ALL, DIM_BRIGHTNESS);
     } else {
         G2S_SetWndOutsidePlane(PLANE_ALL, TRUE);
         G2S_SetWndOBJInsidePlane(PLANE_ALL, TRUE);

@@ -25,7 +25,7 @@ typedef char *va_list;
 extern u8 G_023bd8b8[];
 
 u16 *WmGetCommandBuffer4Arm7(void);
-int FUN_0233831c(int tag, u32 data, BOOL err);
+int PXI_SendWordByFifo(int tag, u32 data, BOOL err);
 BOOL OS_SendMessage(void *queue, void *message, int flags);
 
 int WMi_SendCommand(u16 command, u16 paramNum, ...)
@@ -46,7 +46,7 @@ int WMi_SendCommand(u16 command, u16 paramNum, ...)
     }
     va_end(args);
     CP15::FlushDataCache((u32)buffer, WM_APIFIFO_BUF_SIZE);
-    result = FUN_0233831c(PXI_FIFO_TAG_WM, (u32)buffer, FALSE);
+    result = PXI_SendWordByFifo(PXI_FIFO_TAG_WM, (u32)buffer, FALSE);
     OS_SendMessage(G_023bd8b8, buffer, OS_MESSAGE_BLOCK);
     if (result < 0) {
         return WM_ERRCODE_FIFO_ERROR;

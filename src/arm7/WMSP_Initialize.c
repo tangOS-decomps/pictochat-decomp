@@ -23,8 +23,8 @@ typedef struct WlManagerInit {
 
 extern WlManagerInit G_023190dc;
 
-extern void FUN_022d5e9c(void *arg);
-extern int FUN_022d6158(unsigned short *code, unsigned short *status);
+extern void WMSP_InitStatus(void *arg);
+extern int WMSP_InitWlDevice(unsigned short *code, unsigned short *status);
 extern unsigned short *FUN_037d14bc(void);
 extern void FUN_037d1464(unsigned short *reply);
 
@@ -42,9 +42,9 @@ void WMSP_Initialize(WlInitMsg *msg)
     G_023190dc.conn = conn;
     shared->state = conn;
     shared->unk08 = msg->unk0c;
-    FUN_022d5e9c(msg->unk10);
+    WMSP_InitStatus(msg->unk10);
 
-    if (FUN_022d6158(&status, &code) == 0) {
+    if (WMSP_InitWlDevice(&status, &code) == 0) {
         reply = FUN_037d14bc();
         reply[0] = 0;
         reply[1] = 1;

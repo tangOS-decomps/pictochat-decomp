@@ -24,7 +24,7 @@ extern "C" int SysSync_Update(void)
     case 6:
         if (shared->flags & 0x1000) {
             SysSync_SetFlags(0x400);
-            FUN_0233746c(0, (void *)0x02000000, 0x300000);
+            MIi_CpuClearFast(0, (void *)0x02000000, 0x300000);
             DC_StoreAll();
             SysSync_SendCommand(8);
             shared->state = 8;
@@ -38,7 +38,7 @@ extern "C" int SysSync_Update(void)
                 sysSyncCallbacks->onHandOff();
                 result = 3;
             } else {
-                FUN_02336310(0);
+                GX_VBlankIntr(0);
             }
             SysSync_SendCommand(9);
             SYSSYNC_SHARED->state = 3;

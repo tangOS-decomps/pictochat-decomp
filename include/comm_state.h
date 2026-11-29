@@ -25,7 +25,7 @@ typedef struct {
 
 #define COMM_GAME_INFO_VERSION 4
 
-/* One scanned host, 0xe0 bytes, fetched with FUN_0232b690. */
+/* One scanned host, 0xe0 bytes, fetched with CommChannel_GetHost. */
 typedef struct {
     u16 length;         /* 0 = empty slot */
     u16 unk_2;
@@ -79,7 +79,7 @@ typedef struct {
     u32 unk_14;
     CommScanParam *scanParam; /* 0x18 */
     u32 unk_1c;
-    BOOL (*hostFilter)(void *bss); /* 0x20, set by FUN_02329d0c */
+    BOOL (*hostFilter)(void *bss); /* 0x20, set by CommChannels_SetHostFilter */
     void *scanBuf;      /* 0x24: 0xc0 bytes */
     u32 unk_28;
     u32 unk_2c;
@@ -142,7 +142,7 @@ typedef struct {
     s32 request;        /* 0x18 */
     void *(*alloc)(u32 size, u32 align); /* 0x1c */
     volatile s32 retryCount;
-    u8 macAddress[6];   /* 0x24: this console, see FUN_02329994 */
+    u8 macAddress[6];   /* 0x24: this console, see Comm_GetMacAddress */
 } CommState;
 
 extern CommState G_023bd5e0;

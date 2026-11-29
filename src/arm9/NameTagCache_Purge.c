@@ -10,7 +10,7 @@ void NameTagCache_Purge(void)
 
     for (i = 0; i < NAME_TAG_CACHE_SIZE; i++) {
         if (G_0239f15c[i].used && !G_0239f15c[i].seen) {
-            FUN_0233746c(0, G_0239f15c[i].name, sizeof(G_0239f15c[i].name));
+            MIi_CpuClearFast(0, G_0239f15c[i].name, sizeof(G_0239f15c[i].name));
             G_0239f15c[i].used = FALSE;
         }
     }

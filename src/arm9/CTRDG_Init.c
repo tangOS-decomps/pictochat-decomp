@@ -3,9 +3,9 @@
 
 extern CTRDGiTaskWork G_023c1400;
 
-void FUN_023381f8(void);                                                    // PXI_Init
-BOOL FUN_023382f8(int tag, int proc);                                       // PXI_IsCallbackReady
-void FUN_023382ac(int tag, void (*callback)(u32 tag, u32 data, BOOL err));  // PXI_SetFifoRecvCallback
+void PXI_Init(void);                                                    // PXI_Init
+BOOL PXI_IsCallbackReady(int tag, int proc);                                       // PXI_IsCallbackReady
+void PXI_SetFifoRecvCallback(int tag, void (*callback)(u32 tag, u32 data, BOOL err));  // PXI_SetFifoRecvCallback
 void CTRDGi_InitModuleInfo(void);
 void CTRDGi_InitTaskThread(CTRDGiTaskWork *work);
 
@@ -19,18 +19,18 @@ void CTRDG_Init(void)
     CTRDGi_InitCommon();
     CTRDGi_Statics.isPulledOut = FALSE;
 
-    FUN_023381f8();
-    while (!FUN_023382f8(PXI_FIFO_TAG_CTRDG, PXI_PROC_ARM7))
+    PXI_Init();
+    while (!PXI_IsCallbackReady(PXI_FIFO_TAG_CTRDG, PXI_PROC_ARM7))
         ;
 
     // Ask the ARM7 what is in slot 2, then listen for pull-out reports.
-    FUN_023382ac(PXI_FIFO_TAG_CTRDG, CTRDGi_CallbackForInitModuleInfo);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_CTRDG, CTRDGi_CallbackForInitModuleInfo);
     CTRDGi_InitModuleInfo();
-    FUN_023382ac(PXI_FIFO_TAG_CTRDG, NULL);
-    FUN_023382ac(PXI_FIFO_TAG_CTRDG, CTRDGi_PulledOutCallback);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_CTRDG, NULL);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_CTRDG, CTRDGi_PulledOutCallback);
     CTRDGi_Statics.callback = NULL;
 
     CTRDGi_InitTaskThread(&G_023c1400);
-    FUN_023382ac(PXI_FIFO_TAG_CTRDG_PHI, CTRDGi_CallbackForSetPhi);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_CTRDG_PHI, CTRDGi_CallbackForSetPhi);
     CTRDG_Enable(FALSE);
 }

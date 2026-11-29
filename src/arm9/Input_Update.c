@@ -17,9 +17,9 @@ typedef struct {
     u16 validity;
 } TouchRaw;
 
-extern void FUN_02338d6c(void);
-extern int FUN_02338dcc(TouchRaw *raw);
-extern void FUN_02338f74(TouchSample *out, const TouchRaw *raw);
+extern void TP_RequestSamplingAsync(void);
+extern int TP_WaitRawResult(TouchRaw *raw);
+extern void TP_GetCalibratedPoint(TouchSample *out, const TouchRaw *raw);
 
 void Input_Update(void)
 {
@@ -48,9 +48,9 @@ void Input_Update(void)
     }
 
     do {
-        FUN_02338d6c();
-    } while (FUN_02338dcc(&raw) != 0);
-    FUN_02338f74(&sample, &raw);
+        TP_RequestSamplingAsync();
+    } while (TP_WaitRawResult(&raw) != 0);
+    TP_GetCalibratedPoint(&sample, &raw);
 
     if (sample.validity != 0) {
         sample = G_0236d50c.lastSample;

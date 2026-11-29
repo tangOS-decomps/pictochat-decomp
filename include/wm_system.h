@@ -62,9 +62,9 @@ typedef char *va_list;
 
 int WMi_CheckInitialized(void);
 u16 *WmGetCommandBuffer4Arm7(void);
-int FUN_0233831c(int tag, u32 data, BOOL err);
+int PXI_SendWordByFifo(int tag, u32 data, BOOL err);
 BOOL OS_SendMessage(void *queue, void *message, int flags);
-void FUN_02337584(const void *src, void *dest, u32 size);
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 #ifdef __cplusplus
 }
