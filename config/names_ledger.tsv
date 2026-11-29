@@ -177,3 +177,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02334704	FUN_02334704	frexp	sdk	
 2026-11-29	unk_autoload_0	0x023348fc	FUN_023348fc	__must_round	sdk	
 2026-11-29	unk_autoload_0	0x02334948	FUN_02334948	__dorounddecup	sdk	
+2026-11-29	unk_autoload_0	0x02334980	FUN_02334980	__rounddec	sdk	
