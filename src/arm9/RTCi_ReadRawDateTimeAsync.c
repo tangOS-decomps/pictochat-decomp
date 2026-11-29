@@ -5,9 +5,8 @@
 
 #pragma thumb on
 
-BOOL FUN_02339e9c(u32 command);
 
 BOOL RTCi_ReadRawDateTimeAsync(void)
 {
-    return FUN_02339e9c(RTC_PXI_COMMAND_READ_DATETIME);
+    return RtcSendPxiCommand(RTC_PXI_COMMAND_READ_DATETIME);
 }

@@ -5,11 +5,10 @@
 
 #pragma thumb on
 
-RTCResult FUN_023399c0(const RTCRawAdjust *adjust, RTCCallback callback, void *arg);
 
 RTCResult RTCi_SetRegAdjust(const RTCRawAdjust *adjust)
 {
-    G_023c35a0.commonResult = FUN_023399c0(adjust, RtcGetResultCallback, NULL);
+    G_023c35a0.commonResult = RTCi_SetRegAdjustAsync(adjust, RtcGetResultCallback, NULL);
     if (G_023c35a0.commonResult == RTC_RESULT_SUCCESS) {
         RtcWaitBusy();
     }

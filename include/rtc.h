@@ -119,6 +119,12 @@ BOOL RTCi_WriteRawAdjustAsync(void);
 
 void FUN_02339ae4(int tag, u32 data, BOOL err);  // RtcCommonCallback
 void RtcGetResultCallback(RTCResult result, void *arg);
+BOOL RtcSendPxiCommand(u32 command);
+u32 RtcBCD2HEX(u32 bcd);
+s32 RtcGetDayOfWeek(const RTCDate *date);
+RTCResult RTC_GetDateTimeAsync(RTCDate *date, RTCTime *time, RTCCallback callback, void *arg);
+RTCResult RTCi_SetRegAdjustAsync(const RTCRawAdjust *adjust, RTCCallback callback, void *arg);
+RTCResult RTC_SetAlarmStatusAsync(RTCAlarmChan chan, const RTCAlarmStatus *status, RTCCallback callback, void *arg);
 void RtcWaitBusy(void);
 
 #ifdef __cplusplus

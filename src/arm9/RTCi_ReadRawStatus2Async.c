@@ -5,9 +5,8 @@
 
 #pragma thumb on
 
-BOOL FUN_02339e9c(u32 command);
 
 BOOL RTCi_ReadRawStatus2Async(void)
 {
-    return FUN_02339e9c(RTC_PXI_COMMAND_READ_STATUS2);
+    return RtcSendPxiCommand(RTC_PXI_COMMAND_READ_STATUS2);
 }

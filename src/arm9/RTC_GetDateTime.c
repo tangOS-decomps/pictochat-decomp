@@ -5,11 +5,10 @@
 
 #pragma thumb on
 
-RTCResult FUN_02339948(RTCDate *date, RTCTime *time, RTCCallback callback, void *arg);
 
 RTCResult RTC_GetDateTime(RTCDate *date, RTCTime *time)
 {
-    G_023c35a0.commonResult = FUN_02339948(date, time, RtcGetResultCallback, NULL);
+    G_023c35a0.commonResult = RTC_GetDateTimeAsync(date, time, RtcGetResultCallback, NULL);
     if (G_023c35a0.commonResult == RTC_RESULT_SUCCESS) {
         RtcWaitBusy();
     }
