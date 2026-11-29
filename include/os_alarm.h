@@ -52,6 +52,9 @@ void OS_EndAlarm(void);
 void OS_CreateAlarm(OSAlarm *alarm);
 void OSi_SetTimer(OSAlarm *alarm);
 void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);
+void OS_SetAlarm(OSAlarm *alarm, OSTick tick, OSAlarmHandler handler, void *arg);
+void OS_CancelAlarm(OSAlarm *alarm);
+void FUN_02332274(void);    // OS_Terminate
 
 #ifdef __cplusplus
 }
