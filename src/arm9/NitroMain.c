@@ -20,7 +20,7 @@ extern void FUN_0232d108(void *);
 extern void FUN_02331554(void);
 extern void FUN_02331c10(void);
 extern void FUN_02331d84(void);
-extern void FUN_02322d8c(void);
+extern void System_InstallExceptionHandler(void);
 extern void FUN_02331dd4(void *alarm);
 extern void FUN_02336234(void);
 extern void FUN_02331ea8(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
@@ -79,7 +79,7 @@ void NitroMain(void)
     FUN_02331554();
     FUN_02331c10();
     FUN_02331d84();
-    FUN_02322d8c();
+    System_InstallExceptionHandler();
     FUN_02331dd4(G_0236a1a8);
     FUN_02336234();
     FUN_02331ea8(G_0236a1a8, 0x2CBEF, FUN_023201a8, 0);

@@ -148,7 +148,7 @@ name=ColorCycle_Step module=unk_autoload_0 addr=0x02322cd8 size=0x4c
 name=ColorCycle_Apply module=unk_autoload_0 addr=0x02322d30 size=0x28
 name=FUN_02322d64 module=unk_autoload_0 addr=0x02322d64 size=0x2
 name=ColorCycle_Init module=unk_autoload_0 addr=0x02322d70 size=0x12
-name=FUN_02322d8c module=unk_autoload_0 addr=0x02322d8c size=0x18
+name=System_InstallExceptionHandler module=unk_autoload_0 addr=0x02322d8c size=0x18
 name=FUN_02322da8 module=unk_autoload_0 addr=0x02322da8 size=0x6
 name=Melody_Init module=unk_autoload_0 addr=0x02322db4 size=0x30
 name=Melody_Clear module=unk_autoload_0 addr=0x02322df0 size=0x2c
