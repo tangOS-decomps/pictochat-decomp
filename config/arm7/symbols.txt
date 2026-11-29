@@ -434,7 +434,7 @@ name=WlTx_ResetQueue module=arm7 addr=0x022decf0 size=0x80
 name=WlTx_CancelAid module=arm7 addr=0x022ded7c size=0xf4
 name=FUN_022dee74 module=arm7 addr=0x022dee74 size=0xac
 name=FUN_022def24 module=arm7 addr=0x022def24 size=0xe4
-name=FUN_022df00c module=arm7 addr=0x022df00c size=0x88
+name=WlTx_FlushList module=arm7 addr=0x022df00c size=0x88
 name=FUN_022df098 module=arm7 addr=0x022df098 size=0x18
 name=FUN_022df0b0 module=arm7 addr=0x022df0b0 size=0x70
 name=FUN_022df124 module=arm7 addr=0x022df124 size=0x88

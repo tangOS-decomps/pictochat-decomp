@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022df00c name=FUN_022df00c
+// decomp: module=arm7 addr=0x022df00c name=WlTx_FlushList
 // flags: -O4,s -noThumb
 //
 // Completes every frame on TX list `q` with result 2 (lists other than 2 also
@@ -42,7 +42,7 @@ extern WlTxNode *FUN_037c5b10(WlTxNode *node);
 extern void FUN_022d9bf0(WlTxFrame *frame);
 extern void FUN_022dded8(WlTxList *list, WlTxNode *node);
 
-void FUN_022df00c(unsigned int q, int unlink)
+void WlTx_FlushList(unsigned int q, int unlink)
 {
     WlTxNode *node;
     WlTxNode *next;
