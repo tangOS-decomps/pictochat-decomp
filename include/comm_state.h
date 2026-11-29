@@ -3,6 +3,28 @@
 
 #include "include/game_common.h"
 
+typedef struct {
+    u8 count;
+    u8 unk_1;
+    u8 unk_2;
+    u8 pad_3;
+    u16 unk_4;
+    u16 pad_6;
+    u32 unk_8;
+    u32 unk_c;
+    u32 unk_10;
+    u32 unk_14;
+    void *unk_18;
+    u32 unk_1c;
+    u32 unk_20;
+    void *unk_24;
+    u32 unk_28;
+    u32 unk_2c;
+    u8 *entries;        /* 0x30: count records of 16 bytes */
+    u8 queueA[0x2c];    /* 0x34 */
+    u8 queueB[0x2c];    /* 0x60 */
+} CommChannels;
+
 /* Wireless session state at 0x023bd5e0; FUN_0232996c returns .state. */
 typedef struct {
     u16 unk_0;
@@ -15,9 +37,14 @@ typedef struct {
     s32 request;        /* 0x18 */
     void *(*alloc)(u32 size, u32 align); /* 0x1c */
     u32 unk_20;
+    u8 macAddress[6];   /* 0x24: this console, see FUN_02329994 */
 } CommState;
 
 extern CommState G_023bd5e0;
+/* The channel code reaches the allocator hooks through their own symbols. */
+extern void (*CommFree_023bd5ec)(void *block);
+extern void *(*CommAlloc_023bd5fc)(u32 size, u32 align);
+extern CommChannels G_023bd60c;
 
 int FUN_0232996c(void);
 

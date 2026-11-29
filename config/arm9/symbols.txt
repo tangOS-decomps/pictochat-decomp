@@ -342,8 +342,8 @@ name=FUN_02329bcc module=unk_autoload_0 addr=0x02329bcc size=0x8
 name=FUN_02329bd8 module=unk_autoload_0 addr=0x02329bd8 size=0x12
 name=FUN_02329bf0 module=unk_autoload_0 addr=0x02329bf0 size=0xc
 name=FUN_02329c00 module=unk_autoload_0 addr=0x02329c00 size=0x10
-name=FUN_02329c14 module=unk_autoload_0 addr=0x02329c14 size=0x70
-name=FUN_02329c94 module=unk_autoload_0 addr=0x02329c94 size=0x68
+name=CommChannels_Init module=unk_autoload_0 addr=0x02329c14 size=0x70
+name=CommChannels_Release module=unk_autoload_0 addr=0x02329c94 size=0x68
 name=FUN_02329d0c module=unk_autoload_0 addr=0x02329d0c size=0x12
 name=FUN_02329d24 module=unk_autoload_0 addr=0x02329d24 size=0x1a
 name=FUN_02329d44 module=unk_autoload_0 addr=0x02329d44 size=0x62

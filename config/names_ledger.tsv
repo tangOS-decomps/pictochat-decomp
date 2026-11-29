@@ -201,3 +201,5 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x023298a0	FUN_023298a0	Comm_Release	coined	Frees the comm work area with the stored free callback, runs FUN_0232a304 and FUN_02329c94, clears the alloc/free callbacks; the undo of Comm_Init's allocation (Comm_Init calls it on failure)
 2026-11-29	unk_autoload_0	0x02329978	FUN_02329978	Comm_GetStatusBuffer	coined	Invalidates 0x7d0 bytes of data cache at the work area's status pointer (+4) and returns it
 2026-11-29	unk_autoload_0	0x023299ac	FUN_023299ac	Comm_GetLinkLevel	coined	Returns 5 when idle or state >= 12, the 0-3 value of FUN_0232ca3c (WM link level) in states 6 and 7, else 4
+2026-11-29	unk_autoload_0	0x02329c14	FUN_02329c14	CommChannels_Init	coined	stores count/flags in G_023bd60c, allocates two buffers and count 16-byte entries through the alloc hook, inits each entry (FUN_0232b380) and both queues (FUN_02331dd4)
+2026-11-29	unk_autoload_0	0x02329c94	FUN_02329c94	CommChannels_Release	coined	mirror of CommChannels_Init: tears down each entry (FUN_0232b3e4), frees entries and both buffers through the free hook, clears counters, resets both queues (FUN_02331ef0)

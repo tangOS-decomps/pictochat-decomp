@@ -5,13 +5,13 @@
 #pragma optimize_for_size on
 
 void FUN_0232a304(void);
-void FUN_02329c94(void);
+void CommChannels_Release(void);
 
 void Comm_Release(void)
 {
     G_023bd5e0.free(G_023bd5e0.unk_4);
     FUN_0232a304();
-    FUN_02329c94();
+    CommChannels_Release();
     G_023bd5e0.alloc = NULL;
     G_023bd5e0.free = NULL;
 }

@@ -1,0 +1,31 @@
+// decomp: module=unk_autoload_0 addr=0x02329c14 name=CommChannels_Init
+#include "include/comm_state.h"
+
+#pragma thumb on
+
+#define CHANNEL_ENTRY_SIZE 16
+
+void FUN_0232b380(u8 *entry, int index, int unk);
+void FUN_02331dd4(void *queue);
+
+void CommChannels_Init(int count, int unk)
+{
+    u8 i;
+
+    G_023bd60c.unk_1 = unk;
+    G_023bd60c.count = count;
+    G_023bd60c.unk_4 = 8;
+    G_023bd60c.unk_2 = 0;
+    if (CommAlloc_023bd5fc == NULL) {
+        return;
+    }
+
+    G_023bd60c.unk_18 = CommAlloc_023bd5fc(0x20, 0x20);
+    G_023bd60c.unk_24 = CommAlloc_023bd5fc(0xc0, 0x20);
+    G_023bd60c.entries = CommAlloc_023bd5fc(G_023bd60c.count * CHANNEL_ENTRY_SIZE, 4);
+    for (i = 0; i < G_023bd60c.count; i++) {
+        FUN_0232b380(G_023bd60c.entries + i * CHANNEL_ENTRY_SIZE, i, G_023bd60c.unk_1);
+    }
+    FUN_02331dd4(G_023bd60c.queueA);
+    FUN_02331dd4(G_023bd60c.queueB);
+}
