@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022decf0 name=FUN_022decf0
+// decomp: module=arm7 addr=0x022decf0 name=WlTx_ResetQueue
 // flags: -O4,s -noThumb
 //
 // Under the IRQ lock: resets TX queue `queue` in W_TXREQ_RESET (bit from
@@ -46,7 +46,7 @@ extern const unsigned short G_023169A8[];
 extern int FUN_037c9084(int mask);
 extern void FUN_037c904c(int saved);
 
-void FUN_022decf0(unsigned int queue)
+void WlTx_ResetQueue(unsigned int queue)
 {
     WlTxQueue *q = &WL_WORK->txQueue[queue];
     int saved = FUN_037c9084(0x1000000);
