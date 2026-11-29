@@ -743,7 +743,7 @@ name=FUN_02331498 module=unk_autoload_0 addr=0x02331498 size=0x34
 name=DC_InvalidateRange module=unk_autoload_0 addr=0x023314cc size=0x1c
 name=DC_StoreRange module=unk_autoload_0 addr=0x023314e8 size=0x1c
 name=FUN_02331504 module=unk_autoload_0 addr=0x02331504 size=0x24
-name=_ZN4CP1516DrainWriteBufferEv module=unk_autoload_0 addr=0x02331528 size=0xc
+name=DC_WaitWriteBufferEmpty module=unk_autoload_0 addr=0x02331528 size=0xc
 name=FUN_02331534 module=unk_autoload_0 addr=0x02331534 size=0x20
 name=OS_Init module=unk_autoload_0 addr=0x02331554 size=0x44
 name=FUN_02331598 module=unk_autoload_0 addr=0x02331598 size=0xac
@@ -752,8 +752,8 @@ name=FUN_02331678 module=unk_autoload_0 addr=0x02331678 size=0x72
 name=FUN_02331718 module=unk_autoload_0 addr=0x02331718 size=0x4a
 name=OS_SetArenaHi module=unk_autoload_0 addr=0x0233178c size=0x8
 name=OS_SetArenaLo module=unk_autoload_0 addr=0x02331798 size=0x8
-name=_ZN4CP159EnableMPUEv module=unk_autoload_0 addr=0x023317a4 size=0x10
-name=_ZN4CP1510DisableMPUEv module=unk_autoload_0 addr=0x023317b4 size=0x10
+name=OS_EnableProtectionUnit module=unk_autoload_0 addr=0x023317a4 size=0x10
+name=OS_DisableProtectionUnit module=unk_autoload_0 addr=0x023317b4 size=0x10
 name=OS_EnableICacheForProtectionRegion module=unk_autoload_0 addr=0x023317c4 size=0x10
 name=OS_DisableICacheForProtectionRegion module=unk_autoload_0 addr=0x023317d4 size=0x10
 name=OS_EnableDCacheForProtectionRegion module=unk_autoload_0 addr=0x023317e4 size=0x10
@@ -805,7 +805,7 @@ name=OSi_InitResourceOwners module=unk_autoload_0 addr=0x023321fc size=0x16
 name=OSi_ReleaseResourcesOwnedBy module=unk_autoload_0 addr=0x0233221c size=0x4c
 name=OSi_TerminateAfterExitHook module=unk_autoload_0 addr=0x02332274 size=0x18
 name=OS_Terminate module=unk_autoload_0 addr=0x02332290 size=0xc
-name=_ZN4CP1516WaitForInterruptEv module=unk_autoload_0 addr=0x0233229c size=0xc
+name=OS_Halt module=unk_autoload_0 addr=0x0233229c size=0xc
 name=FUN_023322a8 module=unk_autoload_0 addr=0x023322a8 size=0xaa
 name=CARD_Enable module=unk_autoload_0 addr=0x02332370 size=0x6
 name=CARDi_ResetLockOwner module=unk_autoload_0 addr=0x0233237c size=0x14

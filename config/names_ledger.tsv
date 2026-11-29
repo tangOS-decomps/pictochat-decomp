@@ -150,3 +150,7 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x02332884	FUN_02332884	CTRDGi_ChangeLatestAccessCycle	sdk	
 2026-11-29	unk_autoload_0	0x023328b8	FUN_023328b8	CTRDGi_RestoreAccessCycle	sdk	
 2026-11-29	unk_autoload_0	0x0233291c	FUN_0233291c	CTRDGi_UnlockByProcessor	sdk	
+2026-11-29	unk_autoload_0	0x02331528	_ZN4CP1516DrainWriteBufferEv	DC_WaitWriteBufferEmpty	sdk	
+2026-11-29	unk_autoload_0	0x023317a4	_ZN4CP159EnableMPUEv	OS_EnableProtectionUnit	sdk	
+2026-11-29	unk_autoload_0	0x023317b4	_ZN4CP1510DisableMPUEv	OS_DisableProtectionUnit	sdk	
+2026-11-29	unk_autoload_0	0x0233229c	_ZN4CP1516WaitForInterruptEv	OS_Halt	sdk	

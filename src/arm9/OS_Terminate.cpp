@@ -7,10 +7,10 @@
 #pragma thumb on
 extern "C" {
 extern void OS_DisableInterrupts(void);
-extern void FUN_0233229c(void);
+extern void OS_Halt(void);
 void OS_Terminate(void)
 {
     OS_DisableInterrupts();
-    for (;;) FUN_0233229c();
+    for (;;) OS_Halt();
 }
 }
