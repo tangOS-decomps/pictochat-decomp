@@ -79,3 +79,6 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	arm7	0x022c826c	FUN_022c826c	SND_SetExChannelRelease	sdk	Stores the release coefficient from the shared calc at +0x20; NitroSDK SND_SetExChannelRelease
 2026-11-29	arm7	0x022c8280	FUN_022c8280	SND_ReleaseExChannel	sdk	Sets the envelope state byte (+2) to 3 (release); NitroSDK SND_ReleaseExChannel
 2026-11-29	arm7	0x022c8288	FUN_022c8288	SND_IsExChannelActive	sdk	Returns the active bit of the flags byte at +3; NitroSDK SND_IsExChannelActive
+2026-11-29	arm7	0x022c8290	FUN_022c8290	SND_AllocExChannel	sdk	Picks the lowest-priority (then quietest) unlocked channel from the mask in allocation order, drops its old owner via callback and resets it for the new owner; NitroSDK SND_AllocExChannel
+2026-11-29	arm7	0x022c857c	FUN_022c857c	SND_InitLfoParam	sdk	Zeroes LFO target/depth, sets speed 16, range 1, delay 0; called by SND_AllocExChannel on chp->lfo; NitroSDK SND_InitLfoParam
+2026-11-29	arm7	0x022c4438	FUN_022c4438	__call_via_r3	sdk	Thumb interworking veneer (bx r3) that mwcc emits for calls through a function pointer in r3; SND_AllocExChannel's callback call resolves to it

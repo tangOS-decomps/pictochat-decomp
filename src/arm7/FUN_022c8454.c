@@ -5,10 +5,10 @@
 // 0x54) that is not already listed in G_03805814[1], then folds `mask` into
 // one of the two G_03805814 word masks depending on bit 0 of `which`.
 //
-// FUN_022c4438 is declared here with four parameters purely from register
+// __call_via_r3 is declared here with four parameters purely from register
 // liveness at the bl: r0 = entry, r1 = 0, r2 = entry->f4c, r3 = entry->f48,
 // where f48 is the very field tested against zero to guard the call. This
-// disagrees with the empty stub left in src/FUN_022c4438.c - inferred, and
+// disagrees with the empty stub left in src/__call_via_r3.c - inferred, and
 // the reloc slot is wildcarded either way.
 //
 // NOTE: verify with --size 0xa0, not 0x96 - the stated bound stops inside
@@ -30,7 +30,7 @@ typedef struct Ent8454 {
 extern Ent8454 G_0380583c[];
 extern unsigned long G_03805814[];
 
-extern void FUN_022c4438(Ent8454 *e, int a, void *b, void *c);
+extern void __call_via_r3(Ent8454 *e, int a, void *b, void *c);
 extern void SND_StopChannel(int index, int a);
 extern void FUN_022c83d0(Ent8454 *e);
 
@@ -47,7 +47,7 @@ void FUN_022c8454(unsigned long mask, int which)
             e = &G_0380583c[i];
             if (!(G_03805814[1] & (1UL << i))) {
                 if (e->f48 != 0) {
-                    FUN_022c4438(e, 0, e->f4c, e->f48);
+                    __call_via_r3(e, 0, e->f4c, e->f48);
                 }
                 SND_StopChannel(i, 0);
                 e->f22 = 0;

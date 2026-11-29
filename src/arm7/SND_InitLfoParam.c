@@ -1,5 +1,5 @@
-// decomp: module=arm7 addr=0x022c857c name=FUN_022c857c
-void FUN_022c857c(unsigned char *object)
+// decomp: module=arm7 addr=0x022c857c name=SND_InitLfoParam
+void SND_InitLfoParam(unsigned char *object)
 {
     object[0] = 0;
     object[2] = 0;

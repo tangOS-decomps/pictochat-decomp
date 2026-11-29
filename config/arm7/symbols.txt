@@ -45,7 +45,7 @@ name=_ll_udiv module=arm7 addr=0x022c3f7c size=0x174
 name=_ll_mul module=arm7 addr=0x022c3fc4 size=0x20
 name=_s32_div_f module=arm7 addr=0x022c4014 size=0x84
 name=_u32_div_not_0_f module=arm7 addr=0x022c4228 size=0x50
-name=FUN_022c4438 module=arm7 addr=0x022c4438 size=0x2
+name=__call_via_r3 module=arm7 addr=0x022c4438 size=0x2
 name=OSi_IrqCallback module=arm7 addr=0x022c45b8 size=0x78
 name=OS_InitIrqTable module=arm7 addr=0x022c4714 size=0x1c
 name=OS_SetIrqFunction module=arm7 addr=0x022c4738 size=0x90
@@ -141,11 +141,11 @@ name=SND_SetExChannelSustain module=arm7 addr=0x022c8268 size=0x4
 name=SND_SetExChannelRelease module=arm7 addr=0x022c826c size=0x12
 name=SND_ReleaseExChannel module=arm7 addr=0x022c8280 size=0x6
 name=SND_IsExChannelActive module=arm7 addr=0x022c8288 size=0x8
-name=FUN_022c8290 module=arm7 addr=0x022c8290 size=0x12c
+name=SND_AllocExChannel module=arm7 addr=0x022c8290 size=0x12c
 name=FUN_022c83d0 module=arm7 addr=0x022c83d0 size=0xc
 name=FUN_022c83dc module=arm7 addr=0x022c83dc size=0x70
 name=FUN_022c8454 module=arm7 addr=0x022c8454 size=0x96
-name=FUN_022c857c module=arm7 addr=0x022c857c size=0x12
+name=SND_InitLfoParam module=arm7 addr=0x022c857c size=0x12
 name=FUN_022c8600 module=arm7 addr=0x022c8600 size=0x3a
 name=FUN_022c864c module=arm7 addr=0x022c864c size=0x24
 name=FUN_022c8674 module=arm7 addr=0x022c8674 size=0x38

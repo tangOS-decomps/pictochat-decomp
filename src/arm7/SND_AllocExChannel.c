@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022c8290 name=FUN_022c8290
+// decomp: module=arm7 addr=0x022c8290 name=SND_AllocExChannel
 // flags: -O4,s
 #include "include/snd_exchannel_arm7.h"
 #pragma thumb on
@@ -13,9 +13,9 @@ extern const unsigned char G_038045e4[SND_CHANNEL_NUM];   /* channel allocation 
 extern const unsigned char G_038045e0[4];                 /* volume shift per divider */
 extern SNDExChannel G_0380583c[SND_CHANNEL_NUM];
 
-extern void FUN_022c857c(SNDLfo *lfo);
+extern void SND_InitLfoParam(SNDLfo *lfo);
 
-SNDExChannel *FUN_022c8290(unsigned int chBitMask, int prio, int strongRequest,
+SNDExChannel *SND_AllocExChannel(unsigned int chBitMask, int prio, int strongRequest,
                            SNDExChannelCallback callback, void *callbackData)
 {
     SNDExChannel *chp;
@@ -101,6 +101,6 @@ SNDExChannel *FUN_022c8290(unsigned int chBitMask, int prio, int strongRequest,
     chp->decay = 0xffff;
     chp->sustain = 127;
     chp->release = 0xffff;
-    FUN_022c857c(&chp->lfo);
+    SND_InitLfoParam(&chp->lfo);
     return chp;
 }

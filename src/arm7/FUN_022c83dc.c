@@ -29,8 +29,8 @@ extern unsigned int G_03805814[];
 
 // Signature inferred from register liveness at the bl (r0=slot, r1=0,
 // r2=+0x4c cookie, r3=+0x48 callback).  This disagrees with the placeholder
-// void FUN_022c4438(void) currently sitting in src/FUN_022c4438.c.
-extern void FUN_022c4438(Port *p, int arg, void *cookie, void *callback);
+// void __call_via_r3(void) currently sitting in src/__call_via_r3.c.
+extern void __call_via_r3(Port *p, int arg, void *cookie, void *callback);
 extern void SND_StopChannel(int slot, int arg);
 extern void FUN_022c83d0(Port *p);
 
@@ -45,7 +45,7 @@ void FUN_022c83dc(unsigned int mask)
 
             if (!(G_03805814[1] & (1u << i))) {
                 if (p->callback != 0) {
-                    FUN_022c4438(p, 0, p->cookie, p->callback);
+                    __call_via_r3(p, 0, p->cookie, p->callback);
                 }
                 SND_StopChannel(i, 0);
                 p->state = 0;
