@@ -2,18 +2,11 @@
 // decomp: module=unk_autoload_0 addr=0x0232d530 name=Nvram_ReadUserInfo
 #pragma thumb on
 #include "include/sys_sync.h"
+#include "include/nvram.h"
 
-typedef struct NvramState {
-    u16 unk_00;
-    u16 nextCount;          // 0x02
-} NvramState;
-
-extern "C" NvramState G_023be404;
 extern "C" u8 G_023be420[0x100];      // both user info copies as read
-#define nvramState G_023be404
 #define nvramBuf G_023be420
-extern "C" void FUN_0232d9dc(u32 tag, u32 data, int err);  // NVRAM PXI receive callback
-extern "C" void FUN_023382ac(int tag, void (*callback)(u32, u32, int));
+extern "C" void FUN_023382ac(int tag, u16 (*callback)(u32, u32, BOOL));
 extern "C" int FUN_0232d6f8(int cmd, u32 offset, u32 size, void *dst);
 
 extern "C" int Nvram_ReadUserInfo(UserInfo *dst)
@@ -21,7 +14,7 @@ extern "C" int Nvram_ReadUserInfo(UserInfo *dst)
     int invalid = 0;
     NvramUserInfo *copies = (NvramUserInfo *)nvramBuf;
 
-    FUN_023382ac(4, FUN_0232d9dc);
+    FUN_023382ac(NVRAM_PXI_TAG, Nvram_OnPxiReply);
     while (FUN_0232d6f8(1, SYSSYNC_SHARED->nvramUserInfoOffset, sizeof(NvramUserInfo), &copies[0]) == 0)
         ;
     while (FUN_0232d6f8(1, SYSSYNC_SHARED->nvramUserInfoOffset + 0x100, sizeof(NvramUserInfo), &copies[1]) == 0)
