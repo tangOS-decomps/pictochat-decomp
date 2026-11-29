@@ -50,7 +50,7 @@ typedef struct WlWork {
 
 #define WL_WORK (*(WlWork **)0x0380fff4)
 
-extern void FUN_022c31f0(void);
+extern void WlRx_DrainBuffer(void);
 extern void FUN_00dd36f0(void);
 extern void WlTask_ReturnRequest(void *list, void *req);
 
@@ -62,7 +62,7 @@ void WlTx_CompleteCmd(void)
     if (tx->slot[3].active == 0)
         return;
     if (tx->cmdReq->seq != tx->slot[3].frame->seq)
-        FUN_022c31f0();
+        WlRx_DrainBuffer();
     retries = tx->slot[3].frame->retryCount & 0xff;
     if (retries != 0)
         WL_WORK->cmdRetryTotal += retries;
