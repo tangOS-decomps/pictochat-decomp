@@ -1,12 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x023305e8 name=OS_WaitIrq
-#include "include/os_irq.h"
-
-void FUN_02330f38(OSThreadQueue *queue);    // OS_SleepThread
+#include "include/os_thread.h"
 
 #pragma thumb off
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 // Sleeps until one of irqFlags has fired, optionally forgetting earlier ones.
 void OS_WaitIrq(int clear, OSIrqMask irqFlags)
@@ -18,7 +13,7 @@ void OS_WaitIrq(int clear, OSIrqMask irqFlags)
     (void)OS_RestoreInterrupts(enabled);
 
     while (!(irqFlags & OS_IRQ_CHECK_FLAG)) {
-        FUN_02330f38(&OSi_IrqThreadQueue);
+        OS_SleepThread(&OSi_IrqThreadQueue);
     }
 }
 

@@ -1,0 +1,21 @@
+// decomp: module=unk_autoload_0 addr=0x02330ef4 name=OSi_ExitThread_Destroy
+#include "include/os_thread.h"
+
+void OSi_ExitThread_Destroy(void)
+{
+    OSThread *currentThread = *OSi_CurrentThreadPtr;
+
+    (void)FUN_0233108c();
+    FUN_02331400(currentThread);
+
+    if (currentThread->queue)
+        (void)OSi_RemoveSpecifiedLinkFromQueue(currentThread->queue, currentThread);
+    OSi_RemoveThreadFromList(currentThread);
+
+    currentThread->state = OS_THREAD_STATE_TERMINATED;
+    OS_WakeupThread(&currentThread->joinQueue);
+
+    (void)FUN_023310b0();
+    OS_RescheduleThread();
+    FUN_02332274();
+}

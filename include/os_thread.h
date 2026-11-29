@@ -34,8 +34,20 @@ struct OSMutex {
     OSMutexLink link;           // 0x10
 };
 
+typedef struct OSContext {
+    u32 cpsr;                   // 0x00
+    u32 r[13];                  // 0x04
+    u32 sp;                     // 0x38
+    u32 lr;                     // 0x3c
+    u32 pc_plus4;               // 0x40
+    u32 sp_svc;                 // 0x44
+    u8 cp[0x1c];                // 0x48: divider/sqrt unit state
+} OSContext;
+
+#define HW_PSR_IRQ_DISABLE 0x80
+
 struct OSThread {
-    u8 context[0x64];           // 0x00: saved registers
+    OSContext context;          // 0x00: saved registers
     u32 state;                  // 0x64
     OSThread *next;             // 0x68: in the all-threads list, by priority
     u32 id;                     // 0x6c
@@ -45,20 +57,34 @@ struct OSThread {
     OSThreadLink link;          // 0x7c: place in that queue
     OSMutex *mutex;             // 0x84: mutex it is waiting for
     OSMutexQueue mutexQueue;    // 0x88: mutexes it holds
+    void *stackTop;             // 0x90
+    void *stackBottom;          // 0x94
+    u32 stackWarningOffset;     // 0x98
+    OSThreadQueue joinQueue;    // 0x9c: threads waiting for this one to end
+    void *specific[3];          // 0xa4
+    void *alarmForSleep;        // 0xb0
+    void (*destructor)(void *arg);  // 0xb4
 };
+
+typedef void (*OSSwitchThreadCallback)(OSThread *from, OSThread *to);
 
 typedef struct OSThreadInfo {
     u16 isNeedRescheduling;     // 0x00
     u16 irqDepth;               // 0x02
     OSThread *current;          // 0x04
     OSThread *list;             // 0x08: every thread, highest priority first
-    void *switchCallback;       // 0x0c
+    OSSwitchThreadCallback switchCallback;     // 0x0c
 } OSThreadInfo;
 
 // The file-local data of os_thread.c, as one block (the code addresses it
 // from the block start).
 typedef struct OSThreadStatics {
-    u8 unk_00[0x18];
+    OSSwitchThreadCallback systemCallbackInSwitchThread;   // 0x00
+    u32 rescheduleCount;        // 0x04: nonzero while rescheduling is held off
+    OSThread **currentThreadPtr;    // 0x08
+    u32 isThreadInitialized;    // 0x0c
+    u32 unk_10;
+    void *stackForDestructor;   // 0x14
     s32 threadIdCount;          // 0x18
     OSThreadInfo threadInfo;    // 0x1c
 } OSThreadStatics;
@@ -66,6 +92,48 @@ typedef struct OSThreadStatics {
 extern OSThreadStatics G_023c07c4;
 #define OSi_ThreadIdCount G_023c07c4.threadIdCount
 #define OSi_ThreadInfo G_023c07c4.threadInfo
+#define OSi_SystemCallbackInSwitchThread G_023c07c4.systemCallbackInSwitchThread
+#define OSi_RescheduleCount G_023c07c4.rescheduleCount
+#define OSi_CurrentThreadPtr G_023c07c4.currentThreadPtr
+#define OSi_IsThreadInitialized G_023c07c4.isThreadInitialized
+#define OSi_StackForDestructor G_023c07c4.stackForDestructor
+
+enum {
+    OS_THREAD_STATE_WAITING = 0,
+    OS_THREAD_STATE_READY = 1,
+    OS_THREAD_STATE_TERMINATED = 2
+};
+
+#define OS_PROCMODE_IRQ 0x12
+
+u32 ARMProcessorMode(void);     // OS_GetProcMode
+OSThread *FUN_02330fd0(void);   // OS_SelectThread
+int FUN_02331148(OSContext *context);   // OS_SaveContext
+void FUN_02331194(OSContext *context);  // OS_LoadContext
+void FUN_023310dc(OSContext *context, void (*newpc)(void *), void *newsp);   // OS_InitContext
+u32 FUN_0233108c(void);         // OS_DisableScheduler
+u32 FUN_023310b0(void);         // OS_EnableScheduler
+void FUN_02331400(OSThread *thread);    // OSi_UnlockAllMutex
+void FUN_02332274(void);        // OS_Terminate
+
+u32 OS_DisableInterrupts(void);
+u32 OS_RestoreInterrupts(u32 state);
+
+void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread);
+OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);
+OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
+OSMutex *OSi_RemoveMutexLinkFromQueue(OSMutexQueue *queue);
+void OSi_InsertThreadToList(OSThread *thread);
+void OSi_RemoveThreadFromList(OSThread *thread);
+void OSi_RescheduleThread(void);
+void OS_ExitThread(void);
+void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg);
+void OSi_ExitThread(void *arg);
+void OSi_ExitThread_Destroy(void);
+void OS_SleepThread(OSThreadQueue *queue);
+void OS_WakeupThread(OSThreadQueue *queue);
+void OS_WakeupThreadDirect(OSThread *thread);
+void OS_RescheduleThread(void);
 
 #ifdef __cplusplus
 }
