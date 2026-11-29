@@ -10,7 +10,7 @@ int CTRDG_IsPulledOut(void)
         return 0;
     info = CTRDG_MODULE_INFO;
     if (!info->detectPullOut)
-        FUN_023327dc();
+        CTRDG_IsExisting();
     info = CTRDG_MODULE_INFO;
     return info->detectPullOut;
 }

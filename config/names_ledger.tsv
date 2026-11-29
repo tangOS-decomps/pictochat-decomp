@@ -145,3 +145,4 @@ date	module	addr	old_name	new_name	kind	evidence
 2026-11-29	unk_autoload_0	0x0233276c	FUN_0233276c	CTRDGi_IsInsertedAtBoot	coined	
 2026-11-29	unk_autoload_0	0x02332788	FUN_02332788	CTRDGi_InitCommon	sdk	
 2026-11-29	unk_autoload_0	0x023327b0	FUN_023327b0	CTRDG_IsPulledOut	sdk	
+2026-11-29	unk_autoload_0	0x023327dc	FUN_023327dc	CTRDG_IsExisting	sdk	

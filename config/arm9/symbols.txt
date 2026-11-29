@@ -823,7 +823,7 @@ name=CARDi_SendPxiWord module=unk_autoload_0 addr=0x0233273c size=0x2e
 name=CTRDGi_IsInsertedAtBoot module=unk_autoload_0 addr=0x0233276c size=0x12
 name=CTRDGi_InitCommon module=unk_autoload_0 addr=0x02332788 size=0x1a
 name=CTRDG_IsPulledOut module=unk_autoload_0 addr=0x023327b0 size=0x26
-name=FUN_023327dc module=unk_autoload_0 addr=0x023327dc size=0x9a
+name=CTRDG_IsExisting module=unk_autoload_0 addr=0x023327dc size=0x9a
 name=FUN_02332884 module=unk_autoload_0 addr=0x02332884 size=0x30
 name=FUN_023328b8 module=unk_autoload_0 addr=0x023328b8 size=0x24
 name=FUN_023328e0 module=unk_autoload_0 addr=0x023328e0 size=0x36

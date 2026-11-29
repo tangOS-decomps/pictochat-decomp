@@ -16,16 +16,14 @@ typedef struct CTRDGModuleInfo {
     u8 isAgbCartridge : 1;  // 0x05
     u8 detectPullOut : 1;
     u8 rsv : 6;
-    u8 rsv2;
-    u8 unk_07;
-    u16 makerCode;
-    u32 gameCode;
+    u16 makerCode;          // 0x06
+    u32 gameCode;           // 0x08
 } CTRDGModuleInfo;
 
 #define CTRDG_MODULE_INFO ((CTRDGModuleInfo *)0x02fffc30)
 
 int CTRDGi_IsInsertedAtBoot(void);
-int FUN_023327dc(void);     // CTRDG_IsExisting, rechecks the slot
+int CTRDG_IsExisting(void);
 
 #ifdef __cplusplus
 }
