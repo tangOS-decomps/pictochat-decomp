@@ -1,7 +1,7 @@
 //cpp
 // decomp: module=unk_autoload_0 addr=0x0232ae88 name=FUN_0232ae88
 
-// The FUN_0232a16c shape without the FUN_02329c00 guard, registering
+// The FUN_0232a16c shape without the Comm_HasFailed guard, registering
 // Comm_OnLinkClosed through WM_EndParent.
 
 #pragma thumb on

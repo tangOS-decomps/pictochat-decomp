@@ -7,13 +7,13 @@
 
 #pragma thumb on
 extern "C" {
-extern int FUN_02329c00(void);
+extern int Comm_HasFailed(void);
 extern int WM_Disconnect(void (*)(void), int);
 extern void Comm_SetState(int);
 extern void Comm_OnDisconnectDone(void);
 void FUN_0232b00c(int a)
 {
-    if (FUN_02329c00() == 0 && WM_Disconnect(Comm_OnDisconnectDone, a) != 2)
+    if (Comm_HasFailed() == 0 && WM_Disconnect(Comm_OnDisconnectDone, a) != 2)
         Comm_SetState(0xc);
 }
 }

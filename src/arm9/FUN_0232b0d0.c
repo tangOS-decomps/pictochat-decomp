@@ -1,5 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x0232b0d0 name=FUN_0232b0d0
-extern int FUN_02329c00(void);
+extern int Comm_HasFailed(void);
 extern void CommPort_Reset(void);
 extern void CommSendQueue_Clear(void);
 extern void Comm_OnDataEvent(void);
@@ -9,7 +9,7 @@ extern int G_023bd698[];
 
 void FUN_0232b0d0(void)
 {
-    if (FUN_02329c00() == 0)
+    if (Comm_HasFailed() == 0)
     {
         CommPort_Reset();
         CommSendQueue_Clear();
