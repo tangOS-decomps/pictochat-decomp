@@ -29,12 +29,17 @@ typedef struct {
 typedef struct {
     void *unk_0;
     WMStatus *status;   /* 0x04: shared with the ARM7 */
+    u8 unk_8[0x144];
+    u32 unk_14c;
+    u16 unk_150;
 } WMArm9Buf;
 
 typedef struct {
     u16 initialized;
     u16 pad_2;
     WMArm9Buf *wm9buf;
+    void (*unk_8)(void);
+    u32 unk_c;
 } WMSystemState;
 
 extern WMSystemState G_023bd8a0;
