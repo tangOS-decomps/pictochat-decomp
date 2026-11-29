@@ -1,4 +1,4 @@
-// decomp: module=unk_autoload_0 addr=0x0232a0e4 name=FUN_0232a0e4
+// decomp: module=unk_autoload_0 addr=0x0232a0e4 name=Comm_OnScanEvent
 #include "include/comm_state.h"
 
 #define OS_MilliSecondsToTicks(ms) (((u64)(ms) * 33514) / 64)
@@ -25,7 +25,7 @@ void CommChannels_OnScanAlarm(void *arg);
 void OS_CancelAlarm(void *alarm);
 void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *arg), void *arg);
 
-void FUN_0232a0e4(CommScanArg *arg)
+void Comm_OnScanEvent(CommScanArg *arg)
 {
     if (!Comm_HandleRequest()) {
         if (arg->result == 0) {

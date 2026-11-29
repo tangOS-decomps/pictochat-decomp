@@ -4,11 +4,11 @@ extern int Comm_HasFailed(void);
 extern void Comm_SetupScanParam(void);
 extern int WM_StartScan(void (*)(void), int);
 extern void Comm_SetState(int);
-extern void FUN_0232a0e4(void);
+extern void Comm_OnScanEvent(void);
 extern int G_023bd60c[];
 
 void Comm_StartWMScan(void)
 {
-    if (Comm_HasFailed() == 0 && (Comm_SetupScanParam(), WM_StartScan(FUN_0232a0e4, G_023bd60c[6]) != 2))
+    if (Comm_HasFailed() == 0 && (Comm_SetupScanParam(), WM_StartScan(Comm_OnScanEvent, G_023bd60c[6]) != 2))
         Comm_SetState(0xc);
 }
