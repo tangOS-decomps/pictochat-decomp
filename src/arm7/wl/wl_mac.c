@@ -1,4 +1,9 @@
 // flags: -O4,s -noThumb
+#include "include/wl_work_arm7.h"
+#include "include/nds/types.h"
+#include "include/wl_mac_regs.h"
+#include "include/nitro/os/alarm.h"
+
 // Matches only under 2.0/sp2p2..sp2p4 (the 64-bit beacon alignment), like the
 // other WL/WM library code (GAMES.md pictochat.5).
 
@@ -7,9 +12,6 @@
 // work+0x350. Mode 1 rounds the microsecond counter up to the next beacon
 // interval and arms the compare timer there before entering state 0x40; the
 // other modes enter state 0x20.
-#include "include/wl_work_arm7.h"
-#include "include/nds/types.h"
-#include "include/wl_mac_regs.h"
 
 extern void WlMac_Reset(void);
 extern void WlMac_SetState(u32 state);
@@ -142,4 +144,104 @@ void WlMac_Start(void)
     if (mac->powerMgtMode == 1)
         FUN_00dd3510(2); /* the ROM passes the 2 still in r0 */
     WlMac_WaitReady();
+}
+
+// NOTE: verify with --size 0xa0, not the nominal 0x90 - the stated size
+// excludes this function's own trailing 4-word literal pool.
+//
+// Full reset of the ARM7 wireless block: cancels the first two alarms of the
+// state block (+0x608 and +0x634), drops back to media mode
+// 0x20, clears the software state at +0x3e8 / +0x356, wipes the 0x0480800x
+// control registers, optionally runs the mode-1 teardown hook, arms the two
+// 0x048080ac match registers with 0xffff and restarts the driver.
+
+typedef struct Ctx {
+    unsigned char pad[8];
+    unsigned short mode;    /* +0x34c */
+    unsigned char pad2[2];
+    unsigned short flag;    /* +0x350 */
+    unsigned char pad3[4];
+    unsigned short f12;     /* +0x356 */
+    unsigned char pad4[0x90];
+    unsigned short fa4;     /* +0x3e8 */
+} Ctx;
+
+extern void WlMac_SetState(unsigned int mode);
+extern void func_00ddaa18(void);
+extern void func_00dda744(void);
+extern void func_00dd25a0(void);
+
+void WlMac_Reset(void)
+{
+    WlWork *work = WL_WORK;
+    Ctx *ctx = (Ctx *)((u8 *)work + 0x344);
+
+    OS_CancelAlarm(&work->alarm[0]);
+    OS_CancelAlarm(&WL_WORK->alarm[1]);
+    WlMac_SetState(0x20);
+
+    ctx->fa4 = 0;
+    ctx->f12 = 0;
+
+    *(volatile unsigned short *)0x04808012 = 0;
+    *(volatile unsigned short *)0x04808004 = 0;
+    *(volatile unsigned short *)0x048080ea = 0;
+    *(volatile unsigned short *)0x048080e8 = 0;
+    *(volatile unsigned short *)0x04808008 = 0;
+    *(volatile unsigned short *)0x0480800a = 0;
+
+    if (ctx->flag == 1) {
+        func_00ddaa18();
+    }
+
+    *(volatile unsigned short *)0x048080ac = 0xffff;
+    *(volatile unsigned short *)0x048080b4 = 0xffff;
+
+    func_00dda744();
+    func_00dd25a0();
+}
+
+// NOTE: verify with --size 0xa4, not the nominal 0x98 - the stated size
+// excludes this function's own trailing 3-word literal pool.
+
+// Sets the ARM7 "media mode" state stored at +0x34c of the ARM7 state
+// block, running the necessary enter/leave hooks. A no-op if the requested
+// mode already matches the current one. Leaving mode 0x40 tears it down via
+// OS_CancelAlarm; entering mode 0 starts a driver via FUN_00dd3550; entering
+// mode 0x10 clears a hardware register and (re)inits via WlMac_Reset;
+// entering mode 0x40 optionally flushes a pending write (state +0x350 == 2)
+// then logs a fixed-size event via FUN_00dd4218.
+
+extern void FUN_00dd3550(void);
+extern void FUN_00dd35d8(void);
+extern void FUN_00dd373c(void);
+extern void FUN_00dd4218(int a, void *b);
+
+void WlMac_SetState(unsigned int mode)
+{
+    WlWork *work = WL_WORK;
+    Ctx *ctx = (Ctx *)((u8 *)work + 0x344);
+
+    if (ctx->mode != mode) {
+        if (ctx->mode == 0x40) {
+            OS_CancelAlarm(&work->alarm[1]);
+        }
+        switch (mode) {
+        case 0:
+            FUN_00dd3550();
+            break;
+        case 0x10:
+            *(volatile unsigned short *)0x04808040 = 0;
+            WlMac_Reset();
+            FUN_00dd35d8();
+            break;
+        case 0x40:
+            if (ctx->flag == 2) {
+                FUN_00dd373c();
+            }
+            FUN_00dd4218(0x64, (void *)0x0230bd4c);
+            break;
+        }
+        ctx->mode = (unsigned short)mode;
+    }
 }

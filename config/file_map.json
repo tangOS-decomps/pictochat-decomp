@@ -4123,26 +4123,13 @@
     "WlHw_WriteRf",
     "WlHw_CalcBbConfigCrc",
     "WlWork_LoadRfInfo",
-    "WlHw_InitRegisters",
-    "WlHw_InitBbFromFirmware",
-    "WlHw_InitFromFirmware",
-    "WlWork_CreateAlarms",
-    "FUN_022d89d8",
-    "WlHw_Wait",
-    "WlWork_SetPeriodicAlarm",
-    "WlWork_StopPeriodicAlarm",
-    "WlWork_PeriodicTick",
-    "WlWork_SetAlarm",
-    "FUN_022d8bfc",
-    "WlHw_ReadRxBuf"
+    "WlHw_InitRegisters"
    ],
    "rom_range": [
     "0x022d8600",
-    "0x022d8c98"
+    "0x022d8794"
    ],
-   "members_unmatched": [
-    "WlWork_SetAlarmUs"
-   ],
+   "members_unmatched": [],
    "evidence": "prefix-guess",
    "confidence": "guess",
    "flags": {
@@ -4161,7 +4148,44 @@
       "pragmas": [
        "opt_strength_reduction off"
       ]
-     },
+     }
+    },
+    "mismatch": true
+   },
+   "notes": "0 of 17 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): WlHw, WlWork; run tu1129 lane merge split this file at WlHw_InitBbFromFirmware: with the members before it in one file, WlHw_InitBbFromFirmware does not compile to the ROM bytes (14 words differ; greedy build, 2.0/sp2p2), so a file edge sits here",
+   "rows": 6
+  },
+  {
+   "cpu": "arm7",
+   "module": "arm7",
+   "path": "src/arm7/wl/wl_hw_022d8794.c",
+   "functions": [
+    "WlHw_InitBbFromFirmware",
+    "WlHw_InitFromFirmware",
+    "WlWork_CreateAlarms",
+    "FUN_022d89d8",
+    "WlHw_Wait",
+    "WlWork_SetPeriodicAlarm",
+    "WlWork_StopPeriodicAlarm",
+    "WlWork_PeriodicTick",
+    "WlWork_SetAlarm",
+    "FUN_022d8bfc",
+    "WlHw_ReadRxBuf"
+   ],
+   "rom_range": [
+    "0x022d8794",
+    "0x022d8c98"
+   ],
+   "members_unmatched": [
+    "WlWork_SetAlarmUs"
+   ],
+   "evidence": "prefix-guess",
+   "confidence": "guess",
+   "flags": {
+    "mode": "arm",
+    "opt": "-O4,s",
+    "command_line": "-O4,s -noThumb",
+    "overrides": {
      "WlWork_SetPeriodicAlarm": {
       "pragmas": [
        "opt_propagation off"
@@ -4179,8 +4203,8 @@
     },
     "mismatch": true
    },
-   "notes": "0 of 17 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): WlHw, WlWork",
-   "rows": 18
+   "notes": "0 of 17 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): WlHw, WlWork; run tu1129 lane merge split this file at WlHw_InitBbFromFirmware: with the members before it in one file, WlHw_InitBbFromFirmware does not compile to the ROM bytes (14 words differ; greedy build, 2.0/sp2p2), so a file edge sits here",
+   "rows": 12
   },
   {
    "cpu": "arm7",
