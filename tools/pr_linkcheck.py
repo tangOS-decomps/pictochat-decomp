@@ -1,26 +1,28 @@
-"""PR-scoped compile+verify: for each src file a PR adds/modifies, resolve its
-symbol from the file's own `// decomp: module=... addr=... name=...` header,
-compile the committed source with the canonical mwccarm version, and
-byte-compare (relocation slots wildcarded) against the extracted binary.
+"""PR-scoped compile+verify: for each src file a PR adds/modifies, find the
+functions it defines, look each one up by name in its CPU's symbols.txt
+(tools/symnames.py file_functions: the row gives module and address), compile
+the committed source with the canonical mwccarm version, and byte-compare
+(relocation slots wildcarded) against the extracted binary.
 
 WHY THIS EXISTS / WHAT IT DOES NOT DO
 --------------------------------------
 Ported from sm64ds-decomp's tools/pr_linkcheck.py, adapted for this repo's
-layout: src/ is split by CPU (arm9/arm7), ARM9 spans four segments (main,
-itcm, unk_autoload_0, unk_autoload_2), and the header comment -- not the
-filename -- is the reliable symbol name (some files are named
-`<mangled-name>_<addr>.cpp`, not `<mangled-name>.cpp`).
+layout: src/ is split by CPU (arm9/arm7) and ARM9 spans four segments (main,
+itcm, unk_autoload_0, unk_autoload_2). The CPU comes from the path (src/arm7/
+-> arm7, else arm9); a scratch copy elsewhere passes cpu= to check_file.
 
 The byte compare wildcards relocation slots, so on its own it cannot see a call
 to the wrong callee or a load of the wrong global. Every byte-identical function
 is therefore also run through tools/reloccheck.py, which decodes what the ROM
 holds at each relocation slot and compares it with the address the referenced
-symbol names (markers, symbols.txt, address-suffixed names, local data content).
-WRONG-TARGET fails the file; UNRESOLVED (a slot nothing could resolve) is shown
-as a warning in the detail column and does not fail.
+symbol names (src definitions, symbols.txt, address-suffixed names, local data
+content). WRONG-TARGET fails the file; UNRESOLVED (a slot nothing could resolve)
+is shown as a warning in the detail column and does not fail.
 
-Every `// decomp:` marker in a file is checked, not only the first, and a marker
-whose name is not in symbols.txt is still checked when its module+addr is.
+Every function a file defines that has a symbols.txt row is checked, not only
+the first. A non-static definition with no row (a typo, a rename that missed the
+row, a file in the wrong CPU dir) is reported UNRESOLVED; a static or inline
+helper with no row is the compiler's to inline and is not reported.
 
 Two checks the bytes cannot see run on every file too: tools/check_decls.py
 (hand-typed declarations, verdict DECLS) and one more compile with
@@ -47,10 +49,9 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import match as M  # noqa: E402
 import reloccheck as RC  # noqa: E402
+import symnames as S  # noqa: E402
 from elftools.elf.elffile import ELFFile  # noqa: E402
 
-_HEADER_RE = re.compile(
-    r"^//\s*decomp:\s*module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+name=(\S+)", re.MULTILINE)
 _SYM_LINE_RE = re.compile(
     r"^name=(\S+)\s+module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+size=0x([0-9a-fA-F]+)")
 
@@ -107,9 +108,9 @@ def changed_src_files(args):
 
 def emitted_func_symbols(obj: bytes):
     """Every STT_FUNC symbol name a compiled object defines. Needed because this
-    repo's C++ file headers name the address (`FUN_02320728`), not the mangled
-    symbol a class method actually links as -- unlike sm64ds-decomp, where "the
-    filename IS the mangled symbol". So a header-named lookup can miss even
+    repo's symbols.txt can name a C++ method by its address (`FUN_02320728`), not
+    the mangled symbol a class method actually links as -- unlike sm64ds-decomp,
+    where "the filename IS the mangled symbol". So a lookup by row name can miss even
     though the file compiled a real, matching function under its true name."""
     elf = ELFFile(io.BytesIO(obj))
     symtab = elf.get_section_by_name(".symtab")
@@ -160,7 +161,7 @@ def resolve_flags(cfile: pathlib.Path, src_text: str, module: str) -> list[str]:
 _NOPROTO_RE = re.compile(r"^(.*?):(\d+): function has no prototype", re.MULTILINE)
 
 
-def noproto_errors(path: str) -> list[tuple[int, str]]:
+def noproto_errors(path: str, cpu: str | None = None) -> list[tuple[int, str]]:
     """Calls to functions with no declaration in scope: [(line, message), ...].
 
     mwccarm under -lang c99 accepts an implicit declaration silently, so a file can
@@ -175,8 +176,8 @@ def noproto_errors(path: str) -> list[tuple[int, str]]:
         src_text = cfile.read_text(encoding="utf-8")
     except OSError:
         return []
-    mks = RC.markers(src_text)
-    module = mks[0][0] if mks else ("arm7" if "/arm7/" in path.replace("\\", "/") else "main")
+    mks = RC.markers(cfile, src_text, cpu)
+    module = mks[0][0] if mks else ("arm7" if (cpu or S.cpu_of_path(cfile)) == "arm7" else "main")
     flags = resolve_flags(cfile, src_text, module)[0] + " -requireprotos"
     version = next((v for v in M.PINNED if (M.MW / v / "mwccarm.exe").is_file()), None)
     if version is None:
@@ -200,21 +201,29 @@ _ADDRS = None
 _RINDEX = None
 
 
-def check_file(path: str, idx: dict):
-    """One report per distinct `// decomp:` marker in the file."""
+def check_file(path: str, idx: dict, cpu: str | None = None):
+    """One report per function the file defines that has a row in its CPU's
+    symbols.txt, plus one UNRESOLVED report per non-static definition with no row.
+    `cpu` overrides the path rule (src/arm7/ -> arm7, else arm9) for a scratch copy."""
     cfile = REPO / path
     try:
         src_text = cfile.read_text(encoding="utf-8")
     except OSError as e:
         return [{"file": path, "symbol": None, "verdict": "UNRESOLVED",
                  "detail": f"cannot read file: {e}"}]
-    mks = RC.markers(src_text)
+    cpu = cpu or S.cpu_of_path(cfile)
+    mks = RC.markers(cfile, src_text, cpu)
+    stray = [{"file": path, "symbol": name, "verdict": "UNRESOLVED",
+              "detail": f"line {line}: '{name}' is defined here but has no row in "
+                        f"config/{cpu}/symbols.txt (typo, wrong CPU dir, or a rename that "
+                        f"missed the row: tools/rename.py)"}
+             for name, line, local in S.unmapped_definitions(cfile, src_text, cpu) if not local]
     if not mks:
-        return [{"file": path, "symbol": None, "verdict": "UNRESOLVED",
-                 "detail": "no `// decomp: module=... addr=... name=...` header"}]
+        return stray or [{"file": path, "symbol": None, "verdict": "UNRESOLVED",
+                          "detail": f"defines no function with a row in config/{cpu}/symbols.txt"}]
     cache = {}
     return [check_marker(path, cfile, src_text, module, addr, name, idx, cache)
-            for module, addr, name in mks]
+            for module, addr, name in mks] + stray
 
 
 def check_marker(path, cfile, src_text, module, addr, name, idx, cache):
@@ -222,7 +231,7 @@ def check_marker(path, cfile, src_text, module, addr, name, idx, cache):
     if _ADDRS is None:
         _ADDRS = build_addr_index()
 
-    if "// NONMATCHING:" in src_text:
+    if S.is_nonmatching(src_text):
         # Parked by tools/nonmatching.py: a logic-correct decompilation that is
         # deliberately NOT byte-exact. tools/progress.py counts these
         # separately; failing a PR because one does not reproduce would just be
@@ -263,7 +272,7 @@ def check_marker(path, cfile, src_text, module, addr, name, idx, cache):
 
             code, relocs, _reloc_info = M.extract_func(obj, name)
             if code is None:
-                # The header's name is descriptive (address-based), not
+                # The row name is descriptive (address-based), not
                 # necessarily the real link symbol -- true for every C++ class
                 # method in this repo's convention. Try every function the
                 # object actually emits and see which byte-matches at the addr.
@@ -278,7 +287,7 @@ def check_marker(path, cfile, src_text, module, addr, name, idx, cache):
                     except SystemExit:
                         continue
                     ok, ndiff = M.compare(cand_target, cand_code, cand_relocs, verbose=False)
-                    extra = f"header names '{name}' but the object links as '{cand_name}'"
+                    extra = f"symbols.txt names '{name}' but the object links as '{cand_name}'"
                     if best is None or ndiff < best[0]:
                         best = (ndiff, version, flags, cand_name, cand_code, cand_relocs, cand_target, ok, extra, obj)
                     if ok:
@@ -323,7 +332,7 @@ def check_marker(path, cfile, src_text, module, addr, name, idx, cache):
                             + (f"; not installed here: {', '.join(missing)}" if missing else ""))}
     if best is None:
         return {"file": path, "symbol": name, "verdict": "COMPILE-FAIL",
-                "detail": "compiled, but no emitted symbol matched the header name or the target address"}
+                "detail": "compiled, but no emitted symbol matched the function name or the target address"}
 
     ndiff, version, flags, resolved_name, code, relocs, target, ok, extra, obj = best
     verdict = "VERIFIED" if ok else "NO-REPRO"
@@ -353,7 +362,7 @@ _LABEL = {
     "WRONG-TARGET": "bytes match but a call/branch/pool word points at the wrong address",
     "NO-REPRO":     "❌ near-miss (does NOT reproduce the binary)",
     "COMPILE-FAIL": "❌ compile failed",
-    "UNRESOLVED":   "🔶 unresolved (no header / not in symbols.txt)",
+    "UNRESOLVED":   "🔶 unresolved (no function with a symbols.txt row)",
     "PARKED":       "⏸️ parked NONMATCHING (logic-correct, not byte-exact by declaration)",
     "NO-TOOLCHAIN": "❌ could not validate (no pinned mwccarm on the build box)",
     "DECLS":        "❌ declaration rule broken (tools/check_decls.py)",

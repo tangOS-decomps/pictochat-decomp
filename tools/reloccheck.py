@@ -3,8 +3,9 @@
 match.py / verify_batch.py / pr_linkcheck.py compare bytes with every relocation
 slot wildcarded, so a function that calls the wrong callee or loads the wrong
 global still "matches" (rulebook 10.1.x). This tool closes that gap: it compiles
-each src file the same way pr_linkcheck does (same flags/marker logic, every
-pinned build), finds the object symbol that byte-matches each `// decomp:` marker,
+each src file the same way pr_linkcheck does (same flags logic, every
+pinned build), finds the object symbol that byte-matches each function the file
+defines (looked up by name in config/<cpu>/symbols.txt, tools/symnames.py),
 and for every relocation in that function resolves the referenced symbol to an
 address and compares it with what the ROM actually holds at that slot:
 
@@ -12,13 +13,13 @@ address and compares it with what the ROM actually holds at that slot:
   (R_ARM_ABS32 with addend, Thumb bit tolerated), R_ARM_REL32.
 
 Symbol name -> address, in this order:
-  1. a function in the same object that matched one of the file's markers
-  2. `// decomp:` marker names in src/ (same CPU)
+  1. a function in the same object that matched one of the file's functions
+  2. functions defined in src/ (same CPU), at their symbols.txt rows
   3. config/<cpu>/symbols.txt names
   4. link names learnt from earlier runs (build/reloc_linkmap.json: the object
-     symbol each marker compiled to, e.g. a CW-mangled C++ name)
+     symbol each function compiled to, e.g. a CW-mangled C++ name)
   5. an 8-hex address suffix (FUN_/G_/D_/data_/unk_/func_ ..._xxxxxxxx)
-  6. a C++ name whose Class::Method matches exactly one marker (CW vs Itanium)
+  6. a C++ name whose Class::Method matches exactly one src function (CW vs Itanium)
 Local data (string literals, statics) is checked by content: the ROM bytes at the
 pool word's address must equal the object's data bytes. Anything else is
 UNRESOLVED and reported, never silently passed. A placeholder that resolves by its
@@ -47,10 +48,9 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import match as M  # noqa: E402
+import symnames as S  # noqa: E402
 from elftools.elf.elffile import ELFFile  # noqa: E402
 
-MARKER_RE = re.compile(
-    r"^//\s*decomp:\s*module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+name=(\S+)", re.MULTILINE)
 SYM_LINE_RE = re.compile(
     r"^name=(\S+)\s+module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+size=0x([0-9a-fA-F]+)")
 ADDR_SUFFIX_RE = re.compile(r"_([0-9a-fA-F]{8})$")
@@ -68,15 +68,11 @@ def cpu_of(module):
     return "arm7" if module == "arm7" else "arm9"
 
 
-def markers(text):
-    """[(module, addr, name)] for every marker in a source text, deduped by module+addr."""
-    out, seen = [], set()
-    for m in MARKER_RE.finditer(text):
-        key = (m.group(1), int(m.group(2), 16))
-        if key not in seen:
-            seen.add(key)
-            out.append((key[0], key[1], m.group(3)))
-    return out
+def markers(path, text=None, cpu=None):
+    """[(module, addr, name)] for every function a source file defines that has a
+    row in its CPU's symbols.txt (tools/symnames.py file_functions), in file order.
+    `cpu` overrides the path rule (src/arm7/ -> arm7, else arm9) for a scratch copy."""
+    return [(module, addr, name) for name, module, addr, _ in S.file_functions(path, text, cpu)]
 
 
 # ---------------------------------------------------------------- ROM access
@@ -149,7 +145,7 @@ def name_key(name):
 
 # ---------------------------------------------------------------- name index
 class Index:
-    """name -> {addr} per CPU, from src markers, symbols.txt and the link map."""
+    """name -> {addr} per CPU, from src definitions, symbols.txt and the link map."""
 
     def __init__(self):
         self.marker = {"arm9": {}, "arm7": {}}
@@ -158,10 +154,8 @@ class Index:
         self.key = {"arm9": {}, "arm7": {}}
         self.marker_at = {}  # (module, addr) -> name
         self.real_at = {"arm9": {}, "arm7": {}}  # addr -> non-placeholder names
-        for p in sorted((REPO / "src").rglob("*")):
-            if p.suffix not in (".c", ".cpp"):
-                continue
-            for module, addr, name in markers(p.read_text(encoding="utf-8", errors="replace")):
+        for p in S.src_files():
+            for module, addr, name in markers(p):
                 cpu = cpu_of(module)
                 self.marker[cpu].setdefault(name, set()).add(addr)
                 self.marker_at[(module, addr)] = name
@@ -201,7 +195,7 @@ class Index:
 
     def resolve(self, cpu, name):
         """({addr, ...}, how) or (None, why)."""
-        for table, how in ((self.marker, "marker"), (self.symtxt, "symbols.txt"),
+        for table, how in ((self.marker, "src"), (self.symtxt, "symbols.txt"),
                            (self.link, "linkmap")):
             if name in table[cpu]:
                 return table[cpu][name], how
@@ -211,7 +205,7 @@ class Index:
         k = name_key(name)
         if k and len(self.key[cpu].get(k, ())) == 1:
             return self.key[cpu][k], f"key {k}"
-        return None, "name not in markers, symbols.txt or linkmap and carries no address"
+        return None, "name not defined in src, not in symbols.txt or linkmap and carries no address"
 
 
 # ---------------------------------------------------------------- object access
@@ -309,7 +303,7 @@ def decode_slot(cpu, func_addr, off, rtype):
 def check_function(elf, fsym, module, addr, index, local_addr=None):
     """Check every relocation of object function `fsym` (a obj_functions() tuple)
     placed at ROM `addr`. local_addr: {obj function name: ROM addr} for functions of
-    the same object already matched to markers. Returns {verdict, slots}."""
+    the same object already matched to the file's functions. Returns {verdict, slots}."""
     cpu = cpu_of(module)
     local_addr = local_addr or {}
     name, shndx, start, size = fsym
@@ -344,7 +338,7 @@ def check_function(elf, fsym, module, addr, index, local_addr=None):
                     s, how = index.resolve(cpu, owner[0])
                     if s is None or len(s) != 1:
                         slot.update(verdict="UNRESOLVED", sym=owner[0],
-                                    why=f"local function '{owner[0]}' not matched to a marker in this file")
+                                    why=f"local function '{owner[0]}' not matched to a function of this file")
                         continue
                     base = next(iter(s))
                 want = base + (soff - owner[2])
@@ -424,17 +418,19 @@ def match_markers(elf, mks):
     return out
 
 
-def check_file(path, index, versions=None):
-    """[{file, module, addr, name, link, verdict, version, slots}] for every marker."""
+def check_file(path, index, versions=None, cpu=None):
+    """[{file, module, addr, name, link, verdict, version, slots}] for every function the file defines."""
     import pr_linkcheck as P
     p = REPO / path if not pathlib.Path(path).is_absolute() else pathlib.Path(path)
     text = p.read_text(encoding="utf-8", errors="replace")
-    mks = markers(text)
+    cpu = cpu or S.cpu_of_path(p)
+    mks = markers(p, text, cpu)
     rel = str(path).replace("\\", "/")
     if not mks:
         return [{"file": rel, "module": None, "addr": None, "name": None,
-                 "verdict": "UNRESOLVED", "slots": [], "detail": "no // decomp: marker"}]
-    if "// NONMATCHING:" in text:
+                 "verdict": "UNRESOLVED", "slots": [],
+                 "detail": f"defines no function with a row in config/{cpu}/symbols.txt"}]
+    if S.is_nonmatching(text):
         return [{"file": rel, "module": m, "addr": a, "name": n, "verdict": "PARKED", "slots": [],
                  "detail": "NONMATCHING file, not checked"} for m, a, n in mks]
     found, ver, elf_of = {}, {}, {}
@@ -456,7 +452,7 @@ def check_file(path, index, versions=None):
         row = {"file": rel, "module": module, "addr": addr, "name": name, "slots": []}
         f = found.get((module, addr))
         if f is None:
-            row.update(verdict="NOMATCH", detail="no object function byte-matches this marker; targets not checked")
+            row.update(verdict="NOMATCH", detail="no object function byte-matches this function; targets not checked")
         else:
             elf = elf_of[(module, addr)]
             local = {found[k][0]: k[1] for k in found if elf_of[k] is elf}
