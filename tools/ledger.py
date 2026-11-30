@@ -151,13 +151,70 @@ def append_nonmatching(record):
 
 
 def src_path(module, name, ext):
+    """The one-function file path (src/<cpu>/<name>.<ext>): where a function with no
+    entry in config/file_map.json is banked. A mapped function goes into its whole
+    file instead (mapped_src_path, bank)."""
     sub = "arm7" if module == "arm7" else "arm9"
     return SRC / sub / f"{name}.{ext}"
 
 
+def mapped_src_path(module, name):
+    """The whole file config/file_map.json puts `name` in, or None."""
+    import symnames as S
+    rel = S.mapped_path(S.cpu_of(module), name)
+    return REPO / rel if rel else None
+
+
+def _bank_mapped(rec, k, name, body, ext):
+    """bank() for a function config/file_map.json maps: insert it into its whole file
+    at its ROM position (tools/merge_files.py add_file: verified there with every other
+    member and the ORDER check, rolled back on failure). The ledger lock is held only
+    for the bookkeeping, not while compiling."""
+    import tempfile
+    import merge_files as MF
+    import symnames as S
+    cpu = S.cpu_of(k[0])
+    with locked():
+        for r in read_records(MATCHED):
+            try:
+                k2 = key_of(r)
+            except Exception:
+                continue
+            if k2 == k:
+                return "dup"
+            if r.get("name") == name:
+                print(f"ledger: REFUSED to bank {name} at {k}: name already matched "
+                      f"at {k2}", file=sys.stderr)
+                return "refused"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = pathlib.Path(td) / "src" / cpu / f"{name}.{ext}"
+        tmp.parent.mkdir(parents=True)
+        tmp.write_text(body, encoding="utf-8")
+        try:
+            for line in MF.add_file(tmp, MF.Index(), cpu, stage=False):
+                print(f"ledger: {line}", file=sys.stderr)
+        except MF.Refused as e:
+            msg = str(e)
+            if "is already matched in" in msg:
+                return "dup"
+            print(f"ledger: REFUSED to bank {name} at {k}: {msg}", file=sys.stderr)
+            return "refused"
+    with locked():
+        if k in matched_set():
+            return "dup"
+        _append_line(MATCHED, rec)
+        _drop_nonmatching(k)
+    return "banked"
+
+
 def bank(record, src_text):
-    """Bank one verified match: write src/arm{9,7}/<name>.c|cpp and append the
-    record to matched.jsonl, both under the ledger lock.
+    """Bank one verified match and append the record to matched.jsonl.
+
+    Where it goes: a function config/file_map.json maps is inserted into its whole
+    file at its ROM position (tools/merge_files.py add_file, which creates the file if
+    needed, re-verifies every member and the order, and replaces a parked copy). A
+    function the map does not know is written as src/arm{9,7}/<name>.c|cpp, under the
+    ledger lock, as before.
 
     The file carries no address of its own: it is tied to (module, addr) by the
     function it defines, looked up by name in config/<cpu>/symbols.txt
@@ -188,6 +245,9 @@ def bank(record, src_text):
                  "symbols.txt row there (add the row first)")
               + "; name the function exactly as its row", file=sys.stderr)
         return "refused"
+
+    if mapped_src_path(k[0], name) is not None:
+        return _bank_mapped(rec, k, name, body, ext)
 
     with locked():
         keys, owner = set(), None

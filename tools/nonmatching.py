@@ -17,7 +17,10 @@ out yet; that's still a fresh target for tools/templates.py, tools/m2c_draft.py,
 or the permuter (see notes/matching-style.md).
 
   progress/nonmatching.jsonl : local bookkeeping, one line per parked function
-  src/arm{9,7}/<name>.c(pp)  : the logic-correct C with a // NONMATCHING header
+  src/<cpu>/...           : the logic-correct C with a // NONMATCHING header, inside
+                           the function's whole file (config/file_map.json) when it
+                           has one, else src/arm{9,7}/<name>.c(pp). The header parks
+                           the next function only.
 
 Usage:
     python tools/nonmatching.py add --c cand.c --func NAME --module unk_autoload_0 \
@@ -72,15 +75,33 @@ def add(args):
     else:
         body = header + body
 
+    ext = "cpp" if body.startswith("//cpp") else "c"
+    if L.key_of({"module": args.module, "addr": args.addr}) in L.load_done():
+        sys.exit("nonmatching: already matched or parked at this (module, addr)")
+    mapped = L.mapped_src_path(args.module, args.func)
+    if mapped is not None:
+        # A mapped function is parked inside its whole file (config/file_map.json),
+        # at its ROM position; the NONMATCHING header parks it and only it.
+        import tempfile
+        import merge_files as MF
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td) / "src" / S.cpu_of(args.module) / f"{args.func}.{ext}"
+            tmp.parent.mkdir(parents=True)
+            tmp.write_text(body, encoding="utf-8")
+            try:
+                MF.add_file(tmp, MF.Index(), S.cpu_of(args.module), stage=False)
+            except MF.Refused as e:
+                sys.exit(f"nonmatching: could not park it in {mapped.relative_to(REPO)}: {e}")
+        out = mapped
+    else:
+        out = L.src_path(args.module, args.func, ext)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(body, encoding="utf-8")
     st = L.append_nonmatching({"addr": args.addr, "name": args.func, "size": args.size,
                                 "module": args.module, "divergences": ndiff,
                                 "reason": args.reason})
     if not st:
         sys.exit("nonmatching: already matched or parked at this (module, addr)")
-    ext = "cpp" if body.startswith("//cpp") else "c"
-    out = L.src_path(args.module, args.func, ext)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(body, encoding="utf-8")
     print(f"parked {args.func} @ 0x{args.addr:08x} ({ndiff} word mismatch(es)) -> "
           f"{out.relative_to(REPO)}")
 

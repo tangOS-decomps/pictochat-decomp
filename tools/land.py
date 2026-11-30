@@ -131,8 +131,21 @@ def main():
             if args.dry_run:
                 banked.append(name)
                 continue
+            # bank() puts a mapped function into its whole file (config/file_map.json,
+            # tools/merge_files.py add_file) and re-verifies the whole file there.
             res = ledger.bank(record, c_source)
-            (banked if res != "dup" else skipped).append(name if res != "dup" else (name, "dup"))
+            if res == "banked":
+                banked.append(name)
+            elif res == "dup":
+                skipped.append((name, "dup"))
+            else:
+                # Refused (its whole file would not verify with it, a name clash ...):
+                # keep the source so the work is not lost, and say so.
+                keep = REPO / "extracted" / "_land" / "refused" / f"{name}.{ext}"
+                keep.parent.mkdir(parents=True, exist_ok=True)
+                keep.write_text(c_source, encoding="utf-8")
+                rejected.append((name, f"ledger.bank refused it (see above); source kept in "
+                                       f"{keep.relative_to(REPO).as_posix()}"))
         elif cand.get("matched"):
             # The driver said matched and the byte gate disagrees. That is the case this whole
             # re-verify exists for; say so loudly rather than banking it.
