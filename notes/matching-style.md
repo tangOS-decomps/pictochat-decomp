@@ -61,8 +61,16 @@ extensions" above), named after the function's real symbol name if known (e.g.
 collides across modules, disambiguate with `<name>_<hex_address>.c` (see
 `tools/sync_ledger.py`).
 
+Name the function exactly as its row in `config/<cpu>/symbols.txt`; there is
+nothing else to write. The file carries no address: every tool finds a file's
+functions from the names it defines, looked up in its CPU's symbols.txt
+(`tools/symnames.py`). A new match of `FUN_0232abcd` just defines
+`FUN_0232abcd`, which is already a row. A helper the compiler inlines (no row of
+its own) must be `static`; any other definition without a row fails
+`tools/sync_names.py --check` and `tools/check_placement.py`.
+
 Rename with `tools/rename.py OLD NEW` (or `--sheet` for a naming sheet): it
-renames definition, marker, externs, calls, the symbols.txt row and a file named
+renames definition, externs, calls, the symbols.txt row and a file named
 after the old name in one go, records the evidence in config/names_ledger.tsv and
 re-verifies the touched files. Do not hand-rename across files. Small groups of
 tightly related functions (e.g. a getter/setter pair) in one file are fine;

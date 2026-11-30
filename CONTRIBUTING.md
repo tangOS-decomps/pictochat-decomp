@@ -97,7 +97,11 @@ See [notes/tooling.md](notes/tooling.md) for what each tool does and
 5. **Promote** the matched C via `tools/ledger.py` (or just write it to
    `src/arm9/`/`src/arm7/` by hand, following notes/matching-style.md - the
    ledger's `bank()` isn't required, just recommended so
-   `tools/progress.py`/`tools/sync_ledger.py` see it cleanly).
+   `tools/progress.py`/`tools/sync_ledger.py` see it cleanly). Name the
+   function exactly as its row in `config/<cpu>/symbols.txt`; nothing else to
+   write (no address line - every tool finds the function by that name).
+   `python tools/sync_names.py --check` and `python tools/check_placement.py`
+   confirm the file is tied to its row; CI runs both.
 6. **If it's logic-correct but genuinely can't be made byte-exact** at this
    compiler tier, park it with `tools/nonmatching.py add` instead of leaving
    it in limbo - see notes/tooling.md.

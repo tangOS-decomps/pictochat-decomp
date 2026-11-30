@@ -1292,7 +1292,9 @@ leading me to (incorrectly) tell the user arm7 had zero real-compile
 verified matches anywhere in the project. That was wrong, and worth
 recording as a correction per this file's own honesty standard: `sync:marker`
 just means "banked via the bulk-sync tool using the file's own `// decomp:`
-marker for verification," and covers genuine compiled C matches as well as
+marker for verification" (since 2026-11-29 the files carry no such line and the
+tag is `sync:definition`: the function the file defines, looked up in
+symbols.txt), and covers genuine compiled C matches as well as
 asm stubs. Direct proof: `src/arm7/FUN_022c59a4.cpp` (a real, non-trivial
 doubly-linked-list unlink, no asm) matches byte-exact on **all 22** tracked
 compiler versions once compiled with the correct arm-mode flags (my first

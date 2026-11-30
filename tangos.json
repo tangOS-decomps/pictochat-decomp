@@ -17,8 +17,8 @@
     "nearMissNote": "If a function will not fully match after real effort, do not discard your best attempt - keep the closest compiling draft parked as NONMATCHING (tools/nonmatching.py); it is the highest-yield starting point for a later match, and most matches now start from someone's stored draft or a cross-project hit.",
     "matchConventions": {
       "srcLayout": "src/arm9/<symbol>.c|.cpp and src/arm7/<symbol>.c|.cpp, one matched function each",
-      "decompMarker": "each src file carries a `// decomp: <module> <addr>` marker (tools/ledger.py MARKER_RE) that ties it to a function address",
-      "ledger": "tools/ledger.py + tools/sync_ledger.py (marker-based, catches committed src/ up)",
+      "decompMarker": "none (retired 2026-11-29): a src file carries no address line. Name each function exactly as its row in config/<cpu>/symbols.txt, nothing else to write; tools find a file's functions from the names it defines (tools/symnames.py file_functions), and tools/sync_names.py --check fails a definition with no row",
+      "ledger": "tools/ledger.py + tools/sync_ledger.py (reads the functions src files define, catches committed src/ up)",
       "nonMatching": "tools/nonmatching.py parks logic-correct, not-byte-exact drafts with a `// NONMATCHING:` marker",
       "crossProject": "tools/cross_match.py --other-repo ../sm64ds-decomp",
       "drafts": "tools/ghidra_draft.py, tools/m2c_draft.py, tools/permuter/",
@@ -233,7 +233,7 @@
       "category": "reporting",
       "readOnly": false,
       "command": "{python} tools/sync_ledger.py {flags}",
-      "description": "Catch the matched-function ledger up with what is committed in src/, by reading each file's decomp marker.",
+      "description": "Catch the matched-function ledger up with what is committed in src/, by looking up the functions each file defines in config/<cpu>/symbols.txt.",
       "args": [
         {
           "name": "apply",
