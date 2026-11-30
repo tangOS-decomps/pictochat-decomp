@@ -106,9 +106,55 @@
    "module": "arm7",
    "path": "src/arm7/main/main.c",
    "functions": [
-    "Main_GetBootState",
+    "Main_GetBootState"
+   ],
+   "rom_range": [
+    "0x022c0570",
+    "0x022c057c"
+   ],
+   "members_unmatched": [],
+   "evidence": "prefix-guess",
+   "confidence": "guess",
+   "flags": {
+    "mode": "thumb",
+    "opt": "-O4,s",
+    "command_line": "-O4,s",
+    "overrides": {},
+    "mismatch": true
+   },
+   "notes": "10 of 11 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Main, NitroSpMain; a same-file link crosses an edge of this run (see conflicts); run tu1129 lane merge split this file at NitroSpMain, Main_SetSyncFlags: with the members before them in one file, NitroSpMain (89 words differ) and Main_SetSyncFlags (7 words) do not compile to the ROM bytes (greedy build, 2.0/sp2p2), so file edges sit before each",
+   "rows": 1
+  },
+  {
+   "cpu": "arm7",
+   "module": "arm7",
+   "path": "src/arm7/main/main_022c057c.c",
+   "functions": [
     "NitroSpMain",
-    "Main_DisableIrq",
+    "Main_DisableIrq"
+   ],
+   "rom_range": [
+    "0x022c057c",
+    "0x022c0a60"
+   ],
+   "members_unmatched": [],
+   "evidence": "prefix-guess",
+   "confidence": "guess",
+   "flags": {
+    "mode": "thumb",
+    "opt": "-O4,s",
+    "command_line": "-O4,s",
+    "overrides": {},
+    "mismatch": true
+   },
+   "notes": "10 of 11 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Main, NitroSpMain; a same-file link crosses an edge of this run (see conflicts); run tu1129 lane merge split this file at NitroSpMain, Main_SetSyncFlags: with the members before them in one file, NitroSpMain (89 words differ) and Main_SetSyncFlags (7 words) do not compile to the ROM bytes (greedy build, 2.0/sp2p2), so file edges sit before each",
+   "rows": 2
+  },
+  {
+   "cpu": "arm7",
+   "module": "arm7",
+   "path": "src/arm7/main/main_022c0a60.c",
+   "functions": [
     "Main_SetSyncFlags",
     "Main_OnPxiCommand",
     "Main_OnResetRequest",
@@ -119,7 +165,7 @@
     "Main_BootStub"
    ],
    "rom_range": [
-    "0x022c0570",
+    "0x022c0a60",
     "0x022c0d90"
    ],
    "members_unmatched": [
@@ -138,8 +184,8 @@
     },
     "mismatch": true
    },
-   "notes": "10 of 11 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Main, NitroSpMain; a same-file link crosses an edge of this run (see conflicts)",
-   "rows": 12
+   "notes": "10 of 11 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Main, NitroSpMain; a same-file link crosses an edge of this run (see conflicts); run tu1129 lane merge split this file at NitroSpMain, Main_SetSyncFlags: with the members before them in one file, NitroSpMain (89 words differ) and Main_SetSyncFlags (7 words) do not compile to the ROM bytes (greedy build, 2.0/sp2p2), so file edges sit before each",
+   "rows": 9
   },
   {
    "cpu": "arm7",
