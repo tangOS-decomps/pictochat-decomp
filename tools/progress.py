@@ -16,8 +16,13 @@ ROM-derived part) and committing it as config/{arm9,arm7}/symbols.txt. Those two
 files carry every function this project knows about, so both halves of the
 fraction now come from the repo:
 
-  * matched count: committed src/arm{9,7} file count, minus the files parked
-    `// NONMATCHING:` by tools/nonmatching.py.
+  * matched count: every function defined in a committed src/arm{9,7} file
+    (found by its symbols.txt name, tools/symnames.py), minus the files parked
+    `// NONMATCHING:` by tools/nonmatching.py. Until 2026-11-29 this counted
+    files and sized each by its first `// decomp:` marker in the first 400
+    characters, which missed the extra functions of multi-function files and
+    the 7 files whose marker sat lower down (1825 functions / 146048 bytes
+    reported where 1858 / 151814 were matched).
   * total count, and every function's size: config/**/symbols.txt.
 
 The Ghidra cache is still honoured as a fallback when the boundary tables are
@@ -122,23 +127,26 @@ def totals(sizes=None):
 
 def matched_stats(sizes=None):
     """(matched_count, matched_bytes_if_known) from committed src/ plus the
-    size table (for bytes only - the count itself never depends on it).
+    size table.
 
-    One function per file, as the count is one per file: the first function
-    the file defines that has a symbols.txt row (symnames.primary_function),
-    joined to the size table by its (module, addr)."""
+    Every function a matched file defines that has a symbols.txt row
+    (symnames.file_functions), each counted once and joined to the size table
+    by its (module, addr). Without any symbols.txt the count falls back to the
+    file count."""
     sizes = sizes_by_key() if sizes is None else sizes
     files = matched_files()
-    n = len(files)
+    keys = {(m, a) for _, p in files for _, m, a, _ in S.file_functions(p)}
+    n = len(keys) if keys else len(files)
     if not sizes:
         return n, None
-    sized = 0
-    for _, p in files:
-        f = S.primary_function(p)
-        if f is None:
-            continue
-        sized += sizes.get((f[1], f[2]), 0)
-    return n, sized
+    return n, sum(sizes.get(k, 0) for k in keys)
+
+
+def nonmatching_count():
+    """Functions defined in parked NONMATCHING files (file count without symbols.txt)."""
+    files = nonmatching_files()
+    keys = {(m, a) for _, p in files for _, m, a, _ in S.file_functions(p)}
+    return len(keys) if keys else len(files)
 
 
 def named_stats():
@@ -203,7 +211,7 @@ def main():
 
     sizes = sizes_by_key()
     matched, matched_b = matched_stats(sizes)
-    nonmatching = len(nonmatching_files())
+    nonmatching = nonmatching_count()
     known = totals(sizes)
     total_n, total_b = known if known else (None, None)
 

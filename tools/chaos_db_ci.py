@@ -66,11 +66,15 @@ CPUS = ("arm9", "arm7")
 
 
 def matched_src():
-    """{(module, addr): 'src/arm9/x.c'} for every committed, byte-matched src file -
-    keyed by the first function it defines that has a symbols.txt row
-    (tools/symnames.py primary_function; one function per file, like
-    tools/progress.py). Parked `// NONMATCHING:` files are excluded: they are
-    logic-correct but not byte-exact, so they do not count as matched."""
+    """{(module, addr): 'src/arm9/x.c'} for every function a committed, byte-matched
+    src file defines that has a symbols.txt row (tools/symnames.py file_functions),
+    so a file holding several functions counts each of them. Parked
+    `// NONMATCHING:` files are excluded: they are logic-correct but not
+    byte-exact, so they do not count as matched.
+
+    Until 2026-11-29 this read only the first `// decomp:` marker in each file's
+    first 400 characters: 1818 matched where 1858 were (the extra functions of
+    multi-function files and 7 files whose marker sat lower down were missed)."""
     out = {}
     for cpu in CPUS:
         d = SRC / cpu
@@ -80,10 +84,8 @@ def matched_src():
             text = p.read_text(encoding="utf-8", errors="ignore")
             if S.is_nonmatching(text):
                 continue
-            f = S.primary_function(p, text, cpu)
-            if f is None:
-                continue
-            out[(f[1], f[2])] = f"src/{cpu}/{p.name}"
+            for _, module, addr, _ in S.file_functions(p, text, cpu):
+                out[(module, addr)] = f"src/{cpu}/{p.name}"
     return out
 
 

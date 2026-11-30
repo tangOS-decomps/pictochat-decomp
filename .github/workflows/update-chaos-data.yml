@@ -90,8 +90,9 @@ jobs:
           done
           echo "chaos-data kept moving - could not land chaos-db.json"; exit 1
       - name: Refresh the README progress bar (committed data only, no ROM)
-        # Both halves of the fraction are committed: the matched count is the src/arm{9,7}
-        # file count, and the total comes from config/**/symbols.txt, which
+        # Both halves of the fraction are committed: the matched count is every function
+        # the src/arm{9,7} files define (found by name in config/<cpu>/symbols.txt), and
+        # the total comes from config/**/symbols.txt, which
         # tools/gen_symbols.py commits precisely so this can run without the ROM.
         #
         # It used to be a manual local step, and manual meant stale: main had 651 matched
