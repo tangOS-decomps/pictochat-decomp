@@ -149,7 +149,12 @@ def check(src):
                 continue
             for msg in function_problems(p, sub, text):
                 problems.append(f"{rel}: {msg}")
-            for msg in map_problems(rel, sub, flat, S.file_functions(p, text, sub), root):
+            fns = S.file_functions(p, text, sub)
+            if flat and len(fns) > 1:
+                problems.append(f"{rel}: defines {len(fns)} functions directly in src/{sub}/ -- "
+                                f"a file there holds one function; put them in their mapped "
+                                f"file(s) with tools/merge_files.py --add")
+            for msg in map_problems(rel, sub, flat, fns, root):
                 problems.append(f"{rel}: {msg}")
         for stem, paths in sorted(stems.items()):
             if len(paths) > 1:

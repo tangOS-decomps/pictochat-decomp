@@ -94,7 +94,7 @@ def changed_src_files(args):
         paths = out.splitlines()
     else:
         out = subprocess.run(
-            ["git", "diff", "--name-only", "--diff-filter=AM", f"{args.base}...HEAD"],
+            ["git", "diff", "--name-only", "--diff-filter=AMR",f"{args.base}...HEAD"],
             cwd=REPO, capture_output=True, text=True, check=True).stdout
         paths = out.splitlines()
     keep = []
@@ -251,14 +251,9 @@ def order_report(path, cfile, src_text, mks, reps, cache):
     ROM-ascending order. The per-function byte compare cannot see order (a merged file
     with two functions swapped still matches every function), so this reads the
     compiled object's section order and fails unless it equals ROM address order.
-    None when there is nothing to check: fewer than two row functions, or a legacy
-    grab-bag directly in src/<cpu>/ (the one-function layout before whole files;
-    StringUtils.c, ChatContext.c and OS_ProtectionRegionRegs.c hold functions of
-    several original files and are split by tools/merge_files.py, not reordered)."""
+    None when there is nothing to check (fewer than two row functions). Files directly
+    in src/<cpu>/ get the same check; check_placement also refuses a second function there."""
     if len(mks) < 2:
-        return None
-    full = pathlib.Path(cfile).resolve()
-    if full.parent in ((REPO / "src" / "arm9").resolve(), (REPO / "src" / "arm7").resolve()):
         return None
     link = {r["symbol"]: r["symbol"] for r in reps if r.get("symbol")}
     for (module, addr, name), r in zip(mks, reps):
