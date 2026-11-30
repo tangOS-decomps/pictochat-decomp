@@ -1,3 +1,4 @@
+// flags: -noThumb
 #include "include/wm_sp_arm7.h"
 #include "include/wl_work_arm7.h"
 

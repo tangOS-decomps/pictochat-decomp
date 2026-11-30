@@ -1,3 +1,4 @@
+// flags: -noThumb
 #include "include/wm_sp_arm7.h"
 
 // Sets mp_parentSize without touching the maximums.

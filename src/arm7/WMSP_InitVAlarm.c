@@ -1,3 +1,4 @@
+// flags: -noThumb
 #include "include/nitro/wm/wm_sp.h"
 #include "include/os_wram_arm7.h"
 

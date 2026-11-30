@@ -12,14 +12,16 @@ compile every source file the way the byte gate (tools/pr_linkcheck.py) does:
     pr_linkcheck.resolve_flags (a `//cpp` first line compiles as C++, a
     `// flags: ...` line replaces -O / drops -thumb, the bare-`asm` heuristic). Where
     pr_linkcheck would try a second variant (no `// flags:` line), this takes its
-    first, which is the one that verifies for every file today; a whole file built by
-    tools/merge_files.py always carries an explicit `// flags:` line;
-  * the compiler: mwccarm 2.0/sp1 (match.CANONICAL), except a file defining a
-    function that config/file_map.json records with its own `compiler` override
-    (WlMac_Start, WlAlarm_WaitUsec, parse_format, float2str match only under
-    2.0/sp2p2..sp2p4). pr_linkcheck needs no record for those: it sweeps every
-    pinned 2.0 build (match.PINNED) per function and 2.0/sp2p2 is one of them; the
-    map is where the single-build choice for configure.py is written down.
+    first; every file whose function needs the second variant carries an explicit
+    `// flags:` line (run tu1129 pinned the 30 that relied on the sweep), and a whole
+    file built by tools/merge_files.py always does;
+  * the compiler: one build, BUILD below (2.0/sp2p2, under which every matched
+    function verifies). The four functions the map lane found that miss 2.0/sp1
+    (WlMac_Start, WlAlarm_WaitUsec, parse_format, float2str; the full census found
+    ten) need no per-file setting under it. pr_linkcheck sweeps every pinned 2.0 build
+    (match.PINNED) per function, which is how they verified all along. A `compiler`
+    override on a function in config/file_map.json still selects another build for its
+    whole file, should one ever be needed.
 
 This is a "does everything still compile, with the matching settings" build;
 byte-matching verification is tools/pr_linkcheck.py (see CONTRIBUTING.md).

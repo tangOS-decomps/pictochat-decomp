@@ -1,3 +1,4 @@
+// flags: -noThumb
 #include "include/os_wram_arm7.h"
 
 void WMSP_ReplyDisconnectError(unsigned short a, unsigned short b, unsigned short c, unsigned short d)

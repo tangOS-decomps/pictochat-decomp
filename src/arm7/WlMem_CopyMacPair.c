@@ -1,3 +1,4 @@
+// flags: -noThumb
 #pragma arm on
     void WlMem_CopyMacPair(unsigned short *dst, unsigned short *srcA, unsigned short *srcB) {
         dst[0] = srcA[0]; dst[1] = srcA[1]; dst[2] = srcA[2];

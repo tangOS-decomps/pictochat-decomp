@@ -1,3 +1,4 @@
+// flags: -O4,p
 // File name carries the address: OS_UnlockCartridge.c differs only in case.
 #include "include/os_spinlock.h"
 #include "include/nitro/os/spinlock.h"

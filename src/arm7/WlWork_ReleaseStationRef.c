@@ -1,3 +1,4 @@
+// flags: -noThumb
 #include "include/os_wram_arm7.h"
 
 extern void WlHw_ClearStationBit(int id);

@@ -1,3 +1,4 @@
+// flags: -noThumb
 #include "include/wl_work_arm7.h"
 
 OSThread *WlWork_GetThread(void) {

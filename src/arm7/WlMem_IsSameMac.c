@@ -1,3 +1,4 @@
+// flags: -noThumb
 // Contributed by opie-x (TangOS Discord): AI-assisted candidate (local
 // checkpoints/final-v1 model), verified byte-exact via tools/match.py.
 struct S_022d84b0 { unsigned short f0; unsigned short f2; unsigned short f4; };

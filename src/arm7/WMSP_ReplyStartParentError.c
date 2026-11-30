@@ -1,3 +1,4 @@
+// flags: -noThumb
 #include "include/os_wram_arm7.h"
 
 void WMSP_ReplyStartParentError(unsigned short a, unsigned short b)

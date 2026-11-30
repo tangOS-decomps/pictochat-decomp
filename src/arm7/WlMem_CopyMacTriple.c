@@ -1,3 +1,4 @@
+// flags: -noThumb
 #pragma arm on
     void WlMem_CopyMacTriple(unsigned short *out, unsigned short *s1, unsigned short *s2, unsigned short *s3) {
         out[0] = s1[0]; out[1] = s1[1]; out[2] = s1[2];
