@@ -39,7 +39,8 @@ the map of what exists and when to reach for each one.
 - Names: `config/{arm9,arm7}/symbols.txt` is the original record of every
   function's name, module, address and size. A src file carries no address
   line; it is tied to its functions by the names it defines, looked up in its
-  CPU's table (src/arm7/ -> arm7, src/arm9/ -> arm9) by
+  CPU's table (the top folder under src/ is the CPU at any depth:
+  src/arm7/wl/wl_mac.c -> arm7, src/arm9/... -> arm9) by
   `symnames.file_functions()` / `all_file_functions()`, the one reader every
   tool uses. Name a function exactly as its row; nothing else to write.
   `rename.py` (one rename or a sheet, ledger in config/names_ledger.tsv) moves
@@ -51,6 +52,58 @@ the map of what exists and when to reach for each one.
   is not a placeholder (`symnames.is_placeholder`). `gen_symbols.py` keeps
   every non-default name when regenerating and lists any src definition left
   without a row.
+
+- Function order (added 2026-11-29): mwccarm 2.0 emits functions in source
+  order, so a whole file must list its functions in ROM order. The byte compare
+  cannot see order (two functions swapped still match one by one), so
+  `pr_linkcheck.py` reads the compiled object's section order for every file
+  with two or more functions and fails ORDER unless it equals ROM address order
+  (legacy grab-bag files directly in src/<cpu>/ are exempt until they are split).
+- Placement against the file map: `check_placement.py` allows a file below
+  src/<cpu>/ only at a path `config/file_map.json` names, fails a function in a
+  file the map does not give it (the message names the right path), keeps file
+  stems unique per CPU, and fails a map name with no symbols.txt row.
+- NONMATCHING is per function: a `// NONMATCHING:` line parks the next function
+  defined after it (`symnames.parked_functions`); pr_linkcheck reports that one
+  PARKED and checks the rest, progress and chaos_db_ci count the rest as matched.
+
+## Whole source files: config/file_map.json, tools/merge_files.py
+
+`src/` is being rebuilt as the original source files. `config/file_map.json`
+(config/README.md) lists every original file with its members in ROM order, the
+evidence for the grouping and a confidence (`guess` edges are hypotheses, rulebook
+5.1.23). `tools/merge_files.py`:
+
+- `--entry <path>` / `--all [--dir <prefix>] [--confidence certain,high]`: build
+  the mapped file from its members' one-function files. Includes hoisted and
+  deduplicated, each member's declarations, statics, pragmas and comments kept with
+  it (duplicates of an earlier member's dropped), members with pragmas wrapped in
+  `#pragma push`/`pop`, one `// flags:` line from the command line most members
+  verify with, and `#pragma thumb`/`optimize_for_size` for a member that differs
+  only if it fails without them. Then the whole pr_linkcheck (bytes, relocations,
+  ORDER, DECLS, NOPROTO) and the placement rules; any failure rolls the entry back.
+  On success the old files are deleted and everything is staged. An entry with a
+  member inside some other multi-function file is not touched and is reported
+  (StringUtils.c, ChatContext.c, OS_ProtectionRegionRegs.c need splitting by hand).
+  `--dry-run` builds and checks, then restores everything byte for byte.
+- `--add <one-function file>`: insert a new match (or a parked NONMATCHING
+  function) into its mapped file at its ROM position, creating the file if needed;
+  a parked copy of the same function is replaced. `ledger.bank()` calls this for
+  every mapped function, so `land.py` and `nonmatching.py add` put new work into
+  whole files; a function the map does not know still lands as a one-function file.
+- Credit: git would see a merge as old paths deleted and a new one added, which
+  would hand every member's match to whoever merged. merge_files.py writes each
+  moved member's current author to `attribution.json` `functions` (keyed
+  `<module>:0x<addr>`), which `chaos_db_ci.py` reads before git history; `--add`
+  records the git user running it. Contributor totals stay as they were.
+- configure.py mirrors the source path into the object path
+  (build/arm9/sdk/os/os_mutex.o) and takes each file's flags the way pr_linkcheck
+  does. It builds everything with 2.0/sp2p2: run tu1129 checked every pinned build
+  alone against all 1858 matched functions and only 2.0/sp2p2, sp2p3 and sp2p4
+  verify every one (2.0/sp1 misses ten: WlMac_Start, WlAlarm_WaitUsec, OS_Sleep,
+  WMSP_SetLifeTime, ChatScene_Update, parse_format, float2str, DrawCanvas_TypeChar,
+  OS_WakeupThread, double2hex). pr_linkcheck sweeps every pinned build per function,
+  so it never needed a per-file setting.
 
 ## The order to reach for things
 
