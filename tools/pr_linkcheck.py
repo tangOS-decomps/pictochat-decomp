@@ -222,20 +222,91 @@ def check_file(path: str, idx: dict, cpu: str | None = None):
         return stray or [{"file": path, "symbol": None, "verdict": "UNRESOLVED",
                           "detail": f"defines no function with a row in config/{cpu}/symbols.txt"}]
     cache = {}
-    return [check_marker(path, cfile, src_text, module, addr, name, idx, cache)
-            for module, addr, name in mks] + stray
+    parked = S.parked_functions(cfile, src_text, cpu)
+    reps = [check_marker(path, cfile, src_text, module, addr, name, idx, cache, name in parked)
+            for module, addr, name in mks]
+    order = order_report(path, cfile, src_text, mks, reps, cache)
+    return reps + ([order] if order else []) + stray
 
 
-def check_marker(path, cfile, src_text, module, addr, name, idx, cache):
+def emitted_order(obj: bytes):
+    """Function symbols in the order the object emits them (mwccarm puts each function
+    in its own section; the section index is the emission order)."""
+    elf = ELFFile(io.BytesIO(obj))
+    symtab = elf.get_section_by_name(".symtab")
+    if symtab is None:
+        return []
+    fs = sorted((s["st_shndx"], s["st_value"], s.name) for s in symtab.iter_symbols()
+                if s["st_info"]["type"] == "STT_FUNC" and s.name and not s.name.startswith("$")
+                and s["st_size"] > 0 and isinstance(s["st_shndx"], int))
+    return [n for _, _, n in fs]
+
+
+def order_report(path, cfile, src_text, mks, reps, cache):
+    """ORDER: a file defining two or more row functions must emit them in ROM order.
+
+    mwccarm 2.0/sp1 emits functions in SOURCE order (measured by run tu1129: section
+    index follows source order under sp1 and sp2p4, -O4,p/-O4,s, Thumb and ARM; 47
+    reference SDK files agree), so the original files listed their functions in
+    ROM-ascending order. The per-function byte compare cannot see order (a merged file
+    with two functions swapped still matches every function), so this reads the
+    compiled object's section order and fails unless it equals ROM address order.
+    None when there is nothing to check: fewer than two row functions, or a legacy
+    grab-bag directly in src/<cpu>/ (the one-function layout before whole files;
+    StringUtils.c, ChatContext.c and OS_ProtectionRegionRegs.c hold functions of
+    several original files and are split by tools/merge_files.py, not reordered)."""
+    if len(mks) < 2:
+        return None
+    full = pathlib.Path(cfile).resolve()
+    if full.parent in ((REPO / "src" / "arm9").resolve(), (REPO / "src" / "arm7").resolve()):
+        return None
+    link = {r["symbol"]: r["symbol"] for r in reps if r.get("symbol")}
+    for (module, addr, name), r in zip(mks, reps):
+        if r.get("symbol") and r["symbol"] != name:
+            link[r["symbol"]] = name   # C++: the row name differs from the link name
+        link.setdefault(name, name)
+    used = next(((r["version"], r["flags"]) for r in reps
+                 if r.get("verdict") == "VERIFIED" and r.get("version")), None)
+    obj = cache.get(used) if used else None
+    if obj is None:
+        obj = next((o for o in cache.values() if o is not None), None)
+    if obj is None:
+        module = mks[0][0]
+        flags = resolve_flags(cfile, src_text, module)[0]
+        obj = M.compile_c(cfile, M.CANONICAL, flags)
+    if obj is None:
+        return {"file": path, "symbol": None, "verdict": "ORDER",
+                "detail": "could not compile the file to read its function order"}
+    emitted = [link[n] for n in emitted_order(obj) if n in link]
+    seen = set()
+    emitted = [n for n in emitted if not (n in seen or seen.add(n))]
+    addr_of = {name: addr for _, addr, name in mks}
+    rom = sorted((n for n in emitted if n in addr_of), key=lambda n: addr_of[n])
+    if emitted == rom:
+        return None
+    k = next(i for i, (a, b) in enumerate(zip(emitted, rom)) if a != b)
+    return {"file": path, "symbol": emitted[k], "verdict": "ORDER",
+            "detail": (f"functions are not in ROM order: source/emitted order "
+                       f"{', '.join(emitted)}; ROM order {', '.join(rom)} (first difference at "
+                       f"position {k + 1}: {emitted[k]} 0x{addr_of[emitted[k]]:08x} where "
+                       f"{rom[k]} 0x{addr_of[rom[k]]:08x} belongs). mwccarm emits in source "
+                       "order, so a whole file lists its functions in ROM-ascending order")}
+
+
+def check_marker(path, cfile, src_text, module, addr, name, idx, cache, parked=None):
     global _ADDRS, _RINDEX
     if _ADDRS is None:
         _ADDRS = build_addr_index()
 
-    if S.is_nonmatching(src_text):
+    if parked is None:
+        parked = name in S.parked_functions(cfile, src_text)
+    if parked:
         # Parked by tools/nonmatching.py: a logic-correct decompilation that is
         # deliberately NOT byte-exact. tools/progress.py counts these
         # separately; failing a PR because one does not reproduce would just be
-        # re-reporting what the file already declares about itself.
+        # re-reporting what the file already declares about itself. A
+        # `// NONMATCHING:` line parks the next function only: the other
+        # functions of a whole file are still checked.
         return {"file": path, "symbol": name, "verdict": "PARKED",
                 "detail": "parked `// NONMATCHING:` - not expected to reproduce byte-for-byte"}
 
@@ -353,8 +424,11 @@ def check_marker(path, cfile, src_text, module, addr, name, idx, cache):
                 detail_bits.append(RC.summary_line(rv))
             if reloc == "WRONG-TARGET":
                 verdict = "WRONG-TARGET"
+    # version/flags: the compiler build and command line that produced this result
+    # (tools/merge_files.py reads them to pick a whole file's `// flags:` line).
     return {"file": path, "symbol": resolved_name, "verdict": verdict, "reloc": reloc,
-            "detail": "; ".join(detail_bits), "addr": f"0x{addr:08x}", "module": module}
+            "detail": "; ".join(detail_bits), "addr": f"0x{addr:08x}", "module": module,
+            "version": version, "flags": flags}
 
 
 _LABEL = {
@@ -367,8 +441,9 @@ _LABEL = {
     "NO-TOOLCHAIN": "❌ could not validate (no pinned mwccarm on the build box)",
     "DECLS":        "❌ declaration rule broken (tools/check_decls.py)",
     "NOPROTO":      "❌ calls a function with no declaration in scope (-requireprotos)",
+    "ORDER":        "❌ functions not in ROM order (mwccarm emits in source order)",
 }
-_FAIL = {"NO-REPRO", "COMPILE-FAIL", "NO-TOOLCHAIN", "WRONG-TARGET", "DECLS", "NOPROTO"}
+_FAIL = {"NO-REPRO", "COMPILE-FAIL", "NO-TOOLCHAIN", "WRONG-TARGET", "DECLS", "NOPROTO", "ORDER"}
 
 
 def render_md(reports, bad):
@@ -402,33 +477,20 @@ def render_md(reports, bad):
     return "\n".join(out) + "\n"
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--base", default="origin/main", help="base ref for git diff")
-    ap.add_argument("--pr", type=int, default=None, help="GitHub PR number (uses gh)")
-    ap.add_argument("--files", nargs="*", help="explicit file list instead of a diff")
-    ap.add_argument("--json", default=None)
-    ap.add_argument("--md", default=None, help="write a markdown report (for PR comments)")
-    ap.add_argument("--fail", action="store_true",
-                    help="exit 1 if any file fails to compile or match")
-    args = ap.parse_args()
-
-    idx = build_symbol_index()
-    files = changed_src_files(args)
-    if not files:
-        print("no changed src/*.c|*.cpp files to check")
-        return
-
-    print(f"link-checking {len(files)} changed src file(s) ...\n")
+def run(files, cpu=None, idx=None, out=print):
+    """Every check on `files` (repo-relative or absolute paths): per-function byte
+    compare + relocation targets, ORDER, DECLS, NOPROTO. -> (reports, bad) where bad
+    is [(path, verdict)] for every failing report. `cpu` overrides the path rule for
+    scratch copies. tools/merge_files.py calls this in-process."""
+    idx = build_symbol_index() if idx is None else idx
     reports, bad = [], []
     for path in files:
-        for rep in check_file(path, idx):
+        for rep in check_file(path, idx, cpu=cpu):
             reports.append(rep)
             mark = {"VERIFIED": "ok     ", "NO-REPRO": "NOREPRO", "COMPILE-FAIL": "FAIL   ",
                     "UNRESOLVED": "?      ", "WRONG-TARGET": "WRONGTG"}.get(rep["verdict"], rep["verdict"])
             rv = f" [relocs {rep['reloc']}]" if rep.get("reloc") else ""
-            print(f"  {mark} {path}  ({rep['symbol'] or '?'}){rv}" + (f" -- {rep['detail']}" if rep['detail'] else ""))
+            out(f"  {mark} {path}  ({rep['symbol'] or '?'}){rv}" + (f" -- {rep['detail']}" if rep['detail'] else ""))
             if rep["verdict"] in _FAIL:
                 bad.append((path, rep["verdict"]))
 
@@ -436,10 +498,10 @@ def main():
     # plain C in a .cpp compiles to the same bytes, so the byte check above cannot see it.
     import check_decls  # noqa: E402
     present = [p for p in files if (REPO / p).is_file()]
-    for path, line, rule, msg in check_decls.check(present):
+    for path, line, rule, msg in check_decls.check(present, cpu=cpu):
         reports.append({"file": path, "symbol": None, "verdict": "DECLS",
                         "detail": f"line {line}: {rule}: {msg}"})
-        print(f"  DECLS   {path}:{line}  {rule}: {msg}")
+        out(f"  DECLS   {path}:{line}  {rule}: {msg}")
         bad.append((path, "DECLS"))
 
     # Implicit declarations: a call to a function nothing declares compiles to the same
@@ -450,13 +512,37 @@ def main():
         if not path.endswith(".c"):
             continue
         n_checked += 1
-        for line, msg in noproto_errors(path):
+        for line, msg in noproto_errors(path, cpu):
             n_noproto += 1
             reports.append({"file": path, "symbol": None, "verdict": "NOPROTO",
                             "detail": f"line {line}: {msg}"})
-            print(f"  NOPROTO {path}:{line}  {msg}")
+            out(f"  NOPROTO {path}:{line}  {msg}")
             bad.append((path, "NOPROTO"))
-    print(f"\n-requireprotos: {n_checked} file(s) compiled, {n_noproto} call(s) with no declaration in scope")
+    out(f"\n-requireprotos: {n_checked} file(s) compiled, {n_noproto} call(s) with no declaration in scope")
+    return reports, bad
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--base", default="origin/main", help="base ref for git diff")
+    ap.add_argument("--pr", type=int, default=None, help="GitHub PR number (uses gh)")
+    ap.add_argument("--files", nargs="*", help="explicit file list instead of a diff")
+    ap.add_argument("--cpu", choices=("arm9", "arm7"), default=None,
+                    help="CPU for scratch copies whose path does not say (default: the path rule)")
+    ap.add_argument("--json", default=None)
+    ap.add_argument("--md", default=None, help="write a markdown report (for PR comments)")
+    ap.add_argument("--fail", action="store_true",
+                    help="exit 1 if any file fails to compile or match")
+    args = ap.parse_args()
+
+    files = changed_src_files(args)
+    if not files:
+        print("no changed src/*.c|*.cpp files to check")
+        return
+
+    print(f"link-checking {len(files)} changed src file(s) ...\n")
+    reports, bad = run(files, cpu=args.cpu)
 
     if args.json:
         pathlib.Path(args.json).write_text(json.dumps(reports, indent=1))
