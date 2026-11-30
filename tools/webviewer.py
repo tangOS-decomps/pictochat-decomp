@@ -32,8 +32,8 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import match as M       # noqa: E402
 import funcs as F        # noqa: E402
+import symnames as S     # noqa: E402
 
-DECOMP_RE = re.compile(r"^//\s*decomp:\s*module=(\S+)\s+addr=(0x[0-9a-fA-F]+)\s+name=(\S+)", re.M)
 NONMATCHING_RE = re.compile(r"NONMATCHING", re.I)
 
 
@@ -50,7 +50,7 @@ def _funcs_by_addr():
 
 def list_candidates():
     """Every source file (scratch/*.c(pp), plus parked NONMATCHING files under
-    src/) that carries a `// decomp:` marker, grouped by (module, addr, name).
+    src/) that defines a function with a symbols.txt row, grouped by (module, addr, name).
     Each group lists every file found for it, newest mtime first, so a
     function iterated on across several scratch drafts shows all of them."""
     groups = {}
@@ -64,13 +64,16 @@ def list_candidates():
                     text = p.read_text(encoding="utf-8", errors="ignore")
                 except OSError:
                     continue
-                m = DECOMP_RE.search(text)
-                if not m:
+                # The first function the file defines, through its symbols.txt row.
+                # A scratch draft outside an arm7 dir is tried against arm7 too.
+                hit = S.primary_function(p, text)
+                if hit is None and S.cpu_of_path(p) == "arm9":
+                    hit = S.primary_function(p, text, "arm7")
+                if hit is None:
                     continue
-                module, addr_s, name = m.group(1), m.group(2), m.group(3)
+                name, module, addr, _ = hit
                 if module not in M.MODULES:
                     continue
-                addr = int(addr_s, 0)
                 key = (module, addr, name)
                 is_nonmatching = bool(NONMATCHING_RE.search(text))
                 is_scratch = d == (REPO / "scratch") or (REPO / "scratch") in p.parents

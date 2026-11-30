@@ -1,5 +1,8 @@
 import os, sys, subprocess, re
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import symnames as S  # noqa: E402
+
 draft_dirs = [r'drafts\arm9', r'drafts\arm7']
 syms_file9 = r'config\arm9\symbols.txt'
 syms_file7 = r'config\arm7\symbols.txt'
@@ -29,10 +32,10 @@ for ddir in draft_dirs:
         with open(path, 'r') as fp:
             content = fp.read()
 
-        matches = re.findall(r'//\s*decomp:\s*module=(\S+)\s+addr=(0x[0-9a-fA-F]+)\s+name=(\S+)', content)
-        if not matches:
-            matches_alt = re.findall(r'addr=(0x[0-9a-fA-F]+)\s+name=(\S+)', content)
-            matches = [('unk_autoload_0', addr, name) for addr, name in matches_alt]
+        # The functions the draft defines, looked up by name in its CPU's symbols.txt.
+        cpu = 'arm7' if 'arm7' in ddir.lower() else 'arm9'
+        matches = [(mod, f'0x{addr:08x}', name)
+                   for name, mod, addr, _ in S.file_functions(path, content, cpu)]
 
         if not matches: continue
 
@@ -87,6 +90,9 @@ for ddir in draft_dirs:
             res_mv = subprocess.run(['git', 'mv', path, dst_path], capture_output=True)
             if res_mv.returncode != 0:
                 os.rename(path, dst_path)
+            # src files carry no `// decomp:` line; an old draft's goes
+            with open(dst_path, 'r') as fp: promoted = fp.read()
+            with open(dst_path, 'w') as fp: fp.write(S.strip_legacy_marker(promoted))
             matched_count += 1
             promoted_files.append((fname, dst_path))
             print(f"  [100% MATCH PROMOTED TO SRC] {fname} -> {dst_path}")

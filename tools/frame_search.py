@@ -88,15 +88,15 @@ OPT_TOKEN_RE = re.compile(r"-O\d[\w,]*")
 def embed_opt_flag(src: str, opt: str) -> str:
     """Replace (or add) the -O<n> token on the seed's own `// flags:` line
     with `opt`, keeping every other token (e.g. -noThumb) untouched. Adds a
-    `// flags: <opt>` line right after the `// decomp:` marker if the seed
-    had none."""
+    `// flags: <opt>` line at the top (after a leading `//cpp`, which has to
+    stay the first line) if the seed had none."""
     m = FLAGS_LINE_RE.search(src)
     if m:
         line = m.group(1)
         new_line = OPT_TOKEN_RE.sub(opt, line) if OPT_TOKEN_RE.search(line) else f"{opt} {line}"
         return src[:m.start(1)] + new_line + src[m.end(1):]
-    marker_end = src.find("\n") + 1  # after the `// decomp:` line
-    return src[:marker_end] + f"// flags: {opt}\n" + src[marker_end:]
+    at = src.find("\n") + 1 if src.startswith("//cpp") else 0
+    return src[:at] + f"// flags: {opt}\n" + src[at:]
 
 
 def compile_and_probe(src: str, func: str, flags: str):
