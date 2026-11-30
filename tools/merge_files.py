@@ -225,14 +225,20 @@ def insert_unit(text, unit, addr_of, emulate, base):
                     raise Refused(f"{unit.name}: static helper {nm} is defined differently by "
                                   "another member of this file; make them one helper first")
         out.extend(seg)
-    wrap = unit.has_pragma or unit.name in emulate
+    # emulate: {name: {"mode", "opt"}} (which of the member's own command-line settings
+    # to restate as pragmas), or a plain set of names meaning both
+    kinds = (emulate.get(unit.name, set()) if isinstance(emulate, dict)
+             else {"mode", "opt"} if unit.name in emulate else set())
+    wrap = unit.has_pragma or bool(kinds)
     block = []
     if wrap:
         block.append("#pragma push")
-        if unit.name in emulate:
-            if unit.mode != base[0]:
+        if kinds:
+            own_mode = any(k == "pp" and re.match(r"\s*#\s*pragma\s+thumb\b", seg[0])
+                           for k, seg, _, _ in unit.body)
+            if "mode" in kinds and unit.mode != base[0] and not own_mode:
                 block.append("#pragma thumb " + ("on" if unit.mode == "thumb" else "off"))
-            if unit.opt != base[1]:
+            if "opt" in kinds and unit.opt != base[1]:
                 if unit.opt.endswith(",s"):
                     block.append("#pragma optimize_for_size on")
                 elif unit.opt.endswith(",p"):
@@ -482,36 +488,57 @@ def apply(entry, units, removals, idx, dry_run=False, credits=None, replace=(), 
             if not (REPO / r).is_file():
                 (REPO / r).write_bytes(t)
 
-    emulate = set()
+    emulate = {}          # name -> {"mode", "opt"}: own settings restated as pragmas
     notes = []
-    tried_mode = tried_fail = False
-    for attempt in (1, 2, 3):
+    tried = set()
+
+    def add(names, kind):
+        for n in names:
+            emulate.setdefault(n, set()).add(kind)
+
+    for attempt in range(8):
         text = build(start, units, addr_of, emulate, base)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
         reps, bad, lines = verify_one(rel, cpu)
-        failing = {r["symbol"] for r in reps if r["verdict"] in ("NO-REPRO", "COMPILE-FAIL")}
-        need = {u.name for u in units if u.name in failing and (u.mode, u.opt) != base} - emulate
         if not bad:
             break
+        failing = {r["symbol"] for r in reps if r["verdict"] in ("NO-REPRO", "COMPILE-FAIL")}
         compile_fail = any(r["verdict"] == "COMPILE-FAIL" for r in reps)
+        has = lambda n, k: k in emulate.get(n, ())  # noqa: E731
         # A whole-file compile failure names no member. The one cause a member's own
         # command line explains is code for the other instruction set (an ARM `asm`
         # function in a Thumb file): give the members whose mode differs their
         # `#pragma thumb` and try again.
-        mode_need = {u.name for u in units if u.mode != base[0]} - emulate
-        if compile_fail and mode_need and not tried_mode:
-            tried_mode = True
-            emulate |= mode_need
-            notes.append(f"  command-line pragmas added for {', '.join(sorted(mode_need))} "
-                         f"(the file does not compile under `{flags_line(*base)}` without them)")
+        mode_all = {u.name for u in units if u.mode != base[0] and not has(u.name, "mode")}
+        if compile_fail and mode_all and "compile" not in tried:
+            tried.add("compile")
+            add(mode_all, "mode")
+            notes.append(f"  #pragma thumb added for {', '.join(sorted(mode_all))} "
+                         f"(the file does not compile under `{flags_line(*base)}` without it)")
             continue
-        if need and not compile_fail and not tried_fail:
-            tried_fail = True
-            emulate |= need
-            notes.append(f"  command-line pragmas added for {', '.join(sorted(need))} "
-                         f"(they fail under the file's `{flags_line(*base)}` without them)")
+        if compile_fail:
+            break
+        # A member that fails gets its own instruction set first, and its own
+        # optimisation setting only if it still fails (each only when it differs).
+        # Repeated while it helps: restating one member's setting can change how a
+        # later member that calls it compiles.
+        mode_need = {u.name for u in units
+                     if u.name in failing and u.mode != base[0] and not has(u.name, "mode")}
+        if mode_need:
+            add(mode_need, "mode")
+            notes.append(f"  #pragma thumb added for {', '.join(sorted(mode_need))} "
+                         f"(they fail under the file's `{flags_line(*base)}` without it)")
             continue
+        opt_need = {u.name for u in units
+                    if u.name in failing and u.opt != base[1] and not has(u.name, "opt")}
+        if opt_need:
+            add(opt_need, "opt")
+            notes.append(f"  #pragma optimize_for_size added for {', '.join(sorted(opt_need))} "
+                         f"(they fail under the file's `{flags_line(*base)}` without it)")
+            continue
+        break
+    if bad:
         rollback()
         raise Refused(f"{rel}: pr_linkcheck failed, rolled back:\n" + "\n".join(
             ln for ln in lines if ln.strip() and not ln.lstrip().startswith("ok ")))
