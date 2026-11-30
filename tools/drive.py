@@ -151,7 +151,7 @@ def verify(c_path, name, row):
         reps = _linkcheck.check_file(rel, _SYMBOL_IDX, cpu=S.cpu_of(row["module"]))
     except Exception as e:
         return False, 999, f"{type(e).__name__}: {e}"
-    rep = next((r for r in reps if r.get("symbol") == name), reps[0] if reps else {})
+    rep = next((r for r in reps if r.get("symbol") == name), {"verdict": f"NOTDEFINED (the candidate does not define {name})"})
     verdict = rep.get("verdict")
     if verdict == "VERIFIED":
         return True, 0, ""

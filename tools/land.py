@@ -67,7 +67,7 @@ def verify(c_path, name, row, version=None):
         return False, f"{type(e).__name__}: {e}"
     # The gate finds the target through the function the candidate defines (its
     # symbols.txt row); the report for THIS function decides.
-    rep = next((r for r in reps if r.get("symbol") == name), reps[0] if reps else {})
+    rep = next((r for r in reps if r.get("symbol") == name), {"verdict": f"NOTDEFINED (the candidate does not define {name})"})
     return rep.get("verdict") == "VERIFIED", (rep.get("detail") or rep.get("verdict") or "")
 
 

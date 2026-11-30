@@ -174,26 +174,43 @@ def file_definitions(text):
     `static` or `inline` definition. Prototypes, calls and data are not included."""
     s = _blank(text)
     out, seen = [], set()
-    depth, start = 0, 0
+    # One entry per open brace: True for a wrapper block (`extern "C" {`, `namespace x {`)
+    # whose body is still top level, False for any other block.
+    stack, start = [], 0
     for m in re.finditer(r"[{};]", s):
         c, pos = m.group(0), m.start()
-        if depth == 0 and c == ";":
+        top = not any(not w for w in stack)
+        if top and c == ";":
             start = pos + 1
         elif c == "{":
-            if depth == 0:
+            wrapper = False
+            if top:
                 chunk = s[start:pos]
-                name = _def_name(chunk)
+                # literals are blanked, so `extern "C"` reads as `extern` here
+                wrapper = bool(_WRAPPER_RE.fullmatch(chunk.strip()))
+                name = None if wrapper else _def_name(chunk)
                 if name and name not in seen:
                     seen.add(name)
                     npos = start + chunk.rfind(name, 0, len(chunk.rstrip()))
                     head = chunk[:npos - start]
                     out.append((name, s.count("\n", 0, npos) + 1, bool(_LOCAL_RE.search(head))))
-            depth += 1
+                if wrapper:
+                    start = pos + 1
+            stack.append(wrapper)
         elif c == "}":
-            depth = max(0, depth - 1)
-            if depth == 0:
+            if not stack:
+                raise ValueError(f"unbalanced braces: extra '}}' at line {s.count(chr(10), 0, pos) + 1}"
+                                 " (a brace opened in each #if branch?); file functions cannot be read")
+            stack.pop()
+            if not any(not w for w in stack):
                 start = pos + 1
+    if stack:
+        raise ValueError(f"unbalanced braces: {len(stack)} '{{' never closed (a brace opened in "
+                         "each #if branch?); file functions cannot be read")
     return out
+
+
+_WRAPPER_RE = re.compile(r"extern|namespace(?:\s+\w+)?")
 
 
 def cpu_of_path(path):
