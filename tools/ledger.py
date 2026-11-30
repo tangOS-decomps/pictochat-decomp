@@ -155,45 +155,39 @@ def src_path(module, name, ext):
     return SRC / sub / f"{name}.{ext}"
 
 
-def marker_for(module, addr, name):
-    """Machine-readable one-liner stamped at the top of every banked file, so
-    tools/sync_ledger.py can rebuild the (gitignored) ledger from committed
-    src/ alone on a fresh clone - even after a function gets renamed from its
-    Ghidra placeholder (FUN_xxxxxxxx) to a real symbol, which breaks the
-    filename-based fallback lookup."""
-    return f"// decomp: module={module} addr=0x{norm_addr(addr):08x} name={name}\n"
-
-
-MARKER_RE = __import__("re").compile(
-    r"^// decomp: module=(\S+) addr=(0x[0-9a-fA-F]+) name=(\S+)\s*$", __import__("re").M)
-
-
 def bank(record, src_text):
-    """Bank one verified match: write src/arm{9,7}/<name>.c|cpp (prefixed with
-    a `// decomp:` marker comment - see marker_for()) and append the record to
-    matched.jsonl, both under the ledger lock.
+    """Bank one verified match: write src/arm{9,7}/<name>.c|cpp and append the
+    record to matched.jsonl, both under the ledger lock.
+
+    The file carries no address of its own: it is tied to (module, addr) by the
+    function it defines, looked up by name in config/<cpu>/symbols.txt
+    (tools/symnames.py file_functions). A retired `// decomp:` line in the text
+    (an old draft) is dropped.
 
     Returns "banked", "dup" (key already matched - e.g. a concurrent
     contributor won the race), or "refused". Refusals go to stderr and cover:
+      * the text does not define the function whose symbols.txt row is at
+        (module, addr) (nothing would tie the file to it);
       * <name> already matched at a DIFFERENT (module, addr);
       * an existing src/<name>.* file we cannot prove belongs to this key
         (the only sanctioned overwrite is a NONMATCHING hatch parked for the
         SAME key, which a verified match upgrades).
     """
+    import symnames as S
     rec = _format(record)
     k = key_of(rec)
     name = rec["name"]
+    src_text = S.strip_legacy_marker(src_text)
     ext = "cpp" if src_text.startswith("//cpp") else "c"
     body = src_text if src_text.endswith("\n") else src_text + "\n"
-    if not MARKER_RE.search(body):
-        marker = marker_for(k[0], k[1], name)
-        # keep a leading `//cpp` directive first (swarm/templates near-miss
-        # convention), marker right after it
-        if body.startswith("//cpp"):
-            first, rest = body.split("\n", 1)
-            body = first + "\n" + marker + rest
-        else:
-            body = marker + body
+    if not any((m, a) == k for _, m, a, _ in S.file_functions(src_path(k[0], name, ext), body)):
+        row = next((r["name"] for r in S.read_symbols(S.cpu_of(k[0]))[1]
+                    if (r["module"], r["addr"]) == k), None)
+        print(f"ledger: REFUSED to bank {name} at {k}: the source does not define "
+              + (f"'{row}', the symbols.txt row there" if row else "a function with a "
+                 "symbols.txt row there (add the row first)")
+              + "; name the function exactly as its row", file=sys.stderr)
+        return "refused"
 
     with locked():
         keys, owner = set(), None
@@ -230,7 +224,7 @@ def bank(record, src_text):
                         pass
                     break
             all_hatches = all(
-                "NONMATCHING" in p.read_text(encoding="utf-8", errors="replace")[:200]
+                S.is_nonmatching(p.read_text(encoding="utf-8", errors="replace"))
                 for p in existing)
             if parked_owner != k and not all_hatches:
                 print(f"ledger: REFUSED to bank {name} at {k}: "

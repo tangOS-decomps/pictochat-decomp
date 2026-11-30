@@ -22,6 +22,7 @@ on:
       - "config/**"
       - "tools/chaos_db_ci.py"
       - "tools/progress.py"
+      - "tools/symnames.py"
       - ".github/workflows/update-chaos-data.yml"
   workflow_dispatch:
 

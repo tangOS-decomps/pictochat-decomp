@@ -32,6 +32,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import match as M    # noqa: E402
 import ledger as L   # noqa: E402
+import symnames as S  # noqa: E402
 
 HEADER = ("// NONMATCHING: {reason} (div={div}). Logic verified correct vs ROM; not\n"
           "// byte-matchable from C at mwccarm {version} (see notes/matching-style.md).\n"
@@ -60,14 +61,16 @@ def add(args):
         sys.exit(f"nonmatching: {ndiff} word mismatches > --max-div {args.max_div} - "
                  f"this isn't close enough to be a codegen-floor park; keep iterating")
 
-    marker = L.marker_for(args.module, args.addr, args.func)
+    # No address line: the file is tied to (module, addr) by the function it
+    # defines, looked up in config/<cpu>/symbols.txt (tools/symnames.py).
     header = HEADER.format(reason=args.reason, div=ndiff, version=args.version)
+    src_text = S.strip_legacy_marker(src_text)
     body = src_text if src_text.endswith("\n") else src_text + "\n"
     if body.startswith("//cpp"):
         first, rest = body.split("\n", 1)
-        body = first + "\n" + marker + header + rest
+        body = first + "\n" + header + rest
     else:
-        body = marker + header + body
+        body = header + body
 
     st = L.append_nonmatching({"addr": args.addr, "name": args.func, "size": args.size,
                                 "module": args.module, "divergences": ndiff,

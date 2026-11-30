@@ -48,24 +48,22 @@ SYMBOL_RE = re.compile(
     r"^name=(\S+)\s+module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+size=0x([0-9a-fA-F]+)")
 
 sys.path.insert(0, str(REPO / "tools"))
-import ledger as L   # noqa: E402
 import symnames as S  # noqa: E402
 
 
 def matched_files():
     """[(module_sub, path), ...] for every committed src/arm{9,7}/*.c[pp] that
     is actually byte-matched - excludes tools/nonmatching.py's parked files
-    (marked `// NONMATCHING:` right after the `// decomp:` marker), which are
-    logic-correct but explicitly NOT byte-exact and shouldn't count toward
-    "matched" (see nonmatching_files() for those)."""
+    (a `// NONMATCHING:` line anywhere in the file, symnames.is_nonmatching),
+    which are logic-correct but explicitly NOT byte-exact and shouldn't count
+    toward "matched" (see nonmatching_files() for those)."""
     out = []
     for sub in ("arm9", "arm7"):
         d = SRC / sub
         if not d.is_dir():
             continue
         for p in sorted(list(d.glob("*.c")) + list(d.glob("*.cpp"))):
-            head = p.read_text(encoding="utf-8", errors="ignore")[:400]
-            if "// NONMATCHING:" in head:
+            if S.is_nonmatching(p.read_text(encoding="utf-8", errors="ignore")):
                 continue
             out.append((sub, p))
     return out
@@ -80,8 +78,7 @@ def nonmatching_files():
         if not d.is_dir():
             continue
         for p in sorted(list(d.glob("*.c")) + list(d.glob("*.cpp"))):
-            head = p.read_text(encoding="utf-8", errors="ignore")[:400]
-            if "// NONMATCHING:" in head:
+            if S.is_nonmatching(p.read_text(encoding="utf-8", errors="ignore")):
                 out.append((sub, p))
     return out
 
@@ -127,10 +124,9 @@ def matched_stats(sizes=None):
     """(matched_count, matched_bytes_if_known) from committed src/ plus the
     size table (for bytes only - the count itself never depends on it).
 
-    Sizes are joined by (module, addr) from each file's `// decomp:` marker,
-    NOT by name: the tables carry placeholder names (FUN_xxxxxxxx) as of
-    whenever they were generated, so a function renamed to a real symbol after
-    that (every cross-matched one) would silently join to nothing."""
+    One function per file, as the count is one per file: the first function
+    the file defines that has a symbols.txt row (symnames.primary_function),
+    joined to the size table by its (module, addr)."""
     sizes = sizes_by_key() if sizes is None else sizes
     files = matched_files()
     n = len(files)
@@ -138,11 +134,10 @@ def matched_stats(sizes=None):
         return n, None
     sized = 0
     for _, p in files:
-        head = p.read_text(encoding="utf-8", errors="ignore")[:400]
-        m = L.MARKER_RE.search(head)
-        if not m:
+        f = S.primary_function(p)
+        if f is None:
             continue
-        sized += sizes.get((m.group(1), int(m.group(2), 16)), 0)
+        sized += sizes.get((f[1], f[2]), 0)
     return n, sized
 
 

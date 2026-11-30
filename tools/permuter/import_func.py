@@ -38,7 +38,7 @@ sys.path.insert(0, str(REPO / "tools"))
 import funcs as F        # noqa: E402
 import match as M        # noqa: E402
 import templates as T     # noqa: E402
-import ledger as L       # noqa: E402
+import symnames as S     # noqa: E402
 
 PERM_DIR = REPO / "vendor" / "decomp-permuter"
 WRAPPER = REPO / "tools" / "permuter" / "mwccarm_compile.sh"
@@ -158,14 +158,15 @@ def setup_dir(f, base_src, out=None):
     the C text `base_src`. Returns (out_path, name, addr, size, n_relocs).
 
     The symbol name is normally f["name"] (the Ghidra cache, FUN_xxxxxxxx
-    until renamed). If base_src carries its own `// decomp:` marker (see
-    tools/ledger.py) - e.g. seeding from an already-matched/renamed file to
-    test the pipeline, or from a near-miss harvested elsewhere - trust ITS
-    name instead, since the Ghidra cache is stale for anything renamed since
-    it was last exported."""
+    until renamed). If base_src defines the function whose symbols.txt row is
+    at this address (tools/symnames.py) - e.g. seeding from an already-matched
+    /renamed file to test the pipeline, or from a near-miss harvested elsewhere
+    - trust THAT name instead, since the Ghidra cache is stale for anything
+    renamed since it was last exported."""
     addr, size, module, mode = f["addr"], f["size"], f["module"], f["mode"]
-    m = L.MARKER_RE.search(base_src[:400])
-    name = m.group(3) if m else f["name"]
+    hit = next((n for n, mo, a, _ in S.file_functions("base.c", base_src, S.cpu_of(module))
+                if (mo, a) == (module, addr)), None)
+    name = hit or f["name"]
     tgt = F.target_bytes(f)
     # flags_for() only applies module+arm/thumb defaults - it never reads the
     # seed's own `// flags: ...` marker (e.g. `-O4,s` opt-level overrides),

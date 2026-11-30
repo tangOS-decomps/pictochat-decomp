@@ -5,8 +5,8 @@ push and the tangos.dev card / any viewer always shows current numbers.
 Same shape as sm64ds-decomp's tools/chaos_db_ci.py, adapted to this repo's model:
   universe   config/{arm9,arm7}/symbols.txt  (name, module, addr, size - committed by
              tools/gen_symbols.py from the local Ghidra export; boundaries, no bytes)
-  matched    a committed src/arm9|arm7/*.c[pp] carries a `// decomp: module=.. addr=..`
-             marker (tools/ledger.py) for that function and is NOT parked `// NONMATCHING:`
+  matched    a committed src/arm9|arm7/*.c[pp] defines that function (by its symbols.txt
+             name, tools/symnames.py) and is NOT parked `// NONMATCHING:`
 
   author     git history: the FIRST contributor to land the surviving match for each
              src file. Credit follows renames, so a later duplicate match or a mass
@@ -32,11 +32,15 @@ import json
 import pathlib
 import re
 import subprocess
+import sys
 import time
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 CONFIG = REPO / "config"
 SRC = REPO / "src"
+
+sys.path.insert(0, str(REPO / "tools"))
+import symnames as S  # noqa: E402
 
 # GitHub hands out noreply commit emails as [id+]login@users.noreply.github.com, which
 # is the one git field that reliably carries the actual login.
@@ -58,31 +62,28 @@ COIN_FORMULA = 1
 # One universe line: name=.. module=.. addr=0x.. size=0x.. (tools/gen_symbols.py output).
 SYM_RE = re.compile(
     r"^name=(\S+)\s+module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+size=0x([0-9a-fA-F]+)\s*$")
-# The src-file -> function link (tools/ledger.py marker_for / MARKER_RE).
-MARKER_RE = re.compile(
-    r"^// decomp: module=(\S+) addr=(0x[0-9a-fA-F]+) name=(\S+)\s*$", re.M)
-
 CPUS = ("arm9", "arm7")
 
 
 def matched_src():
     """{(module, addr): 'src/arm9/x.c'} for every committed, byte-matched src file -
-    keyed by its `// decomp:` marker. Parked `// NONMATCHING:` files are excluded:
-    they are logic-correct but not byte-exact, so they do not count as matched."""
+    keyed by the first function it defines that has a symbols.txt row
+    (tools/symnames.py primary_function; one function per file, like
+    tools/progress.py). Parked `// NONMATCHING:` files are excluded: they are
+    logic-correct but not byte-exact, so they do not count as matched."""
     out = {}
     for cpu in CPUS:
         d = SRC / cpu
         if not d.is_dir():
             continue
         for p in sorted(list(d.glob("*.c")) + list(d.glob("*.cpp"))):
-            head = p.read_text(encoding="utf-8", errors="ignore")[:400]
-            if "// NONMATCHING:" in head:
+            text = p.read_text(encoding="utf-8", errors="ignore")
+            if S.is_nonmatching(text):
                 continue
-            m = MARKER_RE.search(head)
-            if not m:
+            f = S.primary_function(p, text, cpu)
+            if f is None:
                 continue
-            module, addr = m.group(1), int(m.group(2), 16)
-            out[(module, addr)] = f"src/{cpu}/{p.name}"
+            out[(f[1], f[2])] = f"src/{cpu}/{p.name}"
     return out
 
 

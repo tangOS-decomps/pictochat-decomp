@@ -9,16 +9,14 @@ tools/templates.py and friends don't waste time re-deriving candidates for
 functions that are already matched.
 
 Two ways a committed src/ file is matched back to (module, addr):
-  1. Its `// decomp: module=... addr=0x... name=...` marker comment (see
-     tools/ledger.py's marker_for()) - every file banked through ledger.bank()
-     has one and this is the reliable path, robust to renames.
+  1. The functions it defines, looked up by name in its CPU's
+     config/<cpu>/symbols.txt (tools/symnames.py file_functions). Renames
+     keep working because tools/rename.py moves the row and the definition
+     together. This is the reliable path.
   2. Falling back to this project's filename convention (see
-     notes/matching-style.md) for older files banked before the marker
-     existed: src/arm{9,7}/<name>.c[pp], or <name>_<addr8hex>.c[pp] when a
-     symbol name is disambiguated across modules. This ONLY works if the
-     Ghidra cache's name for that address still matches the filename - it
-     breaks once a function is renamed from its FUN_xxxxxxxx placeholder to a
-     real symbol without the marker, which is exactly what the marker fixes.
+     notes/matching-style.md): src/arm{9,7}/<name>.c[pp], or
+     <name>_<addr8hex>.c[pp] when a symbol name is disambiguated across
+     modules, with <name> the Ghidra cache's name for the address.
 
 Usage:
     python tools/sync_ledger.py            # report only
@@ -33,11 +31,13 @@ SRC = REPO / "src"
 sys.path.insert(0, str(REPO / "tools"))
 import funcs as F    # noqa: E402
 import ledger as L   # noqa: E402
+import symnames as S  # noqa: E402
 
 
 def scan_markers():
-    """{(module, addr): name} from every `// decomp:` marker comment found in
-    src/arm9 and src/arm7, EXCLUDING files parked as `// NONMATCHING:`.
+    """{(module, addr): name} for every function defined in src/arm9 and
+    src/arm7 (tools/symnames.py file_functions), EXCLUDING files parked as
+    `// NONMATCHING:`.
 
     The NONMATCHING skip matters: those files are logic-correct decompilations
     that are NOT byte-exact (tools/nonmatching.py parks them), so banking them
@@ -47,18 +47,12 @@ def scan_markers():
     parked functions ended up recorded as matched.
     """
     out = {}
-    for sub in ("arm9", "arm7"):
-        d = SRC / sub
-        if not d.is_dir():
+    for p in S.src_files():
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        if S.is_nonmatching(text):
             continue
-        for p in list(d.glob("*.c")) + list(d.glob("*.cpp")):
-            head = p.read_text(encoding="utf-8", errors="ignore")[:600]
-            if "// NONMATCHING:" in head:
-                continue
-            m = L.MARKER_RE.search(head)
-            if m:
-                module, addr, name = m.group(1), int(m.group(2), 16), m.group(3)
-                out[(module, addr)] = name
+        for name, module, addr, _ in S.file_functions(p, text):
+            out[(module, addr)] = name
     return out
 
 
@@ -71,7 +65,7 @@ def find_src_by_name(f):
         if cand.is_file():
             # Same NONMATCHING skip as scan_markers() - a parked file must not
             # be banked as a match via the filename fallback either.
-            if "// NONMATCHING:" in cand.read_text(encoding="utf-8", errors="ignore")[:600]:
+            if S.is_nonmatching(cand.read_text(encoding="utf-8", errors="ignore")):
                 return None
             return cand
     return None
@@ -90,7 +84,7 @@ def main():
             continue
         key = (f["module"], f["addr"])
         if key in markers:
-            name, via = markers[key], "marker"
+            name, via = markers[key], "definition"
             found_marker += 1
         else:
             src = find_src_by_name(f)
@@ -104,7 +98,7 @@ def main():
 
     total = found_marker + found_name
     print(f"{total} committed src/ file(s) matched back to a known function "
-          f"({found_marker} via marker, {found_name} via filename fallback)"
+          f"({found_marker} via the functions src files define, {found_name} via filename fallback)"
           f"{' -> progress/matched.jsonl' if args.apply else ' (dry-run; pass --apply to write)'}")
     if missing_addr:
         print(f"  ({missing_addr} Ghidra function(s) fell outside every known module range "
