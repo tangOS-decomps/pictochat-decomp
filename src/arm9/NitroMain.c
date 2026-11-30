@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320000 name=NitroMain
 #include "include/nds/types.h"
 #include "include/nitro/gx/gx.h"
 #include "include/nitro/gx/gx_vramcnt.h"

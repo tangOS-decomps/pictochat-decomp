@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ab40 name=Comm_OnBeaconSent
 #include "include/comm_link.h"
 #include "include/nitro/os/tick.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023321fc name=OSi_InitResourceOwners
 #include "include/nds/types.h"
 #include "include/nitro/os/ownerInfo.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=main addr=0x02000e78 name=init_cp15
 // Program the eight MPU regions, the DTCM/ITCM windows and the cache/write-buffer
 // policies, then switch the MPU, caches and TCMs on.
 asm void init_cp15(void)

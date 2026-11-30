@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232def4 name=Font_GetTextHeight
 #include "include/font.h"
 
 // One line height, plus line height and spacing for every newline.

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4d54 name=OSi_RemoveMutexLinkFromQueue
 // flags: -O4,s -noThumb
 
 // Pops the first mutex off a thread's held-mutex list.

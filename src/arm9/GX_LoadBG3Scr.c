@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336b50 name=GX_LoadBG3Scr
 // Copies `szByte` bytes from `pSrc` to `offset` within the main BG3 screen base: by DMA
 // (GXi_DmaId, 16-bit) when a channel is set and the copy is long enough, else by CPU.
 #include "include/nitro/gx/g2.h"

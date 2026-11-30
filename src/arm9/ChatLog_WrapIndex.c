@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232673c name=ChatLog_WrapIndex
 #include "include/chat_log.h"
 
 #pragma thumb on

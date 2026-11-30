@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232abc0 name=Comm_OnChildJoined
 #include "include/comm_link.h"
 #include "include/comm_send_queue.h"
 

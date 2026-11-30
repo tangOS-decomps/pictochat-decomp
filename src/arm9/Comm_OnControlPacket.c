@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ac60 name=Comm_OnControlPacket
 #include "include/comm_state.h"
 #include "include/nitro/mi/memory.h"
 

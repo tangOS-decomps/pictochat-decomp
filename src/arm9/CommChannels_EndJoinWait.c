@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329f90 name=CommChannels_EndJoinWait
 #include "include/comm_channel.h"
 #include "include/nitro/os/alarm.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332d3a name=SVC_GetCRC16
 #include "include/nitro/os/systemCall.h"
 
 #pragma thumb on

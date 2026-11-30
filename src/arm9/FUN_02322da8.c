@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322da8 name=FUN_02322da8
 // Returns the word at +0x34 of the block at 0x0238edf8 (it sits between the
 // colour-cycle state 0x0238ede0 and the melody queue 0x0238ee3c). No other
 // matched code touches the block and the only caller, FUN_02323840 (the

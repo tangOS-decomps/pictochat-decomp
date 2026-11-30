@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6b38 name=OSi_VAlarmHandler
 // flags: -O4,s -noThumb
 // size: 0x1b0 - 0x1a0 of code plus the four trailing pool words (0x04000004,
 // 0x0380fff8, 0x04000006 and 0x0380520c).

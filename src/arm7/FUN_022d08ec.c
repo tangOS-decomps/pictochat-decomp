@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d08ec name=FUN_022d08ec
 #include "include/wl_request_arm7.h"
 
 WlConfirm *FUN_022d08ec(WlRequest *req)

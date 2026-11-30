@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332094 name=OS_RestoreInterrupts
 #include "include/nds/types.h"
 #include "include/nitro/os/interrupt.h"
 // Puts back an IRQ mask state returned by OS_DisableInterrupts.

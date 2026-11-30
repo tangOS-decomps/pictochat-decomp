@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023298c0 name=Comm_RequestReset
 #include "include/comm_state.h"
 
 // Registers Comm_OnBeginRequest through Comm_BeginRequest when Comm_GetState reports

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8bfc name=FUN_022d8bfc
 // flags: -noThumb
 // NOTE: verify with --size 0x20, not the batch's 0x18 - the ROM's own 2
 // trailing literal-pool words (the WL work pointer, the tail-call target) sit

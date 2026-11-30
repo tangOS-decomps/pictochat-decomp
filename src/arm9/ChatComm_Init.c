@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02328e1c name=ChatComm_Init
 #include "include/game_heap.h"
 #include "include/comm_port.h"
 #include "include/comm_queue.h"

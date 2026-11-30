@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c838 name=WM_GetAID
 #include "include/wm_system.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/wm/wm.h"

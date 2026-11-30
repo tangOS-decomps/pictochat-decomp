@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339298 name=PM_SendUtilityCommand
 // Synchronous PM_SendUtilityCommandAsync.
 
 #include "include/pm.h"

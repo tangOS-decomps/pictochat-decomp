@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8c98 name=WlMem_Copy16
 // flags: -noThumb
 #include "include/wl_work_arm7.h"
 #include "include/os_wram_arm7.h"

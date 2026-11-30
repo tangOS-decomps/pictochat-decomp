@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02325b74 name=DrawCanvas_FindUsedBands
 #include "include/draw_canvas.h"
 #include "include/nitro/mi/memory.h"
 

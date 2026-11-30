@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022cd6e0 name=FUN_022cd6e0
 // flags: -O4,s
 // THUMB (size 0xce is not a multiple of 4).
 #pragma thumb on

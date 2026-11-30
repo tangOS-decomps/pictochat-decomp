@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02323464 name=Keyboard_BuildScreenMap
 #pragma optimize_for_size on
 #include "include/game_common.h"
 #include "include/nitro/mi/memory.h"

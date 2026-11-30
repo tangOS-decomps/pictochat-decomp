@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232d050 name=WM_EndMP
 #pragma thumb on
 #include "include/wm_work.h"
 #include "include/nitro/os/cache.h"

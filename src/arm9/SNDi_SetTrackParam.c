@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023378fc name=SNDi_SetTrackParam
 #include "include/snd_command.h"
 
 #pragma thumb on

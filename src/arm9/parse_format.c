@@ -9,7 +9,6 @@ extern const unsigned short G_0233a154[];   // __ctype_map
 
 #define va_arg_int(ap) (*(int *)((ap += 4) - 4))
 
-// decomp: module=unk_autoload_0 addr=0x02332ee4 name=parse_format
 const char *parse_format(const char *format_string, va_list *arg, print_format *format)
 {
     print_format f;

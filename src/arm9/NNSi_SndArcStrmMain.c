@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ff20 name=NNSi_SndArcStrmMain
 #pragma thumb on
 #include "include/nns_sndarc_strm.h"
 

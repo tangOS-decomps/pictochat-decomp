@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c75ac name=SND_EndSleep
 // flags: -O4,s
 #include "include/nitro/os/systemCall.h"
 #include "include/os_wram_arm7.h"

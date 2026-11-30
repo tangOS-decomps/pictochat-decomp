@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c85d0 name=SND_GetLfoValue
 // flags: -O4,s
 
 #pragma thumb on

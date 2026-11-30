@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c51c4 name=OSi_ExitThread
 // flags: -O4,s -noThumb
 
 // Runs the current thread's destructor once, then tears the thread down.

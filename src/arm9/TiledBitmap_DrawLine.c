@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232148c name=TiledBitmap_DrawLine
 #pragma optimize_for_size on
 #include "include/tiled_bitmap.h"
 

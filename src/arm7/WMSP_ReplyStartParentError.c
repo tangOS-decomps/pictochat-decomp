@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d12e4 name=WMSP_ReplyStartParentError
 #include "include/os_wram_arm7.h"
 
 void WMSP_ReplyStartParentError(unsigned short a, unsigned short b)

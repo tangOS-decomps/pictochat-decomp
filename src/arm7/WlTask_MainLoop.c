@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0d90 name=WlTask_MainLoop
 // flags: -O4,s -noThumb
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/message.h"

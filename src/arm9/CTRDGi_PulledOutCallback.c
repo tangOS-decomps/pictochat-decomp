@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332bb0 name=CTRDGi_PulledOutCallback
 #include "include/ctrdg_pxi.h"
 #include "include/nitro/os/system.h"
 #include "include/nitro/ctrdg/ctrdg.h"

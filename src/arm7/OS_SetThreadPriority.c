@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c53a4 name=OS_SetThreadPriority
 // flags: -O4,s -noThumb
 
 // Moves a thread to its new place in the priority-sorted thread list and reschedules.

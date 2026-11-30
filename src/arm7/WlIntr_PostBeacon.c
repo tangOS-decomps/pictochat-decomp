@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c1f88 name=WlIntr_PostBeacon
 // flags: -O4,s -noThumb
 
 // Wifi interrupt/ack path: acks bit 0x2000, re-arms the register at +0x9c, then

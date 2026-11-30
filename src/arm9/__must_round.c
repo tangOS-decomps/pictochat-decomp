@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023348fc name=__must_round
 #include "include/msl_decimal.h"
 
 // Whether rounding d to digits significant digits goes up (1) or down (-1);

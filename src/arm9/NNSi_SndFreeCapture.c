@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e868 name=NNSi_SndFreeCapture
 #pragma thumb on
 #include "include/nns_snd.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233697c name=GXS_LoadOBJ
 // Copies `szByte` bytes from `pSrc` to `offset` within the sub OBJ character VRAM (0x06600000): by DMA
 // (GXi_DmaId, 32-bit) when a channel is set and the copy is long enough, else by CPU.
 #include "include/gx_state.h"

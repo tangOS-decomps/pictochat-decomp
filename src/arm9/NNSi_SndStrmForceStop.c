@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ef7c name=NNSi_SndStrmForceStop
 #include "include/nns_snd.h"
 #include "include/nitro/spi/pm.h"
 #include "include/nitro/snd/snd.h"

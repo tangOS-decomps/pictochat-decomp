@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022e2df4 name=FUN_022e2df4
 // flags: -noThumb -O4,s
 
 extern void FUN_022e2e34(volatile unsigned int *p);

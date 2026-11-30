@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320a64 name=NicknameLabel_Create
 #include "include/text_sprite.h"
 #include "include/name_tag_cache.h"
 #include "include/owner_info.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337ccc name=SND_IsFinishedCommandTag
 // Tags wrap around, so "finished" means the tag is no more than half the
 // counter range ahead of the last tag the ARM7 reported.
 

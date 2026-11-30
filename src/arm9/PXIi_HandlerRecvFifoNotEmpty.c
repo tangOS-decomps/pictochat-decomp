@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338390 name=PXIi_HandlerRecvFifoNotEmpty
 // FIFO receive interrupt: drains the FIFO, handing each word to its tag's
 // callback. A word for a tag with no callback is bounced back with the error
 // bit set so the sender knows nobody is listening.

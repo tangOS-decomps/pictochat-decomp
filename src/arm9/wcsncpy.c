@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02334628 name=wcsncpy
 #include "include/msl_string.h"
 
 wchar_t *wcsncpy(wchar_t *dst, const wchar_t *src, size_t n)

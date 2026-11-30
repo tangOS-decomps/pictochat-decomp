@@ -17,7 +17,6 @@ void round_decimal(decimal *dec, int new_length);
 // MSL printf: formats a double for %e %E %f %F %g %G, written backwards
 // from buff. Returns the first character, or NULL if it would not fit.
 // Matches on mwccarm 2.0/sp2p2 and later only.
-// decomp: module=unk_autoload_0 addr=0x02333a38 name=float2str
 char *float2str(double num, char *buff, print_format format)
 {
     decimal dec;

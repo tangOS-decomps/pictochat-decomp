@@ -2,7 +2,6 @@
 
 // MSL printf: formats a long backwards from buff_ptr for %d %i %o %u %x %X.
 // Returns the first character, or NULL if it would not fit.
-// decomp: module=unk_autoload_0 addr=0x02333288 name=long2str
 char *long2str(long num, char *buff_ptr, print_format format)
 {
     unsigned long unsigned_num, base;

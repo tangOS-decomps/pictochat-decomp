@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c72b0 name=PADi_XYButtonAlarmHandler
 // flags: -O4,s
 
 // Samples the X/Y buttons and the lid switch into the shared button word.

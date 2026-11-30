@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d5e4c name=WMSP_Enable
 // flags: -noThumb
 #include "include/wm_sp_arm7.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8600 name=SndEx_CalcDecayCoeff
 // flags: -O4,s
 
 // Maps a 0..0x7f index onto a 16-bit period. The two topmost slots are

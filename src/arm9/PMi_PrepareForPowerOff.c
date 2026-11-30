@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023398b0 name=PMi_PrepareForPowerOff
 // Before forcing power-off, make sure the LCDs are powered (with the
 // backlights dark) so the ARM7's shutdown sequence sees a known state.
 

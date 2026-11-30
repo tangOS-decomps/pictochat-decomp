@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e324 name=NNSi_FndAllocUsedBlockFromFreeBlock
 #include "include/nns_fnd.h"
 
 // Carves a used block for mem..mem+size out of a free block; the free space

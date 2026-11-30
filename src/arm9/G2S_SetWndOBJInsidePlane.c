@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02328d80 name=G2S_SetWndOBJInsidePlane
 #include "include/nitro/gx/g2.h"
 
 // Writes a 6-bit field into sub BG2CNT (0x0400104a) and optionally sets bit 13.

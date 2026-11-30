@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d1518 name=WMSP_StartScan
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x360, not funcs.json's 0x350 - Ghidra's boundary
 // excludes this function's own trailing literal pool.

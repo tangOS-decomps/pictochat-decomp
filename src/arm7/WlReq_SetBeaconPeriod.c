@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d0798 name=WlReq_SetBeaconPeriod
 // flags: -noThumb
 
 // FUN_022cfda4 command builder with opcode 0x242 and a single argument.

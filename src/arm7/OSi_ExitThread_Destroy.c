@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5204 name=OSi_ExitThread_Destroy
 // flags: -O4,s -noThumb
 
 // Unlinks the current thread from every list and wait queue, marks it terminated,

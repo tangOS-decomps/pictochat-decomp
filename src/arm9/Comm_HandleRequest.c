@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232981c name=Comm_HandleRequest
 #include "include/comm_state.h"
 
 #pragma optimize_for_size on

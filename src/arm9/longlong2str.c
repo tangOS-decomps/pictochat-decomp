@@ -1,7 +1,6 @@
 #include "include/msl_printf.h"
 
 // MSL printf: long2str for long long arguments (%lld and friends).
-// decomp: module=unk_autoload_0 addr=0x02333434 name=longlong2str
 char *longlong2str(long long num, char *buff_ptr, print_format format)
 {
     unsigned long long unsigned_num, base;

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02325c88 name=Math_Distance
 #include "include/draw_canvas.h"
 
 #pragma thumb on

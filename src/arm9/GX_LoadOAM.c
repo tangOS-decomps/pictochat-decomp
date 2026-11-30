@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023368c0 name=GX_LoadOAM
 // Copies `szByte` bytes from `pSrc` to `offset` within the main OAM (0x07000000): by DMA
 // (GXi_DmaId, 32-bit) when a channel is set and the copy is long enough, else by CPU.
 #include "include/gx_state.h"

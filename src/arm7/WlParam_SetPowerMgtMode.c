@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7c88 name=WlParam_SetPowerMgtMode
 // flags: -O4,s -noThumb
 
 // Records the requested power-save flag at +0x352 and mirrors it into bit 6 of

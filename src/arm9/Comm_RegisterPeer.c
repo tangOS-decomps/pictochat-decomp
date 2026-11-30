@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023293fc name=Comm_RegisterPeer
 #include "include/comm_queue.h"
 #include "include/clock.h"
 #include "include/chat_scene.h"

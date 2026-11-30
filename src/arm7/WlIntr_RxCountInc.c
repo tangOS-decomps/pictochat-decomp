@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c2134 name=WlIntr_RxCountInc
 // flags: -O4,s -noThumb
 
 // RX-statistics increment interrupt (W_IF bit 2). With feature bit 3 it

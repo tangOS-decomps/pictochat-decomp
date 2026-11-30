@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02325654 name=DrawCanvas_Init
 #include "include/draw_canvas.h"
 #include "include/font_access.h"
 #include "include/game_heap.h"

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8e84 name=WlMem_MarkBuffer
 // flags: -O4,s -noThumb
 //
 // Stamps the magic pair 0xb6b8 / 0x1d46 into the two halfwords immediately

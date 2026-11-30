@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332964 name=CTRDG_Enable
 #include "include/ctrdg_common.h"
 #include "include/os_protection_region.h"
 #include "include/nitro/os/cache.h"

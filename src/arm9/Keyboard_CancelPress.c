@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023234c0 name=Keyboard_CancelPress
 #include "include/keyboard.h"
 
 #pragma optimize_for_size on

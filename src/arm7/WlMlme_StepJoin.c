@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022db484 name=WlMlme_StepJoin
 // flags: -O4,s -noThumb
 //
 // Worker for a join request (task (2,1), started by WlMlme_Join). State 0x20

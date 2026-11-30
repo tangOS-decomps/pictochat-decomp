@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023234b4 name=Keyboard_GetDragChar
 #include "include/keyboard.h"
 
 #pragma optimize_for_size on

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233846c name=FSi_ReleaseCommand
 // Ends the command running on `file`: unlinks it from the archive's pending
 // list, records the result and wakes any thread waiting on the file.
 

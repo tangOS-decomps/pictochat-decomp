@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c02a8 name=Reset_OnNotify
 // flags: -O4,s
 
 // Runs the callback Reset_Init stored at 0x0380f6d8 when both arguments are 1.

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d03e8 name=WlReq_MaClrData
 // flags: -O4,s -noThumb
 
 // Starts a type-0x104 frame in `p`: zeroes the six header halfwords, writes

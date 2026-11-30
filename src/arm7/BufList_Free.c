@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c11b8 name=BufList_Free
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
 #include "include/nitro/os/alloc.h"

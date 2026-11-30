@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7938 name=SND_CalcSurroundDecay
 // flags: -O4,s
 
 // Scales a volume down for channels panned hard left (pan < 24) or right (pan > 104)

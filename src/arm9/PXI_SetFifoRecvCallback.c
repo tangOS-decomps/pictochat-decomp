@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023382ac name=PXI_SetFifoRecvCallback
 // Installs the receive callback for a tag and publishes it in this CPU's
 // handle-checker mask so the other CPU can see it is ready.
 

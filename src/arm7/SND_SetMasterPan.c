@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c78a0 name=SND_SetMasterPan
 // flags: -O4,s
 
 #pragma thumb on

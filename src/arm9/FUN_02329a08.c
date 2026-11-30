@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329a08 name=FUN_02329a08
 int FUN_02329a08(void *p) {
     if (p != 0) {
         unsigned char v = *((unsigned char *)p + 0xa);

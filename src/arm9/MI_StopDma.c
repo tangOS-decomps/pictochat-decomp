@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337358 name=MI_StopDma
 #pragma thumb on
 #include "include/nds/types.h"
 #include "include/nitro/mi/dma.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336ce8 name=GXS_LoadBG2Char
 #include "include/nitro/gx/g2.h"
 #include "include/gx_state.h"
 #include "include/nitro/gx/gx_load.h"

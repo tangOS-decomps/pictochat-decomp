@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3ba8 name=WlMac_WaitReady
 // flags: -O4,s -noThumb
 
 // Spins up to 0xfa0 times waiting for bit 7 of the halfword register at

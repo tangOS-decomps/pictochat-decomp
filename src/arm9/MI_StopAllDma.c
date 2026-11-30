@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023373a8 name=MI_StopAllDma
 #include "include/nitro/mi/dma.h"
 
 // Calls MI_StopDma for channels 0 through 3.

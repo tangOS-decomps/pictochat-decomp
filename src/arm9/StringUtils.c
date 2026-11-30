@@ -2,7 +2,6 @@
 #include "include/msl_string.h"
 
 // --- __fill_mem ---
-// decomp: module=unk_autoload_0 addr=0x02332e70 name=__fill_mem
 void __fill_mem(unsigned char *dst, int c, size_t n) {
     unsigned int val = (unsigned char)c;
 
@@ -54,7 +53,6 @@ void __fill_mem(unsigned char *dst, int c, size_t n) {
 }
 
 // --- memchr ---
-// decomp: module=unk_autoload_0 addr=0x02332e1c name=memchr
 // memchr-style byte search: scans n bytes from s for the byte value c,
 // returning a pointer to the first match or NULL. The `if (n != 0) { do
 // {...} while(--n) } return 0;` shape (rather than an early `if (n==0)
@@ -75,7 +73,6 @@ void *memchr(const void *s, int c, size_t n) {
 }
 
 // --- memcmp ---
-// decomp: module=unk_autoload_0 addr=0x02332e38 name=memcmp
 // memcmp-style ordering comparator: returns 0 if the first n bytes of p0/p1
 // are equal, else -1/1 by unsigned byte magnitude at the first mismatch
 // (not a general difference like libc memcmp). The `if (p0[-1] < p1[-1])
@@ -100,7 +97,6 @@ int memcmp(const void *a, const void *b, size_t n) {
 }
 
 // --- memcpy ---
-// decomp: module=unk_autoload_0 addr=0x02332df4 name=memcpy
 // MSL's byte-at-a-time copy (dst, src, n). It returns the original dst
 // pointer, as the C standard requires - hence a separate walking pointer `d` (not
 // mutating `dst` itself) so r0 is left untouched by the loop and still
@@ -122,7 +118,6 @@ void *memcpy(void *dst, const void *src, size_t n) {
 }
 
 // --- strlen ---
-// decomp: module=unk_autoload_0 addr=0x02334584 name=strlen
 size_t strlen(const char *p) {
     int len = -1;
     int c;
@@ -136,7 +131,6 @@ size_t strlen(const char *p) {
 }
 
 // --- wcslen ---
-// decomp: module=unk_autoload_0 addr=0x023345fc name=wcslen
 size_t wcslen(const wchar_t *p) {
     int len = -1;
     do {
@@ -146,7 +140,6 @@ size_t wcslen(const wchar_t *p) {
 }
 
 // --- __wctomb_noconv ---
-// decomp: module=unk_autoload_0 addr=0x02332d84 name=__wctomb_noconv
 int __wctomb_noconv(char *ptr, char val) {
     if (ptr == 0) {
         return 0;

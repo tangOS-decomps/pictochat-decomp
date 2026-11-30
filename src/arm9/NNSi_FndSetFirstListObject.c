@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e090 name=NNSi_FndSetFirstListObject
 #include "include/nns_fnd.h"
 
 void NNSi_FndSetFirstListObject(NNSFndList *list, void *object)

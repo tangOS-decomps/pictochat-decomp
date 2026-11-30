@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0afc name=Main_VBlankIntr
 // flags: -O4,s
 
 // V-blank handler: runs FUN_022caae4 when it is enabled, then sets the

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337c68 name=SND_WaitForCommandProc
 // Waits until the ARM7 has finished the command list carrying `tag`.
 
 #include "include/snd_command.h"

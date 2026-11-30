@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b66c name=CommChannel_OnHostExpired
 #include "include/comm_channel.h"
 
 /* A host alarm ran out: the host stopped beaconing, so free its slot. */

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5b30 name=OS_GetInitArenaLo
 // flags: -O4,s -noThumb
 //
 // Region lookup by id. Id 1 answers with a fixed main-RAM symbol; ids 7 and 8

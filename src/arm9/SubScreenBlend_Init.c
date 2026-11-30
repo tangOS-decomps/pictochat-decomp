@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023243e4 name=SubScreenBlend_Init
 #include "include/screen_transition.h"
 #include "include/chat_log.h"
 #include "include/chat_scene.h"

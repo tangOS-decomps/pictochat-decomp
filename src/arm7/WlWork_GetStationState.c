@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d9ffc name=WlWork_GetStationState
 // flags: -noThumb
 
 unsigned short WlWork_GetStationState(int idx)

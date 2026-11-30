@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d867c name=WlHw_CalcBbConfigCrc
 // flags: -O4,s -noThumb
 
 extern void WlWork_ReadFirmwareData(int index, int count, void *buf);

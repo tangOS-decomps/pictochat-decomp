@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f8c0 name=NNSi_SndHeapNewSection
 #include "include/nns_sndheap.h"
 
 BOOL NNSi_SndHeapNewSection(NNSSndHeap *heap)

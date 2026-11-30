@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d9b04 name=FUN_022d9b04
 // flags: -noThumb
 #include "include/os_wram_arm7.h"
 

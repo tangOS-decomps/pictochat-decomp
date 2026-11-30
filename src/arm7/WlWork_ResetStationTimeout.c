@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d9ea8 name=WlWork_ResetStationTimeout
 // flags: -O4,s -noThumb
 
 // Reloads the timeout of peer table entry idx (+0x18, counted down by

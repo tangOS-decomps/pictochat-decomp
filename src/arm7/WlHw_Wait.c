@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d89e4 name=WlHw_Wait
 // flags: -O4,s -noThumb
 #include "include/os_wram_arm7.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022def24 name=WlTx_FlushAllLists
 // flags: -O4,s -noThumb
 #include "include/os_wram_arm7.h"
 

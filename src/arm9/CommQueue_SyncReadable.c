@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023295e4 name=CommQueue_SyncReadable
 #include "include/comm_queue.h"
 
 /* readable = slots between the read and write cursors, allowing for the wrap.

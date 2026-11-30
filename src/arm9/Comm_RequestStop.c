@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232987c name=Comm_RequestStop
 #include "include/comm_state.h"
 
 // The Comm_RequestEnd shape, setting the state word to 0xb instead of clearing it.

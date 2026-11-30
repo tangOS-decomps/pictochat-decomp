@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02335e0c name=_s32_div_f
 // flags: -noThumb
 #include "include/nds/types.h"
 #include "include/os_message.h"

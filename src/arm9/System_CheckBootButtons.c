@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232270c name=System_CheckBootButtons
 #include "include/input.h"
 #include "include/system_state.h"
 #include "include/owner_info.h"

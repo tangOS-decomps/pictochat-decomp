@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5fcc name=OSi_ExceptionHandler
 // flags: -noThumb
 #include "include/nitro/os/context.h"
 #include "include/nitro/os/exception.h"

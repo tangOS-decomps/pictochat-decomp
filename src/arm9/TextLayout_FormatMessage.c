@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329668 name=TextLayout_FormatMessage
 #include "include/game_common.h"
 #include "include/kana.h"
 #include "include/TextLayoutEngine.h"

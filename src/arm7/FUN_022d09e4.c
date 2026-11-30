@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d09e4 name=FUN_022d09e4
 // flags: -O4,s -noThumb
 
 // Same frame-opening shape as WlReq_MaClrData, but the type comes from the caller

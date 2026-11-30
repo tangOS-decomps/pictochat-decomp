@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331648 name=OS_InitArenaEx
 #include "include/os_arena.h"
 #include "include/os_protection_region.h"
 #include "include/nitro/os/arena.h"

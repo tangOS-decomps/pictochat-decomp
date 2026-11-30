@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329858 name=Comm_RequestEnd
 #include "include/comm_state.h"
 
 // Clears G_023bd5e0.endMode and re-arms the Comm_OnBeginRequest callback,

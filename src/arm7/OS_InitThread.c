@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4efc name=OS_InitThread
 // flags: -O4,s -noThumb
 #include "include/nitro/os/thread.h"
 #include "include/os_arena.h"

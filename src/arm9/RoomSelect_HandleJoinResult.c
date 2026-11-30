@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02324fb0 name=RoomSelect_HandleJoinResult
 #include "include/room_select.h"
 #include "include/chat_scene.h"
 #include "include/TextLayoutEngine.h"

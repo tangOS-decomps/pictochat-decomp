@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c03a4 name=Reset_InitSystemArea
 // flags: -noThumb
 
 // HAND-ASM PRIMITIVE: clears the shared system areas at 0x02fff000, copies

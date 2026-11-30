@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320c84 name=OamBuffer_AddSprite
 #pragma optimize_for_size on
 #include "include/sprite_data.h"
 

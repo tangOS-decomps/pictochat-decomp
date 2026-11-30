@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332788 name=CTRDGi_InitCommon
 #include "include/ctrdg_common.h"
 #include "include/nitro/os/spinlock.h"
 #include "include/nitro/os/systemCall.h"

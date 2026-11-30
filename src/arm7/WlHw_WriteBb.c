@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d862c name=WlHw_WriteBb
 // flags: -O4,s -noThumb
 // Writes a WiFi command/data register pair. The halfword at 0x0480815a is
 // stored first, so that address is the pool constant and the command register

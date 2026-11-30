@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331498 name=DC_FlushAll
 // Writes back and invalidates every data cache line (4 ways x 32 sets),
 // draining the write buffer before each one.
 #include "include/nitro/os/cache.h"

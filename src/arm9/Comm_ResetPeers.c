@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02328e74 name=Comm_ResetPeers
 #include "include/comm_queue.h"
 #include "include/comm_state.h"
 #include "include/nitro/mi/memory.h"

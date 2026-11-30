@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c3cc name=WmGetCommandBuffer4Arm7
 #include "include/wm_system.h"
 #include "include/nitro/os/cache.h"
 #include "include/nitro/os/message.h"

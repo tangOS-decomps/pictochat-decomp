@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d6e18 name=WlParam_Reset
 // flags: -O4,s -noThumb
 // size: 0x80 - the nominal 0x7c excludes the trailing pool word (0x0380fff4).
 #include "include/os_wram_arm7.h"

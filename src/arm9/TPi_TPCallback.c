@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338b04 name=TPi_TPCallback
 // PXI receive callback for the touch panel: stores samples the ARM7 sends
 // and completes (or fails) the request named in the message.
 

@@ -27,7 +27,6 @@ extern u8 G_023c1340[0xc0];
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 
-// decomp: module=unk_autoload_0 addr=0x02332a44 name=CTRDGi_InitModuleInfo
 void CTRDGi_InitModuleInfo(void)
 {
     CTRDGLockByProc lock;

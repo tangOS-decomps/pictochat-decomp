@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331308 name=OS_JamMessage
 #include "include/os_message.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/message.h"

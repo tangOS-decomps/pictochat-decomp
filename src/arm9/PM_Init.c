@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023390dc name=PM_Init
 // One-time setup: clear the request lock and hook PXI tag 8 once the ARM7
 // side is listening.
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337f4c name=SND_CalcChannelVolume
 // Converts a decibel level (-723..0) into the channel volume byte plus the
 // extra right-shift the mixer applies for very quiet levels.
 

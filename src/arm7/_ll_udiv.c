@@ -1,5 +1,3 @@
-// decomp: module=arm7 addr=0x022c3f7c name=_ll_udiv
-// decomp: module=arm7 addr=0x022c3f88 name=_ull_mod
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: Metrowerks runtime 64-bit unsigned divide (_ll_udiv)
 // and remainder (_ull_mod, r4 = 1 returns the remainder). _ll_udiv only sets

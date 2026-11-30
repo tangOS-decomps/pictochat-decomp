@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232571c name=DrawCanvas_Clear
 #include "include/draw_canvas.h"
 #include "include/nitro/mi/memory.h"
 

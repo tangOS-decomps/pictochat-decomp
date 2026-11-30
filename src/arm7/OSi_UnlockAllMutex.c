@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5948 name=OSi_UnlockAllMutex
 // flags: -O4,s -noThumb
 
 // Releases every mutex the thread still holds and wakes their waiters.

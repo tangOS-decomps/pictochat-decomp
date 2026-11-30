@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02325804 name=DrawCanvas_CycleLastKana
 #include "include/draw_canvas.h"
 #include "include/keyboard.h"
 

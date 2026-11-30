@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d84e0 name=WlParam_IsChannelEnabled
 // flags: -noThumb
 
 // Returns the requested bit of the 16-bit flag word at +0x32c of the structure

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c486c name=OS_EnableIrqMask
 // flags: -noThumb
 #include "include/nitro/os/interrupt.h"
 #include "include/os_wram_arm7.h"

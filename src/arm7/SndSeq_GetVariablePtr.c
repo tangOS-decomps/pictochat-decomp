@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c9764 name=SndSeq_GetVariablePtr
 #include "include/snd_seq_player_arm7.h"
 
 // Variables 0..15 belong to the player, 16 and up are shared by all players.

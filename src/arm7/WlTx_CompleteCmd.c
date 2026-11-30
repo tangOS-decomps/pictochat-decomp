@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c355c name=WlTx_CompleteCmd
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
 #include "include/nds/types.h"

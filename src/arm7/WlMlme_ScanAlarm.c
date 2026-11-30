@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022db420 name=WlMlme_ScanAlarm
 // flags: -O4,s -noThumb
 //
 // Alarm handler of WlMlme_StepScan: adds the dwell time to the time spent on

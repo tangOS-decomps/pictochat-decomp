@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c184 name=CommSendQueue_Pump
 #include "include/comm_ring.h"
 #include "include/comm_send_queue.h"
 #include "include/nitro/mi/memory.h"

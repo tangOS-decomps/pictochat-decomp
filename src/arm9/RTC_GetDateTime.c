@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233999c name=RTC_GetDateTime
 // Synchronous RTC_GetDateTimeAsync.
 
 #include "include/rtc.h"

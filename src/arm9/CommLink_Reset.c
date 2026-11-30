@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a1e4 name=CommLink_Reset
 #include "include/comm_link.h"
 #include "include/comm_port.h"
 #include "include/comm_send_queue.h"

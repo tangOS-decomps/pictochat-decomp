@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8c38 name=SndSeq_ReadArg
 // flags: -O4,s
 //
 // Pulls one operand out of a byte stream according to a five-way tag:

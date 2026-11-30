@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c55bc name=OS_InitContext
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: The SDK context initialiser is an asm routine. It seeds a
 // fresh OSContext: pc+4, the SVC stack top, an 8-byte aligned sp below the

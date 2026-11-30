@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332290 name=OS_Terminate
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/system.h"
 

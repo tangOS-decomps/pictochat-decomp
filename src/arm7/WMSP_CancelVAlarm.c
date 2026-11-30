@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d3bd4 name=WMSP_CancelVAlarm
 // flags: -noThumb
 #include "include/wm_sp_arm7.h"
 

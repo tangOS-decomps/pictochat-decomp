@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023314cc name=DC_InvalidateRange
 #include "include/nitro/os/cache.h"
 
 asm void DC_InvalidateRange(void *startAddr, u32 nBytes){

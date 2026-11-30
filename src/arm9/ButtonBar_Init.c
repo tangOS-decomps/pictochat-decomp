@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023221d4 name=ButtonBar_Init
 #pragma optimize_for_size on
 #include "include/button_bar.h"
 

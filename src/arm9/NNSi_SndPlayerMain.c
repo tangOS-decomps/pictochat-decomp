@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232eaa8 name=NNSi_SndPlayerMain
 #include "include/nns_snd.h"
 
 #define SND_VOLUME_MIN (-32768)

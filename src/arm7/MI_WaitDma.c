@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6ee8 name=MI_WaitDma
 // flags: -O4,s
 #include "include/nitro/mi/dma.h"
 #include "include/os_wram_arm7.h"

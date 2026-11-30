@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339250 name=PM_SendUtilityCommandAsync
 // Starts a utility command on the ARM7 (LED, backlight, power, amp...).
 // The 16-bit answer lands in *retValue when the reply arrives.
 

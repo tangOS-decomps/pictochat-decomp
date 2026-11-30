@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02325204 name=KeyRepeat_Update
 #include "include/repeat_timer.h"
 
 #pragma optimize_for_size on

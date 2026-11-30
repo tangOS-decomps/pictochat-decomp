@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8518 name=SND_GetLockedChannel
 // flags: -O4,s
 
 #include "include/snd_exchannel_arm7.h"

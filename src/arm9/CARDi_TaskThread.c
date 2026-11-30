@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233245c name=CARDi_TaskThread
 #include "include/card_common.h"
 #include "include/nitro/card/card.h"
 #include "include/nitro/os/interrupt.h"

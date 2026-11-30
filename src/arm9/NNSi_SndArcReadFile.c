@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f6a8 name=NNSi_SndArcReadFile
 #include "include/nns_sndarc.h"
 
 #define FS_SEEK_SET 0

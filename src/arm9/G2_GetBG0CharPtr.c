@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023366c0 name=G2_GetBG0CharPtr
 // NitroSDK BG character-base getter, the shape of G2_GetBG0CharPtr: the character base is split
 // across two hardware registers, a per-background field in BG0CNT (0x04000008)
 // and a screen-wide field in DISPCNT (0x04000000), and the two are scaled and

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e004 name=HitBoxTable_FindAt
 #pragma thumb on
 #include "include/hit_box.h"
 

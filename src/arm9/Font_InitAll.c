@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02321be0 name=Font_InitAll
 #pragma optimize_for_size on
 #include "include/font_access.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232d5d8 name=Nvram_CheckUserInfoFields
 #pragma thumb on
 #include "include/sys_sync.h"
 

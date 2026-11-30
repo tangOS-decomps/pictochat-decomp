@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d9dc4 name=WlWork_ClearStationFlag
 // flags: -O4,s -noThumb
 
 // Clears bit `bit` of the flag word at +0x530 of the ARM7 state block, but only

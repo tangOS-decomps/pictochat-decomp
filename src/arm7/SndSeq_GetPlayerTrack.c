@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8dec name=SndSeq_GetPlayerTrack
 #include "include/snd_seq_player_arm7.h"
 
 // Returns the SNDi_Work track the player's slot trackNo points at, or NULL when

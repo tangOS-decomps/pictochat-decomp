@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322800 name=PMi_WriteRegisterAsync
 #pragma optimize_for_size on
 #include "include/game_common.h"
 #include "include/nitro/spi/pm.h"

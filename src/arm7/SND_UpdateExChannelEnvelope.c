@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c81d4 name=SND_UpdateExChannelEnvelope
 // flags: -O4,s
 
 // Steps the attack/decay/sustain/release envelope on a periodic tick and returns

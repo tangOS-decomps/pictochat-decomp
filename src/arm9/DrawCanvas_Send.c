@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02327bfc name=DrawCanvas_Send
 #include "include/draw_canvas.h"
 #include "include/comm_state.h"
 #include "include/owner_info.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023399c0 name=RTCi_SetRegAdjustAsync
 // Starts writing the clock adjust register.
 
 #include "include/rtc.h"

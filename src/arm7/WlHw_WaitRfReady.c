@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3cf0 name=WlHw_WaitRfReady
 // flags: -O4,s -noThumb
 
 // Polls W_RF_BUSY bit 0 up to 0x2800 times. Returns 0 once the RF chip

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329fac name=Comm_JoinBestHost
 #include "include/comm_channel.h"
 
 #define HOST_ORDER(host) ((u32)(((host)->orderHi << 16) | (host)->orderLo))

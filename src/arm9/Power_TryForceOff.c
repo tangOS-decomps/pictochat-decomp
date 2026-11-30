@@ -1,4 +1,3 @@
-// decomp: module=itcm addr=0x01ff824c name=Power_TryForceOff
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/spi/pm.h"
 

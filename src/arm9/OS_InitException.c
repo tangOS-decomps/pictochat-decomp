@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023318fc name=OS_InitException
 #include "include/os_exception.h"
 #include "include/nitro/os/exception.h"
 

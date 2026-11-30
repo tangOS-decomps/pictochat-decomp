@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331804 name=OS_SetDPermissionsForProtectionRegion
 #include "include/os_protection_region.h"
 #include "include/nitro/os/protectionRegion.h"
 void OS_SetDPermissionsForProtectionRegion(unsigned int clear_mask, unsigned int set_mask) {

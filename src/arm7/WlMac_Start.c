@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c1690 name=WlMac_Start
 // flags: -O4,s -noThumb
 // Matches only under 2.0/sp2p2..sp2p4 (the 64-bit beacon alignment), like the
 // other WL/WM library code (GAMES.md pictochat.5).

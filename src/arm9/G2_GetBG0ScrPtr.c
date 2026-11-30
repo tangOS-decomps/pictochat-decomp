@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336460 name=G2_GetBG0ScrPtr
 // NitroSDK BG screen-base getter: the screen base is split
 // across two hardware registers, a per-background field in BG0CNT (0x04000008)
 // and a screen-wide field in DISPCNT (0x04000000), and the two are scaled and

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c024c name=Boot_CopyWords
 // flags: -noThumb
 
 // HAND-ASM PRIMITIVE: word copy of `size` bytes from src to dst. This block is

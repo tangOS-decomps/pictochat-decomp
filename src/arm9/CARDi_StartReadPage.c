@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233256c name=CARDi_StartReadPage
 #include "include/nds/types.h"
 #include "include/nitro/card/card.h"
 

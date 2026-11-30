@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338a54 name=FS_ReadFile
 // Returns the number of bytes read, or -1 when the arguments were rejected.
 
 #include "include/fs_command.h"

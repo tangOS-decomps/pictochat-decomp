@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02323eb0 name=Kana_ToggleHandakuten
 #include "include/kana.h"
 #include "include/msl_string.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320fa0 name=OamBuffer_AddEntry
 #pragma optimize_for_size on
 #include "include/oam_buffer.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337b54 name=SND_FlushCommand
 // Hands the reserved command list to the ARM7 over the sound PXI channel.
 // Returns FALSE when the queue is full or the FIFO is busy and the caller
 // asked not to block.

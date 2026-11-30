@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023209c4 name=Sound_RestartEffects
 #include "include/sound.h"
 #include "include/snd_effect.h"
 

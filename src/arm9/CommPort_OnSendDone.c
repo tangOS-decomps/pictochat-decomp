@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232bf8c name=CommPort_OnSendDone
 #include "include/comm_ring.h"
 #include "include/comm_link.h"
 #include "include/comm_port.h"

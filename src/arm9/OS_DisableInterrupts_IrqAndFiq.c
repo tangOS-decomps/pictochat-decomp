@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023320ac name=OS_DisableInterrupts_IrqAndFiq
 #include "include/nds/types.h"
 #include "include/nitro/os/interrupt.h"
 // Masks both IRQ and FIQ and returns their previous state.

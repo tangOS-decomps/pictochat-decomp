@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332408 name=CARDi_ExecuteOldTypeTask
 #include "include/card_common.h"
 #include "include/nitro/card/card.h"
 #include "include/nitro/os/thread.h"

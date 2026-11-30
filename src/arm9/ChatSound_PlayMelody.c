@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02327960 name=ChatSound_PlayMelody
 // Copies melody into the chat screen's melody buffer and starts playing it.
 #include "include/melody.h"
 #include "include/nitro/mi/memory.h"

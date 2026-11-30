@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232dd40 name=Font_DrawString
 #pragma thumb on
 #include "include/font.h"
 

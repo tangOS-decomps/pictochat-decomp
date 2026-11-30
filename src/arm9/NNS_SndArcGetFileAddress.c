@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f74c name=NNS_SndArcGetFileAddress
 #include "include/nns_sndarc.h"
 
 void *NNS_SndArcGetFileAddress(u32 fileId)

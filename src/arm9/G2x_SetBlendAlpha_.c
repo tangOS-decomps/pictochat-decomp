@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336428 name=G2x_SetBlendAlpha_
 #include "include/screen_transition.h"
 #include "include/nitro/gx/g2.h"
 // Writes BLDCNT (alpha effect, bit 6, with both target plane sets) and BLDALPHA

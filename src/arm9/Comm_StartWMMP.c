@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b0d0 name=Comm_StartWMMP
 #include "include/comm_port.h"
 #include "include/comm_send_queue.h"
 #include "include/nitro/wm/wm.h"

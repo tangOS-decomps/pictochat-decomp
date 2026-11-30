@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8178 name=SND_StartExChannelPsg
 // flags: -O4,s
 #include "include/snd_exchannel_arm7.h"
 

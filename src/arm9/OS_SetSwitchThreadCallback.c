@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331064 name=OS_SetSwitchThreadCallback
 #include "include/os_thread.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"

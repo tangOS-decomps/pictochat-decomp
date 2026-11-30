@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332134 name=OS_InitReset
 // flags: -noThumb
 #include "include/game_common.h"
 #include "include/nitro/os/system.h"

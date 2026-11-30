@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d5da0 name=WMSP_AutoDeAuth
 // flags: -O4,s -noThumb
 //
 // API 0x22: sends a deauthentication (reason 0x13) to the station whose MAC

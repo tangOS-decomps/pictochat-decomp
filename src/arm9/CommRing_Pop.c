@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b7ec name=CommRing_Pop
 #include "include/comm_ring.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/interrupt.h"

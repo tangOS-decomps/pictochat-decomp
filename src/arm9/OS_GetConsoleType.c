@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023311d8 name=OS_GetConsoleType
 #include "include/os_console.h"
 #include "include/nitro/os/system.h"
 

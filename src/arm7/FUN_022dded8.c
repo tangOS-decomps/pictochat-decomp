@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dded8 name=FUN_022dded8
 // flags: -O4,s -noThumb
 //
 // Rewrites the trailer that sits `count` halfwords past the start of command

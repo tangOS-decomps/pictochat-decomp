@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c1c58 name=WlIntr_PreBeacon
 // flags: -O4,s -noThumb
 typedef struct WlMacStatus {
     unsigned char pad0[0x8];

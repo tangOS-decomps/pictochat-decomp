@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c2024 name=WlIntr_TxErrorCount
 // flags: -O4,s -noThumb
 //
 // Per-frame WiFi housekeeping.  Kicks the register at 0x04808010, optionally

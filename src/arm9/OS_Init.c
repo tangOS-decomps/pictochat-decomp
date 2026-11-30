@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331554 name=OS_Init
 #include "include/nitro/card/card.h"
 #include "include/nitro/ctrdg/ctrdg.h"
 #include "include/nitro/mi/memory.h"

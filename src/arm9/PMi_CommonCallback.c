@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339138 name=PMi_CommonCallback
 // PXI receive callback for PM: decodes the ARM7's reply and finishes the
 // request in flight.
 

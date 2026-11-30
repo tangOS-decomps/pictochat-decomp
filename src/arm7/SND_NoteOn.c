@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c9948 name=SND_NoteOn
 // flags: -O4,s
 //
 // Starts one note of an instrument on an allocated channel: the instrument

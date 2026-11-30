@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0264 name=Boot_CopyRegions
 // flags: -O4,s
 
 // Walks the three 16-byte region records that follow the 0xc-byte header of

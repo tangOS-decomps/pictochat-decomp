@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023391a0 name=PMi_SendPxiDataArray
 // Sends a multi-word PM message and waits for the ARM7's answer, starting
 // over until it reports success.
 

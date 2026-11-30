@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b778 name=CommRing_Release
 #include "include/comm_ring.h"
 #include "include/comm_state.h"
 

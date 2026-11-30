@@ -2,7 +2,6 @@
 
 // MSL printf: rounds a decimal's digit string to new_length digits
 // (round half to even), carrying into the exponent when needed.
-// decomp: module=unk_autoload_0 addr=0x02333980 name=round_decimal
 void round_decimal(decimal *dec, int new_length)
 {
     char c;

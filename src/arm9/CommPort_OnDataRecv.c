@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232bccc name=CommPort_OnDataRecv
 #include "include/comm_port.h"
 
 #define COMM_IND_CONNECTED    7

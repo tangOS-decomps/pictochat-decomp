@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023378e0 name=SNDi_SetPlayerParam
 #include "include/snd_command.h"
 
 // Twin of SND_PrepareSeq: the two disassemble to the same sequence of

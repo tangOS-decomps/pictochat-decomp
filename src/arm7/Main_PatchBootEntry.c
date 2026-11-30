@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0bf4 name=Main_PatchBootEntry
 // flags: -O4,s
 #include "include/nitro/os/systemCall.h"
 #include "include/os_wram_arm7.h"

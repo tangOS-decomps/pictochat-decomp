@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d991c name=WlWork_FindStation
 // flags: -O4,s -noThumb
 
 // Looks up the peer slot whose address block matches `mac`, skipping slot 0 and

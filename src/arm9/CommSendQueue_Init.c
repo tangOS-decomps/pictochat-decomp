@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c098 name=CommSendQueue_Init
 #include "include/comm_ring.h"
 #include "include/comm_send_queue.h"
 

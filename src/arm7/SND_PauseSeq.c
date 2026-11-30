@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c896c name=SND_PauseSeq
 // flags: -O4,s
 
 #pragma thumb on

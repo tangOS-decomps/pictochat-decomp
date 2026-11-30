@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da0bc name=WlWork_GetStationTxRate
 // flags: -O4,s -noThumb
 
 // Picks the transmit rate for peer table entry idx: 0x14 (2 Mbps) when its rate set has bit 1, else 0xa (1 Mbps).

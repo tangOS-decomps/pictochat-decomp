@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233648c name=G2S_GetBG0ScrPtr
 #include "include/nitro/gx/g2.h"
 
 // Sub-engine BG0 screen base: the screen-base field

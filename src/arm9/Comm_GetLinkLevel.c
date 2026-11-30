@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023299ac name=Comm_GetLinkLevel
 #include "include/comm_state.h"
 #include "include/nitro/wm/wm.h"
 

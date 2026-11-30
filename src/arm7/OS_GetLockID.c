@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4bbc name=OS_GetLockID
 // flags: -noThumb
 #include "include/nitro/os/spinlock.h"
 

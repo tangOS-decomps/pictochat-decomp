@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023271c0 name=ChatLog_StepCursor
 #include "include/chat_log.h"
 
 #pragma thumb on

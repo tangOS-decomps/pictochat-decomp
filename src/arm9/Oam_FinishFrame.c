@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320b9c name=Oam_FinishFrame
 #pragma optimize_for_size on
 #include "include/oam_buffer.h"
 #include "include/nitro/mi/memory.h"

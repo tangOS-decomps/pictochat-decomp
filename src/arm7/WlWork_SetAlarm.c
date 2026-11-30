@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8b1c name=WlWork_SetAlarm
 // flags: -noThumb
 #include "include/os_wram_arm7.h"
 #include "include/wl_work_arm7.h"

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d1320 name=WMSP_EndParent
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
 #include "include/wl_request_arm7.h"

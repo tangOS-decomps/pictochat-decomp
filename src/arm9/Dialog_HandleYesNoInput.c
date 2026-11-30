@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322104 name=Dialog_HandleYesNoInput
 #pragma optimize_for_size on
 #include "include/dialog.h"
 #include "include/draw_canvas.h"

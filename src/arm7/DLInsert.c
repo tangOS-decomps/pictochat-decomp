@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5bd8 name=DLInsert
 // flags: -O4,s -noThumb
 
 // Free-list insert with coalescing. Walks the address-ordered list to find the

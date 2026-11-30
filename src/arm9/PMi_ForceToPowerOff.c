@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023393b0 name=PMi_ForceToPowerOff
 // One synchronous power-off attempt. The wait has to pump the PXI FIFO
 // even with interrupts masked, so swap in that wait method for the call.
 

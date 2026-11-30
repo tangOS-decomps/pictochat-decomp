@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8ac0 name=SND_InvalidateSeq
 // flags: -O4,s
 
 // Stops every active player that has a track reading sequence data in [start, end].

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b95c name=CommPort_CanSend
 #include "include/comm_port.h"
 
 BOOL CommPort_CanSend(void)

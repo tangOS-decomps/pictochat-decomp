@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d6f2c name=WlParam_SetEnableChannel
 // flags: -O4,s -noThumb
 //
 // Records a requested channel mask. Rejects a mask with no bit in 0x7ffe with

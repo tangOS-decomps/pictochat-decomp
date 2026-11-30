@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322c00 name=Clock_GetDate
 #include "include/clock.h"
 
 #pragma optimize_for_size on

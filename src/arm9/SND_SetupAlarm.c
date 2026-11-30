@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023377f4 name=SND_SetupAlarm
 #include "include/snd_command.h"
 
 #pragma thumb on

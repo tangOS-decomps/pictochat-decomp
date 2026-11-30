@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233946c name=PMi_SaveAndStopDma
 // Before sleep: remember each DMA channel's control word, then let every
 // channel finish (or stop the repeating ones) so nothing runs while asleep.
 

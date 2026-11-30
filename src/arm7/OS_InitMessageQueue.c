@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5688 name=OS_InitMessageQueue
 // flags: -O4,s -noThumb
 
 #include "include/nitro/os/message.h"

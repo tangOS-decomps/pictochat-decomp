@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02334b20 name=__str2dec
 #include "include/msl_decimal.h"
 
 // Builds a decimal from a string of digit characters, rounding to SIGDIGLEN

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322c20 name=Fade_StartFromWhite
 #include "include/screen_fade.h"
 
 #pragma optimize_for_size on

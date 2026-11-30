@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232228c name=ButtonBar_Draw
 #pragma optimize_for_size on
 #include "include/button_bar.h"
 #include "include/oam_buffer.h"

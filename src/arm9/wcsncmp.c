@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02334680 name=wcsncmp
 #include "include/msl_string.h"
 
 int wcsncmp(const wchar_t *s1, const wchar_t *s2, size_t n)

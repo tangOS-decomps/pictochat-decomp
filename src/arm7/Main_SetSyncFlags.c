@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0a60 name=Main_SetSyncFlags
 // flags: -O4,s
 
 // ORs bits into the ARM9/ARM7 handshake word at 0x02fff890 while holding

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c781c name=SND_SetChannelTimer
 // flags: -O4,s
 
 #pragma thumb on

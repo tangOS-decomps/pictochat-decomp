@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d3210 name=WMSP_ReplyEndMPError
 // flags: -noThumb
 #include "include/nitro/wm/wm_sp.h"
 #include "include/os_wram_arm7.h"

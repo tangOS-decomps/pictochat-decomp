@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e514 name=NNSi_FndRecycleRegion
 #include "include/nns_fnd.h"
 
 // Returns a freed region to the free list, merging it with the free blocks

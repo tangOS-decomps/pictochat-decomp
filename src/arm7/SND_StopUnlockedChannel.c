@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c83dc name=SND_StopUnlockedChannel
 // flags: -O4,s
 // THUMB (the nominal size 0x70 is a multiple of 4, but this really is Thumb).
 // NOTE: verify with --size 0x78, not the nominal 0x70 - the stated size

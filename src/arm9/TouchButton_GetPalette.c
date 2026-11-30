@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023213e8 name=TouchButton_GetPalette
 #pragma optimize_for_size on
 #include "include/touch_button.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4a9c name=OSi_DoTryLockByWord
 // flags: -O4,s -noThumb
 #include "include/nitro/mi/swap.h"
 #include "include/nitro/os/interrupt.h"

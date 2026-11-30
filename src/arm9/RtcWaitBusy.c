@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339e54 name=RtcWaitBusy
 // flags: -noThumb
 // Spins until the pending RTC request has finished. Hand-written ARM in the
 // SDK (a plain loop on rtcWork.lock).

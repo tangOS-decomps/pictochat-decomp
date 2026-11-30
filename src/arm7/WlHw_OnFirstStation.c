@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7f1c name=WlHw_OnFirstStation
 // flags: -O4,s -noThumb
 
 // Run by WlWork_AllocAid when the first station gets an AID: clears the flag

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c0dc name=CommSendQueue_IsIdle
 #include "include/comm_send_queue.h"
 
 /* TRUE when nothing is queued and no send is in flight. */

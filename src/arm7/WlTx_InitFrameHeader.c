@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dffc4 name=WlTx_InitFrameHeader
 // flags: -O4,s -noThumb
 //
 // Zeroes the 0x2c-byte record at `p`, stamps its +0x10 halfword with the

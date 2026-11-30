@@ -16,7 +16,6 @@ extern CARDiCommandBlock G_023c0b40;
 
 // Points the shared command block at its buffer, clears and flushes it, then
 // installs the PXI receive handler for the card tag.
-// decomp: module=unk_autoload_0 addr=0x02332394 name=CARDi_InitCommand
 void CARDi_InitCommand(void)
 {
     CARDiCommon *cmn = CARDi_COMMON;

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a8a0 name=CommLink_OnPeerTableSent
 #include "include/comm_link.h"
 
 void CommLink_OnPeerTableSent(void *arg)

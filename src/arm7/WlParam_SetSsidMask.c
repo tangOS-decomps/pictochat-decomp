@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d729c name=WlParam_SetSsidMask
 // flags: -O4,s -noThumb
 
 // Copies 16 halfwords from `src` into the 32-byte field at +0x384 of the ARM7

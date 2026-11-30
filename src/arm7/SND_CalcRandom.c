@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7af4 name=SND_CalcRandom
 // NOTE: verify with --size 0x24, not the batch's 0x18 - the ROM's own 3
 // trailing literal-pool words (seed pointer, multiplier, increment) sit
 // right after `bx lr` and are part of the function's true byte range

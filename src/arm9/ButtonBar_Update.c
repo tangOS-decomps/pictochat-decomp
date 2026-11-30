@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232234c name=ButtonBar_Update
 #pragma optimize_for_size on
 #include "include/button_bar.h"
 #include "include/text_sprite.h"

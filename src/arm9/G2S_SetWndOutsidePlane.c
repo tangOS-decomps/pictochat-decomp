@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02328d60 name=G2S_SetWndOutsidePlane
 #include "include/nitro/gx/g2.h"
 
 void G2S_SetWndOutsidePlane(int value, BOOL flag) {

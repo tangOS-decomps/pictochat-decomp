@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337cac name=SND_GetCurrentCommandTag
 // The tag the next flush will carry, or the last finished one when nothing
 // is reserved.
 

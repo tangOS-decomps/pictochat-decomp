@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d188c name=FUN_022d188c
 // flags: -noThumb
 
 // Folds `v` into the 16-bit checksum at 0x02ffff98: XOR with the old value

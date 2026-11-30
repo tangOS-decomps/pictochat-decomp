@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c8c0 name=WM_SetPortCallback
 #pragma thumb on
 #include "include/wm_work.h"
 #include "include/nitro/mi/memory.h"

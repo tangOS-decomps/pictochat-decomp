@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02325278 name=Input_GetPressedOrRepeated
 #include "include/repeat_timer.h"
 
 #pragma optimize_for_size on

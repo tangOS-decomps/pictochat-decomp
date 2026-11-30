@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023257b4 name=DrawCanvas_OverlayPixels
 #include "include/draw_canvas.h"
 #include "include/nitro/os/cache.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8a34 name=SND_SetTrackMute
 // flags: -O4,s
 
 #pragma thumb on

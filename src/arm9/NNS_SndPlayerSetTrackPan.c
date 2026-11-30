@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ea00 name=NNS_SndPlayerSetTrackPan
 #pragma thumb on
 #include "include/nns_snd.h"
 

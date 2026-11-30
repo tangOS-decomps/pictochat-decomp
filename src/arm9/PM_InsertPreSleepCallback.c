@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339878 name=PM_InsertPreSleepCallback
 // Adds a pre-sleep callback at the given priority (lower runs first).
 
 #include "include/pm.h"

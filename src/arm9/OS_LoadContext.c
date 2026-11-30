@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331194 name=OS_LoadContext
 #include "include/nitro/os/context.h"
 
 asm void OS_LoadContext(OSContext *context)

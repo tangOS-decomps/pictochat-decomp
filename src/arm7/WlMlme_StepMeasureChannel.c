@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022db874 name=WlMlme_StepMeasureChannel
 // flags: -O4,s -noThumb
 //
 // Worker for a measure-channel request (task (2,5), started by

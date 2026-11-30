@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023376b4 name=MI_SwapWord
 // flags: -noThumb
 #include "include/nitro/mi/swap.h"
 

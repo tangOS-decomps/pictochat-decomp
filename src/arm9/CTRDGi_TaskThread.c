@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332c74 name=CTRDGi_TaskThread
 #include "include/ctrdg_common.h"
 #include "include/nitro/ctrdg/ctrdg.h"
 #include "include/nitro/mi/memory.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023234d0 name=Keyboard_BuildCharacters
 #include "include/game_common.h"
 #include "include/nitro/mi/memory.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233895c name=FSi_SendCommand
 // Queues `command` on `file` behind any commands already pending on its
 // archive. A blocking caller runs it to completion here; otherwise the queue
 // is kicked and the command finishes asynchronously.

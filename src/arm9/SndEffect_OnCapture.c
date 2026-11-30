@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330248 name=SndEffect_OnCapture
 #include "include/snd_effect.h"
 #include "include/nitro/os/cache.h"
 

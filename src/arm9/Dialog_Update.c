@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322004 name=Dialog_Update
 #pragma optimize_for_size on
 #include "include/dialog.h"
 #include "include/button_bar.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e298 name=NNSi_FndInsertMBlock
 #include "include/nns_fnd.h"
 
 // Links target in after prev, or at the head when prev is NULL.

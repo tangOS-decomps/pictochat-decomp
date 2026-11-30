@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c76b8 name=SND_SetupChannelPsg
 // flags: -O4,s
 
 #pragma thumb on

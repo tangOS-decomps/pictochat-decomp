@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339374 name=PM_SetBackLight
 // Synchronous PM_SetBackLightAsync.
 
 #include "include/pm.h"

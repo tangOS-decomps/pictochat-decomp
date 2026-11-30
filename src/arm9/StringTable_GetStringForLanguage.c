@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02321d20 name=StringTable_GetStringForLanguage
 #pragma optimize_for_size on
 #include "include/game_common.h"
 #include "include/string_table.h"

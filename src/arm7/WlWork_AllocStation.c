@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d99c4 name=WlWork_AllocStation
 // flags: -O4,s -noThumb
 // size: 0x140 - the nominal 0x13c excludes the trailing pool word (0x0380fff4).
 

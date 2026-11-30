@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8d6c name=WlMem_ReadByte
 // flags: -noThumb
 #include "include/wl_work_arm7.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e2b8 name=NNSi_FndInitMBlock
 #include "include/nns_fnd.h"
 
 NNSiFndExpHeapMBlockHead *NNSi_FndInitMBlock(const NNSiMemRegion *region, u16 signature)

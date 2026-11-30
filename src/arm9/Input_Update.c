@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023211b4 name=Input_Update
 #pragma optimize_for_size on
 #include "include/input.h"
 #include "include/nitro/spi/tp.h"

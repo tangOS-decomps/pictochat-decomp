@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ea14 name=NNSi_SndPlayerSetSeqArcNo
 #include "include/nns_snd.h"
 
 void NNSi_SndPlayerSetSeqArcNo(NNSSndHandle *handle, int seqArcNo, int index)

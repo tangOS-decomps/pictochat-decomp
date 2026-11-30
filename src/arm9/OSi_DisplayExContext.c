@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331b6c name=OSi_DisplayExContext
 // CP15 MPU switches (named in their own files).
 #include "include/os_exception.h"
 #include "include/nitro/os/context.h"

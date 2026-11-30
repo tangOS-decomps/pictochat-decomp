@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022e0078 name=WlIe_WriteSsid
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
 

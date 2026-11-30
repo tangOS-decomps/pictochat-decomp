@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337e88 name=SNDi_CallAlarmHandler
 // The low byte is the alarm number, the next byte the id it was armed with;
 // a stale id means the alarm was re-armed or stopped since.
 

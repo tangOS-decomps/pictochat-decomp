@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330944 name=OSi_DoUnlockByWord
 #include "include/os_spinlock.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/spinlock.h"

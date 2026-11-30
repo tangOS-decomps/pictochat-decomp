@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339084 name=PMi_ForceWaitBusy
 // Wait used while forcing power-off: also pumps the PXI FIFO whenever
 // interrupts are masked, since the reply could never arrive otherwise.
 

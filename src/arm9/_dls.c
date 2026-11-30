@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02335abc name=_dls
 // flags: -noThumb
 #include "include/nds/types.h"
 // Soft-float double compare: returns a < b. A NaN operand returns 0 with the

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339908 name=RTC_Init
 // One-time setup: clear the request state and hook PXI tag 5 once the
 // ARM7 side is listening.
 

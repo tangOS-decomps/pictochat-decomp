@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3a88 name=WlRx_InitBuffer
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
 #include "include/nitro/mi/memory.h"

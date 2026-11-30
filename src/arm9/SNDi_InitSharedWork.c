@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337f04 name=SNDi_InitSharedWork
 // Clears the block shared with the ARM7 and flushes it out of the data cache.
 
 #include "include/snd_command.h"

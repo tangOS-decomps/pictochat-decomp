@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6054 name=OSi_SetExContext
 // flags: -noThumb
 #include "include/nitro/os/context.h"
 

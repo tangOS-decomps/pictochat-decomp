@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332188 name=OS_GetMacAddress
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/system.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d77b8 name=WlParam_SetListenInterval
 // flags: -O4,s -noThumb
 
 // Stores a 1..255 listen interval into +0x3b4 of the ARM7 state block.

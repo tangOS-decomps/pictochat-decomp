@@ -1,5 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023381ac name=SND_SetWaveDataAddress
-
 #include "include/snd_bank.h"
 #include "include/nitro/os/cache.h"
 #include "include/nitro/snd/snd.h"

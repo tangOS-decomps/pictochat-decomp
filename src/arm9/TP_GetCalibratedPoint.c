@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338f74 name=TP_GetCalibratedPoint
 // Converts a raw touch sample to screen pixels with the installed
 // calibration, clamping to the 256x192 screen. Copies as-is when there is none.
 

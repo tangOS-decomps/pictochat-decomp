@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8dcc name=SndSeq_FreeTrackChannels
 // flags: -O4,s -thumb
 #include "include/snd_seq_player_arm7.h"
 

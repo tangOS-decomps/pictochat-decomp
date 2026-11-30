@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0468 name=Reset_DoBoot
 // flags: -noThumb
 
 // HAND-ASM PRIMITIVE: the reset handshake. Steps the PXI sync value with the

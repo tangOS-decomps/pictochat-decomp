@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232fd24 name=NNSi_SndArcLoadWaves
 #include "include/nns_sndarc.h"
 
 // Loads, one by one, every wave of the archive in bank slot "slot" that one

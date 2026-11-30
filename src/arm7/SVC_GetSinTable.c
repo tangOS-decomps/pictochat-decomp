@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3d94 name=SVC_GetSinTable
 // flags: -O4,s
 
 // HAND-ASM PRIMITIVE: BIOS call 0x1a (GetSineTable).

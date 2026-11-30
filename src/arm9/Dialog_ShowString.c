@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02321f9c name=Dialog_ShowString
 #pragma optimize_for_size on
 #include "include/dialog.h"
 #include "include/text_sprite.h"

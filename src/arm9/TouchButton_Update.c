@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02321328 name=TouchButton_Update
 #pragma optimize_for_size on
 #include "include/touch_button.h"
 #include "include/input.h"

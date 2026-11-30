@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232d098 name=WM_SetGameInfo
 #pragma thumb on
 #include "include/wm_work.h"
 #include "include/nitro/mi/memory.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ed58 name=NNSi_SndInsertPrioList
 #include "include/nns_snd.h"
 
 // Keeps the priority list sorted, lowest first (the first to be bumped).

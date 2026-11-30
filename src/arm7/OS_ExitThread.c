@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5140 name=OS_ExitThread
 // flags: -O4,s -noThumb
 
 // Ends the calling thread with interrupts left disabled.

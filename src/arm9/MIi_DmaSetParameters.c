@@ -1,4 +1,3 @@
-// decomp: module=itcm addr=0x01ff81b4 name=MIi_DmaSetParameters
 #include "include/nds/types.h"
 #include "include/nitro/mi/dma.h"
 #include "include/nitro/os/interrupt.h"

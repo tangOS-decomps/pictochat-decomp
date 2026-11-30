@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331218 name=OS_IsRunOnDebugger
 #include "include/os_console.h"
 #include "include/nitro/os/system.h"
 

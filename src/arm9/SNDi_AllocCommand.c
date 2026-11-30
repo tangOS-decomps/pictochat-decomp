@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337dd8 name=SNDi_AllocCommand
 // Pops one command off the free list, or returns NULL when it is empty.
 
 #include "include/snd_command.h"

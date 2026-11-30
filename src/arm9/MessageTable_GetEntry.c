@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232dfa8 name=MessageTable_GetEntry
 #include "include/message_table.h"
 
 // Entry id of the table, or NULL when id is out of range.

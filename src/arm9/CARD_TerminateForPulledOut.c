@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023326f0 name=CARD_TerminateForPulledOut
 #include "include/nds/types.h"
 #include "include/nitro/card/card.h"
 #include "include/nitro/mi/dma.h"

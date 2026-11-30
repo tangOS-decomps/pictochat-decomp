@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e958 name=NNS_SndPlayerStopSeqAll
 #include "include/nns_snd.h"
 
 void NNS_SndPlayerStopSeqAll(int fadeFrame)

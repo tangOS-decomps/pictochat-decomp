@@ -21,7 +21,6 @@ static const wchar_t empty_wstring[1] = { 0 };
 // MSL printf engine: walks the format string, writes literal runs through
 // WriteProc, and formats each conversion into a local buffer.
 // Returns the number of characters written, or -1 if WriteProc fails.
-// decomp: module=unk_autoload_0 addr=0x02333f20 name=__pformatter
 int __pformatter(__OutputProc WriteProc, void *WriteProcArg, const char *format_str, va_list arg)
 {
     int num_chars, chars_written;

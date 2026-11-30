@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e0ac name=NNS_FndAppendListObject
 #include "include/nns_fnd.h"
 
 void NNS_FndAppendListObject(NNSFndList *list, void *object)

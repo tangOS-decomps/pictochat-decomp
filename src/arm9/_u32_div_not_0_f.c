@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336020 name=_u32_div_not_0_f
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: Metrowerks runtime unsigned 32-bit divide for a divisor
 // already known to be non-zero (_u32_div_f tests for zero and falls through to

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c884 name=WMi_RegisterExitCallback
 #include "include/wm_system.h"
 #include "include/nitro/spi/pm.h"
 #include "include/nitro/wm/wm.h"

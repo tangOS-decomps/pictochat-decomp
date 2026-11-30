@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3638 name=WlTx_KickQueues
 // flags: -O4,s -noThumb
 
 // Restarts transmission: with the listen counter at zero and queue 2 holding

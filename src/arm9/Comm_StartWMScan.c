@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a0b8 name=Comm_StartWMScan
 #include "include/comm_state.h"
 #include "include/nitro/wm/wm.h"
 

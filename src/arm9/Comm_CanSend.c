@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329228 name=Comm_CanSend
 #include "include/game_common.h"
 #include "include/comm_port.h"
 

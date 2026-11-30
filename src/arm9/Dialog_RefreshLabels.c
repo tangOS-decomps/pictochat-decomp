@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023221b0 name=Dialog_RefreshLabels
 #pragma optimize_for_size on
 #include "include/dialog.h"
 #include "include/text_sprite.h"

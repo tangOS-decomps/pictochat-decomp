@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d803c name=WlHw_SetAid
 // flags: -O4,s -noThumb
 
 // Records the association ID at +0x3ae and loads it into W_AID_FULL

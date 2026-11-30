@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023292e4 name=Greeting_Show
 #include "include/clock.h"
 #include "include/chat_scene.h"
 #include "include/TextLayoutEngine.h"

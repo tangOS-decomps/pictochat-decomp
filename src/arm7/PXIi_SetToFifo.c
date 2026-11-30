@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7428 name=PXIi_SetToFifo
 // flags: -O4,s
 #include "include/nitro/pxi/fifo.h"
 #include "include/os_wram_arm7.h"

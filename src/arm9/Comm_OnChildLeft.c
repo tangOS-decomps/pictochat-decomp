@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ac1c name=Comm_OnChildLeft
 #include "include/comm_link.h"
 #include "include/comm_port.h"
 

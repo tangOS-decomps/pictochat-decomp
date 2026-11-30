@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232fe40 name=NNS_SndArcPlayerStartSeqArcEx
 #include "include/nns_sndarc.h"
 
 // Like NNS_SndArcPlayerStartSeqArc, but a playerNo, bankNo or playerPrio of

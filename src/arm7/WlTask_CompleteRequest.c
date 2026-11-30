@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dbb30 name=WlTask_CompleteRequest
 // flags: -O4,s -noThumb
 #include "include/os_wram_arm7.h"
 

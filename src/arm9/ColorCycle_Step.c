@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322cd8 name=ColorCycle_Step
 #include "include/screen_fade.h"
 #include "include/msl_printf.h"
 

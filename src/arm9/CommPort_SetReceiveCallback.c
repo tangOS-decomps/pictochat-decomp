@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b9cc name=CommPort_SetReceiveCallback
 #include "include/comm_port.h"
 #include "include/nitro/os/interrupt.h"
 

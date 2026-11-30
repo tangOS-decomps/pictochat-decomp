@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c9a24 name=SND_SetPlayerLocalVariable
 // flags: -O4,s
 #include "include/snd_seq_player_arm7.h"
 

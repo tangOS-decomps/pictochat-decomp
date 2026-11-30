@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023276d8 name=SubTextSlot_DrawAll
 #include "include/name_tag_cache.h"
 #include "include/oam_buffer.h"
 #include "include/sprite_anim.h"

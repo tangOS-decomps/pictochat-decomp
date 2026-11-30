@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329a3c name=Comm_GetBeaconMemberCount
 #include "include/game_common.h"
 #include "include/nitro/mi/memory.h"
 

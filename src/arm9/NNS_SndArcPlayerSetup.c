@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232fd90 name=NNS_SndArcPlayerSetup
 #include "include/nns_sndarc.h"
 
 BOOL NNS_SndArcPlayerSetup(NNSSndHeapHandle heap)

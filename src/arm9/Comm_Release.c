@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023298a0 name=Comm_Release
 #include "include/comm_link.h"
 #include "include/comm_channel.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023292b8 name=Comm_GetPeerPayload
 #include "include/game_common.h"
 #include "include/comm_queue.h"
 #include "include/comm_state.h"

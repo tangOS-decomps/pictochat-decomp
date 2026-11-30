@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023349a4 name=__ull2dec
 #include "include/msl_decimal.h"
 
 // Converts an unsigned 64-bit integer to decimal digits.

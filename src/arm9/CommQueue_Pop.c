@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329570 name=CommQueue_Pop
 #include "include/comm_queue.h"
 
 #pragma optimize_for_size on

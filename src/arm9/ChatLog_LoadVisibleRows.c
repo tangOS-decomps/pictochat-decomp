@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023272c8 name=ChatLog_LoadVisibleRows
 #include "include/chat_log.h"
 #include "include/nitro/gx/g2.h"
 #include "include/nitro/gx/gx_load.h"

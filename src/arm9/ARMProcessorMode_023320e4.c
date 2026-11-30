@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023320e4 name=ARMProcessorMode
 // Cross-matched from sm64ds-decomp (https://github.com/tangosdev/sm64ds-decomp),
 // src/ARMProcessorMode.c. Compiles byte-identical here too (verified: tools/match.py
 // --func ARMProcessorMode --addr 0x023320e4 --size 0xc --module unk_autoload_0

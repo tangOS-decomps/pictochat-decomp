@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023391f4 name=PMi_SendSleepStart
 // Puts the system to sleep: syncs with the ARM7, turns the LCDs off and
 // hands it the wake-up trigger and key pattern.
 

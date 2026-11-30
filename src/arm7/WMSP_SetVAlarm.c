@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d3be8 name=WMSP_SetVAlarm
 // flags: -O4,s -noThumb
 //
 // Re-arms the WM V-alarm for the current mode (status->mode): mode 1 and

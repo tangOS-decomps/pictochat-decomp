@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331ef0 name=OS_CancelAlarm
 #include "include/os_alarm.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/interrupt.h"

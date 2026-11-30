@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233465c name=wcscat
 #include "include/msl_string.h"
 
 wchar_t *wcscat(wchar_t *dst, const wchar_t *src)

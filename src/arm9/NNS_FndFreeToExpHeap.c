@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e5e8 name=NNS_FndFreeToExpHeap
 #include "include/nns_fnd.h"
 
 void NNS_FndFreeToExpHeap(NNSiFndHeapHead *heap, void *memBlock)

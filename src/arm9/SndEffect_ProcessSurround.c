@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233029c name=SndEffect_ProcessSurround
 #include "include/snd_effect.h"
 
 #define SAMPLE_MIN (-0x8000)

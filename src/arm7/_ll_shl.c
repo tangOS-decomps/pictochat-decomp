@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3fe4 name=_ll_shl
 // flags: -noThumb
 
 // HAND-ASM PRIMITIVE: Metrowerks runtime 64-bit shift left (r0:r1 by r2 & 63).

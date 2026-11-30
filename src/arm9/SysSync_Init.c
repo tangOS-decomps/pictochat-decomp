@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232d108 name=SysSync_Init
 #pragma thumb on
 #include "include/sys_sync.h"
 #include "include/nitro/mi/wram.h"

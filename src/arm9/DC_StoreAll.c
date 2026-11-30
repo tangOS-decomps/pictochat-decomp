@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233146c name=DC_StoreAll
 #include "include/sys_sync.h"
 #include "include/nitro/os/cache.h"
 asm void DC_StoreAll(void){

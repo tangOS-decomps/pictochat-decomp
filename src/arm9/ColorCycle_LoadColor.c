@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02328e04 name=ColorCycle_LoadColor
 #include "include/screen_fade.h"
 #pragma thumb on
 extern void FUN_02336881(unsigned short *, int, int);

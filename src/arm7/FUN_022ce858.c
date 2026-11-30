@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022ce858 name=FUN_022ce858
 #include "include/wm_sp_arm7.h"
 
 // Sets mp_parentSize without touching the maximums.

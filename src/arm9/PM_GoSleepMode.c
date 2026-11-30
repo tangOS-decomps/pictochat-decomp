@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023394e4 name=PM_GoSleepMode
 // Puts the system to sleep until one of the wake-up triggers fires, then
 // brings the screens, IRQ state and DMA-free display back as they were.
 // If the game card was pulled while asleep the system powers off instead.

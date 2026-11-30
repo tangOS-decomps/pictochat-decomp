@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7144 name=WlParam_SetBeaconType
 // flags: -noThumb
 
 // Sets bit 0 of the mode word at +0x33a of the ARM7 state block from `v`,

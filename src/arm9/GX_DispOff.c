@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336334 name=GX_DispOff
 // Turns the display off: parks the two-bit display mode from DISPCNT so
 // GX_DispOn can restore it, clears it there, and tail-calls PMi_MarkLCDOn.
 

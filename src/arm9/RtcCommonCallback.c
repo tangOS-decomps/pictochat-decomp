@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339ae4 name=RtcCommonCallback
 // PXI receive callback for the RTC: converts the raw registers the ARM7 read
 // into the caller's buffers, runs the second step of two-step sequences, and
 // finishes the request.

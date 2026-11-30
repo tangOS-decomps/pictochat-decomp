@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a824 name=CommLink_SendPeerTable
 #include "include/comm_link.h"
 #include "include/comm_send_queue.h"
 #include "include/nitro/mi/memory.h"

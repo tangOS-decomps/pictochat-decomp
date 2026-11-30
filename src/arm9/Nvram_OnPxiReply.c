@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232d9dc name=Nvram_OnPxiReply
 #pragma thumb on
 #include "include/nvram.h"
 

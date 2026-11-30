@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a064 name=Comm_FindHost
 #include "include/comm_channel.h"
 
 

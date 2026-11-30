@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6d98 name=OS_GetProcMode
 // Cross-matched from sm64ds-decomp (https://github.com/tangosdev/sm64ds-decomp),
 // src/OS_GetProcMode.c (named OS_GetProcMode there). Compiles byte-identical here too (verified: tools/match.py
 // --func OS_GetProcMode --addr 0x022c6d98 --size 0xc --module arm7

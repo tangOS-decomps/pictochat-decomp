@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a57c name=Comm_SetupParentParam
 #include "include/comm_link.h"
 #include "include/nitro/mi/memory.h"
 

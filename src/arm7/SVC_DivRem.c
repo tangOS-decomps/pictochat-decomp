@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3d62 name=SVC_DivRem
 // flags: -O4,s
 
 // HAND-ASM PRIMITIVE: BIOS call 9 (Div), returns the remainder.

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02328d08 name=SubScreen_SetDimmed
 #include "include/game_common.h"
 #include "include/nitro/gx/g2.h"
 #include "include/chat_scene.h"

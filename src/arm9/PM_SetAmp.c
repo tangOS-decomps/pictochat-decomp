@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023393f0 name=PM_SetAmp
 // Switches the speaker amp. Only sent while the LCDs are powered; the
 // setting is otherwise applied when they come back on.
 

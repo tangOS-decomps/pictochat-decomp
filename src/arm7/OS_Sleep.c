@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c544c name=OS_Sleep
 // flags: -O4,s -noThumb
 
 // Sleeps the current thread for msec milliseconds on a one-shot alarm.

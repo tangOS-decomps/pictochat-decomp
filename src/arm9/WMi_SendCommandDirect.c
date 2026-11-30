@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c484 name=WMi_SendCommandDirect
 #include "include/wm_system.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/cache.h"

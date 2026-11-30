@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329e4c name=Comm_RunPhase
 #include "include/comm_channel.h"
 
 void Comm_EndWMScan(void);

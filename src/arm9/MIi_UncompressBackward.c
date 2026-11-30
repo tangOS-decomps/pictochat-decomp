@@ -1,4 +1,3 @@
-// decomp: module=main addr=0x02000d50 name=MIi_UncompressBackward
 // Backward in-place LZ77 decompressor that crt0 runs over the compressed static module,
 // flushing the unpacked range from the data cache when done.
 #include "include/nitro/mi/memory.h"

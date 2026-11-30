@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337dc0 name=SNDi_RequestCommandProc
 // An empty sound message asks the ARM7 to process its command queue now.
 
 #include "include/pxi_fifo.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02335dec name=_ll_mul
 // flags: -noThumb
 #include "include/nds/types.h"
 // Compiler-runtime 64x64 multiply (low 64 bits); mwcc calls it for both

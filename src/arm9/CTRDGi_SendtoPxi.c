@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332934 name=CTRDGi_SendtoPxi
 #include "include/nds/types.h"
 #include "include/nitro/ctrdg/ctrdg.h"
 #include "include/nitro/os/systemCall.h"

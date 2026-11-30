@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6168 name=OS_InitTick
 // flags: -O4,s -noThumb
 // size: 0x7c - 0x70 of code plus three trailing pool words.
 #include "include/nitro/os/interrupt.h"

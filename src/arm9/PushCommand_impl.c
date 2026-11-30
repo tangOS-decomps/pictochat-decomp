@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337930 name=PushCommand_impl
 // verify: python tools/match.py --c src/arm9/PushCommand_impl.c --func PushCommand_impl --addr 0x02337930 --size 0x26 --module unk_autoload_0 --version 2.0/sp1
 #include "include/snd_command.h"
 

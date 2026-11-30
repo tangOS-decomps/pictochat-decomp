@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e9b8 name=NNS_SndPlayerMoveVolume
 #include "include/nns_snd.h"
 
 // Ramps the volume to targetVolume over frames (ignored while fading out).

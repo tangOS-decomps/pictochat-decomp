@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da290 name=WlWork_TickStationTimeouts
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
 #include "include/os_wram_arm7.h"

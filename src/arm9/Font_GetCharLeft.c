@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232df14 name=Font_GetCharLeft
 #pragma thumb on
 #include "include/font.h"
 

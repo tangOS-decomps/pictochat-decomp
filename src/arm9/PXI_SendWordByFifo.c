@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233831c name=PXI_SendWordByFifo
 // Packs tag, error flag and 26 bits of data into one FIFO word and sends it.
 
 #include "include/pxi_fifo.h"

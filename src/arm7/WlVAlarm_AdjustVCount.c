@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d3dfc name=WlVAlarm_AdjustVCount
 // flags: -O4,s -noThumb
 //
 // Beacon/V-blank clock skew corrector. While the scanline counter is inside

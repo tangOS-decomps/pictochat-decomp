@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232db10 name=FontCanvas_Init
 #pragma thumb on
 #include "include/font.h"
 

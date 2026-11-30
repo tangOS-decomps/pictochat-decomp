@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d73dc name=WlParam_SetMainAntenna
 // flags: -noThumb
 
 // Sets bit 3 of the mode word at +0x33a of the ARM7 state block - the

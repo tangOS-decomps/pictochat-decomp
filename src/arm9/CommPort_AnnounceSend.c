@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232bcfc name=CommPort_AnnounceSend
 #include "include/comm_ring.h"
 #include "include/comm_link.h"
 #include "include/comm_port.h"

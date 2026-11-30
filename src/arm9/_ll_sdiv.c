@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02335bf4 name=_ll_sdiv
 // flags: -noThumb
 #include "include/nds/types.h"
 #include "include/os_message.h"

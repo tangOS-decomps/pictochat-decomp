@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6ce8 name=OSi_UpdateVFrame
 // flags: -O4,s -noThumb
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/system.h"

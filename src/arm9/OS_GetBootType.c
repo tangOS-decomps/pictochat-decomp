@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332120 name=OS_GetBootType
 #include "include/nitro/os/system.h"
 
 #pragma thumb on

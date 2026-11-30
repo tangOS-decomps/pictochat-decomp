@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02335b58 name=_deq
 // flags: -noThumb
 #include "include/nds/types.h"
 // Soft-float double compare: returns a == b, treating +0 and -0 as equal.

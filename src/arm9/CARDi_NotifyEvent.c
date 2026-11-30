@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023323c4 name=CARDi_NotifyEvent
 #include "include/card_common.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/card_pullout.h"

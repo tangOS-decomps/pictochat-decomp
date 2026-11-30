@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02327874 name=ChatSound_Init
 #include "include/nitro/mi/memory.h"
 #include "include/melody.h"
 #include "include/pen_sound.h"

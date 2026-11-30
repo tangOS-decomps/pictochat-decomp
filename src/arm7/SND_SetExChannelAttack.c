@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8238 name=SND_SetExChannelAttack
 #include "include/nitro/snd/snd.h"
 
 // Stores a remapped attack rate: below 0x6d the value is complemented

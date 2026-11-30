@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c565c name=OS_LoadContext
 // flags: -O4,s -noThumb
 //
 // Exception-return / context-restore primitive.  Takes the saved context block

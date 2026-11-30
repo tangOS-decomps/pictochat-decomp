@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dade0 name=WlMlme_ReAssoc
 // flags: -O4,s -noThumb
 //
 // MLME reassociate request (command 0x60): the same checks as WlMlme_Assoc,

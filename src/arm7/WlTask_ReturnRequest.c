@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c1608 name=WlTask_ReturnRequest
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x88, not the nominal 0x84 - the stated size
 // excludes this function's own trailing literal pool word.

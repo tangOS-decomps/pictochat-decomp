@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8dbc name=WlRand_SetSeed
 // flags: -O4,s -noThumb
 
 // Seeds the pseudo-random generator kept at +0x5f0 of the ARM7 state block

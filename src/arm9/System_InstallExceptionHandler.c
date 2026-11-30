@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322d8c name=System_InstallExceptionHandler
 #include "include/game_common.h"
 #include "include/nitro/os/cache.h"
 #include "include/nitro/os/exception.h"

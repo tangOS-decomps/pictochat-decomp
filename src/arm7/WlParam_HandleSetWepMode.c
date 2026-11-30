@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dc2e0 name=WlParam_HandleSetWepMode
 // flags: -O4,s -noThumb
 
 // Parameter request handler: stamps 1 into the reply's length halfword and

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338908 name=FSi_ExecuteSyncCommand
 // A blocking caller sleeps until its command reaches the front of the queue,
 // runs it on its own thread, then hands the queue on.
 

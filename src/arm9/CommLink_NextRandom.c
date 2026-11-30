@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a4c8 name=CommLink_NextRandom
 #include "include/comm_link.h"
 
 #define RAND_MULTIPLIER 0x5eedf715

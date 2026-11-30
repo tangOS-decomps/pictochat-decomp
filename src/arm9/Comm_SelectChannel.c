@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329d44 name=Comm_SelectChannel
 #include "include/comm_link.h"
 #include "include/comm_channel.h"
 #include "include/nitro/wm/wm.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336310 name=GX_VBlankIntr
 #include "include/nitro/gx/gx.h"
 
 #pragma thumb on

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331aec name=OSi_SetExContext
 // Exception context buffer (OSi_ExContext).
 #include "include/nitro/os/context.h"
 #include "include/os_exception.h"

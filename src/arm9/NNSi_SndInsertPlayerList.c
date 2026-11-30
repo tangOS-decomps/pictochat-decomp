@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ed20 name=NNSi_SndInsertPlayerList
 #include "include/nns_snd.h"
 
 // Keeps the player list sorted by priority, lowest first.

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332d10 name=SVC_WaitByLoop
 #include "include/nitro/os/systemCall.h"
 
 #pragma thumb on

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233016c name=SndEffect_Start
 #include "include/snd_effect.h"
 
 

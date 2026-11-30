@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d69d0 name=WlWork_Reset
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
 

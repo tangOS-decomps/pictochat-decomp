@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6e94 name=OS_Terminate
 // flags: -noThumb
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/system.h"

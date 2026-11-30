@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232fc34 name=NNSi_SndArcWaveArcDisposeCallback
 #include "include/nns_sndarc.h"
 
 void NNSi_SndArcWaveArcDisposeCallback(void *mem, u32 size, u32 data1, u32 data2)

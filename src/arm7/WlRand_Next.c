@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8dd4 name=WlRand_Next
 // flags: -O4,s -noThumb
 
 // Steps the 16-bit linear congruential generator at +0x5f0 of the ARM7 state

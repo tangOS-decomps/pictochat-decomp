@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338df8 name=TP_CalcCalibrateParam
 // Derives a calibration from two touched reference points: the screen
 // distance between them over the raw distance gives the dot size, and the
 // midpoint gives the origin. Returns 1 if any input or result is out of range.

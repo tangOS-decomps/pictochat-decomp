@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3d56 name=SVC_SoundBiasReset
 // flags: -O4,s
 #include "include/nitro/os/systemCall.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336574 name=G2S_GetBG2ScrPtr
 #pragma thumb on
 #include "include/nds/types.h"
 #include "include/nitro/gx/g2.h"

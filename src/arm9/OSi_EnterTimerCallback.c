@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330784 name=OSi_EnterTimerCallback
 #include "include/os_irq.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/tick.h"

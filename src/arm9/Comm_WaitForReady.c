@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023298d8 name=Comm_WaitForReady
 #include "include/comm_state.h"
 #include "include/nitro/os/tick.h"
 

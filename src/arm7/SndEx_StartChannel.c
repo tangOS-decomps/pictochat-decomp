@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c864c name=SndEx_StartChannel
 #include "include/snd_exchannel_arm7.h"
 
 // Starts the attack phase and the LFO from zero; the channel goes live on the

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233142c name=OSi_EnqueueTail
 #include "include/os_thread.h"
 #include "include/nitro/os/system.h"
 #include "include/nitro/os/mutex.h"

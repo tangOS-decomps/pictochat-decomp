@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7564 name=SND_Enable
 // flags: -O4,s
 #include "include/nitro/snd/snd.h"
 

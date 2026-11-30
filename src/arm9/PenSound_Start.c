@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023278ac name=PenSound_Start
 #include "include/pen_sound.h"
 
 #pragma thumb on

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02327b54 name=DrawCanvas_SetupScreen
 #include "include/chat_scene.h"
 #include "include/draw_canvas.h"
 #include "include/keyboard.h"

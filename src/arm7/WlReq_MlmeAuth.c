@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022cff88 name=WlReq_MlmeAuth
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 #include "include/os_wram_arm7.h"

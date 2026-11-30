@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c678c name=OS_InitVAlarm
 // flags: -O4,s -noThumb
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/valarm.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e680 name=NNSi_FndFrmAllocFromTail
 #include "include/nns_fnd.h"
 
 void *NNSi_FndFrmAllocFromTail(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment)

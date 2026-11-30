@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a18c name=Comm_OnScanEnd
 #include "include/comm_channel.h"
 #include "include/comm_state.h"
 

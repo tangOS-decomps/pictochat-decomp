@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023201fc name=Boot_ApplyScreenSettingsStep
 #include "include/nds/types.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/spi/pm.h"

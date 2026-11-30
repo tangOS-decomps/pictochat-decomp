@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02327e80 name=ChatScene_Update
 #include "include/chat_scene.h"
 #include "include/chat_log.h"
 #include "include/name_tag_cache.h"

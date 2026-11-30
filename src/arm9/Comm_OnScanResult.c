@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329ed0 name=Comm_OnScanResult
 #include "include/comm_channel.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/alarm.h"

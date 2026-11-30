@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02334a18 name=__timesdec
 #include "include/msl_decimal.h"
 
 // result = x * y, long multiplication on the digit strings.

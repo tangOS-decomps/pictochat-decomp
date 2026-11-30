@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322b90 name=System_UpdateFrame
 #include "include/system_state.h"
 
 #pragma optimize_for_size on

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329144 name=Comm_SendDrawing
 #include "include/comm_queue.h"
 #include "include/repeat_timer.h"
 #include "include/comm_port.h"

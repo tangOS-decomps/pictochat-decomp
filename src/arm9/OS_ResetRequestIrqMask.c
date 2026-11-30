@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233081c name=OS_ResetRequestIrqMask
 #include "include/os_irq.h"
 #include "include/nitro/os/interrupt.h"
 

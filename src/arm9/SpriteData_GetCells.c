@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232dfd0 name=SpriteData_GetCells
 #include "include/sprite_data.h"
 
 SpriteCell *SpriteData_GetCells(SpriteData *sprite, int frame)

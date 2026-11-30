@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330ef4 name=OSi_ExitThread_Destroy
 #include "include/os_thread.h"
 #include "include/nitro/os/mutex.h"
 #include "include/nitro/os/system.h"

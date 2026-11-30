@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023363f0 name=GXS_SetGraphicsMode
 // Sets the sub engine's BG mode (DB_DISPCNT bits 0-2).
 
 #pragma thumb on

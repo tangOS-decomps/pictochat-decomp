@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02335da4 name=_ll_udiv
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: Metrowerks runtime 64-bit unsigned divide entry. It
 // clears the remainder flag in r4 and joins the shared body two words into

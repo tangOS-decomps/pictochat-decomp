@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023317a4 name=OS_EnableProtectionUnit
 #include "include/nitro/os/protectionRegion.h"
 
 unsigned int OS_EnableProtectionUnit(void){

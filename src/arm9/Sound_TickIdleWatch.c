@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320a20 name=Sound_TickIdleWatch
 #include "include/sound.h"
 
 #define SOUND_IDLE_GRACE_FRAMES 30

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023209ec name=Sound_StopEffects
 #include "include/sound.h"
 #include "include/snd_effect.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a8b8 name=CommLink_SendKeepAlive
 #include "include/comm_send_queue.h"
 #include "include/comm_link.h"
 #include "include/nitro/mi/memory.h"

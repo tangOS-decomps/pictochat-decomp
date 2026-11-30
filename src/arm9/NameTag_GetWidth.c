@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02327990 name=NameTag_GetWidth
 #include "include/chat_scene.h"
 #include "include/draw_canvas.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b320 name=Comm_RetryOpenRoom
 #include "include/comm_channel.h"
 #include "include/comm_link.h"
 #include "include/nitro/os/alarm.h"

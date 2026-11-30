@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0af0 name=Main_OnResetRequest
 // flags: -O4,s
 
 // Callback NitroSpMain hands to FUN_022d7c14: asks the main loop for

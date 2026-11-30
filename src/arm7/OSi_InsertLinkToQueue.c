@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4c84 name=OSi_InsertLinkToQueue
 // flags: -O4,s -noThumb
 #include "include/nitro/os/thread.h"
 

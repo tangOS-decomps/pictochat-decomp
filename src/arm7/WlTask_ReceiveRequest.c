@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0f78 name=WlTask_ReceiveRequest
 // flags: -O4,s -noThumb
 // Pulls one entry out of the queue hanging off the global context at +0x308
 // into a stack temporary, hands it to the handler, then signals completion

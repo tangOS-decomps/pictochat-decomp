@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232598c name=DrawCanvas_TypeChar
 #include "include/draw_canvas.h"
 #include "include/font_access.h"
 

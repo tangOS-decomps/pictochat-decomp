@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e878 name=NNSi_SndAllocAlarm
 #include "include/nns_snd.h"
 
 // Returns the number of a free SND alarm and marks it used, or -1.

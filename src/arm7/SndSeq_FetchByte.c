@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c88bc name=SndSeq_FetchByte
 // flags: -O4,s
 #include "include/nds/types.h"
 

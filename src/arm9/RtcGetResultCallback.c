@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339e48 name=RtcGetResultCallback
 // Completion callback for the synchronous RTC calls.
 
 #include "include/rtc.h"

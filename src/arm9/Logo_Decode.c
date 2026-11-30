@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232d9fc name=Logo_Decode
 #pragma thumb on
 #include "include/logo.h"
 #include "include/nitro/mi/memory.h"

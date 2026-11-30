@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339ebc name=RtcGetDayOfWeek
 // Day of the week for a date (0 = Sunday), by Zeller's congruence with
 // January and February counted as months 11 and 12 of the previous year.
 

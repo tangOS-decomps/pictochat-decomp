@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f780 name=NNS_SndHeapCreate
 #include "include/nns_sndheap.h"
 
 NNSSndHeapHandle NNS_SndHeapCreate(void *startAddress, u32 size)

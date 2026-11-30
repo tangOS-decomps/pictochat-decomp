@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023244f4 name=SubScreenBlend_StepBack
 #include "include/screen_transition.h"
 #include "include/chat_scene.h"
 #include "include/nitro/gx/g2.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232d398 name=SysSync_ReadShared
 #pragma thumb on
 #include "include/sys_sync.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8e04 name=WlMem_UpdateCrc16
 // flags: -O4,s -noThumb
 
 // Folds one byte of data into a 16-bit CRC, a nibble at a time, using the

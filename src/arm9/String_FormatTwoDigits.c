@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023227a8 name=String_FormatTwoDigits
 #pragma optimize_for_size on
 #include "include/game_common.h"
 

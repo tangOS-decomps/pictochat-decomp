@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c2f70 name=WlRx_WrapAddr
 // flags: -O4,s -noThumb
 #include "include/nds/types.h"
 

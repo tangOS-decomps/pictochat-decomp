@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232563c name=DrawCanvas_UploadDisplay
 #include "include/draw_canvas.h"
 #include "include/nitro/os/cache.h"
 

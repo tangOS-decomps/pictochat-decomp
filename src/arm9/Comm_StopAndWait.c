@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023297d8 name=Comm_StopAndWait
 #include "include/comm_state.h"
 
 #pragma optimize_for_size on

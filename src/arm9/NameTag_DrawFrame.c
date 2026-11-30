@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02327dac name=NameTag_DrawFrame
 #include "include/chat_scene.h"
 #include "include/sprite_anim.h"
 #include "include/draw_canvas.h"

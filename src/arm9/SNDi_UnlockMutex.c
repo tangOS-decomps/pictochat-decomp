@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337990 name=SNDi_UnlockMutex
 #include "include/nitro/os/mutex.h"
 #include "include/snd_command.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c9828 name=SND_ReadInstData
 // flags: -O4,s
 #include "include/nitro/snd/snd.h"
 

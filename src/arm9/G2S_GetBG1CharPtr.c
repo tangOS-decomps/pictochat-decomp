@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336710 name=G2S_GetBG1CharPtr
 #include "include/nitro/gx/g2.h"
 
 void *G2S_GetBG1CharPtr(void) {

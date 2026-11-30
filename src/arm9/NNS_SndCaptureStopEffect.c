@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f050 name=NNS_SndCaptureStopEffect
 #include "include/nns_snd.h"
 
 void NNS_SndCaptureStopEffect(void)

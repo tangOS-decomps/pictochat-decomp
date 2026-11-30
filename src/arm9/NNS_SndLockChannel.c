@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e804 name=NNS_SndLockChannel
 #include "include/nns_snd.h"
 
 BOOL NNS_SndLockChannel(u32 chBitFlag)

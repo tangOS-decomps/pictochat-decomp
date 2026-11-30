@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023273dc name=NameTagCache_ClearSeen
 #include "include/name_tag_cache.h"
 
 #pragma thumb on

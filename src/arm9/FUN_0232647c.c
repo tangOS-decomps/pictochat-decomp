@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232647c name=FUN_0232647c
 #include "include/chat_log.h"
 #include "include/chat_scene.h"
 

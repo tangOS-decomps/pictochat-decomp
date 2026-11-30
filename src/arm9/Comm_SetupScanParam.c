@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329e9c name=Comm_SetupScanParam
 #include "include/comm_state.h"
 
 #define SCAN_CHANNEL_TIME 20

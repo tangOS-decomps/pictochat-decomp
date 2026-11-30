@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232d4fc name=Card_SetCommand
 #pragma thumb on
 #include "include/sys_sync.h"
 

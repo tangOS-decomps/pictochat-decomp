@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7830 name=SND_SetChannelPan
 // flags: -O4,s
 
 #pragma thumb on

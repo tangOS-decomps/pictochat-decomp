@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c210 name=WM_Init
 #include "include/wm_system.h"
 #include "include/nitro/wm/wm.h"
 

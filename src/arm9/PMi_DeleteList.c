@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339800 name=PMi_DeleteList
 // Unlinks a sleep callback from its list, if it is there.
 
 #include "include/pm.h"

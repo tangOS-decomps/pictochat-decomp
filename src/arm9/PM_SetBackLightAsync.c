@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339318 name=PM_SetBackLightAsync
 // Turns the backlight of the top, bottom or both screens on or off.
 
 #include "include/pm.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023371e4 name=MIi_DmaFill32
 #pragma thumb on
 #include "include/gx_state.h"
 #include "include/nitro/mi/dma.h"

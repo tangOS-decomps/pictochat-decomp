@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232fdec name=NNS_SndArcPlayerStartSeqArc
 #include "include/nns_sndarc.h"
 
 BOOL NNS_SndArcPlayerStartSeqArc(NNSSndHandle *handle, int seqArcNo, int index)

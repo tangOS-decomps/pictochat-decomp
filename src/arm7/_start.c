@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0000 name=_start
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: ARM7 crt0 entry. Switches CPU modes with msr to set up
 // the IRQ, SVC and system stacks, which C cannot express.

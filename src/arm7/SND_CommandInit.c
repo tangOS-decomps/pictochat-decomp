@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c9c18 name=SND_CommandInit
 #include "include/nitro/pxi/fifo.h"
 #include "include/os_message.h"
 #include "include/snd_seq_player_arm7.h"

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da448 name=WlWork_RemoveStation
 // flags: -noThumb
 // Tears down chat entry `idx`: releases its resources, clears the first
 // halfword of its 0x1c-byte record and decrements the live-entry counter.

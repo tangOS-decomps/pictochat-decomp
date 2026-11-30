@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233984c name=PM_PrependPreSleepCallback
 // Runs info before every other pre-sleep callback.
 
 #include "include/pm.h"

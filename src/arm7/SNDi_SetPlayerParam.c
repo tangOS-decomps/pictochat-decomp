@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8b50 name=SNDi_SetPlayerParam
 // flags: -O4,s
 
 #pragma thumb on

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232edc4 name=NNSi_SndAllocSeqPlayer
 #include "include/nns_snd.h"
 
 // Takes a free sequence player, or stops the lowest-priority one if it ranks

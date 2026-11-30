@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022df124 name=FUN_022df124
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x94, not the nominal 0x88 - the stated size
 // excludes this function's own trailing 3-word literal pool.

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c1b84 name=WlIntr_Dispatch
 // flags: -O4,s -noThumb
 
 // Wireless interrupt dispatcher. Loops while (W_IE & W_IF) at 0x04808010 has

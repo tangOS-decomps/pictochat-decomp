@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339a48 name=RTC_SetAlarmStatusAsync
 // Starts switching one of the two alarms on or off. Status2 is read first;
 // RtcCommonCallback then patches the enable bit and writes it back.
 

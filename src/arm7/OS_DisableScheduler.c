@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c554c name=OS_DisableScheduler
 // flags: -noThumb
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023380a0 name=SND_GetFirstInstDataPos
 // Start position for walking a bank's instruments with SND_GetNextInstData.
 
 #include "include/snd_bank.h"

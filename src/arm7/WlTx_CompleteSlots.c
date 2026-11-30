@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c301c name=WlTx_CompleteSlots
 // flags: -O4,s -noThumb
 
 // Walks TX slots 2, 1, 0 and finishes every active one whose W_TXBUF_LOC

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232102c name=Oam_GetTileCount
 #pragma optimize_for_size on
 #include "include/oam_buffer.h"
 

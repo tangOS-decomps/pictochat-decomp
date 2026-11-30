@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322e1c name=Melody_Queue
 #include "include/melody.h"
 
 #pragma optimize_for_size on

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d37b0 name=WMSP_StopTestMode
 // flags: -noThumb
 #include "include/os_wram_arm7.h"
 

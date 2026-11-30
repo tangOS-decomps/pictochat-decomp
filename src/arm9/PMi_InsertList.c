@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023397a8 name=PMi_InsertList
 // Links a sleep callback into a list kept sorted by priority. AFTER_SAME
 // places it behind entries of equal priority, BEFORE_SAME in front of them.
 

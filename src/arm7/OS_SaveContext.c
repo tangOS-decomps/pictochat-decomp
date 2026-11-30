@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5628 name=OS_SaveContext
 // flags: -noThumb
 #include "include/nitro/os/context.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f84c name=NNS_SndHeapAlloc
 #include "include/nns_sndheap.h"
 
 void *NNS_SndHeapAlloc(NNSSndHeapHandle heap, u32 size, NNSSndHeapDisposeCallback callback,

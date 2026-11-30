@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dff6c name=WlTx_BuildPsPoll
 // flags: -O4,s -noThumb
 
 // Fills in the scratch frame hanging off +0x45c of the object at G_0380fff4:

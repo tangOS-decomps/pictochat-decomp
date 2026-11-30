@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c46c4 name=OSi_IrqVBlank
 // flags: -O4,s -noThumb
 #include "include/os_irq.h"
 

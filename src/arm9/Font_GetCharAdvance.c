@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232de60 name=Font_GetCharAdvance
 #pragma thumb on
 #include "include/font.h"
 

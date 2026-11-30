@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02334eb4 name=__num2dec
 #include "include/msl_decimal.h"
 
 void FUN_02334dbc(decimal *d, double x);   // __num2dec_internal

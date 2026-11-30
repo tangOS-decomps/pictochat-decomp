@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023274b4 name=SubTextSlot_InitAll
 #include "include/name_tag_cache.h"
 #include "include/nitro/mi/memory.h"
 #include "include/text_sprite.h"

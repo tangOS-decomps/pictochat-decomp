@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339890 name=PM_DeletePreSleepCallback
 // Removes a pre-sleep callback.
 
 #include "include/pm.h"

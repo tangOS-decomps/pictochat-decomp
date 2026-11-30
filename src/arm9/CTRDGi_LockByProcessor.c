@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023328e0 name=CTRDGi_LockByProcessor
 #include "include/ctrdg_common.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/spinlock.h"

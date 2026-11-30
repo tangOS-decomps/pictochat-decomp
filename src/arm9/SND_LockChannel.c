@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337818 name=SND_LockChannel
 #include "include/snd_command.h"
 
 // Forwards to the PushCommand_impl dispatcher under opcode 0x1a, with the two

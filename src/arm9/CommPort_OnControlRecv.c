@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232bb1c name=CommPort_OnControlRecv
 #include "include/comm_port.h"
 #include "include/nitro/mi/memory.h"
 

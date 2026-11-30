@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d865c name=WlHw_WriteRf
 // flags: -noThumb
 // NOTE: verify with --size 0x20, not the batch's 0x18 - the ROM's own 2
 // trailing literal-pool words (reg pointer, tail-call target) sit right

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022cdb44 name=FUN_022cdb44
 // flags: -O4,s
 // size: 0xb8, not funcs.json's 0x68 - the cached bound stops inside the Thumb
 // halfword jump table (36 entries at 0x022cdb5a) and misses the three case

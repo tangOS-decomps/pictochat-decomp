@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232af58 name=Comm_OnChildEvent
 #include "include/comm_state.h"
 
 /* Child event codes (WM_STATECODE_*). */

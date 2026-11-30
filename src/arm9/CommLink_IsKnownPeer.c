@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a934 name=CommLink_IsKnownPeer
 #include "include/comm_scan.h"
 #include "include/comm_link.h"
 

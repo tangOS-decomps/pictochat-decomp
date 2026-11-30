@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b1e0 name=Comm_OnDataSharingEnded
 #include "include/comm_state.h"
 
 void Comm_EndWMParent(void);

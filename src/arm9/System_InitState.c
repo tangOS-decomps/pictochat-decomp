@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322530 name=System_InitState
 #include "include/system_state.h"
 
 #pragma thumb on

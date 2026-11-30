@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023314e8 name=DC_StoreRange
 #include "include/nitro/os/cache.h"
 
 asm void DC_StoreRange(const void *startAddr, u32 nBytes){

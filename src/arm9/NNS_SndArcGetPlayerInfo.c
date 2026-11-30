@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f63c name=NNS_SndArcGetPlayerInfo
 #include "include/nns_sndarc.h"
 
 const NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(int playerNo)

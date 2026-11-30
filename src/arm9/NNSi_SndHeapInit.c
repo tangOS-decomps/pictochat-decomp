@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f89c name=NNSi_SndHeapInit
 #include "include/nns_sndheap.h"
 
 BOOL NNSi_SndHeapInit(NNSSndHeap *heap, NNSiFndHeapHead *frmHeap)

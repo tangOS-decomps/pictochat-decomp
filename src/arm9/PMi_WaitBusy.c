@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233905c name=PMi_WaitBusy
 // Default wait for the synchronous PM calls: spin until the ARM7 answers,
 // pumping the PXI FIFO by hand when called from an IRQ handler.
 

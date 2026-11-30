@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0f00 name=WlTask_Pop
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x78, not the nominal 0x6c - the stated size
 // excludes this function's own trailing 3-word literal pool.

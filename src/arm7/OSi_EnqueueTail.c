@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5980 name=OSi_EnqueueTail
 // flags: -noThumb
 #include "include/nitro/os/mutex.h"
 

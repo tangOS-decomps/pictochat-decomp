@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a51c name=Comm_SetGameInfo
 #include "include/comm_channel.h"
 #include "include/nitro/mi/memory.h"
 

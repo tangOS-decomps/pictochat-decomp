@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232fb10 name=NNSi_SndArcLoadWaveArcTable
 #pragma thumb on
 #include "include/nns_sndarc.h"
 #include "include/nns_snd.h"

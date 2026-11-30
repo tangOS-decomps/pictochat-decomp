@@ -1,4 +1,3 @@
-// decomp: module=main addr=0x02000d3c name=INITi_CpuClear32
 #include "include/nitro/crt0.h"
 
 asm void INITi_CpuClear32(register u32 data, register void *destp, register u32 size)

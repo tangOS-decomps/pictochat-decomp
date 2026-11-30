@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022cdca8 name=FUN_022cdca8
 // flags: -O4,s
 // Event dispatcher: brackets the handling with the enter/leave pair
 // (FUN_022cd6b0 / FUN_022cd6d4), always reports the event, then runs the

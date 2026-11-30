@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336234 name=GX_Init
 #pragma thumb on
 #include "include/gx_state.h"
 #include "include/os_spinlock.h"

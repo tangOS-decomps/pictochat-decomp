@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ec2c name=NNSi_SndPlayerStartSeq
 #include "include/nns_snd.h"
 
 void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seqPlayer, const void *seqBase, u32 seqOffset,

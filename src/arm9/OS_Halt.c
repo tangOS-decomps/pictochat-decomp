@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233229c name=OS_Halt
 #include "include/nitro/os/system.h"
 
 asm void OS_Halt(void){

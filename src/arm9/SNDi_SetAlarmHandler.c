@@ -1,5 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337e68 name=SNDi_SetAlarmHandler
-
 #include "include/snd_command.h"
 #include "include/nitro/snd/snd.h"
 

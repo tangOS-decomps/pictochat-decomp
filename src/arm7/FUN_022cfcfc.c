@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022cfcfc name=FUN_022cfcfc
 // flags: -O4,s -noThumb
 //
 // The WM request pump (WMSP_RequestThread in the SDK): blocks on

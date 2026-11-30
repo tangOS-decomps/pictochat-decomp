@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d717c name=WlParam_SetResBcSsid
 // flags: -noThumb
 
 // Sets bit 1 of the mode word at +0x33a - the WlParam_SetBeaconType shape. The bit is

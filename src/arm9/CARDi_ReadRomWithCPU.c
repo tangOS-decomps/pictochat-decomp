@@ -13,7 +13,6 @@
 
 // Reads card ROM a page at a time by polling the data register, going through
 // a one-page cache whenever the request is not page-aligned on both ends.
-// decomp: module=unk_autoload_0 addr=0x02332598 name=CARDi_ReadRomWithCPU
 int CARDi_ReadRomWithCPU(void *userdata, void *buffer, u32 offset, u32 length)
 {
     int result = (int)length;

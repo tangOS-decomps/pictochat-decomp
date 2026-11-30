@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d67f4 name=FUN_022d67f4
 // flags: -O4,s -noThumb
 //
 // Forwards its argument to a routine outside this module (0x023057fc) with

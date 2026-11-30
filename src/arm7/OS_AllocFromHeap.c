@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5c80 name=OS_AllocFromHeap
 // flags: -O4,s -noThumb
 //
 // Allocator: rounds the request up to a 0x20-aligned size plus a 0x20 header,

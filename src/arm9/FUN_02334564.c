@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02334564 name=FUN_02334564
 #include "include/msl_printf.h"
 
 /* sprintf: vsnprintf with no length limit. */

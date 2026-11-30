@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da0e8 name=WlWork_GetStationAid
 // flags: -noThumb
 
 unsigned short WlWork_GetStationAid(int idx)

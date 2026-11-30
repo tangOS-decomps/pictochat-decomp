@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023312a0 name=OS_ReceiveMessage
 #include "include/os_message.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/message.h"

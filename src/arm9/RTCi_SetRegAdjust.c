@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339a24 name=RTCi_SetRegAdjust
 // Synchronous RTCi_SetRegAdjustAsync.
 
 #include "include/rtc.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332da4 name=wcstombs
 #include "include/msl_string.h"
 
 #define MB_LEN_MAX 3

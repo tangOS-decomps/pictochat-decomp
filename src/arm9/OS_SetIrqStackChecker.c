@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233083c name=OS_SetIrqStackChecker
 #include "include/os_arena.h"
 #include "include/os_irq.h"
 #include "include/nitro/os/interrupt.h"

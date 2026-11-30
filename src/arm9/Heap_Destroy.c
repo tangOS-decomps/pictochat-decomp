@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023230b0 name=Heap_Destroy
 #include "include/game_heap.h"
 
 #pragma optimize_for_size on

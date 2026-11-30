@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023216b4 name=TextSprite_SetMessage
 #pragma optimize_for_size on
 #include "include/text_sprite.h"
 

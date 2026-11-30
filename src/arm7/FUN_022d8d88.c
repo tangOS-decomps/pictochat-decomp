@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8d88 name=FUN_022d8d88
 // flags: -O4,s -noThumb
 
 // Programs the adjacent halfwords at +0x5f0/+0x5f2 of the ARM7 state block:

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336764 name=G2S_GetBG2CharPtr
 #include "include/nitro/gx/g2.h"
 
 // Sub-engine BG character base getter. Reads the display mode from the low 3

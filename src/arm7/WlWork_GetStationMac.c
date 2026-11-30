@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da05c name=WlWork_GetStationMac
 // flags: -O4,s -noThumb
 
 // Returns the MAC address of peer table entry idx.

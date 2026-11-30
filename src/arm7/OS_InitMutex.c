@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c584c name=OS_InitMutex
 // flags: -O4,s -noThumb
 
 #include "include/nitro/os/mutex.h"

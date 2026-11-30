@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c105c name=BufList_Remove
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
 #include "include/nitro/os/interrupt.h"

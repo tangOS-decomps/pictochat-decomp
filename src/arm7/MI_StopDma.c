@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6f40 name=MI_StopDma
 // flags: -O4,s
 #include "include/nitro/mi/dma.h"
 #include "include/os_wram_arm7.h"

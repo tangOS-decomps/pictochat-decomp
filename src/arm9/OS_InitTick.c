@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331c10 name=OS_InitTick
 #include "include/os_tick.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/tick.h"

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4854 name=FUN_022c4854
 // flags: -noThumb
 // Reads REG_IME (0x04000208), clears it, and returns the previous value -
 // the standard "disable interrupts, remember old state" primitive; the

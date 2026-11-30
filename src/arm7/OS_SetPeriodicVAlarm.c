@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6968 name=OS_SetPeriodicVAlarm
 // flags: -O4,s -noThumb
 
 // Fills in an alarm descriptor and queues it.  Runs with interrupts masked.

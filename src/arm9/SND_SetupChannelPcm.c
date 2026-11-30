@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337860 name=SND_SetupChannelPcm
 #include "include/snd_command.h"
 
 #pragma thumb on

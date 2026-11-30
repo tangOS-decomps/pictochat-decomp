@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232de74 name=Font_MeasureLine
 #pragma thumb on
 #include "include/font.h"
 

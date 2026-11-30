@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8e6c name=SndSeq_ChannelCallback
 // flags: -O4,s
 
 // Channel callback for sequence tracks: frees the channel when it

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330da0 name=OS_CreateThread
 #include "include/os_thread.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/context.h"

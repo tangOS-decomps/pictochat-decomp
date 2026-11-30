@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3d6c name=SVC_CpuSetFast
 // flags: -O4,s
 #include "include/nitro/os/systemCall.h"
 

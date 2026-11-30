@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023243a0 name=Kana_SwapInPair
 #include "include/kana.h"
 #include "include/msl_string.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337d84 name=SNDi_InitPXI
 // Hooks the sound PXI channel and waits for the ARM7 side to register its
 // own callback.
 

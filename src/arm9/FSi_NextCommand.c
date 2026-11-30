@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233879c name=FSi_NextCommand
 // Picks the next command to run on an archive. Cancelled commands are
 // released first; an idle archive is activated before its first command and
 // told to idle once the queue drains, and a pending suspend completes there.

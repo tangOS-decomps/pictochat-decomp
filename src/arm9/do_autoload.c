@@ -1,4 +1,3 @@
-// decomp: module=main addr=0x02000dfc name=do_autoload
 // Walk the autoload table: copy each block to its load address, zero its BSS, and
 // flush that range from the data cache.
 extern unsigned long _start_ModuleParams[];

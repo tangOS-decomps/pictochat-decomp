@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c59c8 name=OS_Init
 // flags: -O4,s -noThumb
 // ARM7 subsystem bring-up: calls each init entry point in a fixed order and
 // finishes with the "init complete" notifier.  FUN_022c59fc and FUN_022c5a08

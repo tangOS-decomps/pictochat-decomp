@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023218cc name=MessageTable_MeasureText
 #pragma optimize_for_size on
 #include "include/message_table.h"
 #include "include/font_access.h"

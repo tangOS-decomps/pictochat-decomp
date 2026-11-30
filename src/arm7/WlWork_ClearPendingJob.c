@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dc0cc name=WlWork_ClearPendingJob
 // flags: -O4,p -noThumb
 #include "include/os_wram_arm7.h"
 

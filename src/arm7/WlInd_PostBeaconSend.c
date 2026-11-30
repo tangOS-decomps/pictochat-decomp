@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dbf50 name=WlInd_PostBeaconSend
 // flags: -O4,s -noThumb
 #include "include/os_wram_arm7.h"
 

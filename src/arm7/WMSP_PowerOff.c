@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d6368 name=WMSP_PowerOff
 // flags: -O4,s -noThumb
 // size: 0xac - the nominal 0xa8 excludes the trailing pool word.
 #include "include/wm_sp_arm7.h"

@@ -1,4 +1,3 @@
-// decomp: module=main addr=0x02000c00 name=_start
 // crt0 entry point: wait for VBlank line 0, set up the CP15 protection regions, carve the
 // IRQ/SVC/SYS stacks out of DTCM, clear DTCM/palette/OAM, unpack and autoload the modules,
 // clear BSS, install the IRQ handler, then jump to NitroMain.

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02335be4 name=_ll_mod
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: Metrowerks runtime signed 64-bit modulo entry. It sets
 // r4 to the dividend's sign with bit 0 set (return the remainder) and joins

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c2fd0 name=FUN_022c2fd0
 // flags: -O4,s -noThumb
 
 // Per-frame hook: runs the two optional sub-updates whose enable flags live in

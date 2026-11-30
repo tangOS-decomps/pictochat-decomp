@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022db230 name=WlMlme_StepScan
 // flags: -O4,s -noThumb
 //
 // Worker for a scan request (task (2,0), started by WlMlme_Scan). States:

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320a0c name=Sound_Update
 #include "include/sound.h"
 
 extern void Sound_TickIdleWatch(void);

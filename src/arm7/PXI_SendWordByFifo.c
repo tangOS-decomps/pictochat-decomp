@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c73f0 name=PXI_SendWordByFifo
 // flags: -O4,s
 #include "include/nitro/pxi/fifo.h"
 

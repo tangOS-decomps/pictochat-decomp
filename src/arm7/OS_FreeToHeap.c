@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5d90 name=OS_FreeToHeap
 // flags: -O4,s -noThumb
 #include "include/nitro/os/alloc.h"
 #include "include/nitro/os/interrupt.h"

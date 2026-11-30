@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329270 name=FUN_02329270
 int FUN_02329270(int v) {
     switch (v) {
         case 0: return 0;

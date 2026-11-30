@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339410 name=PM_GetBackLight
 // Reads which screens have their backlight on. Either pointer may be NULL.
 
 #include "include/pm.h"

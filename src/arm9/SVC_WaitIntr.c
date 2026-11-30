@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332d14 name=SVC_WaitIntr
 #include "include/nds/types.h"
 
 #pragma thumb on

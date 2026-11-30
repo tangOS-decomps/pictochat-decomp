@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0a50 name=Main_DisableIrq
 // flags: -O4,s
 
 // Clears REG_IME and returns its old value (a private copy of OS_DisableIrq).

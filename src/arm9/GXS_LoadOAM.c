@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336900 name=GXS_LoadOAM
 #include "include/gx_state.h"
 #include "include/nitro/gx/gx_load.h"
 #include "include/nitro/mi/dma.h"

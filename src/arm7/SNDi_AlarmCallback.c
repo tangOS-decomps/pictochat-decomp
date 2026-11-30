@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7bcc name=SNDi_AlarmCallback
 // flags: -O4,s
 #include "include/snd_main_arm7.h"
 #include "include/os_wram_arm7.h"

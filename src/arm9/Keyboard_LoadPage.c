@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023236cc name=Keyboard_LoadPage
 #include "include/keyboard.h"
 
 #pragma optimize_for_size on

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232df40 name=Font_GetStartX
 #include "include/font.h"
 
 // Where the text block starts so that align.pos lands on its anchor point.

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c998 name=WM_GetMPReceiveBufferSize
 #pragma thumb on
 #include "include/wm_work.h"
 #include "include/nitro/os/cache.h"

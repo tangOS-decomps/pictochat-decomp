@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6e50 name=OS_InitReset
 // flags: -O4,s -noThumb
 #include "include/nitro/os/system.h"
 #include "include/os_wram_arm7.h"

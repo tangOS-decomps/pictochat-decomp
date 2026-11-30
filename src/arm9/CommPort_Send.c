@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b984 name=CommPort_Send
 #include "include/comm_port.h"
 #include "include/nitro/os/interrupt.h"
 

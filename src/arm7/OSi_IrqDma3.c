@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4674 name=OSi_IrqDma3
 // flags: -O4,s -noThumb
 #include "include/os_wram_arm7.h"
 

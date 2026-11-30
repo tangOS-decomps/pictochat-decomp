@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02321634 name=TextSprite_CreateFromString
 #pragma optimize_for_size on
 #include "include/text_sprite.h"
 #include "include/string_table.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023379a0 name=SND_CommandInit
 #pragma thumb on
 // The pool-linking loop only keeps its shape with these off.
 #pragma opt_strength_reduction off

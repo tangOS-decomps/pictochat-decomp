@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337ad0 name=SND_AllocCommand
 #pragma thumb on
 #include "include/snd_command.h"
 #include "include/nitro/snd/snd.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330004 name=NNSi_SndArcStrmShutdownPlayer
 #include "include/nns_sndarc_strm.h"
 
 void NNSi_SndArcStrmShutdownPlayer(NNSSndArcStrmPlayer *player)

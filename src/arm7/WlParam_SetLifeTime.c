@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7e6c name=WlParam_SetLifeTime
 // flags: -O4,s -noThumb
 #include "include/nds/types.h"
 #include "include/os_wram_arm7.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02321198 name=Input_Init
 #pragma optimize_for_size on
 #include "include/input.h"
 #include "include/nitro/mi/memory.h"

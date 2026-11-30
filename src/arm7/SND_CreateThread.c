@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7b18 name=SND_CreateThread
 // flags: -O4,s
 #include "include/nitro/snd/snd.h"
 #include "include/snd_main_arm7.h"

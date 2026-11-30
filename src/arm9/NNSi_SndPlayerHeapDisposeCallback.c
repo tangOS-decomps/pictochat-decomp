@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ee64 name=NNSi_SndPlayerHeapDisposeCallback
 #include "include/nns_snd.h"
 
 // Sound heap callback for a player heap block being released.

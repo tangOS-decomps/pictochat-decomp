@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c9918 name=SND_GetWaveDataAddress
 // Entries below main RAM (0x02000000) are offsets into the archive file;
 // anything else is an address the ARM9 set with SND_SetWaveDataAddress.
 #include "include/nitro/snd/snd.h"

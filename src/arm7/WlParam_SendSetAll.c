@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022ce3e8 name=WlParam_SendSetAll
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
 

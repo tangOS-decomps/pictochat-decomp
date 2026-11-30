@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322844 name=Owner_LoadComment
 #pragma optimize_for_size on
 #include "include/owner_info.h"
 #include "include/nitro/mi/memory.h"

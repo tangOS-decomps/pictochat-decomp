@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c68d8 name=OS_SetVAlarm
 // flags: -O4,s -noThumb
 
 // Arms an alarm block: samples VCOUNT, converts it to a wrap count via

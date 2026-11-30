@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338074 name=SND_DestroyWaveArc
 // Detaches every bank link that still points at this archive before it is freed.
 
 #include "include/snd_bank.h"

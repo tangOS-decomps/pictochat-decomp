@@ -1,5 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338a3c name=FS_SeekFile
-
 #include "include/fs_command.h"
 #include "include/nitro/fs/fs.h"
 

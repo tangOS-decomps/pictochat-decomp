@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a428 name=Comm_LeaveRoom
 #include "include/comm_channel.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/interrupt.h"

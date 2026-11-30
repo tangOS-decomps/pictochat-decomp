@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ea30 name=NNSi_SndPlayerInit
 #include "include/nns_snd.h"
 
 void NNSi_SndPlayerInit(void)

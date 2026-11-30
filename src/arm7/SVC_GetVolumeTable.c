@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3db0 name=SVC_GetVolumeTable
 // flags: -O4,s
 #include "include/nitro/os/systemCall.h"
 

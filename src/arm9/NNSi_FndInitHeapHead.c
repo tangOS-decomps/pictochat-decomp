@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e1f4 name=NNSi_FndInitHeapHead
 #include "include/nns_fnd.h"
 
 void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag)

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b09c name=Comm_OnGameInfoSet
 #include "include/comm_state.h"
 
 void Comm_OnGameInfoSet(void *arg)

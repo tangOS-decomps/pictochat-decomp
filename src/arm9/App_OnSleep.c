@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023260d8 name=App_OnSleep
 #include "include/chat_scene.h"
 #include "include/nitro/gx/gx.h"
 #include "include/comm_state.h"

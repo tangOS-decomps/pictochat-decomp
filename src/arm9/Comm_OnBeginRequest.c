@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329b70 name=Comm_OnBeginRequest
 #include "include/comm_state.h"
 
 int Comm_EndWM(void);

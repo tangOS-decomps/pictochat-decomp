@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5bb0 name=DLExtract
 // flags: -noThumb
 
 #include "include/nitro/os/alloc.h"

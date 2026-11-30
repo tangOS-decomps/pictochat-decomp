@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4914 name=FUN_022c4914
 // flags: -O4,s -noThumb
 // Dispatches on the 7-bit sub-command packed into bits 8..14 of the second
 // word.  Sub-command 0x10 is handled locally by raising the flag at

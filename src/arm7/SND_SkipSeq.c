@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c89b8 name=SND_SkipSeq
 // flags: -O4,s
 
 // Fast-forwards a player by tick ticks with the interval timer stopped, then adds

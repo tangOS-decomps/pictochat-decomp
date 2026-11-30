@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339794 name=PM_GetLCDPower
 // TRUE while the LCDs are powered (POWCNT bit 0).
 
 #include "include/pm.h"

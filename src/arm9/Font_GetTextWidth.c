@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232dec8 name=Font_GetTextWidth
 #pragma thumb on
 #include "include/font.h"
 

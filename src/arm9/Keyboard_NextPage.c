@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023237e4 name=Keyboard_NextPage
 #include "include/keyboard.h"
 #include "include/owner_info.h"
 #include "include/draw_canvas.h"

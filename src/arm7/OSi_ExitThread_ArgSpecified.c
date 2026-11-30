@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5164 name=OSi_ExitThread_ArgSpecified
 // flags: -O4,s -noThumb
 
 // With a destructor stack set up, restarts the thread on that stack inside OSi_ExitThread

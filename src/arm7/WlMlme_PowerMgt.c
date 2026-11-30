@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da75c name=WlMlme_PowerMgt
 // flags: -O4,s -noThumb
 
 // Handler for the "set power-save mode" request: stamps result code 9 into the

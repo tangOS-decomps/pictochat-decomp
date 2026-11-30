@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338ac8 name=CPi_RestoreContext
 // flags: -noThumb
 #include "include/nitro/cp/context.h"
 // Restores the DIV/SQRT unit registers saved by CP_SaveContext: the divider

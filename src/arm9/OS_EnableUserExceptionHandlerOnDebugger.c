@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331a3c name=OS_EnableUserExceptionHandlerOnDebugger
 #include "include/os_exception.h"
 #include "include/nitro/os/exception.h"
 

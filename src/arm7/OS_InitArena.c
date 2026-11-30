@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5a14 name=OS_InitArena
 // flags: -O4,s -noThumb
 #include "include/nitro/os/arena.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b6b0 name=CommChannel_Clear
 #include "include/comm_channel.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/cache.h"

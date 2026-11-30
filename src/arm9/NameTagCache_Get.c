@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023273fc name=NameTagCache_Get
 #include "include/name_tag_cache.h"
 #include "include/nitro/mi/memory.h"
 #include "include/msl_string.h"

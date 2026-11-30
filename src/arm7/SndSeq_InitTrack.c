@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8cf0 name=SndSeq_InitTrack
 // flags: -O4,s
 
 // Resets a sequence track to its defaults.

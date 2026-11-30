@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338510 name=FSi_TranslateCommand
 // Runs the command queued on `file` through its archive's procedure table,
 // then finishes it: blocking callers wait for an asynchronous completion,
 // otherwise the command is released unless it is still in flight.

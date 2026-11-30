@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c67e8 name=OSi_InsertVAlarm
 // flags: -O4,s -noThumb
 
 // Sorted insert into the V-alarm queue. The sort key is the frame count,

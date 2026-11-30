@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5a50 name=OSi_InitArenaRange
 // flags: -O4,s -noThumb
 //
 // Caches the two per-id region answers into the shared-WRAM tables at

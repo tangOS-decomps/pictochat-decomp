@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023226d4 name=Input_ReadPad
 #pragma optimize_for_size on
 #include "include/game_common.h"
 #include "include/input.h"

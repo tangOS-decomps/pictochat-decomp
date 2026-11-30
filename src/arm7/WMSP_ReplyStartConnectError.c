@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d24b8 name=WMSP_ReplyStartConnectError
 #include "include/os_wram_arm7.h"
 
 void WMSP_ReplyStartConnectError(unsigned short a, unsigned short b, unsigned short c)

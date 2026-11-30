@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337830 name=SND_UnlockChannel
 #include "include/snd_command.h"
 
 // Twin of SND_LockChannel: the two disassemble to the same sequence of

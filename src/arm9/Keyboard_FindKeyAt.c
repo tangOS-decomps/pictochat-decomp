@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232310c name=Keyboard_FindKeyAt
 #include "include/keyboard.h"
 
 #pragma optimize_for_size on

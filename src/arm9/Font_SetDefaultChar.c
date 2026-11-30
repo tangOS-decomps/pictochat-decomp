@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232df28 name=Font_SetDefaultChar
 #pragma thumb on
 #include "include/font.h"
 

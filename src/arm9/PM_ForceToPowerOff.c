@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023393e0 name=PM_ForceToPowerOff
 // Keeps trying to power off until the ARM7 accepts.
 
 #include "include/pm.h"

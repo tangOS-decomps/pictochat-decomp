@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336790 name=G2S_GetBG3CharPtr
 #include "include/nitro/gx/g2.h"
 
 // Sub-engine BG1 character base getter - the G2S_GetBG2CharPtr shape with a two-sided

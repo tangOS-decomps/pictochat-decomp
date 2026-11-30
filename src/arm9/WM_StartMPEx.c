@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232cf20 name=WM_StartMPEx
 #pragma thumb on
 #include "include/wm_work.h"
 #include "include/nitro/mi/memory.h"

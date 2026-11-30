@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023300a0 name=NNSi_SndArcStrmReleasePlayer
 #include "include/nns_sndarc_strm.h"
 
 void NNSi_SndArcStrmReleasePlayer(NNSSndArcStrmPlayer *player)

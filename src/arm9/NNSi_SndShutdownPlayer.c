@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ee10 name=NNSi_SndShutdownPlayer
 #include "include/nns_snd.h"
 
 // Detaches a stopped sequence player from its handle, player number and heap

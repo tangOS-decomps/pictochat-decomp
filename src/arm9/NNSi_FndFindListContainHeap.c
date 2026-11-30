@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e1d8 name=NNSi_FndFindListContainHeap
 #pragma thumb on
 #include "include/nns_fnd.h"
 

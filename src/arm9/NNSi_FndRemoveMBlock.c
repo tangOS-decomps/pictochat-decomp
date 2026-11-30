@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e27c name=NNSi_FndRemoveMBlock
 #include "include/nns_fnd.h"
 
 NNSiFndExpHeapMBlockHead *NNSi_FndRemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block)

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023293d0 name=ChatComm_OnReceive
 #include "include/comm_queue.h"
 #include "include/nitro/mi/memory.h"
 

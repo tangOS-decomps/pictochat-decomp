@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4cfc name=OSi_RemoveSpecifiedLinkFromQueue
 // flags: -O4,s -noThumb
 #include "include/nitro/os/thread.h"
 

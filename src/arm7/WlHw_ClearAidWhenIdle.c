@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3c50 name=WlHw_ClearAidWhenIdle
 // flags: -O4,s -noThumb
 
 // Waits, with interrupts off for each try, until the RF pins are not both

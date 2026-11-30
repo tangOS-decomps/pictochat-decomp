@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7be0 name=SNDi_ThreadProc
 // flags: -O4,s
 #include "include/nitro/snd/snd.h"
 #include "include/os_tick.h"

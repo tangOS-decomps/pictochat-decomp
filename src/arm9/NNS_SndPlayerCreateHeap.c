@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e8ec name=NNS_SndPlayerCreateHeap
 #include "include/nns_snd.h"
 
 // Reserves size bytes of a sound heap for a player number's sequences.

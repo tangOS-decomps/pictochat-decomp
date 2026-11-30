@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320978 name=Sound_PlaySeq
 #include "include/sound.h"
 
 void Sound_PlaySeq(int seq)

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02325cb4 name=DrawCanvas_GetLastChar
 #include "include/draw_canvas.h"
 
 #pragma thumb on

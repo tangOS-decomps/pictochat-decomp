@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d37d4 name=WMSP_SetLifeTime
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 #include "include/wm_sp_arm7.h"

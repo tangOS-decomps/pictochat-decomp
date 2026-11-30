@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023388b4 name=FSi_ExecuteAsyncCommand
 // Runs queued commands back to back until one goes asynchronous, the queue
 // empties, or the next one belongs to a blocking caller (which is woken to
 // run it on its own thread).

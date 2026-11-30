@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d0974 name=WlReq_Code0309
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 

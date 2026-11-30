@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02325774 name=DrawCanvas_InitScreenMap
 #include "include/draw_canvas.h"
 #include "include/nitro/gx/gx_load.h"
 #include "include/nitro/os/cache.h"

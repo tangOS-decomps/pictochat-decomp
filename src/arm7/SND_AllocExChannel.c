@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8290 name=SND_AllocExChannel
 // flags: -O4,s
 #include "include/snd_exchannel_arm7.h"
 #pragma thumb on

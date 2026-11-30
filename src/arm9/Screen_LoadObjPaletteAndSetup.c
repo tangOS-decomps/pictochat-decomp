@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320728 name=Screen_LoadObjPaletteAndSetup
 #include "include/nitro/gx/gx_load.h"
 
 extern char gObjPalette_02348ee4[];

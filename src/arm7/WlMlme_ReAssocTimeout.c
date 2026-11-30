@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022db838 name=WlMlme_ReAssocTimeout
 // flags: -O4,s -noThumb
 //
 // Alarm handler of WlMlme_StepReAssoc: no answer in time, so the reply gets

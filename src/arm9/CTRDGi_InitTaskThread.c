@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332c04 name=CTRDGi_InitTaskThread
 #include "include/ctrdg_common.h"
 #include "include/nitro/ctrdg/ctrdg.h"
 #include "include/nitro/os/interrupt.h"

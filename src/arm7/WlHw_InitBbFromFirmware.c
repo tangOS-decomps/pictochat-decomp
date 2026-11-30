@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8794 name=WlHw_InitBbFromFirmware
 // flags: -O4,s -noThumb
 // size: 0x68 - includes the trailing pool word.
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023320f0 name=OS_SpinWaitCpuCycles
 // HAND-ASM PRIMITIVE: register-only busy-wait spin loop (cycle-count delay,
 // likely a NitroSDK/TwlSDK-style OS_SpinWait) - no separate C shape to lose.
 // A plain-C do-while translation of this either optimizes away entirely

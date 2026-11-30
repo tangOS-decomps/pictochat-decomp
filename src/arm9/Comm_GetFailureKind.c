@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329124 name=Comm_GetFailureKind
 #include "include/comm_state.h"
 
 /* 0 no failure, 1 the link failed (states 12, 13), 2 ended for good (14). */

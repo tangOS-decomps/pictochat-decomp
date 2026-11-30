@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338a20 name=FS_InitFile
 #include "include/fs_command.h"
 #include "include/nitro/fs/fs.h"
 #pragma opt_propagation off

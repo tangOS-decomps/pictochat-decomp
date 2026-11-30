@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5dfc name=OS_SetCurrentHeap
 // flags: -O4,s -noThumb
 #include "include/nitro/os/interrupt.h"
 

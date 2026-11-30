@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320c44 name=Oam_TransferPending
 #pragma optimize_for_size on
 #include "include/oam_buffer.h"
 #include "include/nitro/gx/gx_load.h"

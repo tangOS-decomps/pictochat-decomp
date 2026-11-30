@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7b60 name=SND_StartIntervalTimer
 // flags: -O4,s
 // Arms the sound alarm to first fire 0x10000 ticks from now and then repeat
 // every 0xaa8 ticks, with a null user argument. FUN_022c7298 / FUN_022c72a4

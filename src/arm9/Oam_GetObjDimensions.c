@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02321798 name=Oam_GetObjDimensions
 #pragma optimize_for_size on
 #include "include/game_common.h"
 #include "include/oam_buffer.h"

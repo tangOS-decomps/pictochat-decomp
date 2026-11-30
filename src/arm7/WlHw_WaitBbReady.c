@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3cbc name=WlHw_WaitBbReady
 // flags: -O4,s -noThumb
 
 // Polls W_BB_BUSY bit 0 up to 0x2800 times. Returns 0 once the baseband

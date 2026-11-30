@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023363a4 name=GX_SetGraphicsMode
 #pragma thumb on
 #include "include/gx_state.h"
 

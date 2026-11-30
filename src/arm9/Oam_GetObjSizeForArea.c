@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02321864 name=Oam_GetObjSizeForArea
 #pragma optimize_for_size on
 #include "include/game_common.h"
 

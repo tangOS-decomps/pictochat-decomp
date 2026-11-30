@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338020 name=SND_DestroyBank
 // Unlinks every wave archive the bank uses before the bank is freed.
 
 #include "include/snd_bank.h"

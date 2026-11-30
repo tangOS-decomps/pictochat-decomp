@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4714 name=OS_InitIrqTable
 // flags: -noThumb
 // size: 0x24 - includes the two trailing pool words; Ghidra's cached 0x1c
 // stops at `bx lr` (see notes/pictochat-layout.md).

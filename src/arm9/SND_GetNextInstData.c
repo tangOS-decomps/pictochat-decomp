@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023380b0 name=SND_GetNextInstData
 // Iterator over every instrument in a bank, including each entry of drum
 // sets and key splits. Returns FALSE once `pos` runs past the last program.
 

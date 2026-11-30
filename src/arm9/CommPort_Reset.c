@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b9e4 name=CommPort_Reset
 #include "include/comm_ring.h"
 #include "include/comm_port.h"
 #include "include/nitro/os/interrupt.h"

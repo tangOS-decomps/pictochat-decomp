@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6d6c name=OS_DisableInterrupts_IrqAndFiq
 // Cross-matched from sm64ds-decomp (https://github.com/tangosdev/sm64ds-decomp),
 // src/OS_DisableInterrupts_IrqAndFiq.cpp. Compiles byte-identical here too (verified: tools/match.py
 // --func OS_DisableInterrupts_IrqAndFiq --addr 0x022c6d6c --size 0x14 --module arm7

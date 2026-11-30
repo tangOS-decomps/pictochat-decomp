@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d073c name=WlReq_SetParam0216
 // flags: -noThumb
 
 // FUN_022cfda4 command builder with opcode 0x216 and a single argument.

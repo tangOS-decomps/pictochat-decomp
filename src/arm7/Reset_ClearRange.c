@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c04f4 name=Reset_ClearRange
 // flags: -noThumb
 
 // HAND-ASM PRIMITIVE: zeroes [start, end) 32 bytes at a time with r3-r10

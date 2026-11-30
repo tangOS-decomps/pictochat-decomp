@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332080 name=OS_DisableInterrupts
 #include "include/nds/types.h"
 #include "include/nitro/os/interrupt.h"
 // Sets the IRQ mask bit in CPSR and returns its previous state.

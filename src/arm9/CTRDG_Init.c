@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023329cc name=CTRDG_Init
 #include "include/ctrdg_pxi.h"
 #include "include/nitro/ctrdg/ctrdg.h"
 #include "include/nitro/pxi/fifo.h"

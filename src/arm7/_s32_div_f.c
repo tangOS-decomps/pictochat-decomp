@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4014 name=_s32_div_f
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: Metrowerks runtime signed 32-bit divide. Returns the
 // quotient in r0 and the remainder in r1; the shift loop is a computed jump

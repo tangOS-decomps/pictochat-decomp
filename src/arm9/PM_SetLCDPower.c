@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339780 name=PM_SetLCDPower
 // Public LCD power switch: anything but ON means OFF; leaves the LED alone.
 
 #include "include/pm.h"

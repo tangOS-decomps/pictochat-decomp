@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023242c0 name=Keyboard_ApplyModeKeyPage1
 #pragma optimize_for_size on
 #include "include/keyboard.h"
 

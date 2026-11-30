@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232aa8c name=CommLink_OnTimeout
 #include "include/comm_link.h"
 
 void CommLink_OnTimeout(void *arg)

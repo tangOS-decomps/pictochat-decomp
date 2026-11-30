@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023384d0 name=FSi_WaitForArchiveCompletion
 // For a blocking caller: if the archive finished asynchronously, sleep until
 // the completion flag is set and take the result stored on the file.
 

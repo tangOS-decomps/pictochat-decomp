@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023396c0 name=PMi_SetLCDPower
 // Powers both LCDs on or off and sets the power LED to match. The LCDs must
 // stay off for a few frames before they may come back (unless skip is set),
 // and the amp is muted while they are off.

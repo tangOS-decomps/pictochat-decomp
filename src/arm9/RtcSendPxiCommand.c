@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339e9c name=RtcSendPxiCommand
 // Sends one RTC command word to the ARM7. FALSE if the FIFO was full.
 
 #include "include/rtc.h"

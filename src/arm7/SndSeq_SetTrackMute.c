@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c97cc name=SndSeq_SetTrackMute
 // flags: -O4,s
 
 // Mutes or unmutes a track. Muting can also release the notes already

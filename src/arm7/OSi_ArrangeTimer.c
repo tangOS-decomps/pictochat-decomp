@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6698 name=OSi_ArrangeTimer
 // flags: -O4,s -noThumb
 // size: 0xf4 - the nominal 0xe8 excludes the three trailing pool words
 // (0x04000106, 0x0380fff8, 0x03805200).

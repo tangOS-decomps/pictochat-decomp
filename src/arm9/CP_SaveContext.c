@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338a88 name=CP_SaveContext
 // flags: -noThumb
 //
 // Saves the DIV/SQRT hardware-unit register context. FUN_02331148 calls this

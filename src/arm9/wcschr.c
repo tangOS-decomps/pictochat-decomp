@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023346a8 name=wcschr
 #include "include/msl_string.h"
 
 wchar_t *wcschr(const wchar_t *s, wchar_t c)

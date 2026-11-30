@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329a8c name=Comm_OnInitialized
 #include "include/comm_state.h"
 
 void Comm_OnInitialized(void *arg)

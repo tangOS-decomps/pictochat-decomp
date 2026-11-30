@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02327e20 name=ButtonPanel_GetButtonFrame
 #include "include/chat_scene.h"
 #include "include/input.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d061c name=WlReq_SetLifeTime
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5f78 name=OS_InitException
 // flags: -noThumb
 #include "include/nitro/os/exception.h"
 #include "include/os_wram_arm7.h"

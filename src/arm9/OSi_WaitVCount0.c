@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331534 name=OSi_WaitVCount0
 // Spins with interrupts off (IME = 0) until the display reaches line 0.
 #include "include/nitro/os/valarm.h"
 

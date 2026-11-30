@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c59a4 name=OSi_DequeueItem
 // flags: -O4,s -noThumb
 #include "include/nitro/os/thread.h"
 

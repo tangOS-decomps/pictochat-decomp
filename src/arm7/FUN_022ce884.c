@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022ce884 name=FUN_022ce884
 // flags: -noThumb
 #include "include/wm_sp_arm7.h"
 

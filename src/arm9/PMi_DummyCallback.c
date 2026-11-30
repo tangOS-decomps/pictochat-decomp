@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023390b8 name=PMi_DummyCallback
 // Completion callback for the synchronous PM calls: hands the result back
 // through the caller's variable.
 

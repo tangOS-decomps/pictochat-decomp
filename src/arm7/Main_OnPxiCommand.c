@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0ab0 name=Main_OnPxiCommand
 // flags: -O4,s
 
 // PXI receive callback (registered for tag 2 by NitroSpMain): turns the

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023374f0 name=MI_CpuFill8
 // flags: -noThumb
 #include "include/nds/types.h"
 #include "include/nitro/mi/memory.h"

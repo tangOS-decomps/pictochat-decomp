@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4820 name=FUN_022c4820
 // flags: -O4,s -noThumb
 // Atomically replaces REG_IE (0x04000210) and returns its previous value.
 // FUN_022c4854 is the "read REG_IME and clear it" primitive; the restore is

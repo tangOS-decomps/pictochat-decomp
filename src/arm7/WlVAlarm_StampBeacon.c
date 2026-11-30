@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d3fd4 name=WlVAlarm_StampBeacon
 // flags: -O4,s -noThumb
 //
 // Parent-side V-alarm handler. Once a second (60 calls, counted in

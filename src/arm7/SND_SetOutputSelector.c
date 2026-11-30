@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c75f4 name=SND_SetOutputSelector
 // flags: -O4,s
 #include "include/nitro/snd/snd.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332370 name=CARD_Enable
 #include "include/card_common.h"
 #include "include/nitro/card/card.h"
 

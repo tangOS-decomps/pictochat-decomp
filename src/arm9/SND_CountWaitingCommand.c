@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337d54 name=SND_CountWaitingCommand
 // Commands neither free nor reserved are sitting with the ARM7.
 
 #include "include/snd_command.h"

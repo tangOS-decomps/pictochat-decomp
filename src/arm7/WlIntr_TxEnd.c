@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c22b0 name=WlIntr_TxEnd
 // flags: -O4,s -noThumb
 // size: 0x250 - the stated 0x248 excludes the trailing pool words.
 //

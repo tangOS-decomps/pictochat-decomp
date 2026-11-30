@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b220 name=CommLink_GetMacRank
 #include "include/comm_link.h"
 
 #define MAC_ORDER(mac) ((u32)(((mac).half[1] << 16) | (mac).half[2]))

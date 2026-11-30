@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f0d0 name=NNSi_SndCaptureStart
 #include "include/nns_snd.h"
 #include "include/nitro/os/cache.h"
 #include "include/nitro/snd/snd.h"

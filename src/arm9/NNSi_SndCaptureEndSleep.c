@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f3d4 name=NNSi_SndCaptureEndSleep
 #include "include/nns_snd.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/cache.h"

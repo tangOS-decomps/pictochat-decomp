@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e4a0 name=NNSi_FndAllocFromTail
 #include "include/nns_fnd.h"
 
 // Searches the free list from the back and places the block at the end of

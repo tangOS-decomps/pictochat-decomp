@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331148 name=OS_SaveContext
 #include "include/os_thread.h"
 #include "include/nitro/cp/context.h"
 #include "include/nitro/os/context.h"

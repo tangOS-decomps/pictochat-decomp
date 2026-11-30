@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023370a0 name=GX_SetBankForSubOBJ
 #pragma thumb on
 #include "include/gx_state.h"
 #include "include/nitro/gx/gx_vramcnt.h"

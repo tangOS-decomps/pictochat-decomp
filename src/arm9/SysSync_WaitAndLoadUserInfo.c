@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232d3c8 name=SysSync_WaitAndLoadUserInfo
 #pragma thumb on
 #include "include/sys_sync.h"
 #include "include/nitro/os/systemCall.h"

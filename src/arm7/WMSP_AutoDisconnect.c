@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d2be0 name=WMSP_AutoDisconnect
 #include "include/os_wram_arm7.h"
 
 void WMSP_AutoDisconnect(unsigned short a, unsigned short b, unsigned short c, unsigned short d)

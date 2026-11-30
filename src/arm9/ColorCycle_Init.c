@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322d70 name=ColorCycle_Init
 #include "include/screen_fade.h"
 
 #pragma optimize_for_size on

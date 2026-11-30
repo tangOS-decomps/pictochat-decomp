@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c1ae0 name=WlMac_SetState
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xa4, not the nominal 0x98 - the stated size
 // excludes this function's own trailing 3-word literal pool.

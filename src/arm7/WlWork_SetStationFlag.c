@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d9e04 name=WlWork_SetStationFlag
 // flags: -O4,s -noThumb
 
 // Sets bit `bit` of the flag word at +0x530 of the ARM7 state block (the

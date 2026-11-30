@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02334980 name=__rounddec
 #include "include/msl_decimal.h"
 
 int __must_round(const decimal *d, int digits);

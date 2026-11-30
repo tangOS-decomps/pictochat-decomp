@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022ce6b8 name=FUN_022ce6b8
 #include "include/wm_sp_arm7.h"
 #include "include/wl_work_arm7.h"
 

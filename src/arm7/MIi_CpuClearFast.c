@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6ff4 name=MIi_CpuClearFast
 // flags: -noThumb
 #include "include/nitro/mi/memory.h"
 

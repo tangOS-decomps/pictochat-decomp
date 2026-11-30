@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337d6c name=SNDi_PxiFifoCallback
 // The ARM7 sends alarm notifications over the sound PXI channel.
 
 #include "include/snd_command.h"

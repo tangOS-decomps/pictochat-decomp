@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e754 name=NNS_SndInit
 #include "include/nns_snd.h"
 
 void NNS_SndInit(void)

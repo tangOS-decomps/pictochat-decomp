@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c5e30 name=OS_InitAlloc
 // flags: -O4,s -noThumb
 //
 // Puts the heap table for arena `id` at the start of the arena: the HeapDesc

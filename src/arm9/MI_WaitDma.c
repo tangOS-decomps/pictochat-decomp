@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233731c name=MI_WaitDma
 #include "include/nitro/mi/dma.h"
 #include "include/nitro/os/interrupt.h"
 

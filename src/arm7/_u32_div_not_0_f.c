@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4228 name=_u32_div_not_0_f
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: Metrowerks runtime unsigned 32-bit divide for a
 // divisor already known to be non-zero (the zero test two words earlier is

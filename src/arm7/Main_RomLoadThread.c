@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0b24 name=Main_RomLoadThread
 // flags: -O4,s
 
 // Copy thread started by NitroSpMain. On request it first reads the 3-byte

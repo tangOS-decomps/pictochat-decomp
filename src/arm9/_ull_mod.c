@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02335db0 name=_ull_mod
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: Metrowerks runtime 64-bit unsigned modulo (r4 = 1
 // returns the remainder; _ll_udiv enters at the orrs with r4 = 0). When both

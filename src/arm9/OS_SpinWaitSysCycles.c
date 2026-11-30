@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023320fc name=OS_SpinWaitSysCycles
 #include "include/nitro/os/system.h"
 
 // Busy-waits about this many system (33MHz) cycles; the CPU runs at twice

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8500 name=WlIe_ParseRates
 // flags: -O4,s -noThumb
 
 // Folds a HID-style key report into the two 16-bit bitmasks at *out.  Byte +1

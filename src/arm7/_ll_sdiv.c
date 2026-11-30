@@ -1,5 +1,3 @@
-// decomp: module=arm7 addr=0x022c3dbc name=_ll_mod
-// decomp: module=arm7 addr=0x022c3dcc name=_ll_sdiv
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: Metrowerks runtime signed 64-bit divide (_ll_sdiv) and
 // remainder (_ll_mod). _ll_mod sets bit 0 of r4 to ask for the remainder and

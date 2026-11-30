@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c651c name=OS_SetAlarm
 // flags: -O4,s -noThumb
 //
 // Arms an alarm block: rejects a null or already-armed block, then under the

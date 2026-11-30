@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023392c0 name=PM_SetLEDAsync
 // Switches the power LED (on, slow blink, fast blink).
 
 #include "include/pm.h"

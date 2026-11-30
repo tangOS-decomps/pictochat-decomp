@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023327b0 name=CTRDG_IsPulledOut
 #include "include/ctrdg_common.h"
 #include "include/nitro/ctrdg/ctrdg.h"
 

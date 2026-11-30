@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322b78 name=Sleep_SetSleepCallback
 #include "include/sleep.h"
 
 #pragma optimize_for_size on

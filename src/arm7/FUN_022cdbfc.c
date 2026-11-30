@@ -1,5 +1,3 @@
-// decomp: module=arm7 addr=0x022cdbfc name=FUN_022cdbfc
-
 // Re-codes the 6-bit selector packed at bits 8..13 of the word at *p. Codes in
 // the low banks are shifted up into the extended range (by 0x12 or 0x18) but
 // only when the "extended" bit 14 is already set; codes that are already in the

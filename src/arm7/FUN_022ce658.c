@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022ce658 name=FUN_022ce658
 // flags: -noThumb
 //
 // Restores the normal thread priorities: with interrupts off and the

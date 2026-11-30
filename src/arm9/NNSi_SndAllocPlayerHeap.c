@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232eca4 name=NNSi_SndAllocPlayerHeap
 #include "include/nns_snd.h"
 
 // Lends the first free heap of a player number to a sequence player.

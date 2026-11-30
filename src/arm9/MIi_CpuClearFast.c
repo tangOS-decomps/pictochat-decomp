@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233746c name=MIi_CpuClearFast
 // flags: -noThumb
 #include "include/nds/types.h"
 #include "include/nitro/mi/memory.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233221c name=OSi_ReleaseResourcesOwnedBy
 #include "include/nds/types.h"
 #include "include/nitro/math/math.h"
 #include "include/nitro/os/interrupt.h"

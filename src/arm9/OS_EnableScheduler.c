@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023310b0 name=OS_EnableScheduler
 #include "include/os_thread.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"

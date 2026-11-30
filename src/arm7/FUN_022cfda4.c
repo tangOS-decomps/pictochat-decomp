@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022cfda4 name=FUN_022cfda4
 // flags: -noThumb
 
 // Builds a one-argument command block in the caller's buffer: header halfwords

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339ac0 name=RTC_SetAlarmStatus
 // Synchronous RTC_SetAlarmStatusAsync.
 
 #include "include/rtc.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f688 name=NNS_SndArcGetFileSize
 #include "include/nns_sndarc.h"
 
 u32 NNS_SndArcGetFileSize(u32 fileId)

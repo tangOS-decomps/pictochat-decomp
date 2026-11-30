@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022db684 name=WlMlme_StepAssoc
 // flags: -O4,s -noThumb
 //
 // Worker for an associate request (task (2,3), started by WlMlme_Assoc).

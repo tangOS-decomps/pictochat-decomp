@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e424 name=NNSi_FndAllocFromHead
 #include "include/nns_fnd.h"
 
 // Searches the free list from the front: first fit, or best fit in NEAR mode.

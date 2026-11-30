@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338cbc name=TP_SetCalibrateParam
 // Installs a calibration, precomputing 1 << 28 / dotSize with the hardware
 // divider so later conversions only multiply. NULL turns calibration off.
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c1ce4 name=WlIntr_Beacon
 // flags: -O4,s -noThumb
 
 // Beacon-timeslot interrupt (W_IF bit 14). In mode 1 it stamps the outgoing

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da108 name=FUN_022da108
 // flags: -noThumb
 
 unsigned short FUN_022da108(int idx)

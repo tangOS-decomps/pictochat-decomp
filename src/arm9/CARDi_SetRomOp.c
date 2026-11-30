@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023324f8 name=CARDi_SetRomOp
 #include "include/nds/types.h"
 #include "include/nitro/card/card.h"
 

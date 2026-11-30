@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329600 name=CommQueue_SyncWritten
 #include "include/comm_queue.h"
 #include "include/nitro/os/interrupt.h"
 

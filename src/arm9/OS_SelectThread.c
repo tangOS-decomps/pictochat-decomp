@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330fd0 name=OS_SelectThread
 #include "include/os_thread.h"
 #include "include/nitro/os/thread.h"
 

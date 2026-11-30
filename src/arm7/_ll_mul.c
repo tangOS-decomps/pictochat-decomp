@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3fc4 name=_ll_mul
 // flags: -noThumb
 
 // HAND-ASM PRIMITIVE: 64-bit integer multiply runtime helper. The target is

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330a54 name=OS_UnlockCard
 #include "include/os_spinlock.h"
 #include "include/nitro/os/spinlock.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c3d46 name=SVC_Sleep
 // flags: -O4,s
 
 // HAND-ASM PRIMITIVE: BIOS call 7 (Sleep).

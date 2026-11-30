@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232da8c name=Logo_StreamInit
 #pragma thumb on
 #include "include/logo.h"
 

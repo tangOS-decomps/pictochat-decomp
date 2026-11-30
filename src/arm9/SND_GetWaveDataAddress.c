@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023381cc name=SND_GetWaveDataAddress
 // Entries below main RAM are offsets into the archive file; anything else is
 // an address set by SND_SetWaveDataAddress.
 

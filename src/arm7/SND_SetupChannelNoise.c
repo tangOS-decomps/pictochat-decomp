@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7730 name=SND_SetupChannelNoise
 // flags: -O4,s
 
 #pragma thumb on

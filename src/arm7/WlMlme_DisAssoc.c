@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022daea0 name=WlMlme_DisAssoc
 // flags: -O4,s -noThumb
 //
 // MLME disassociate request (command 0x71), the twin of WlMlme_DeAuth: any

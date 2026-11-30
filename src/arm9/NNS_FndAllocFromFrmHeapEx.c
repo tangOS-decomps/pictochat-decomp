@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e710 name=NNS_FndAllocFromFrmHeapEx
 #include "include/nns_fnd.h"
 
 #define MIN_ALIGNMENT 4

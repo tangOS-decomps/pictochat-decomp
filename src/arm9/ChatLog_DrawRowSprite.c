@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02326c2c name=ChatLog_DrawRowSprite
 #include "include/chat_log.h"
 #include "include/sprite_anim.h"
 

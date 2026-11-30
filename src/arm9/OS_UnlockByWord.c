@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233098c name=OS_UnlockByWord
 #include "include/os_spinlock.h"
 #include "include/nitro/os/spinlock.h"
 

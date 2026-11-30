@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023327dc name=CTRDG_IsExisting
 #include "include/ctrdg_common.h"
 #include "include/nitro/ctrdg/ctrdg.h"
 

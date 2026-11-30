@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e7d4 name=NNSi_SndBeginSleep
 #include "include/nns_snd.h"
 #include "include/nitro/snd/snd.h"
 

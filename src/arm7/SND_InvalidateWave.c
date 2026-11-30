@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8530 name=SND_InvalidateWave
 // flags: -O4,s
 
 // Stops every active PCM channel whose sample data lies in [start, end].

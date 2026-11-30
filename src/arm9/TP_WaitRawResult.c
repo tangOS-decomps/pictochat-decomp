@@ -1,5 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338dcc name=TP_WaitRawResult
-
 // Waits for the pending single-sample request, then hands back the raw
 // sample. Returns 1 if the request failed.
 

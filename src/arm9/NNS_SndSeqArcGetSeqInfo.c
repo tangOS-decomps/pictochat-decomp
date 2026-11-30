@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330558 name=NNS_SndSeqArcGetSeqInfo
 #include "include/nns_sndarc.h"
 
 const NNSSndSeqArcSeqInfo *NNS_SndSeqArcGetSeqInfo(const NNSSndSeqArc *seqArc, int index)

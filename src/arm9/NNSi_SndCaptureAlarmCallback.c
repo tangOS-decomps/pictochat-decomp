@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f424 name=NNSi_SndCaptureAlarmCallback
 #include "include/nns_snd.h"
 #include "include/nitro/os/cache.h"
 #include "include/nitro/os/message.h"

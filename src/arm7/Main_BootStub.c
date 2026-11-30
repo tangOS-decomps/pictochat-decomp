@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0d68 name=Main_BootStub
 // flags: -O4,s -noThumb
 
 // HAND-ASM PRIMITIVE: position-independent stub that Main_PatchBootEntry

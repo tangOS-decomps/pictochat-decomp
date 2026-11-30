@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332bf8 name=CTRDGi_CallbackForSetPhi
 #include "include/ctrdg_pxi.h"
 #include "include/nitro/ctrdg/ctrdg.h"
 

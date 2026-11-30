@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023367c0 name=GX_LoadBGPltt
 // Copies `szByte` bytes from `pSrc` to `offset` within the main BG palette (0x05000000): by DMA
 // (GXi_DmaId, 16-bit) when a channel is set and the copy is long enough, else by CPU.
 #include "include/gx_state.h"

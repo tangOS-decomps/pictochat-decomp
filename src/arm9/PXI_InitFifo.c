@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338200 name=PXI_InitFifo
 // One-time FIFO setup: clears the callback table, enables the FIFO and its
 // receive interrupt, then handshakes with the ARM7 over the sync register.
 

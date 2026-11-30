@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d0684 name=WlReq_SetParam0212
 // flags: -O4,s -noThumb
 //
 // Initialises a 16-bit command block in `p`: clears the 6 halfword header

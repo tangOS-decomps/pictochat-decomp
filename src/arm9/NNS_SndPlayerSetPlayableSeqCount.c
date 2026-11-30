@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e8c8 name=NNS_SndPlayerSetPlayableSeqCount
 #pragma thumb on
 #include "include/nns_snd.h"
 

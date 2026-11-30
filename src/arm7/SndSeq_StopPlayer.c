@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8e48 name=SndSeq_StopPlayer
 // flags: -O4,s
 
 // Closes all 16 tracks of a player and clears its active flag.

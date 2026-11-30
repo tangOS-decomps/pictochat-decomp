@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a620 name=Comm_JoinHost
 #include "include/comm_state.h"
 
 void Comm_StartWMConnect(const WMBssDesc *bssDesc);

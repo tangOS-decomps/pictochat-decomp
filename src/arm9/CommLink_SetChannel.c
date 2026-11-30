@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a4fc name=CommLink_SetChannel
 #include "include/comm_link.h"
 
 /* Only while idle (state 0 or 1). */

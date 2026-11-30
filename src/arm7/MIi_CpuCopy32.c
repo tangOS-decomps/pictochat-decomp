@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6fdc name=MIi_CpuCopy32
 // flags: -noThumb
 #include "include/nitro/mi/memory.h"
 

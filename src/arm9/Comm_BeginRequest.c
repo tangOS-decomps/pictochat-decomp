@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329b2c name=Comm_BeginRequest
 #include "include/comm_state.h"
 #include "include/nitro/wm/wm.h"
 

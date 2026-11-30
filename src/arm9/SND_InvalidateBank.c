@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337894 name=SND_InvalidateBank
 #include "include/snd_command.h"
 
 // Twin of SND_LockChannel: the two disassemble to the same sequence of

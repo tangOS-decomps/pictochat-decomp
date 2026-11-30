@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233219c name=OS_GetOwnerInfo
 #include "include/nds/types.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/ownerInfo.h"

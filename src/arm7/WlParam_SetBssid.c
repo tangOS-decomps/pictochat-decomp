@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d75a8 name=WlParam_SetBssid
 // flags: -O4,s -noThumb
 
 // Publishes a WEP/key descriptor to both the ARM7 state block copy (+0x3a8)

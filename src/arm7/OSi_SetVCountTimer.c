@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c69f8 name=OSi_SetVCountTimer
 // flags: -noThumb
 
 // Installs the V-count-match IRQ handler at 0x037fe5c8, programs the 9-bit

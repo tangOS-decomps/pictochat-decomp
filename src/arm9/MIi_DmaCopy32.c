@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337240 name=MIi_DmaCopy32
 #pragma thumb on
 #include "include/game_common.h"
 #include "include/nitro/mi/dma.h"

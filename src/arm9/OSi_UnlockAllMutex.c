@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331400 name=OSi_UnlockAllMutex
 #include "include/os_thread.h"
 #include "include/nitro/os/mutex.h"
 #include "include/nitro/os/thread.h"

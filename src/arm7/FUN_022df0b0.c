@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022df0b0 name=FUN_022df0b0
 // flags: -O4,s -noThumb
 // size: 0x74 - the stated 0x70 excludes the trailing pool word (0x0380fff4).
 //

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332698 name=CARDi_PulledOutCallback
 #include "include/card_pullout.h"
 #include "include/nitro/os/system.h"
 #include "include/nitro/card/card.h"

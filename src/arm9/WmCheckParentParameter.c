@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232cbc4 name=WmCheckParentParameter
 #pragma thumb on
 #include "include/wm_work.h"
 

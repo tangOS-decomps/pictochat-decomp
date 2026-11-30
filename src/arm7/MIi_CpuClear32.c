@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c6fc8 name=MIi_CpuClear32
 // Cross-matched from sm64ds-decomp (https://github.com/tangosdev/sm64ds-decomp),
 // src/MIi_CpuClear32.c (named MIi_CpuClear32 there). Compiles byte-identical here too (verified: tools/match.py
 // --func MIi_CpuClear32 --addr 0x022c6fc8 --size 0x14 --module arm7

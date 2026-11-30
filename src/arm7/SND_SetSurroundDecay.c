@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c78f0 name=SND_SetSurroundDecay
 // flags: -O4,s
 
 #pragma thumb on

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338d6c name=TP_RequestSamplingAsync
 // Asks the ARM7 for one touch sample; the result arrives in TPi_TPCallback.
 
 #include "include/tp.h"

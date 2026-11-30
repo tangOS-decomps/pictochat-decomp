@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232dff0 name=CharData_GetSize
 #include "include/sprite_data.h"
 
 u32 CharData_GetSize(CharData *charData)

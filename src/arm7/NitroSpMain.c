@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c057c name=NitroSpMain
 // flags: -O4,s
 
 // Entry of the ARM7 component (crt0 jumps here; this block runs from WRAM

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c4f0 name=WMi_CheckIdle
 #include "include/wm_system.h"
 #include "include/nitro/os/cache.h"
 #include "include/nitro/wm/wm.h"

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c00c0 name=do_autoload
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: crt0 autoload copier. Uses r4-r7 without saving them and
 // places its literal pool between the final branch and the return.

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8bf0 name=SndSeq_LoadCache
 #include "include/nds/types.h"
 
 typedef struct ControlBlock {

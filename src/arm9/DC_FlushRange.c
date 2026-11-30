@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331504 name=DC_FlushRange
 // Writes back and invalidates the data cache lines covering [addr, addr+size),
 // draining the write buffer before each one.
 #include "include/nitro/os/cache.h"

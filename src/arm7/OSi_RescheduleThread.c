@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4e28 name=OSi_RescheduleThread
 // flags: -O4,s -noThumb
 #include "include/nitro/os/context.h"
 #include "include/nitro/os/system.h"

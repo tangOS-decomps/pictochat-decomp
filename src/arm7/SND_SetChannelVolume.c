@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c77c8 name=SND_SetChannelVolume
 // flags: -O4,s
 
 #pragma thumb on

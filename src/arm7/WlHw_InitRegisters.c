@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d875c name=WlHw_InitRegisters
 // flags: -noThumb
 
 // Replays a 25-entry (offset, value) register script from G_02316488 into the

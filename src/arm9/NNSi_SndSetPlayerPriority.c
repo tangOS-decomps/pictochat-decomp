@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ee98 name=NNSi_SndSetPlayerPriority
 #include "include/nns_snd.h"
 
 void NNSi_SndSetPlayerPriority(NNSSndSeqPlayer *seqPlayer, int prio)

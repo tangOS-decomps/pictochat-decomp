@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d6ef8 name=WlParam_SetRetryLimit
 // flags: -O4,s -noThumb
 
 // Publishes an 8-bit level both into the shadow halfword at +0x32a of the ARM7

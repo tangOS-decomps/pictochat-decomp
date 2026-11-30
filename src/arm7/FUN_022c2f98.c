@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c2f98 name=FUN_022c2f98
 // flags: -noThumb
 
 // Runs the same probe over the two sub-blocks that live at +0x47c and +0x490

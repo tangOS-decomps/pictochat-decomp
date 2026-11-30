@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dc0f4 name=WlParam_HandleSetAll
 // flags: -O4,s -noThumb
 //
 // Applies a whole MAC configuration block field by field, OR-ing every

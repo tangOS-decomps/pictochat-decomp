@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022ce57c name=WlRssi_Fill
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
 

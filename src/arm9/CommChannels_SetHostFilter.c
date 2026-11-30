@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329d0c name=CommChannels_SetHostFilter
 #include "include/comm_channel.h"
 #include "include/nitro/os/interrupt.h"
 

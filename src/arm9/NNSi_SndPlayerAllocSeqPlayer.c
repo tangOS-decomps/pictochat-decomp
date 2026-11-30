@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ebc0 name=NNSi_SndPlayerAllocSeqPlayer
 #include "include/nns_snd.h"
 
 // Gets a sequence player for handle under a player number, bumping the

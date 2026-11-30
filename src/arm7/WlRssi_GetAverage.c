@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022ce5b4 name=WlRssi_GetAverage
 // flags: -noThumb
 // 2.0/* strength-reduces this loop's index into a pointer induction variable
 // (`add rP,rP,#1` walking the array); the ROM re-derives `base + i` each

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02320994 name=Sound_IsBusy
 #include "include/sound.h"
 #include "include/nitro/snd/snd.h"
 

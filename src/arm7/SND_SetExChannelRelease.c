@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c826c name=SND_SetExChannelRelease
 #include "include/snd_exchannel_arm7.h"
 
 #pragma thumb on

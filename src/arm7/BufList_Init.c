@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d6c8c name=BufList_Init
 // flags: -noThumb -O4,s
 
 typedef struct S_022d6c8c {

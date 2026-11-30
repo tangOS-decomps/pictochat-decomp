@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232d168 name=SysSync_Update
 #pragma thumb on
 #include "include/sys_sync.h"
 #include "include/nitro/gx/gx.h"

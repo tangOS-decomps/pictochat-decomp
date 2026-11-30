@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023365d8 name=G2_GetBG3ScrPtr
 // flags: -noThumb
 #include "include/nds/types.h"
 #include "include/nitro/gx/g2.h"

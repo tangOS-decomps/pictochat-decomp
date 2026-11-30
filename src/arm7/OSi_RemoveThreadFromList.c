@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c4de4 name=OSi_RemoveThreadFromList
 // flags: -O4,s -noThumb
 
 // Unlinks a thread from the global thread list (OSi_ThreadInfo.list).

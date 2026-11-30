@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f5f0 name=NNS_SndArcGetWaveArcInfo
 #include "include/nns_sndarc.h"
 
 const NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(int waveArcNo)

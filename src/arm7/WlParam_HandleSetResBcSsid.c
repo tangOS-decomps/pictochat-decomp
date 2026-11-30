@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dc368 name=WlParam_HandleSetResBcSsid
 // flags: -O4,s -noThumb
 
 // Parameter request handler: stamps 1 into the reply's length halfword and

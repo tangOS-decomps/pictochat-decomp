@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336368 name=GX_DispOn
 #pragma thumb on
 #include "include/gx_state.h"
 

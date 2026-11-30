@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ae14 name=Comm_OnParentEvent
 #include "include/comm_link.h"
 
 /* Host event codes (WM_STATECODE_*). */

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dc448 name=FUN_022dc448
 // flags: -O4,s -noThumb
 
 // Applies a per-entry value to the AID table at (*(0x0380fff4))->tbl.

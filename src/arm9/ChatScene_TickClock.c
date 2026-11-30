@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02325d28 name=ChatScene_TickClock
 #include "include/chat_scene.h"
 #include "include/clock.h"
 #include "include/system_state.h"

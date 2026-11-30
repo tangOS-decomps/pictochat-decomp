@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c753c name=EXIi_SetBitRcnt0L
 // flags: -O4,s
 #include "include/nitro/exi/exi.h"
 

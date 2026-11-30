@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339e00 name=RtcBCD2HEX
 // Converts up to eight packed BCD digits to binary. Returns 0 if any digit
 // is not 0-9.
 

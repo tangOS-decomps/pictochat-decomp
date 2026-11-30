@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c011c name=detect_main_memory_size
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: crt0 helper run before any stack frame exists. Probes the
 // main-memory mirrors with word loads from halfword-aligned addresses, a

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f5a4 name=NNS_SndArcGetBankInfo
 #include "include/nns_sndarc.h"
 
 const NNSSndArcBankInfo *NNS_SndArcGetBankInfo(int bankNo)

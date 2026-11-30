@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232bc84 name=CommPort_OnPeerLeft
 #include "include/comm_ring.h"
 #include "include/comm_port.h"
 

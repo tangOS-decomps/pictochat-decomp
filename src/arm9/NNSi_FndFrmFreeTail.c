@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e6cc name=NNSi_FndFrmFreeTail
 #include "include/nns_fnd.h"
 
 void NNSi_FndFrmFreeTail(NNSiFndHeapHead *heap)

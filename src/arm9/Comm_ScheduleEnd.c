@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329780 name=Comm_ScheduleEnd
 #include "include/comm_state.h"
 
 #pragma optimize_for_size on

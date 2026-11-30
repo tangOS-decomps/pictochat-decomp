@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023378ac name=SND_InvalidateWave
 #include "include/snd_command.h"
 
 // Twin of SND_LockChannel: the two disassemble to the same sequence of

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8590 name=SND_UpdateLfo
 // flags: -O4,s
 
 // Counts down the LFO delay, then advances the phase by speed << 6 (high byte

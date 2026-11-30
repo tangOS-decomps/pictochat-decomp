@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339948 name=RTC_GetDateTimeAsync
 // Starts reading the date and time; the converted values land in *date and
 // *time when the ARM7 answers.
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02336840 name=GX_LoadOBJPltt
 #include "include/gx_state.h"
 #include "include/nitro/gx/gx_load.h"
 #include "include/nitro/mi/dma.h"

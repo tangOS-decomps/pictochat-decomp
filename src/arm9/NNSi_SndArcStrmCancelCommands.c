@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330108 name=NNSi_SndArcStrmCancelCommands
 #include "include/nns_sndarc_strm.h"
 #include "include/nitro/os/interrupt.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023390c0 name=PMi_CallCallbackAndUnlock
 // Releases the request lock and runs the caller's completion callback once.
 
 #include "include/pm.h"

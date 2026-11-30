@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0324 name=Reset_ClearMemory
 // flags: -noThumb
 
 // HAND-ASM PRIMITIVE: clears the ARM7 main-RAM and WRAM areas and, unless this

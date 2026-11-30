@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232cb34 name=WM_SetParentParameter
 #pragma thumb on
 #include "include/wm_work.h"
 #include "include/nitro/os/cache.h"

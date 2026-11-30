@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7d38 name=SND_UpdateExChannel
 // flags: -O4,s
 
 // Pushes each extended channel's pending changes (stop, start, timer, volume, pan)

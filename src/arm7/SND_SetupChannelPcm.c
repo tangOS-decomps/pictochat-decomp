@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7624 name=SND_SetupChannelPcm
 // flags: -O4,s
 
 // Programs a PCM channel: control word, timer, loop start/length and source.

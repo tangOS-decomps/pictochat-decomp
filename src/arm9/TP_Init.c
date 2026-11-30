@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02338c74 name=TP_Init
 // One-time setup: reset the request state and hook PXI tag 6 once the ARM7
 // side is listening.
 

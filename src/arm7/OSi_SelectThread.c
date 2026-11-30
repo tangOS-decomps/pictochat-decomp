@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c537c name=OSi_SelectThread
 // flags: -noThumb
 #include "include/nitro/os/thread.h"
 

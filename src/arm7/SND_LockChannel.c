@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8454 name=SND_LockChannel
 // flags: -O4,s
 //
 // Takes every channel in chBitMask away from the sequencer: each one not

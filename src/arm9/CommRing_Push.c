@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b794 name=CommRing_Push
 #include "include/comm_ring.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/cache.h"

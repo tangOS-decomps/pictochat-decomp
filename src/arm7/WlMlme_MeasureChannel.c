@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022db14c name=WlMlme_MeasureChannel
 // flags: -O4,s -noThumb
 //
 // MLME measure-channel request (command 0x80). Needs all 0x20 buffers free,

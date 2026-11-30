@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023245a0 name=ChatScreen_Update
 #include "include/game_common.h"
 #include "include/chat_scene.h"
 #include "include/screen_transition.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331d1c name=OSi_SetTimer
 #include "include/os_alarm.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/interrupt.h"

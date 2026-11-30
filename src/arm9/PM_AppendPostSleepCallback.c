@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339864 name=PM_AppendPostSleepCallback
 // Runs info after every other post-sleep callback.
 
 #include "include/pm.h"

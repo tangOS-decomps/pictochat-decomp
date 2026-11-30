@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02323458 name=Keyboard_SetCallback
 #include "include/keyboard.h"
 
 #pragma optimize_for_size on

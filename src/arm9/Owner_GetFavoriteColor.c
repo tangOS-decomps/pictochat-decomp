@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322870 name=Owner_GetFavoriteColor
 #pragma optimize_for_size on
 #include "include/game_common.h"
 #include "include/owner_info.h"

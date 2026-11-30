@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c7a5c name=SND_CalcChannelVolume
 // flags: -O4,s
 #include "include/nitro/os/systemCall.h"
 #include "include/nitro/snd/snd.h"

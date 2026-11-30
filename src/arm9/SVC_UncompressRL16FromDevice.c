@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332d56 name=SVC_UncompressRL16FromDevice
 #include "include/nds/types.h"
 
 #pragma thumb on

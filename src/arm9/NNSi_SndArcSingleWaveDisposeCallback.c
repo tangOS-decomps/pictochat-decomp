@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232fc68 name=NNSi_SndArcSingleWaveDisposeCallback
 #include "include/nns_sndarc.h"
 #include "include/nitro/snd/snd.h"
 

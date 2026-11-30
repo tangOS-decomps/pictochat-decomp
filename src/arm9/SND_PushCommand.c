@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337b2c name=SND_PushCommand
 #pragma thumb on
 #include "include/snd_command.h"
 #include "include/nitro/os/interrupt.h"

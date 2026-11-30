@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8f8c name=WlTx_CheckQueueGuards
 // flags: -O4,s -noThumb
 
 // Checks the guard words of each transmit queue's frame (WlMem_MarkBuffer

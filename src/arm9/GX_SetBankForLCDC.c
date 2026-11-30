@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233702c name=GX_SetBankForLCDC
 // Adds the given VRAM banks to the LCDC mapping.
 
 #pragma thumb on

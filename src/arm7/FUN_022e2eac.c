@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022e2eac name=FUN_022e2eac
 // flags: -noThumb
 
 // Runs the (a, b, c) request under the lock stored at +0x314 of the ARM7 state

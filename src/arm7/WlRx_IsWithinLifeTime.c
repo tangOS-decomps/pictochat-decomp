@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022de298 name=WlRx_IsWithinLifeTime
 // flags: -O4,s -noThumb
 //
 // Decides whether a received frame is still inside the lifetime window: the

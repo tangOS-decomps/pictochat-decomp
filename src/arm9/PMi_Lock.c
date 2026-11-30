@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339034 name=PMi_Lock
 // Takes the PM request lock. FALSE if a request is already in flight.
 
 #include "include/pm.h"

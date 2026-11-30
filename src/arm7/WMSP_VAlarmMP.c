@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d4188 name=WMSP_VAlarmMP
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
 

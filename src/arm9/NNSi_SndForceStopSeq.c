@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232ed94 name=NNSi_SndForceStopSeq
 #pragma thumb on
 #include "include/nns_snd.h"
 

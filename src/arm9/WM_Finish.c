@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c374 name=WM_Finish
 #include "include/wm_system.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/pxi/fifo.h"

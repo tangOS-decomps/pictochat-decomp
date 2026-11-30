@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02321fec name=Dialog_IsOpen
 #pragma optimize_for_size on
 #include "include/dialog.h"
 

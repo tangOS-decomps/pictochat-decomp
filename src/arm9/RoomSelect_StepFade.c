@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02324ab4 name=RoomSelect_StepFade
 #include "include/room_select.h"
 #include "include/screen_transition.h"
 #include "include/button_bar.h"

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d6e98 name=WlParam_SetMacAddress
 // flags: -O4,s -noThumb
 
 // Queues one descriptor: rejects it with code 5 if bit 0 of its flags word is

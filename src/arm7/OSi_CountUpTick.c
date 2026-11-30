@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c61f4 name=OSi_CountUpTick
 // flags: -O4,s -noThumb
 #include "include/nitro/os/tick.h"
 #include "include/os_wram_arm7.h"

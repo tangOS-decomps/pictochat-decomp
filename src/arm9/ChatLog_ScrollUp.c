@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02327ce0 name=ChatLog_ScrollUp
 // Scroll the chat log one message older; a bump sound when the up button is held at the top.
 #pragma thumb on
 #include "include/chat_log.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023376e0 name=SND_PrepareSeq
 #include "include/snd_command.h"
 
 // Forwards its four arguments to the PushCommand_impl dispatcher under opcode 2.

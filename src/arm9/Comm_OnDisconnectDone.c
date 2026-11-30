@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232b030 name=Comm_OnDisconnectDone
 #include "include/comm_link.h"
 
 void Comm_OnDisconnectDone(void *arg)

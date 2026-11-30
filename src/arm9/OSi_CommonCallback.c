@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02330868 name=OSi_CommonCallback
 #include "include/game_common.h"
 #include "include/nitro/os/system.h"
 

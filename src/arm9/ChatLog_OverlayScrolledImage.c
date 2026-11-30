@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02326bac name=ChatLog_OverlayScrolledImage
 #include "include/chat_log.h"
 #include "include/draw_canvas.h"
 

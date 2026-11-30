@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a994 name=CommLink_OnRejoinAlarm
 #include "include/comm_link.h"
 #include "include/comm_channel.h"
 #include "include/nitro/mi/memory.h"

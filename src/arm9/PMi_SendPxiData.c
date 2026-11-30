@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339454 name=PMi_SendPxiData
 // Pushes one word to the ARM7 on the PM tag, retrying while the FIFO is full.
 
 #include "include/pm.h"

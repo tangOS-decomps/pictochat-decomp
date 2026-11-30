@@ -18,7 +18,6 @@ double fabs(double x);
 
 // MSL printf: formats a double for %a/%A as 0x1.hhhp+d, written backwards
 // from buff. Returns the first character, or NULL if the precision is too big.
-// decomp: module=unk_autoload_0 addr=0x02333648 name=double2hex
 char *double2hex(double num, char *buff, print_format format)
 {
     char *p;

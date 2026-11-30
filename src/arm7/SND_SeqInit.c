@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8674 name=SND_SeqInit
 // flags: -O4,s
 #include "include/snd_seq_player_arm7.h"
 

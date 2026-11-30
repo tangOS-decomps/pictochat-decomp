@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232cd94 name=WM_Disconnect
 #pragma thumb on
 #include "include/wm_work.h"
 #include "include/nitro/os/cache.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232c1e0 name=CommSendQueue_OnSent
 #include "include/comm_send_queue.h"
 
 /* WM_SetMPDataToPortEx completion for the send CommSendQueue_Pump started.

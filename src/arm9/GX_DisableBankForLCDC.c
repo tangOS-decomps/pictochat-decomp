@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337194 name=GX_DisableBankForLCDC
 // Turns off every VRAM bank currently mapped to LCDC and returns them.
 
 #pragma thumb on

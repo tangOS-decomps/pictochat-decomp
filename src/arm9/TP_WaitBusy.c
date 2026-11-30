@@ -1,5 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02339024 name=TP_WaitBusy
-
 // Spins until none of the given requests are still in flight (the ARM7
 // clears their bits from TPi_TPCallback).
 

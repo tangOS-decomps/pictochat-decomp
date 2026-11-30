@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c48e0 name=FUN_022c48e0
 // flags: -O4,s -noThumb
 // Same shape as FUN_022c4820 but for REG_IF (0x04000214): atomically replaces
 // it and returns the previous value, with interrupts held off by the

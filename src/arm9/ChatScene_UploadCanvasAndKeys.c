@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02328ce4 name=ChatScene_UploadCanvasAndKeys
 #include "include/nitro/gx/gx_load.h"
 #include "include/chat_scene.h"
 #include "include/draw_canvas.h"

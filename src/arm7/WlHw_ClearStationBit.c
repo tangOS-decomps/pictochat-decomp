@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da1e4 name=WlHw_ClearStationBit
 // flags: -O4,s -noThumb
 #include "include/os_wram_arm7.h"
 

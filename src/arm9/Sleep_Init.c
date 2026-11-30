@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02322940 name=Sleep_Init
 #include "include/sleep.h"
 #include "include/rtc.h"
 #include "include/nitro/rtc/rtc.h"

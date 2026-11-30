@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0233621c name=Mem_ZeroBytes
 #include "include/game_common.h"
 
 #pragma thumb on

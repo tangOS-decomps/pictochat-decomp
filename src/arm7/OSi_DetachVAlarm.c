@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c688c name=OSi_DetachVAlarm
 // flags: -O4,s -noThumb
 // Unlinks a node from a doubly linked list whose head/tail live at
 // 0x03805218 / 0x0380521c (base 0x0380520c, fields +0xc / +0x10).

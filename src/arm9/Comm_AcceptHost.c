@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a028 name=Comm_AcceptHost
 #include "include/comm_channel.h"
 
 BOOL Comm_AcceptHost(const WMStartScanCallback *scan, const CommGameInfo *info)

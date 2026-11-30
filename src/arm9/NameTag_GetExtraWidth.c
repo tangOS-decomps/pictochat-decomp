@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023279a4 name=NameTag_GetExtraWidth
 #include "include/draw_canvas.h"
 
 // Scales `b` by however far `a` exceeds 0x32, halved; zero at or below 0x32.

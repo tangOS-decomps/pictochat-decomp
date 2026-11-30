@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d6158 name=WMSP_InitWlDevice
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
 #include "include/wl_request_arm7.h"

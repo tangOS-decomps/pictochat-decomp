@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337424 name=MIi_CpuCopy16
 // flags: -noThumb
 #include "include/nitro/mi/memory.h"
 

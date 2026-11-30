@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023373c4 name=MIi_CheckDma0SourceAddress
 #pragma thumb on
 #include "include/nds/types.h"
 #include "include/nitro/mi/dma.h"

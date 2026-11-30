@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c8b18 name=SND_InvalidateBank
 // flags: -O4,s
 
 #pragma thumb on

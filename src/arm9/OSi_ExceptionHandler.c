@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331a64 name=OSi_ExceptionHandler
 #include "include/os_exception.h"
 #include "include/nitro/os/context.h"
 #include "include/nitro/os/exception.h"

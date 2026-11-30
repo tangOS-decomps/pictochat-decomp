@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02327d24 name=ChatLog_CursorDown
 // Move the chat log cursor one message newer; a bump sound when the down button is held at the bottom.
 
 #pragma thumb on

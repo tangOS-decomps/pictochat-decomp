@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x023374b8 name=MIi_CpuCopyFast
 // flags: -noThumb
 #include "include/nds/types.h"
 #include "include/nitro/mi/memory.h"

@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02321304 name=Input_GetTouchY
 #pragma optimize_for_size on
 #include "include/input.h"
 

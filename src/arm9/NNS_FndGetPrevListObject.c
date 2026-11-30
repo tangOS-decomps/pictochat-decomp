@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232e188 name=NNS_FndGetPrevListObject
 #pragma thumb on
 #include "include/nns_fnd.h"
 

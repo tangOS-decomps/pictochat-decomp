@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c2f08 name=WlIntr_ForceMpEnd
 // flags: -O4,s -noThumb
 // size: 0x68 - includes the two trailing pool words.
 #include "include/nitro/os/interrupt.h"

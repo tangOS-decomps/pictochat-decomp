@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c63f0 name=OSi_InsertAlarm
 // flags: -O4,s -noThumb
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/tick.h"

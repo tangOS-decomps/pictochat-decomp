@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02328da8 name=SubScreen_LoadColorPalette
 #include "include/game_common.h"
 #include "include/nitro/gx/gx_load.h"
 #include "include/chat_scene.h"

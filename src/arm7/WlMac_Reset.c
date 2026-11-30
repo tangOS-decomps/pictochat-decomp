@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c1a40 name=WlMac_Reset
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xa0, not the nominal 0x90 - the stated size
 // excludes this function's own trailing 4-word literal pool.

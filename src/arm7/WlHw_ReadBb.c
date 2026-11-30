@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8600 name=WlHw_ReadBb
 // flags: -noThumb
 #include "include/os_wram_arm7.h"
 

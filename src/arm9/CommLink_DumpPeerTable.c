@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232a9f8 name=CommLink_DumpPeerTable
 #include "include/comm_link.h"
 
 /* What is left of a debug dump of the peer table: the reads stay because the

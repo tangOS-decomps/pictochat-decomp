@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337440 name=MIi_CpuClear32
 // flags: -O4,p -noThumb
 #include "include/nitro/mi/memory.h"
 

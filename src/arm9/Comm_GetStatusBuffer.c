@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329978 name=Comm_GetStatusBuffer
 #include "include/comm_state.h"
 #include "include/nitro/os/cache.h"
 

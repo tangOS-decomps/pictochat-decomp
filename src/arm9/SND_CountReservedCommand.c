@@ -1,5 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337d30 name=SND_CountReservedCommand
-
 #include "include/snd_command.h"
 #include "include/nitro/os/interrupt.h"
 

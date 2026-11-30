@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c31f0 name=WlRx_DrainBuffer
 // flags: -O4,s -noThumb
 
 // Reads every frame the MAC has written to its RX ring since the last call.

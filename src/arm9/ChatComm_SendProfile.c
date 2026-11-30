@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02329338 name=ChatComm_SendProfile
 #include "include/owner_info.h"
 #include "include/comm_port.h"
 #include "include/comm_queue.h"

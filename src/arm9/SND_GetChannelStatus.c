@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02337ed0 name=SND_GetChannelStatus
 #include "include/snd_command.h"
 #include "include/nitro/os/cache.h"
 #include "include/nitro/snd/snd.h"

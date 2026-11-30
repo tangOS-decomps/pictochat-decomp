@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331818 name=OS_EnableWriteBufferForProtectionRegion
 #include "include/os_protection_region.h"
 #include "include/nitro/os/protectionRegion.h"
 // flags: -noThumb

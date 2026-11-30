@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02331f44 name=OSi_AlarmHandler
 #include "include/os_alarm.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/tick.h"

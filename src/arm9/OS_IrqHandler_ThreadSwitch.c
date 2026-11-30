@@ -1,4 +1,3 @@
-// decomp: module=itcm addr=0x01ff8058 name=OS_IrqHandler_ThreadSwitch
 #include "include/nitro/cp/context.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"

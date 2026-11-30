@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c77a0 name=SND_StopChannel
 // flags: -O4,s
 #include "include/nds/types.h"
 #include "include/nitro/snd/snd.h"

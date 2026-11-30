@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f9c8 name=NNSi_SndArcLoadWaveArc
 #include "include/nns_sndarc.h"
 
 int NNSi_SndArcLoadWaveArc(int waveArcNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,

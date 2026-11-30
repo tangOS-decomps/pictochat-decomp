@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x02332044 name=OS_InitVAlarm
 #include "include/os_valarm.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/valarm.h"

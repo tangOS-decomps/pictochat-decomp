@@ -1,4 +1,3 @@
-// decomp: module=unk_autoload_0 addr=0x0232f900 name=NNSi_SndArcLoadBank
 #include "include/nns_sndarc.h"
 
 int NNSi_SndArcLoadBank(int bankNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,
