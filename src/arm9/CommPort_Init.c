@@ -11,11 +11,11 @@ void CommPort_Init(u32 size)
     G_023bd814.sending = 0;
     G_023bd814.announceState = 0;
     G_023bd814.peer = COMM_PEER_NONE;
-    G_023bd814.unk_4 = 0;
+    G_023bd814.serial = 0;
     G_023bd814.onReceive = NULL;
     G_023bd814.lastOffset = -1;
     if (CommAlloc_023bd5fc != NULL) {
-        G_023bd814.buf_30 = CommAlloc_023bd5fc(size, 0x20);
+        G_023bd814.recvBuf = CommAlloc_023bd5fc(size, 0x20);
         G_023bd814.buf_34 = CommAlloc_023bd5fc(PORT_PACKET_SIZE, 0x20);
         G_023bd814.buf_c = CommAlloc_023bd5fc(PORT_PACKET_SIZE, 0x20);
         G_023bd814.buf_10 = CommAlloc_023bd5fc(PORT_PACKET_SIZE, 0x20);

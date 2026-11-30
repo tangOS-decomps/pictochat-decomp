@@ -13,9 +13,8 @@
 #include "include/nitro/os/system.h"
 #include "include/nitro/os/thread.h"
 #include "include/nitro/os/tick.h"
+#include "include/os_wram_arm7.h"
 
-extern void FUN_022c59fc(void);
-extern void FUN_022c5a08(void);
 
 void OS_Init(void) {
     FUN_022c59fc();

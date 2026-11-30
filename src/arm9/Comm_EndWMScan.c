@@ -5,5 +5,5 @@
 void Comm_EndWMScan(void)
 {
     if (Comm_HasFailed() == 0 && WM_EndScan(Comm_OnScanEnd) != 2)
-        Comm_SetState(0xc);
+        Comm_SetState(COMM_STATE_FAILED);
 }

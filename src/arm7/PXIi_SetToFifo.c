@@ -1,14 +1,13 @@
 // decomp: module=arm7 addr=0x022c7428 name=PXIi_SetToFifo
 // flags: -O4,s
 #include "include/nitro/pxi/fifo.h"
+#include "include/os_wram_arm7.h"
 
 // Pushes one word into the send FIFO. Returns 0, -1 on a FIFO error, -2 when full.
 
 #pragma thumb on
 
 // Thumb veneers to OS_DisableInterrupts / OS_RestoreInterrupts.
-extern u32 FUN_022c6f28(void);
-extern void FUN_022c6f34(u32 state);
 
 int PXIi_SetToFifo(u32 data)
 {

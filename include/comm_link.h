@@ -3,6 +3,10 @@
 
 #include "include/comm_state.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* CommLink: the link block at 0x023bd698 (CommLink in comm_state.h). Own AID,
    the peer MAC tables, keep-alives, and the timers that close or reopen a room. */
 
@@ -33,5 +37,9 @@ void CommLink_OnRejoinAlarm(void *arg);
 
 void Comm_OnHostPeerTable(const u8 *data);
 void FUN_0232a648(u16 aid, const u8 *macAddress);  /* not matched yet */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

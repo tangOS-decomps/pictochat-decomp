@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022c73a0 name=PXI_SetFifoRecvCallback
 // flags: -O4,s
 #include "include/nitro/pxi/fifo.h"
+#include "include/os_wram_arm7.h"
 
 // Installs (or clears) the receive callback for `fifotag` and keeps this
 // CPU's bit in the shared handle-checker mask in sync, with interrupts held
@@ -15,8 +16,6 @@
 #pragma thumb on
 
 // Thumb veneers to OS_DisableInterrupts / OS_RestoreInterrupts.
-extern u32 FUN_022c6f28(void);
-extern void FUN_022c6f34(u32 state);
 
 void PXI_SetFifoRecvCallback(PXIFifoTag fifotag, PXIFifoCallback callback)
 {

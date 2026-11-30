@@ -5,9 +5,10 @@
 // is a download-play boot, reloads the ARM7 image named in the ROM header
 // (0x02fffe38/0x02fffe3c) to the address saved at 0x02fff860.
 
+#include "include/os_wram_arm7.h"
+
 extern void Reset_ClearRange(void *start, void *end);
 /* One word before Boot_CopyWords: the zero word there runs as a no-op. */
-extern void FUN_022c0248(void *src, void *dst, unsigned int size);
 asm void Reset_ClearMemory(void)
 {
         mov     r11, lr

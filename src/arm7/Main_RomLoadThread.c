@@ -7,11 +7,10 @@
 
 #pragma thumb on
 #include "include/sp_main.h"
+#include "include/os_wram_arm7.h"
 extern void FUN_022ca1b4(int lockId);
 extern void FUN_022ca1fc(int lockId);
 extern void FUN_022cafd8(unsigned int src, unsigned int len, void *dst);
-extern void FUN_022c0bb0(int ticks);
-extern void FUN_022c0bbc(void *queue);
 void Main_RomLoadThread(void *arg)
 {
     int left;
@@ -43,6 +42,6 @@ void Main_RomLoadThread(void *arg)
             FUN_022c0bb0(2);
         }
         SP_MAIN_WORK->busy = 0;
-        FUN_022c0bbc(0);
+        FUN_022c0bbc(NULL);
     }
 }

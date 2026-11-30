@@ -6,7 +6,6 @@
 // Spins on the cartridge lock word (FIQ disabled while trying) until it is
 // taken, waiting 0x400 BIOS loops between tries. Returns the last result.
 
-extern void FUN_022c49bc(s32 count);   // veneer to SVC_WaitByLoop
 
 s32 OS_LockCartridge(u16 lockID)
 {

@@ -10,7 +10,7 @@ void CommPort_OnHostData(const WMPortRecvCallback *arg, const CommPortMsg *msg)
     }
     if (!CommRing_Push(&G_023bd864, arg->data, arg->length)) {
         Comm_DropLink();
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
         return;
     }
     if (G_023bd814.announceState == 0) {

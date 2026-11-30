@@ -29,6 +29,9 @@ const OSBootInfo *OS_GetBootInfo(void);
 u16 OS_GetBootType(void);
 void OS_GetMacAddress(u8 *macAddress);
 u32 OS_GetProcMode(void);
+// The ARM9 copy of OS_GetProcMode (mrs r0, cpsr; and r0, #0x1f), linked under
+// the name it has in sm64ds-decomp, where it was first matched.
+u32 ARMProcessorMode(void);
 void OS_Halt(void);
 void OS_Init(void);
 void OS_InitReset(void);

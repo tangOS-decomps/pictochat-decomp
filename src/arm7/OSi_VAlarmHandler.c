@@ -5,6 +5,7 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/system.h"
 #include "include/nitro/os/valarm.h"
+#include "include/os_wram_arm7.h"
 
 // The V-count alarm service routine. It turns the compare interrupt off, marks
 // the pending bit in the word at 0x0380fff8, folds the current REG_DISPSTAT
@@ -20,7 +21,6 @@
 // as a symbol (a literal lets the compiler fold the +8 field offset into the
 // pool word and load 0x03805214 instead).
 
-extern void FUN_022c48e0(unsigned int mask);
 
 void OSi_VAlarmHandler(void)
 {

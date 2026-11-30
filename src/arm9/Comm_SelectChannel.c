@@ -34,6 +34,6 @@ void Comm_SelectChannel(int room)
         CommChannels_SetScanChannel(channel);
         CommLink_SetChannel(channel);
     } else {
-        Comm_SetState(14);
+        Comm_SetState(COMM_STATE_ENDED);
     }
 }

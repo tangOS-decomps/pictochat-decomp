@@ -1,13 +1,13 @@
 // decomp: module=arm7 addr=0x022c486c name=OS_EnableIrqMask
 // flags: -noThumb
 #include "include/nitro/os/interrupt.h"
+#include "include/os_wram_arm7.h"
 
 // OS_EnableIrqMask: disables interrupts, ORs the requested bits into REG_IE
 // (0x04000210), restores the previous REG_IME and returns the old REG_IE.
 // The restore helper's own return value (the REG_IME read) is discarded here,
 // which is why an otherwise dead ldrh survives.
 
-extern unsigned short FUN_022c4854(void);
 
 unsigned int OS_EnableIrqMask(unsigned int mask)
 {

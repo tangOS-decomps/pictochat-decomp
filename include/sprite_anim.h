@@ -43,5 +43,7 @@ void OamBuffer_AddSpriteWithPaletteAndPriority(OamBuffer *buf, void *sprite, Spr
 void OamBuffer_AddSpriteAt(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y);
 void OamBuffer_AddSpriteAtWithPalette(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y,
                                       int palette);
+void OamBuffer_AddSpriteAtWithPaletteAndPriority(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x,
+                                                 int y, int palette, int priority);
 
 #endif

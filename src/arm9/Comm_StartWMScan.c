@@ -7,5 +7,5 @@ extern void Comm_SetupScanParam(void);
 void Comm_StartWMScan(void)
 {
     if (Comm_HasFailed() == 0 && (Comm_SetupScanParam(), WM_StartScan(Comm_OnScanEvent, G_023bd60c.scanParam) != 2))
-        Comm_SetState(0xc);
+        Comm_SetState(COMM_STATE_FAILED);
 }

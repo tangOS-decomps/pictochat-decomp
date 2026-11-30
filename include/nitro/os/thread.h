@@ -25,6 +25,7 @@ void OSi_IdleThreadProc(void *arg);
 void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread);
 void OSi_InsertThreadToList(OSThread *thread);
 OSThread *OSi_SelectThread(void);
+s32 OSi_GetUnusedThreadId(void);
 OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
 void OSi_RemoveThreadFromList(OSThread *thread);
 void OSi_RescheduleThread(void);

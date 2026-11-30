@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022c720c name=PAD_InitXYButton
 // flags: -O4,s
 #include "include/os_wram_arm7.h"
+#include "include/nitro/pad/pad.h"
 
 // Arms the X/Y button polling alarm: only if the tick and the alarm system are
 // both up and the alarm is not armed yet does it create the alarm and

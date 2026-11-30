@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022c7470 name=PXIi_HandlerRecvFifoNotEmpty
 // flags: -O4,s
 #include "include/nitro/pxi/fifo.h"
+#include "include/os_wram_arm7.h"
 
 // Receive irq handler: drains the FIFO and hands each word to its tag's callback.
 // Words for a tag with no callback are bounced back with the error bit set.
@@ -8,8 +9,6 @@
 #pragma thumb on
 
 // Thumb veneers to OS_DisableInterrupts / OS_RestoreInterrupts.
-extern u32 FUN_022c6f28(void);
-extern void FUN_022c6f34(u32 state);
 
 void PXIi_HandlerRecvFifoNotEmpty(void)
 {

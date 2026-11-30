@@ -54,6 +54,9 @@ extern CommSlot G_023a5500[COMM_SLOT_COUNT];
 extern CommQueue G_023bd5c0;
 extern CommPeer G_023a0f70[COMM_PEER_COUNT];
 
+/* The next free slot of G_023bd5c0 to fill with a received packet. */
+CommSlot *CommQueue_Push(void);
+
 
 #ifdef __cplusplus
 }

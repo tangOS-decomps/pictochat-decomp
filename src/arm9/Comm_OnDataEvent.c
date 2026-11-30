@@ -46,6 +46,6 @@ void Comm_OnDataEvent(void *arg)
             break;
         }
     } else if (cb->errcode != 9 && cb->errcode != 13 && cb->errcode != 15) {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

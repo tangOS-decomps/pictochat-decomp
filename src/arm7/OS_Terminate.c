@@ -2,13 +2,12 @@
 // flags: -noThumb
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/system.h"
+#include "include/os_wram_arm7.h"
 
-// Fatal-error entry: runs the one-time notify at 0x022c6ed0 the first time the
-// flag at 0x03805224 is clear, reports through OS_DisableInterrupts either way, then
-// spins forever pumping FUN_022c5540.
+// Fatal-error entry: the first time (flag at 0x03805224 clear) it runs the
+// one-time notify FUN_022cc6bc through its veneer FUN_022c6ed0; either way it
+// disables interrupts and then halts forever (SVC_Halt, veneer FUN_022c5540).
 
-extern void FUN_022c6ed0(int code);
-extern void FUN_022c5540(void);
 
 extern int G_03805224;
 

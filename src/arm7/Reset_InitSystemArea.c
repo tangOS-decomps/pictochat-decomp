@@ -5,9 +5,10 @@
 // the 0x1000-byte block to 0x027ff000, rebuilds the IRQ/SVC/system stacks and
 // clears the WRAM system work below 0x03810000.
 
+#include "include/os_wram_arm7.h"
+
 extern void Reset_ClearRange(void *start, void *end);
 /* One word before Boot_CopyWords: the zero word there runs as a no-op. */
-extern void FUN_022c0248(void *src, void *dst, unsigned int size);
 extern void Reset_ClearSystemWork(void);
 asm void Reset_InitSystemArea(void)
 {

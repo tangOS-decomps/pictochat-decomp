@@ -5,5 +5,5 @@
 void Comm_EndWMMP(void)
 {
     if (Comm_HasFailed() == 0 && WM_EndMP(Comm_OnDataSharingEnded) != 2)
-        Comm_SetState(0xc);
+        Comm_SetState(COMM_STATE_FAILED);
 }

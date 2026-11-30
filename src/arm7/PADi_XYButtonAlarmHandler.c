@@ -3,9 +3,10 @@
 
 // Samples the X/Y buttons and the lid switch into the shared button word.
 
-#pragma thumb on
+#include "include/nitro/exi/exi.h"
+#include "include/nitro/pad/pad.h"
 
-extern void EXIi_SelectRcnt(unsigned short rcnt);
+#pragma thumb on
 
 #define REG_EXTKEYIN        (*(volatile unsigned short *)0x04000136)
 #define HW_BUTTON_XY_BUF    (*(volatile unsigned short *)0x02ffffa8)

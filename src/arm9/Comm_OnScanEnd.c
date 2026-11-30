@@ -23,6 +23,6 @@ void Comm_OnScanEnd(void *arg)
             Comm_StartHost(1);
         }
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

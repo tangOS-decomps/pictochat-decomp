@@ -5,6 +5,8 @@
 // any pending bit set, invoking the handler for each cause in a fixed priority
 // order, then sets bit 24 of the ARM7 status word at 0x0380fff8 on the way out.
 
+#include "include/os_wram_arm7.h"
+
 extern void WlIntr_TxStart(void);
 extern void WlIntr_RxStart(void);
 extern void WlIntr_PreBeacon(void);
@@ -13,7 +15,6 @@ extern void WlIntr_PostBeacon(void);
 extern void FUN_00dd506c(void);
 extern void WlIntr_TxErrorCount(void);
 extern void WlIntr_RxCountInc(void);
-extern void FUN_022c2518(void);
 extern void WlIntr_CountOverflow(void);
 extern void WlIntr_TxEnd(void);
 extern void WlIntr_MpEnd(int);

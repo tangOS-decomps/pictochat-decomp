@@ -2,6 +2,7 @@
 #define OWNER_INFO_H
 
 #include "include/game_common.h"
+#include "include/nitro/os/ownerInfo.h"
 
 #define OWNER_NICKNAME_MAX 10
 #define OWNER_COMMENT_MAX 26
@@ -57,6 +58,7 @@ typedef struct UserInfo {
 
 #define OWNER_NICKNAME ((OwnerNickname *)0x02FFFC86)
 #define OWNER_COMMENT ((OwnerComment *)0x02FFFC9C)
+#define OWNER_BIRTHDAY ((const OSBirthday *)0x02fffc83)    /* &USER_INFO->birthMonth */
 #define USER_INFO ((UserInfo *)0x02fffc80)
 #define USER_INFO_FLAGS ((UserInfoFlags *)0x02fffce4)   /* &USER_INFO->flags */
 

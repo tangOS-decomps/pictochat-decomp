@@ -7,8 +7,13 @@
 //   load address 0x022c0000+ into WRAM at start-up (autoload; run address =
 //   load address + 0x01537a90). Code that is not copied calls that code at its
 //   run address, and passes callbacks by it. Each of these is a matched
-//   function; the comment gives its name. Thumb code reaches the copied ARM
-//   code through the linker's Thumb-to-ARM veneers at 0x022c08c0+.
+//   function; the comment gives its name.
+// - 0x022c0000-0x022c7fff: the linker's veneers between Thumb and ARM code
+//   (Thumb-to-ARM ones in front of their Thumb callers, ARM-to-Thumb ones
+//   parked right after the ARM function that uses them). A call through a
+//   veneer relocates to the veneer, not to the function, so the veneer keeps
+//   its address name; it carries the target's SDK signature and the comment
+//   names the target (read from the veneer's literal word in the ROM).
 // - 0x037c0000-0x037d2000 and 0x02300000+: code that is not in this ROM
 //   image (no bytes to compare), called directly or passed as a callback. The
 //   names in the comments are what the calls look like (arguments, how the
@@ -25,21 +30,88 @@
 #include "include/os_alloc.h"
 #include "include/os_spinlock.h"
 #include "include/pxi_fifo.h"
+#include "include/os_arena.h"
+#include "include/sp_main.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-// Thumb-to-ARM veneers (bx pc; ldr pc, =target).
+// Boot code that runs at its load address. The block from 0x022c0248 is
+// copied to 0x0380f600 (so Boot_CopyWords runs at 0x0380f604 and Reset_DoBoot
+// at 0x0380f820).
+// FUN_022c0248 is the zero word in front of Boot_CopyWords: it runs as a no-op
+// and falls through into the word copy (Reset_ClearMemory, Reset_InitSystemArea).
+void FUN_022c0248(void *src, void *dst, u32 size);
+void FUN_022c029c(void *src, void *dst, u32 size);  // Thumb-to-ARM veneer to 0x0380f600: the same no-op word + Boot_CopyWords, copied
+
+// Thumb-to-ARM veneers (bx pc; nop; ldr pc, =target) for NitroSpMain and the
+// other Thumb code in the load image.
+void FUN_022c0940(void);                // OS_Init
+void FUN_022c094c(void);                // OS_InitTick
+void FUN_022c0958(void);                // OS_InitAlarm
+void FUN_022c0964(OSArenaId id, void *newLo);   // OS_SetArenaLo
+void FUN_022c0970(OSArenaId id, void *newHi);   // OS_SetArenaHi
+void *FUN_022c097c(OSArenaId id, void *arenaStart, void *arenaEnd, int maxHeaps);   // OS_InitAlloc
+void *FUN_022c0988(OSArenaId id);       // OS_GetArenaHi
+void *FUN_022c0994(OSArenaId id);       // OS_GetArenaLo
+OSHeapHandle FUN_022c09a0(OSArenaId id, void *start, void *end);    // OS_CreateHeap
+void FUN_022c09ac(void);                // OS_Terminate
+OSHeapHandle FUN_022c09b8(OSArenaId id, OSHeapHandle heap);         // OS_SetCurrentHeap
+s32 FUN_022c09d4(void);                 // OS_GetLockID
 void FUN_022c09e0(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);  // OS_CreateThread
+void FUN_022c09ec(OSIrqMask intrBit, OSIrqFunction function);       // OS_SetIrqFunction
+OSIrqMask FUN_022c09f8(OSIrqMask intr); // OS_EnableIrqMask
+u32 FUN_022c0a04(void);                 // OS_EnableInterrupts
 void FUN_022c0a20(OSThread *thread);    // OS_WakeupThreadDirect
+void FUN_022c0a2c(BOOL clear, OSIrqMask irqFlags);  // OS_WaitIrq
+OSIrqMask FUN_022c0a38(OSIrqMask intr); // OS_SetIrqMask (FUN_022c4820)
+void FUN_022c0a44(void);                // Reset_DoBoot, at its run address 0x0380f820
+s32 FUN_022c0a98(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));  // OS_LockByWord
+s32 FUN_022c0aa4(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));  // OS_UnlockByWord
+void FUN_022c0bb0(u32 msec);            // OS_Sleep
+void FUN_022c0bbc(OSThreadQueue *queue);    // OS_SleepThread
+u32 FUN_022c6f28(void);                 // OS_DisableInterrupts
+u32 FUN_022c6f34(u32 state);            // OS_RestoreInterrupts
 BOOL FUN_022c7274(void);                // OS_IsTickAvailable
 BOOL FUN_022c7280(void);                // OS_IsAlarmAvailable
 void FUN_022c728c(OSAlarm *alarm);      // OS_CreateAlarm
 OSTick FUN_022c7298(void);              // OS_GetTick
 void FUN_022c72a4(OSAlarm *alarm, OSTick start, OSTick period, OSAlarmHandler handler, void *arg);  // OS_SetPeriodicAlarm
+OSIrqMask FUN_022c7388(OSIrqMask intr); // OS_ResetRequestIrqMask (FUN_022c48e0)
+void FUN_022c7394(u32 cycles);          // OS_SpinWait
 void FUN_022c7c8c(OSMessageQueue *mq, OSMessage *msgArray, s32 msgCount);  // OS_InitMessageQueue
 BOOL FUN_022c7c98(OSMessageQueue *mq, OSMessage *msg, s32 flags);         // OS_ReceiveMessage
+
+// Thumb-to-ARM veneers NitroSpMain uses to reach code outside this image, in
+// main memory (target in the comment). What they do is not known; the
+// parameters are what NitroSpMain passes.
+void FUN_022c08c0(SpSettings *settings);    // 0x02300d10: reads the settings
+void FUN_022c08d0(SpSettings *settings);    // 0x02300d30: writes them back
+void FUN_022c08e0(u32 *p);              // 0x02300bec
+void FUN_022c08f0(u32 *p);              // 0x02300c78
+void FUN_022c0900(u32 *p);              // 0x02300bac
+void FUN_022c0910(u32 *p);              // 0x02300c38
+void FUN_022c0920(u16 *p);              // 0x02300cc4
+void FUN_022c0930(u32 *p);              // 0x02300d5c
+void FUN_022c09c4(int id);              // 0x02300200
+void FUN_022c0a10(OSHeapHandle heap);   // 0x023011cc
+
+// ARM-to-Thumb veneers (ldr ip, =target; bx ip), each parked right after the
+// ARM function that calls it.
+void FUN_022c49bc(s32 count);           // SVC_WaitByLoop (OS_InitLock, OS_LockByWord, OS_LockCartridge)
+void FUN_022c5540(void);                // SVC_Halt (OS_WaitIrq, OS_Terminate, OS_HaltForever, OSi_IdleThreadProc)
+void FUN_022c59fc(void);                // PXI_Init (OS_Init)
+void FUN_022c5a08(void);                // FUN_022cc4c0, not matched yet (OS_Init's last step)
+void FUN_022c6e88(PXIFifoTag fifotag, PXIFifoCallback callback);   // PXI_SetFifoRecvCallback (OS_InitReset)
+void FUN_022c6ed0(int code);            // FUN_022cc6bc, not matched yet (OS_Terminate's one-time notify)
+
+// Functions in the load image that are still named by address.
+void *FUN_022c0cec(const u32 *pattern, int count, int offset);   // pattern search for Main_PatchBootEntry (NULL = not found), not matched yet
+void FUN_022c2518(void);                // what WlIntr_Dispatch runs for W_IF bit 0 (receive complete), not matched yet
+OSIrqMask FUN_022c4820(OSIrqMask intr); // OS_SetIrqMask: replaces REG_IE, returns the old mask
+u16 FUN_022c4854(void);                 // OS_DisableIrq out of line: clears REG_IME, returns the old value
+OSIrqMask FUN_022c48e0(OSIrqMask intr); // OS_ResetRequestIrqMask: replaces REG_IF, returns the old value
 
 // Run addresses of the autoloaded code (matched; the name is the function at
 // run address - 0x01537a90).
@@ -56,6 +128,7 @@ void FUN_037fb7b8(s32 count);                               // SVC_WaitByLoop
 void FUN_037fbf20(void);                                    // OS_IrqHandler_ThreadSwitch
 void FUN_037fc048(int index);                               // OSi_IrqCallback
 void FUN_037fc264(u32 timerNo, void (*callback)(void *), void *arg);    // OSi_EnterTimerCallback
+void FUN_037fc3a4(PXIFifoTag tag, u32 data, BOOL err);  // FUN_022c4914: the OS tag's PXI callback (OSi_CommonCallback)
 s32 FUN_037fc4a0(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOOL disableFiq);   // OSi_DoUnlockByWord
 s32 FUN_037fc52c(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOOL disableFiq);   // OSi_DoTryLockByWord
 s32 FUN_037fc5f0(u16 lockID);                               // OS_UnlockCartridge

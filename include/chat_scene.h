@@ -64,6 +64,11 @@ void SubScreen_LoadColorPalette(int color);
 void SubScreen_SetDimmed(BOOL dim);
 BOOL ChatScene_IsLeaving(void);
 
+/* Read and clear the G_0239c914 flags. */
+void App_ClearVramUploaded(void);
+BOOL App_IsVramUploaded(void);
+BOOL App_IsScreenActive(void);    /* state == 2 */
+
 /* Sub screen palette data: the BG palette runs up to where the OBJ palette starts.
    The favourite-colour ramps sit 0x100 bytes into the OBJ palette. */
 extern u8 G_023486e4[];

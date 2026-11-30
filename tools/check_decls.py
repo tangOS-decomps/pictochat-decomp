@@ -9,7 +9,7 @@ are the first thing a reader of the code notices. This check fails on them:
   REDECL   a prototype of a function some include/**/*.h already declares
            (top level, static or inside a function body). Include that header.
   SDKDECL  a prototype of a NitroSDK/NITRO-System function (OS_, MI_, DC_, GX_,
-           SND_, WM_, NNS_ ...) that no header declares yet. Add it to the
+           SND_, WM_, PAD_, TPi_, EXIi_, INITi_, NNS_ ...) that no header declares yet. Add it to the
            matching include/nitro/<area>/<topic>.h and include that.
   EXTDATA  an `extern` of a global some header already declares. Include the
            header and use its type; a local extern with a different type is a
@@ -47,8 +47,10 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
 SDK_PREFIX = re.compile(
-    r"^(OSi?|MIi?|DC|IC|SVC|GXi?|GXS|G2S?|G3|PXIi?|SNDi?|WMi?|WMSP|FSi?|CARDi?|CTRDGi?|PMi?|TP|"
-    r"RTCi?|CP|FX|MATH|SPI|NNSi?)_")
+    r"^(OSi?|MIi?|DC|IC|SVC|GX[iSx]?|G2[Sx]?|G3X?|PXIi?|SNDi?|WMi?|WMSP|FSi?|CARDi?|CTRDGi?|PMi?|TPi?|"
+    r"PADi?|EXIi?|INITi?|RTCi?|CPi?|FXi?|MATHi?|SPIi?|MICi?|NNSi?)_")
+# SDK functions whose names carry no prefix.
+SDK_NAMES = {"ARMProcessorMode"}
 # One C declaration ending in `);` - return type, name, parameter list.
 DECL = re.compile(r"^\s*(?:(?:extern|static|inline)\s+)*(?:const\s+|unsigned\s+|signed\s+|struct\s+|volatile\s+)*"
                   r"[A-Za-z_]\w*[\s\*]+(?:const\s*\**\s*)?([A-Za-z_]\w*)\s*\(([^;{}]*)\)\s*;", re.S)
@@ -246,7 +248,7 @@ def check(paths, idx=None):
         for name, line in top_level_decls(text, inner=not is_h):
             if name in idx and idx[name] != rel:
                 hit(line, "REDECL", f"{name} is declared in {idx[name]}; include it")
-            elif name not in idx and SDK_PREFIX.match(name):
+            elif name not in idx and (SDK_PREFIX.match(name) or name in SDK_NAMES):
                 hit(line, "SDKDECL", f"{name} is an SDK function; declare it in include/nitro/")
         for name, line in data_decls(text):
             if name in didx and didx[name] != rel:

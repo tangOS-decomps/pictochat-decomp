@@ -13,7 +13,7 @@ void CommPort_OnChunkRecv(const WMPortRecvCallback *arg)
         return;
     }
     MI_CpuCopy8(arg->data, &header, sizeof(header));
-    MI_CpuCopy8((u8 *)arg->data + sizeof(header), G_023bd814.buf_30 + header.offset, header.size);
+    MI_CpuCopy8((u8 *)arg->data + sizeof(header), G_023bd814.recvBuf + header.offset, header.size);
 
     if (CommLink_GetAid() == 0) {
         if (G_023bd814.lastOffset == header.offset) {
@@ -28,7 +28,7 @@ void CommPort_OnChunkRecv(const WMPortRecvCallback *arg)
         }
         if (!CommRing_Push(&G_023bd854, arg->data, arg->length)) {
             Comm_DropLink();
-            Comm_SetState(12);
+            Comm_SetState(COMM_STATE_FAILED);
         }
         return;
     }
@@ -44,7 +44,7 @@ void CommPort_OnChunkRecv(const WMPortRecvCallback *arg)
         CommPort_SendDone(1);
     }
     if (G_023bd814.onReceive != NULL) {
-        G_023bd814.onReceive(G_023bd814.peer, G_023bd814.buf_30, G_023bd814.unk_18);
+        G_023bd814.onReceive(G_023bd814.peer, G_023bd814.recvBuf, G_023bd814.recvSize);
     }
     G_023bd814.peer = COMM_PEER_NONE;
     G_023bd814.lastOffset = -1;

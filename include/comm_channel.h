@@ -3,6 +3,10 @@
 
 #include "include/comm_state.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* CommChannels: the scan state at 0x023bd60c (CommChannels in comm_state.h),
    with one CommChannel table of scanned hosts per wireless channel. */
 
@@ -22,5 +26,9 @@ void CommChannels_SetScanChannel(u16 channel);
 void CommChannels_SetHostFilter(CommHostFilter filter);
 void CommChannels_EndJoinWait(void);
 BOOL CommChannels_EndScan(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

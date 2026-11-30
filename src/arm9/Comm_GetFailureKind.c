@@ -5,10 +5,10 @@
 int Comm_GetFailureKind(void)
 {
     switch (Comm_GetState()) {
-    case 12:
+    case COMM_STATE_FAILED:
     case 13:
         return 1;
-    case 14:
+    case COMM_STATE_ENDED:
         return 2;
     default:
         return 0;

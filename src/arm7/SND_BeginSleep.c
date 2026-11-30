@@ -1,10 +1,10 @@
 // decomp: module=arm7 addr=0x022c7574 name=SND_BeginSleep
 // flags: -O4,s
 #include "include/nitro/os/systemCall.h"
+#include "include/os_wram_arm7.h"
 
 #pragma thumb on
 
-extern void FUN_022c7394(unsigned int cycles);  /* veneer to OS_SpinWait */
 extern void FUN_022ca91c(int on);
 
 #define REG_SOUNDCNT_8  (*(volatile unsigned char *)0x04000501)

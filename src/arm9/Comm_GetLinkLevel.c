@@ -6,7 +6,7 @@
 
 int Comm_GetLinkLevel(void)
 {
-    if (Comm_GetState() == 0 || Comm_GetState() >= 12) {
+    if (Comm_GetState() == 0 || Comm_GetState() >= COMM_STATE_FAILED) {
         return 5;
     }
     if (Comm_GetState() == 7 || Comm_GetState() == 6) {

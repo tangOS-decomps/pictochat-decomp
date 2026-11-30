@@ -29,6 +29,7 @@ void FUN_022ce6b8(void);            // raises the thread priorities for MP
 WMRequestSlot *FUN_022ce718(void);  // takes a free request slot, NULL if none
 void FUN_022ce784(void);            // clears the MP packet sizes
 void FUN_022cfa44(void *msg);       // frees a WL message to wmspW's heap
+void FUN_022cfa90(void);            // queues request 0x2d (resume MP for mp_prevPollBitmap); reports 0x16 to the ARM9 if it cannot
 void FUN_022cfcd8(void);            // creates the two wm_sp alarms
 
 // The RSSI history in wmspW.

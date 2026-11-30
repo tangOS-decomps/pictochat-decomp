@@ -3,5 +3,5 @@
 
 BOOL Comm_HasFailed(void)
 {
-    return G_023bd5e0.state >= 12;
+    return G_023bd5e0.state >= COMM_STATE_FAILED;
 }

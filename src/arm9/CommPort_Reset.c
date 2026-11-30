@@ -11,7 +11,7 @@ void CommPort_Reset(void)
     G_023bd814.peer = COMM_PEER_NONE;
     G_023bd814.sending = 0;
     G_023bd814.announceState = 0;
-    G_023bd814.unk_4 = 0;
+    G_023bd814.serial = 0;
     G_023bd814.relayBusy = 0;
     G_023bd814.controlPending = 0;
     CommRing_Clear(&G_023bd854);

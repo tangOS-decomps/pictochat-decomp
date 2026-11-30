@@ -7,13 +7,6 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-typedef struct {
-    u8 month;
-    u8 day;
-} OwnerBirthday;
-
-#define OWNER_BIRTHDAY ((const OwnerBirthday *)0x02fffc83)
-
 void Greeting_Show(void)
 {
     u32 *format = FUN_023260bc();

@@ -10,9 +10,6 @@
 
 #pragma thumb on
 
-extern void FUN_022c9c48(void);
-extern void FUN_022c86b4(int doPeriodicProc);
-extern void FUN_022c7e7c(int doPeriodicProc);
 
 void SNDi_ThreadProc(void *arg)
 {

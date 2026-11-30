@@ -8,6 +8,6 @@ void Comm_StartWMParent(void)
     {
         G_023bd698.timeoutMs = 0;
         if (WM_StartParent(Comm_OnParentEvent) != 2)
-            Comm_SetState(0xc);
+            Comm_SetState(COMM_STATE_FAILED);
     }
 }

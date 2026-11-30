@@ -27,4 +27,11 @@ extern OSAlarm G_03805344;                                  // sndAlarm
 #define SND_MESSAGE_PERIODIC 1
 #define SND_MESSAGE_WAKEUP_THREAD 2
 
+// The per-message steps of the sound thread (SNDi_ThreadProc), not matched yet,
+// so still named by address; the comment is the step in the SDK's SndThread
+// that sits at that point of the loop.
+void FUN_022c9c48(void);                    // SND_CommandProc
+void FUN_022c86b4(BOOL doPeriodicProc);     // SND_SeqMain
+void FUN_022c7e7c(BOOL doPeriodicProc);     // SND_ExChannelMain
+
 #endif

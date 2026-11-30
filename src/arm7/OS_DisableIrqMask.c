@@ -8,8 +8,8 @@
 // NOTE: verify with --size 0x3c, not funcs.json's 0x38 - the boundary excludes
 // this function's own trailing pool word.
 #include "include/nitro/os/interrupt.h"
+#include "include/os_wram_arm7.h"
 
-extern unsigned short FUN_022c4854(void);
 
 unsigned int OS_DisableIrqMask(unsigned int mask) {
     volatile unsigned int *ie = (volatile unsigned int *)0x04000210;

@@ -13,6 +13,6 @@ void CommPort_Release(void)
         CommFree_023bd5ec(G_023bd814.buf_10);
         CommFree_023bd5ec(G_023bd814.buf_c);
         CommFree_023bd5ec(G_023bd814.buf_34);
-        CommFree_023bd5ec(G_023bd814.buf_30);
+        CommFree_023bd5ec(G_023bd814.recvBuf);
     }
 }

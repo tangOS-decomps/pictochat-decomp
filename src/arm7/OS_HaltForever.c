@@ -3,7 +3,8 @@
 
 // Parks the ARM7 for good. The power manager jumps here after cutting power.
 
-extern void FUN_022c5540(void);  /* veneer to SVC_Halt */
+
+#include "include/os_wram_arm7.h"
 
 void OS_HaltForever(void)
 {

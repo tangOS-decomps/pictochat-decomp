@@ -14,10 +14,10 @@ void Comm_WaitForReady(BOOL stateZeroEndsWait)
             return;
         }
         if (!stateZeroEndsWait && Comm_GetState() == 0) {
-            Comm_SetState(14);
+            Comm_SetState(COMM_STATE_ENDED);
             return;
         }
-        if (((OS_GetTick() - start) << 6) / TICKS_PER_64MS > COMM_WAIT_TIMEOUT_MS || Comm_GetState() >= 12) {
+        if (((OS_GetTick() - start) << 6) / TICKS_PER_64MS > COMM_WAIT_TIMEOUT_MS || Comm_GetState() >= COMM_STATE_FAILED) {
             G_023bd5e0.busy = 0;
             Comm_RequestReset();
             Comm_SetState(2);

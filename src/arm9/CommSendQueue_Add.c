@@ -27,14 +27,14 @@ BOOL CommSendQueue_Add(u16 port, void *data, u16 size, u16 aidMask, WMCallbackFu
             }
             if (!CommRing_Push(&G_023bd878, &item, sizeof(item))) {
                 Comm_DropLink();
-                Comm_SetState(12);
+                Comm_SetState(COMM_STATE_FAILED);
             }
         }
     } else {
         item.aidMask = 1;
         item.callback = callback;
         if (!CommRing_Push(&G_023bd878, &item, sizeof(item))) {
-            Comm_SetState(12);
+            Comm_SetState(COMM_STATE_FAILED);
         }
     }
     if (!G_023bd874) {

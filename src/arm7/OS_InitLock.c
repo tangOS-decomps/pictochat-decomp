@@ -1,8 +1,8 @@
 // decomp: module=arm7 addr=0x022c4948 name=OS_InitLock
 // flags: -O4,s -noThumb
 #include "include/nitro/os/spinlock.h"
+#include "include/os_wram_arm7.h"
 
-extern void FUN_022c49bc(u32 count);   // veneer to SVC_WaitByLoop
 
 // Waits for the ARM9 to finish its half of the lock setup, then hands out the
 // ARM7's lock IDs and marks its own half done.

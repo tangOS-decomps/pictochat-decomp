@@ -2,6 +2,7 @@
 #include "include/os_thread.h"
 #include "include/nitro/os/context.h"
 #include "include/nitro/os/thread.h"
+#include "include/nitro/os/system.h"
 
 // Switches to the highest-priority ready thread, or flags the switch for
 // later when called from an interrupt.

@@ -38,6 +38,6 @@ void Comm_OnParentEvent(void *arg)
             break;
         }
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

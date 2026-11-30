@@ -11,7 +11,7 @@ void CommPort_OnTransferDone(const WMPortRecvCallback *arg, const CommPortMsg *m
     }
     G_023bd814.lastOffset = -1;
     if (G_023bd814.onReceive != NULL && msg->unk_c != 0) {
-        G_023bd814.onReceive(G_023bd814.peer, G_023bd814.buf_30, G_023bd814.unk_18);
+        G_023bd814.onReceive(G_023bd814.peer, G_023bd814.recvBuf, G_023bd814.recvSize);
     }
     if (CommLink_GetAid() == 0 && G_023bd814.sending == 2) {
         G_023bd814.sending = 0;

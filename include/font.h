@@ -6,14 +6,6 @@
 
 #include "include/nds/types.h"
 
-#ifndef NULL
-#define NULL 0
-#endif
-#ifndef TRUE
-#define TRUE 1
-#define FALSE 0
-#endif
-
 #ifdef __cplusplus
 extern "C" {
 #endif

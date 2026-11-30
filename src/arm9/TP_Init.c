@@ -9,8 +9,6 @@
 
 #pragma thumb on
 
-void TPi_TPCallback(int tag, u32 data, BOOL err);
-
 void TP_Init(void)
 {
     if (G_023c3528.initialized) {
@@ -30,5 +28,5 @@ void TP_Init(void)
 
     while (!PXI_IsCallbackReady(PXI_FIFO_TAG_TOUCHPANEL, PXI_PROC_ARM7)) {
     }
-    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_TOUCHPANEL, (PXIFifoCallback)TPi_TPCallback);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_TOUCHPANEL, TPi_TPCallback);
 }

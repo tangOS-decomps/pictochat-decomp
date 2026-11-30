@@ -3,6 +3,10 @@
 
 #include "include/comm_state.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* CommPort: the data port block at 0x023bd814 (CommPort in comm_state.h).
    Port 13 carries CommPortMsg control messages, port 14 the data chunks;
    the host relays both to every child. */
@@ -32,5 +36,9 @@ void CommPort_OnChunkRecv(const WMPortRecvCallback *arg);
 void CommPort_OnPeerLeft(const WMPortRecvCallback *arg);
 void CommPort_OnTransferDone(const WMPortRecvCallback *arg, const CommPortMsg *msg);
 void CommPort_OnSendDone(void *arg);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

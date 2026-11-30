@@ -17,6 +17,7 @@
 #include "include/nitro/snd/snd.h"
 #include "include/os_arena.h"
 #include "include/os_wram_arm7.h"
+#include "include/nitro/pad/pad.h"
 
 #define REG_DISPSTAT    (*(volatile unsigned short *)0x04000004)
 #define REG_IME         (*(volatile unsigned short *)0x04000208)
@@ -25,14 +26,6 @@
 #define REG_SPICNT      (*(volatile unsigned short *)0x040001c0)
 
 #define CPU_SET_FILL    0x01000000
-
-typedef struct Settings {
-    unsigned short mode : 4;
-    unsigned short unk4 : 2;
-    unsigned short flag6 : 1;
-    unsigned short rest : 9;
-    unsigned short extra;
-} Settings;
 
 typedef struct RomHeaderBuf {
     unsigned char pad[0x20];
@@ -47,42 +40,13 @@ extern RomHeaderBuf G_03804a20;
 extern OSThread G_03804a48;               // the ROM-header load thread
 extern unsigned long long G_03804aec[0x80];
 
-extern void FUN_022c08c0(Settings *s);
-extern void FUN_022c08d0(Settings *s);
-extern void FUN_022c08e0(unsigned int *p);
-extern void FUN_022c08f0(unsigned int *p);
-extern void FUN_022c0900(unsigned int *p);
-extern void FUN_022c0910(unsigned int *p);
-extern void FUN_022c0920(unsigned short *p);
-extern void FUN_022c0930(unsigned int *p);
-extern void FUN_022c0940(void);
-extern void FUN_022c094c(void);
-extern void FUN_022c0958(void);
 extern void FUN_022d7c14(void (*cb)(void));
-extern void FUN_022c0964(int id, void *lo);
-extern void FUN_022c0970(int id, void *hi);
-extern void *FUN_022c097c(int id, void *lo, void *hi, int max);
-extern void *FUN_022c0988(int id);
-extern void *FUN_022c0994(int id);
-extern int FUN_022c09a0(int id, void *start, void *end);
-extern void FUN_022c09ac(void);
-extern void FUN_022c09b8(int id, int heap);
-extern void PAD_InitXYButton(void);
-extern void FUN_022c09c4(int id);
 extern void FUN_022ca0ec(int n);
-extern int FUN_022c09d4(void);
 extern void Main_GetBootProcs(void);
-extern void FUN_022c09ec(unsigned int mask, void (*fn)(void));
-extern void FUN_022c09f8(unsigned int mask);
-extern void FUN_022c0a04(void);
-extern void FUN_022c0a10(int heap);
 extern void Main_SetSyncFlags(unsigned int bits);
-extern void FUN_022c0a2c(int clear, unsigned int mask);
 extern unsigned int Main_GetBootState(void);
 extern unsigned short Main_DisableIrq(void);
-extern void FUN_022c0a38(unsigned int mask);
 extern void Main_PatchBootEntry(void);
-extern void FUN_022c0a44(void);
 /* Callbacks are passed by their WRAM run addresses (this block runs at
    0x037f8000): Main_OnResetRequest, Main_OnPxiCommand, Main_VBlankIntr and
    Main_RomLoadThread. */
@@ -95,8 +59,8 @@ void NitroSpMain(void)
     unsigned int zero3;
     unsigned int zero2;
     unsigned int zero1;
-    Settings saved;
-    Settings settings;
+    SpSettings saved;
+    SpSettings settings;
     char *arenaLo;
     void *arenaHi;
     int heap;
@@ -166,7 +130,7 @@ void NitroSpMain(void)
     SP_BOOT_INFO->unk08 = G_03804a20.unk20 << 3;
 
     Main_SetSyncFlags(0x4000);
-    while ((SP_BOOT_INFO->syncFlags & 0x8000) == 0)
+    while ((SP_BOOT_INFO->sync.flags & 0x8000) == 0)
         SVC_WaitByLoop(0x1000);
 
     SP_MAIN_WORK->copyDest = 0x02000000;

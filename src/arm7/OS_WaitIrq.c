@@ -1,11 +1,11 @@
 // decomp: module=arm7 addr=0x022c6dbc name=OS_WaitIrq
 // flags: -O4,s -noThumb
 #include "include/nitro/os/interrupt.h"
+#include "include/os_wram_arm7.h"
 
 // Halts until one of irqFlags shows up in the irq check word (0x0380fff8),
 // with IME forced on meanwhile; optionally clears the flags first.
 
-extern void FUN_022c5540(void);  /* veneer to SVC_Halt */
 
 #define REG_IME             (*(volatile unsigned short *)0x04000208)
 #define OS_IRQ_CHECK_FLAG   (*(volatile unsigned int *)0x0380fff8)

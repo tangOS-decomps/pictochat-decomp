@@ -3,6 +3,10 @@
 
 #include "include/comm_state.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* CommSendQueue: port sends waiting for WM_SetMPDataToPortEx (G_023bd878,
    a CommRing of CommSendItem). One send is in flight at a time. */
 
@@ -14,5 +18,9 @@ void CommSendQueue_Clear(void);
 BOOL CommSendQueue_IsIdle(void);
 void CommSendQueue_Pump(void);
 void CommSendQueue_OnSent(void *arg);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

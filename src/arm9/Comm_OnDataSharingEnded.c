@@ -20,6 +20,6 @@ void Comm_OnDataSharingEnded(void *arg)
             }
         }
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

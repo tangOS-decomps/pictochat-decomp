@@ -29,6 +29,6 @@ void Comm_OnLinkClosed(void *arg)
             CommLink_Reset();
         }
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

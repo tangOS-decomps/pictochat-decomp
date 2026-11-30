@@ -15,13 +15,13 @@ void CommPort_AnnounceSend(void)
     msg.target = COMM_AID_ALL;
     msg.size = G_023bd814.sendSize;
     msg.serial = CommLink_NextRandom();
-    G_023bd814.unk_4 = msg.serial;
+    G_023bd814.serial = msg.serial;
     if (CommLink_GetAid() != 0) {
         MI_CpuCopy8(&msg, G_023bd814.buf_34, sizeof(msg));
         CommSendQueue_Add(COMM_PORT_CONTROL, G_023bd814.buf_34, sizeof(msg), 1, CommPort_OnSendDone);
     } else if (!CommRing_Push(&G_023bd864, &msg, sizeof(msg))) {
         Comm_DropLink();
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     } else if (G_023bd814.announceState == 0) {
         CommPort_HostNextAnnounce();
     }

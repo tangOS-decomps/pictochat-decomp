@@ -28,7 +28,7 @@ void Comm_OnScanEvent(void *arg)
                 Comm_RunPhase();
             }
         } else {
-            Comm_SetState(12);
+            Comm_SetState(COMM_STATE_FAILED);
         }
     }
 }

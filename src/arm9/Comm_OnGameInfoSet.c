@@ -13,6 +13,6 @@ void Comm_OnGameInfoSet(void *arg)
             Comm_StartWMMP();
         }
     } else if (G_023bd698.unk_1c != 0) {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

@@ -13,13 +13,13 @@ void Comm_BeginRequest(WMCallbackFunc callback, BOOL force)
     }
     if (force) {
         Comm_ForceState(2);
-    } else if (Comm_GetState() >= 12) {
+    } else if (Comm_GetState() >= COMM_STATE_FAILED) {
         return;
     }
     result = WM_Reset(callback);
     G_023bd5e0.busy = 1;
     if (result != 2) {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
         G_023bd5e0.busy = 0;
     }
 }

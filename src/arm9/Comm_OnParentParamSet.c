@@ -10,6 +10,6 @@ void Comm_OnParentParamSet(void *arg)
     if (cb->errcode == 0) {
         Comm_StartWMParent();
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

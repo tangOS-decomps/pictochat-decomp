@@ -30,7 +30,7 @@ void CommPort_HostNextAnnounce(void)
             if ((Comm_GetStatusBuffer()->mp_readyBitmap & mask) == mask) {
                 msg = (CommPortMsg *)G_023bd814.buf_c;
                 G_023bd814.peer = msg->sender;
-                G_023bd814.unk_18 = msg->size;
+                G_023bd814.recvSize = msg->size;
                 CommSendQueue_Add(COMM_PORT_CONTROL, msg, sizeof(CommPortMsg), COMM_AID_ALL, CommPort_OnSendDone);
                 return;
             }

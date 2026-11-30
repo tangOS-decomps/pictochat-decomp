@@ -89,6 +89,8 @@ BOOL Keyboard_IsKeyPressed(void);
 void Keyboard_GetTouchedKeyCorners(s16 *corners);
 u8 *Keyboard_GetObjCharData(void);
 u32 Keyboard_GetObjCharDataSize(void);
+void Keyboard_SetCallback(KeyboardCallback callback, void *arg);
+void Keyboard_BuildScreenMap(u16 *screen, int palette, int firstTile);
 
 #ifdef __cplusplus
 }

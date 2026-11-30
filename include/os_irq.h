@@ -10,15 +10,6 @@
 extern "C" {
 #endif
 
-#ifndef NULL
-#define NULL 0
-#endif
-
-#ifndef TRUE
-#define TRUE 1
-#define FALSE 0
-#endif
-
 typedef u32 OSIrqMask;
 typedef void (*OSIrqFunction)(void);
 

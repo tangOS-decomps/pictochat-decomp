@@ -16,6 +16,6 @@ void CommSendQueue_OnSent(void *arg)
             CommSendQueue_Pump();
         }
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

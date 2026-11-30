@@ -2,6 +2,15 @@
 #ifndef SP_MAIN_H
 #define SP_MAIN_H
 
+#include "include/os_spinlock.h"
+
+// ARM9/ARM7 handshake word and the lock word in front of it (lock ID 0xae is
+// taken around every update, see Main_SetSyncFlags).
+typedef struct SpSyncArea {
+    OSLockWord lock;                // 0x00
+    unsigned int flags;             // 0x08 NitroSpMain sets 0x4000, then waits for 0x8000
+} SpSyncArea;
+
 // Block the ARM9 and ARM7 share at 0x02fff860 across a reset.
 typedef struct SpBootInfo {
     unsigned int unk00;
@@ -12,11 +21,20 @@ typedef struct SpBootInfo {
     unsigned char pad1b[5];
     unsigned int resetCode;         // 0x20 7 = reset now
     volatile unsigned int state;    // 0x24
-    unsigned int lockFlag;          // 0x28 lock word guarding syncFlags
-    unsigned short lockOwner;
-    unsigned short lockExtension;
-    unsigned int syncFlags;         // 0x30
+    SpSyncArea sync;                // 0x28
 } SpBootInfo;
+
+// The two halfwords NitroSpMain reads, changes and writes back through the
+// helpers at 0x02300d10 / 0x02300d30 (FUN_022c08c0 / FUN_022c08d0) before
+// OS_Init; the bit-fields are named by how it uses them (mode is set to 4
+// with flag6, later back to 0).
+typedef struct SpSettings {
+    unsigned short mode : 4;
+    unsigned short unk4 : 2;
+    unsigned short flag6 : 1;
+    unsigned short rest : 9;
+    unsigned short extra;           // read on its own by the helper at 0x02300cc4
+} SpSettings;
 
 #define SP_BOOT_INFO ((SpBootInfo *)0x02fff860)
 

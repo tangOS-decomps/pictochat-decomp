@@ -3,6 +3,7 @@
 #include "include/game_common.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/cache.h"
+#include "include/keyboard.h"
 
 #define KEYBOARD_COLUMNS 25
 #define KEYBOARD_ROWS 11

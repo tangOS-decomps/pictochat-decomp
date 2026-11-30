@@ -41,7 +41,7 @@ void Comm_OnChildEvent(void *arg)
             Comm_OnDisconnected(cb);
             break;
         default:
-            Comm_SetState(12);
+            Comm_SetState(COMM_STATE_FAILED);
             break;
         }
     } else if (cb->errcode == COMM_RESULT_FAILED) {
@@ -53,6 +53,6 @@ void Comm_OnChildEvent(void *arg)
     } else if (cb->errcode == COMM_RESULT_NO_ENTRY) {
         Comm_SetState(13);
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

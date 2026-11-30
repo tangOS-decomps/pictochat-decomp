@@ -9,12 +9,6 @@
 #pragma thumb on
 
 // Thumb veneers to OS_DisableInterrupts / OS_RestoreInterrupts and the IRQ setup calls.
-extern u32 FUN_022c6f28(void);
-extern void FUN_022c6f34(u32 state);
-extern void FUN_022c7388(OSIrqMask mask);    /* veneer to OS_ResetRequestIrqMask */
-extern void FUN_022c09ec(OSIrqMask mask, OSIrqFunction function);   /* veneer to OS_SetIrqFunction */
-extern void FUN_022c09f8(OSIrqMask mask);    /* veneer to OS_EnableIrqMask */
-extern void FUN_022c7394(u32 cycles);        /* veneer to OS_SpinWait */
 
 void PXI_InitFifo(void)
 {

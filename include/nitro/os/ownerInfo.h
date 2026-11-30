@@ -13,6 +13,11 @@ extern "C" {
 #define OS_OWNERINFO_NICKNAME_MAX 10
 #define OS_OWNERINFO_COMMENT_MAX 26
 
+typedef struct OSBirthday {
+    u8 month;
+    u8 day;
+} OSBirthday;
+
 typedef struct OSOwnerInfo {
     u8 language;
     u8 favoriteColor;

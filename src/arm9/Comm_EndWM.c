@@ -8,7 +8,7 @@
 int Comm_EndWM(void)
 {
     if (WM_End(Comm_OnEnded) != 2) {
-        Comm_SetState(0xc);
+        Comm_SetState(COMM_STATE_FAILED);
         return 0;
     }
     return 1;

@@ -1,13 +1,14 @@
 // decomp: module=arm7 addr=0x022ce658 name=FUN_022ce658
 // flags: -noThumb
 //
-// Under an IRQ-disable/restore bracket: calls FUN_037c9d2c(), then
-// FUN_037c9b84() three times with a mix of fixed string/address constants
-// and 3 adjacent ConnMgr fields (+0x584/+0x588/+0x58c) - the middle call's
-// first argument is WlWork_GetThread()'s return value - then FUN_037c9d64().
+// Restores the normal thread priorities: with interrupts off and the
+// scheduler stopped (OS_DisableScheduler, FUN_037c9d2c), sets the two fixed
+// threads at 0x03807090 / 0x03807134 and the WL thread (WlWork_GetThread) back
+// to wmspW.normalPriority[2] / [0] / [1] with OS_SetThreadPriority
+// (FUN_037c9b84), then restarts the scheduler (FUN_037c9d64).
 //
 // History: was parked NONMATCHING on the grounds that the target reloads the
-// ConnMgr base pool constant fresh before each of the 3 field accesses (3
+// wmspW base pool constant fresh before each of the 3 field accesses (3
 // separate `ldr rX,[pc,#N]` of the same 0x023190dc) while -O4 CSE cached it
 // in a callee-saved register across the intervening calls, needing 2-3 more
 // callee-saved registers (push {r4,r5,r6,lr} vs the target's {r4,lr}). Three

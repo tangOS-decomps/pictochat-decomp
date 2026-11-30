@@ -8,12 +8,6 @@
 
 #pragma optimize_for_size on
 
-typedef struct {
-    u8 month;
-    u8 day;
-} OwnerBirthday;
-
-#define OWNER_BIRTHDAY ((const OwnerBirthday *)0x02fffc83)
 #define PACKET_PROFILE 3
 
 /* What a console sends about its owner when it enters or leaves a room. */

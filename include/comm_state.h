@@ -167,18 +167,18 @@ typedef void (*CommPortRecvFunc)(u16 sender, const void *data, u32 size);
 typedef struct {
     u16 peer;           /* aid of the transfer partner, 0xffff for none */
     u16 pad_2;
-    u32 unk_4;
+    u32 serial;         /* 0x04: serial of the transfer being announced (CommPort_AnnounceSend) */
     u32 packetSize;     /* 0x08 */
     void *buf_c;        /* 0xc0 bytes */
     void *buf_10;       /* 0xc0 bytes */
     s32 sending;          /* 0x14: 0 idle, 1 sending, 2 acknowledged */
-    u32 unk_18;
+    u32 recvSize;       /* 0x18: size of the message being received, passed to onReceive */
     u32 sentSize;       /* 0x1c: bytes of sendSize already sent */
     s32 lastOffset;     /* 0x20: offset of the last chunk seen, -1 for none */
     u32 relayBusy;      /* 0x24: the host is relaying a chunk from buf_10 */
     volatile u32 sendSize; /* 0x28 */
     u32 controlPending; /* 0x2c: a control message in buf_c is being sent */
-    void *buf_30;
+    u8 *recvBuf;        /* 0x30: the message being received is assembled here */
     void *buf_34;       /* 0xc0 bytes */
     volatile u32 announceState; /* 0x38: 0 idle, 3 waiting for controlPending to clear */
     CommPortRecvFunc onReceive; /* 0x3c */
@@ -252,6 +252,8 @@ void Comm_BeginRequest(WMCallbackFunc callback, BOOL force);
 
 /* Session state (CommState.state). 12 and up are failures, see
    Comm_GetFailureKind; Comm_SetState overwrites a failure only with 14. */
+#define COMM_STATE_FAILED   12      /* first failure state: a send or allocation failed */
+#define COMM_STATE_ENDED    14      /* ended for good */
 int Comm_GetState(void);
 void Comm_SetState(int state);
 BOOL Comm_HasFailed(void);

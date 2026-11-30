@@ -14,6 +14,6 @@ void Comm_OnDisconnectDone(void *arg)
         G_023bd698.leaving = 0;
         CommLink_Reset();
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

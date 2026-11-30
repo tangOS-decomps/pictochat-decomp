@@ -4,5 +4,5 @@
 
 void Comm_EndWMParent(void)
 {
-    if (WM_EndParent(Comm_OnLinkClosed) != 2) Comm_SetState(0xc);
+    if (WM_EndParent(Comm_OnLinkClosed) != 2) Comm_SetState(COMM_STATE_FAILED);
 }

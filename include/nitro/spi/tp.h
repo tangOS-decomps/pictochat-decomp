@@ -5,6 +5,7 @@
 
 #include "include/nds/types.h"
 #include "include/tp.h"
+#include "include/pxi_fifo.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -18,6 +19,7 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param);
 u32 TP_WaitRawResult(TPData *result);
 
 void TP_WaitBusy(u32 command_flgs);
+void TPi_TPCallback(PXIFifoTag tag, u32 data, BOOL err);
 
 #ifdef __cplusplus
 }

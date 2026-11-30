@@ -20,7 +20,7 @@ void Comm_OnBeginRequest(void *arg)
     } else {
         G_023bd5e0.retryCount++;
         if (G_023bd5e0.retryCount > COMM_RETRY_LIMIT) {
-            Comm_SetState(14);
+            Comm_SetState(COMM_STATE_ENDED);
         } else {
             Comm_BeginRequest(Comm_OnBeginRequest, TRUE);
         }

@@ -22,7 +22,7 @@ void App_OnSleep(void *arg)
     G_0239c914.screen = 1;
     G_0239c914.state = 1;
     Comm_ResetPeers(FALSE);
-    if (Comm_GetState() != 14) {
+    if (Comm_GetState() != COMM_STATE_ENDED) {
         Comm_StopAndWait();
     }
 }

@@ -26,6 +26,6 @@ void Comm_ReopenRoom(void *arg)
             Comm_OpenRoom(CommChannels_GetRoom(), 1, 1, 500 + (G_023bd698.randSeed % 200) * 2);
         }
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

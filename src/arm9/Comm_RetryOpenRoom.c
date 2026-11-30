@@ -18,6 +18,6 @@ void Comm_RetryOpenRoom(void *arg)
         }
         Comm_OpenRoom(CommChannels_GetRoom(), 1, 1, 4000);
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }
