@@ -1,3 +1,4 @@
+// flags: -O4,p
 #include "include/msl_printf.h"
 
 /* sprintf: vsnprintf with no length limit. */

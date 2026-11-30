@@ -1,9 +1,11 @@
+// flags: -O4,p
+#include "include/nds/types.h"
+
 // Returns the word at +0x34 of the block at 0x0238edf8 (it sits between the
 // colour-cycle state 0x0238ede0 and the melody queue 0x0238ee3c). No other
 // matched code touches the block and the only caller, FUN_02323840 (the
 // keyboard step), is not matched yet, so the block has no known type: only the
 // word this function reads is modelled.
-#include "include/nds/types.h"
 
 typedef struct Block0238edf8 {
     u8 unknown[0x34];
