@@ -1,9 +1,0 @@
-// Sets the sub engine's BG mode (DB_DISPCNT bits 0-2).
-
-#pragma thumb on
-#include "include/nds/types.h"
-
-void GXS_SetGraphicsMode(u32 bgMode)
-{
-    REG32(0x04001000) = (REG32(0x04001000) & ~7) | bgMode;
-}

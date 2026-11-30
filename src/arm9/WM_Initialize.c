@@ -1,8 +1,0 @@
-#pragma thumb on
-#include "include/wm_work.h"
-#include "include/nitro/wm/wm.h"
-
-int WM_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo)
-{
-    return WMi_Initialize(wmSysBuf, callback, dmaNo, 0);
-}
