@@ -484,16 +484,30 @@ def apply(entry, units, removals, idx, dry_run=False, credits=None, replace=(), 
 
     emulate = set()
     notes = []
-    for attempt in (1, 2):
+    tried_mode = tried_fail = False
+    for attempt in (1, 2, 3):
         text = build(start, units, addr_of, emulate, base)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
         reps, bad, lines = verify_one(rel, cpu)
         failing = {r["symbol"] for r in reps if r["verdict"] in ("NO-REPRO", "COMPILE-FAIL")}
-        need = {u.name for u in units if u.name in failing and (u.mode, u.opt) != base}
+        need = {u.name for u in units if u.name in failing and (u.mode, u.opt) != base} - emulate
         if not bad:
             break
-        if attempt == 1 and need and not any(r["verdict"] == "COMPILE-FAIL" for r in reps):
+        compile_fail = any(r["verdict"] == "COMPILE-FAIL" for r in reps)
+        # A whole-file compile failure names no member. The one cause a member's own
+        # command line explains is code for the other instruction set (an ARM `asm`
+        # function in a Thumb file): give the members whose mode differs their
+        # `#pragma thumb` and try again.
+        mode_need = {u.name for u in units if u.mode != base[0]} - emulate
+        if compile_fail and mode_need and not tried_mode:
+            tried_mode = True
+            emulate |= mode_need
+            notes.append(f"  command-line pragmas added for {', '.join(sorted(mode_need))} "
+                         f"(the file does not compile under `{flags_line(*base)}` without them)")
+            continue
+        if need and not compile_fail and not tried_fail:
+            tried_fail = True
             emulate |= need
             notes.append(f"  command-line pragmas added for {', '.join(sorted(need))} "
                          f"(they fail under the file's `{flags_line(*base)}` without them)")
