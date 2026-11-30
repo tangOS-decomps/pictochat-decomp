@@ -11,8 +11,8 @@ turned up as a DSi system utility.
 ## Status
 
 <!-- progress:start -->
-**1825 / 2159 functions matched (84.5%)**  `[################----]`  (1 more parked NONMATCHING - logic-correct, not byte-exact)
-146048 / 234856 bytes (62.2%)
+**1858 / 2159 functions matched (86.1%)**  `[#################---]`  (1 more parked NONMATCHING - logic-correct, not byte-exact)
+151814 / 234856 bytes (64.6%)
 
 **1789 / 2159 functions named (82.9%)**  `[################----]`
 153530 / 234856 bytes (65.4%) under a real name in config/**/symbols.txt
