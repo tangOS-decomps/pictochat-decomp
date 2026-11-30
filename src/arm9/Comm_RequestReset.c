@@ -1,9 +1,0 @@
-#include "include/comm_state.h"
-
-// Registers Comm_OnBeginRequest through Comm_BeginRequest when Comm_GetState reports
-// non-zero - the callback-pool-word shape of Comm_EndWMScan.
-
-void Comm_RequestReset(void)
-{
-    if (Comm_GetState() != 0) Comm_BeginRequest(Comm_OnBeginRequest, 1);
-}

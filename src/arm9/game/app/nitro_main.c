@@ -1,0 +1,148 @@
+// flags: -O4,p
+#include "include/nds/types.h"
+#include "include/nitro/gx/gx.h"
+#include "include/nitro/gx/gx_vramcnt.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/ownerInfo.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/tick.h"
+#include "include/nitro/rtc/rtc.h"
+#include "include/nitro/spi/tp.h"
+#include "include/font_access.h"
+#include "include/input.h"
+#include "include/name_tag_cache.h"
+#include "include/sys_sync.h"
+#include "include/sound.h"
+#include "include/boot.h"
+#include "include/text_sprite.h"
+
+/* Touch-screen calibration points from the firmware user settings. */
+typedef struct {
+    u16 rawX1;
+    u16 rawY1;
+    u8 dx1;
+    u8 dy1;
+    u16 rawX2;
+    u16 rawY2;
+    u8 dx2;
+    u8 dy2;
+} TouchCalibrationPoints;
+
+#define USER_TOUCH_CALIBRATION ((TouchCalibrationPoints *)0x02FFFCD8)
+#define REG_IME (*(vu16 *)0x04000208)
+
+extern void System_InstallExceptionHandler(void);
+extern void System_InitState(void);
+extern void SysSync_WaitAndLoadUserInfo(void);
+extern void FUN_02322554(void);
+extern void System_CheckBootButtons(void);
+extern void Boot_EmptyHookEarly(void);
+extern int SysSync_Update(void);
+extern void Sleep_Init(void);
+extern void FUN_02321c70(void);
+extern void Sound_Init(void);
+extern void FUN_023202b0(int mode);
+extern void Boot_EmptyHookLate(void);
+extern void Oam_FinishFrame(void);
+extern void System_UpdateFrame(void);
+extern void SysSync_RequestHandOff(void);
+extern void SysSync_RequestFinish(void);
+extern void Boot_VBlankIntr(void);
+extern void Boot_WaitAndApplyScreenSettings(void *);
+
+extern SysSyncCallbacks G_02339f1c;
+extern OSOwnerInfo G_0236a1d4;
+
+void NitroMain(void)
+{
+    TPCalibrateParam calibration;
+    TouchCalibrationPoints *points;
+    int pending;
+    int nextMode;
+    int result;
+
+    SysSync_Init(&G_02339f1c);
+    OS_Init();
+    OS_InitTick();
+    OS_InitAlarm();
+    System_InstallExceptionHandler();
+    OS_CreateAlarm(&G_0236a1a8);
+    GX_Init();
+    OS_SetAlarm(&G_0236a1a8, 0x2CBEF, Boot_WaitAndApplyScreenSettings, 0);
+    TP_Init();
+
+    GX_SetBankForLCDC(0x1FF);
+    MIi_CpuClearFast(0, (void *)0x06800000, 0xA4000);
+    GX_DisableBankForLCDC();
+    MIi_CpuClearFast(0xC0, (void *)0x07000000, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
+
+    OS_SetIrqFunction(1, Boot_VBlankIntr);
+    OS_EnableIrqMask(1);
+    {
+        u16 prev = REG_IME;
+        REG_IME = 1;
+    }
+    OS_EnableInterrupts();
+
+    GX_VBlankIntr(1);
+    RTC_Init();
+    System_InitState();
+    SysSync_WaitAndLoadUserInfo();
+    FUN_02322554();
+    System_CheckBootButtons();
+    SysSync_SetFlags(0x10000);
+    OS_CancelAlarm(&G_0236a1a8);
+    Boot_EmptyHookEarly();
+    SysSync_Update();
+    Sleep_Init();
+    Font_InitAll();
+    FUN_02321c70();
+    Sound_Init();
+    FUN_023202b0(0);
+    G_0236a1a0[1] = 0;
+
+    nextMode = 2;
+    pending = 1;
+    OS_GetOwnerInfo(&G_0236a1d4);
+    Boot_EmptyHookLate();
+
+    points = USER_TOUCH_CALIBRATION;
+    TP_CalcCalibrateParam(&calibration, points->rawX1, points->rawY1, points->dx1, points->dy1,
+                 points->rawX2, points->rawY2, points->dx2, points->dy2);
+    TP_SetCalibrateParam(&calibration);
+    Input_EnableTouch();
+
+    for (;;) {
+        Oam_FinishFrame();
+        TextCanvas_LoadPendingSprites(TextCanvas_GetMain());
+        TextCanvas_LoadPendingSprites(TextCanvas_GetSub());
+        System_UpdateFrame();
+
+        result = SysSync_Update();
+        if (result == 1) {
+            break;
+        }
+        if (result >= 2) {
+            FUN_023202b0(result);
+            pending = 1;
+            nextMode = 0;
+        }
+        if (pending && nextMode) {
+            if (nextMode == 2) {
+                SysSync_RequestHandOff();
+            }
+            pending = 0;
+        }
+        switch (nextMode) {
+        case 1:
+        case 2:
+        case 3:
+            SysSync_RequestFinish();
+            break;
+        }
+        Sound_Main();
+    }
+}

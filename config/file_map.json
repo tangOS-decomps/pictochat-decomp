@@ -6478,7 +6478,30 @@
     "Oam_TransferPending",
     "Oam_GetMainBuffer",
     "Oam_GetSubBuffer",
-    "OamBuffer_AddSprite",
+    "OamBuffer_AddSprite"
+   ],
+   "rom_range": [
+    "0x02320ac8",
+    "0x02320e14"
+   ],
+   "members_unmatched": [],
+   "evidence": "prefix-guess",
+   "confidence": "guess",
+   "flags": {
+    "mode": "thumb",
+    "opt": "-O4,s",
+    "command_line": "-O4,s",
+    "overrides": {},
+    "mismatch": true
+   },
+   "notes": "3 of 19 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Oam, OamBuffer; a same-file link crosses an edge of this run (see conflicts); run tu1129 lane merge split this file at OamBuffer_AddSpriteAt: with OamBuffer_AddSprite and the members before it in one file, the OamBuffer_AddSpriteAt.. family does not compile to the ROM bytes (74-92 words differ; greedy build, 2.0/sp2p2), so a file edge sits here",
+   "rows": 9
+  },
+  {
+   "cpu": "arm9",
+   "module": "unk_autoload_0",
+   "path": "src/arm9/game/gfx/oam_buffer_02320e14.c",
+   "functions": [
     "OamBuffer_AddSpriteAt",
     "OamBuffer_AddSpriteWithPalette",
     "OamBuffer_AddSpriteAtWithPalette",
@@ -6492,7 +6515,7 @@
     "OamBuffer_AddEntry"
    ],
    "rom_range": [
-    "0x02320ac8",
+    "0x02320e14",
     "0x0232102c"
    ],
    "members_unmatched": [],
@@ -6536,8 +6559,8 @@
     },
     "mismatch": true
    },
-   "notes": "3 of 19 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Oam, OamBuffer; a same-file link crosses an edge of this run (see conflicts)",
-   "rows": 20
+   "notes": "3 of 19 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Oam, OamBuffer; a same-file link crosses an edge of this run (see conflicts); run tu1129 lane merge split this file at OamBuffer_AddSpriteAt: with OamBuffer_AddSprite and the members before it in one file, the OamBuffer_AddSpriteAt.. family does not compile to the ROM bytes (74-92 words differ; greedy build, 2.0/sp2p2), so a file edge sits here",
+   "rows": 11
   },
   {
    "cpu": "arm9",
@@ -6714,11 +6737,33 @@
     "Oam_GetObjDimensions",
     "Oam_GetObjSizeForArea",
     "MessageTable_MeasureText",
-    "TextCanvas_DrawMessage",
-    "TextSprite_Init"
+    "TextCanvas_DrawMessage"
    ],
    "rom_range": [
     "0x023215d0",
+    "0x02321a6c"
+   ],
+   "members_unmatched": [],
+   "evidence": "prefix-guess",
+   "confidence": "guess",
+   "flags": {
+    "mode": "thumb",
+    "opt": "-O4,s",
+    "command_line": "-O4,s",
+    "overrides": {}
+   },
+   "notes": "5 of 14 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): MessageTable, Oam, TextCanvas, TextSprite; run tu1129 lane merge split this file at TextSprite_Init: with the members before it in one file, TextSprite_Init does not compile to the ROM bytes (1 word differs; greedy build, 2.0/sp2p2), so a file edge sits here",
+   "rows": 14
+  },
+  {
+   "cpu": "arm9",
+   "module": "unk_autoload_0",
+   "path": "src/arm9/game/text/text_sprite_02321a6c.c",
+   "functions": [
+    "TextSprite_Init"
+   ],
+   "rom_range": [
+    "0x02321a6c",
     "0x02321be0"
    ],
    "members_unmatched": [],
@@ -6730,8 +6775,8 @@
     "command_line": "-O4,s",
     "overrides": {}
    },
-   "notes": "5 of 14 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): MessageTable, Oam, TextCanvas, TextSprite",
-   "rows": 15
+   "notes": "5 of 14 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): MessageTable, Oam, TextCanvas, TextSprite; run tu1129 lane merge split this file at TextSprite_Init: with the members before it in one file, TextSprite_Init does not compile to the ROM bytes (1 word differs; greedy build, 2.0/sp2p2), so a file edge sits here",
+   "rows": 1
   },
   {
    "cpu": "arm9",
@@ -6888,12 +6933,11 @@
    "functions": [
     "System_InitState",
     "System_GetState",
-    "Input_ReadPad",
-    "System_CheckBootButtons"
+    "Input_ReadPad"
    ],
    "rom_range": [
     "0x02322530",
-    "0x023227a8"
+    "0x0232270c"
    ],
    "members_unmatched": [
     "FUN_02322554"
@@ -6906,8 +6950,31 @@
     "command_line": "-O4,s",
     "overrides": {}
    },
-   "notes": "3 of 4 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Input, System",
-   "rows": 5
+   "notes": "3 of 4 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Input, System; run tu1129 lane merge split this file at System_CheckBootButtons: in one file mwccarm 2.0/sp2p2 inlines System_GetState and Input_ReadPad into it (0xa0 bytes against the ROM's 0x90), so it was compiled apart from them",
+   "rows": 4
+  },
+  {
+   "cpu": "arm9",
+   "module": "unk_autoload_0",
+   "path": "src/arm9/game/app/system_0232270c.c",
+   "functions": [
+    "System_CheckBootButtons"
+   ],
+   "rom_range": [
+    "0x0232270c",
+    "0x023227a8"
+   ],
+   "members_unmatched": [],
+   "evidence": "prefix-guess",
+   "confidence": "guess",
+   "flags": {
+    "mode": "thumb",
+    "opt": "-O4,s",
+    "command_line": "-O4,s",
+    "overrides": {}
+   },
+   "notes": "3 of 4 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Input, System; run tu1129 lane merge split this file at System_CheckBootButtons: in one file mwccarm 2.0/sp2p2 inlines System_GetState and Input_ReadPad into it (0xa0 bytes against the ROM's 0x90), so it was compiled apart from them",
+   "rows": 1
   },
   {
    "cpu": "arm9",
@@ -8288,7 +8355,55 @@
     "Comm_GetLinkLevel",
     "FUN_02329a08",
     "Comm_GetBeaconMemberCount",
-    "Comm_InitializeWM",
+    "Comm_InitializeWM"
+   ],
+   "rom_range": [
+    "0x023296d8",
+    "0x02329a8c"
+   ],
+   "members_unmatched": [],
+   "evidence": "prefix-guess",
+   "confidence": "guess",
+   "flags": {
+    "mode": "thumb",
+    "opt": "-O4,p",
+    "command_line": "-O4,p",
+    "overrides": {
+     "Comm_Init": {
+      "opt": "s"
+     },
+     "Comm_ScheduleReset": {
+      "opt": "s"
+     },
+     "Comm_ScheduleEnd": {
+      "opt": "s"
+     },
+     "Comm_StopAndWait": {
+      "opt": "s"
+     },
+     "Comm_HandleRequest": {
+      "opt": "s"
+     },
+     "Comm_Release": {
+      "opt": "s"
+     },
+     "Comm_GetStatusBuffer": {
+      "opt": "s"
+     },
+     "Comm_GetLinkLevel": {
+      "opt": "s"
+     }
+    },
+    "mismatch": true
+   },
+   "notes": "56 of 106 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Comm, CommChannels, CommLink; large and weakly linked: probably several original files (under-segmented); run tu1129 lane merge split this file at Comm_OnInitialized: with Comm_InitializeWM and the members before it in one file, Comm_OnInitialized and later members do not compile to the ROM bytes (greedy build, 2.0/sp2p2), so a file edge sits here",
+   "rows": 18
+  },
+  {
+   "cpu": "arm9",
+   "module": "unk_autoload_0",
+   "path": "src/arm9/game/comm/comm_02329a8c.c",
+   "functions": [
     "Comm_OnInitialized",
     "Comm_EndWM",
     "Comm_OnEnded",
@@ -8378,7 +8493,7 @@
     "Comm_RetryOpenRoom"
    ],
    "rom_range": [
-    "0x023296d8",
+    "0x02329a8c",
     "0x0232b380"
    ],
    "members_unmatched": [
@@ -8391,36 +8506,11 @@
     "mode": "thumb",
     "opt": "-O4,p",
     "command_line": "-O4,p",
-    "overrides": {
-     "Comm_Init": {
-      "opt": "s"
-     },
-     "Comm_ScheduleReset": {
-      "opt": "s"
-     },
-     "Comm_ScheduleEnd": {
-      "opt": "s"
-     },
-     "Comm_StopAndWait": {
-      "opt": "s"
-     },
-     "Comm_HandleRequest": {
-      "opt": "s"
-     },
-     "Comm_Release": {
-      "opt": "s"
-     },
-     "Comm_GetStatusBuffer": {
-      "opt": "s"
-     },
-     "Comm_GetLinkLevel": {
-      "opt": "s"
-     }
-    },
+    "overrides": {},
     "mismatch": true
    },
-   "notes": "56 of 106 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Comm, CommChannels, CommLink; large and weakly linked: probably several original files (under-segmented)",
-   "rows": 107
+   "notes": "56 of 106 internal gaps carry a same-file link; name families interleave in ROM, so one file (rulebook 5.1.2): Comm, CommChannels, CommLink; large and weakly linked: probably several original files (under-segmented); run tu1129 lane merge split this file at Comm_OnInitialized: with Comm_InitializeWM and the members before it in one file, Comm_OnInitialized and later members do not compile to the ROM bytes (greedy build, 2.0/sp2p2), so a file edge sits here",
+   "rows": 89
   },
   {
    "cpu": "arm9",

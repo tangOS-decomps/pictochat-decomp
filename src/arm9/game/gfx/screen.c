@@ -1,0 +1,17 @@
+// flags: -O4,p
+#include "include/nitro/gx/gx_load.h"
+
+extern char gObjPalette_02348ee4[];
+extern char gObjPaletteEnd_023490e4[];
+
+/* GX_LoadOBJPltt shape: copies into 0x05000200 + offset. */
+void func_0232074c(int mode);
+
+/* Reload the main OBJ palette except its last 16 colours, then set the screens up for mode. */
+void Screen_LoadObjPaletteAndSetup(int mode)
+{
+    int size = (int)(gObjPaletteEnd_023490e4 - gObjPalette_02348ee4) - 0x20;
+
+    GX_LoadOBJPltt(gObjPalette_02348ee4, 0, size);
+    func_0232074c(mode);
+}
