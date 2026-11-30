@@ -1,20 +1,24 @@
-"""Copy function names from the `// decomp:` markers in src/ into
-config/{arm9,arm7}/symbols.txt, joined by module + addr.
+"""Check that src/ and config/{arm9,arm7}/symbols.txt agree.
 
-symbols.txt comes from the Ghidra export (tools/gen_symbols.py) and so starts out
-with placeholder names only; the real names live in the src markers. This makes the
-symbol table carry them, so the named bar (tools/progress.py) and every tool that
-reads symbols.txt see the names. gen_symbols.py keeps non-placeholder names on
-regeneration, so a sync survives a re-export.
+symbols.txt is the original record of every function's name, module, address and
+size. A src file is tied to its functions only by the functions it DEFINES: each
+definition is looked up by name in its CPU's table (src/arm7/ -> config/arm7,
+src/arm9/ -> config/arm9; tools/symnames.py file_functions). So there is nothing
+to copy any more (this tool used to copy names from per-file `// decomp:` markers
+into the table); what is left is the consistency check:
 
-Rules: a marker name replaces the row name unless the marker is itself a placeholder
-and the row already has a real name (never downgrade). Two markers giving different
-names for one module+addr are a conflict: reported, row left alone. A marker with no
-row is reported (the table is Ghidra's boundary list; add the row there).
+  * every non-static function a src file defines has a row in its CPU's table
+    (a typo, a rename that missed the row, or a file in the wrong CPU dir fails;
+    a static/inline helper with no row is one the compiler inlines, and passes);
+  * every src file defines at least one function that has a row;
+  * no name is defined by two src files of one CPU;
+  * no name sits on two rows of one CPU's table.
 
-    python tools/sync_names.py            # dry run: list what would change
-    python tools/sync_names.py --apply    # write symbols.txt
-    python tools/sync_names.py --check    # exit 1 if a write is pending (CI)
+A new match of FUN_0232abcd just defines FUN_0232abcd (already a row). A rename
+edits the row, the definition and the callers together: tools/rename.py.
+
+    python tools/sync_names.py            # list problems
+    python tools/sync_names.py --check    # same, exit 1 if there are any (CI)
 """
 import argparse
 import sys
@@ -22,69 +26,24 @@ import sys
 import symnames as S
 
 
-def plan():
-    """(changes, conflicts, orphans). changes: [(cpu, row, new_name)]."""
-    by_key = {}
-    for path, module, addr, name in S.src_markers():
-        by_key.setdefault((module, addr), {}).setdefault(name, []).append(path)
-    changes, conflicts, orphans = [], [], []
-    for cpu in S.CPUS:
-        _, rows = S.read_symbols(cpu)
-        have = {(r["module"], r["addr"]): r for r in rows}
-        for (module, addr), names in sorted(by_key.items()):
-            if S.cpu_of(module) != cpu:
-                continue
-            row = have.get((module, addr))
-            real = [n for n in names if not S.is_placeholder(n)]
-            if row is None:
-                orphans.append((module, addr, sorted(names)))
-                continue
-            if len(set(real)) > 1:
-                conflicts.append((module, addr, {n: [str(p.relative_to(S.REPO)) for p in names[n]] for n in real}))
-                continue
-            new = real[0] if real else next(iter(names))
-            if new == row["name"]:
-                continue
-            if S.is_placeholder(new) and not S.is_placeholder(row["name"]):
-                continue
-            changes.append((cpu, row, new))
-    return changes, conflicts, orphans
-
-
-def apply(changes):
-    for cpu in S.CPUS:
-        mine = [(r, n) for c, r, n in changes if c == cpu]
-        if not mine:
-            continue
-        lines, _ = S.read_symbols(cpu)
-        for r, n in mine:
-            lines[r["i"]] = S.format_row(n, r["module"], r["addr"], r["size"])
-        S.write_symbols(cpu, lines)
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--apply", action="store_true")
-    ap.add_argument("--check", action="store_true")
-    ap.add_argument("-q", "--quiet", action="store_true", help="counts only")
+    ap.add_argument("--check", action="store_true", help="exit 1 on any problem")
+    ap.add_argument("--apply", action="store_true",
+                    help="accepted for old scripts; there is nothing to write any more")
+    ap.add_argument("-q", "--quiet", action="store_true", help="count only")
     args = ap.parse_args()
-    changes, conflicts, orphans = plan()
+    problems = S.consistency_problems()
     if not args.quiet:
-        for cpu, r, n in changes:
-            print(f"  {cpu} {r['module']} 0x{r['addr']:08x}  {r['name']} -> {n}")
-    for module, addr, d in conflicts:
-        print(f"  CONFLICT {module} 0x{addr:08x}: " + "; ".join(f"{n} in {', '.join(ps)}" for n, ps in d.items()))
-    for module, addr, names in orphans:
-        print(f"  NO-ROW {module} 0x{addr:08x} {' '.join(names)} (not in symbols.txt)")
-    print(f"{len(changes)} rename(s), {len(conflicts)} conflict(s), {len(orphans)} marker(s) without a row")
-    if args.apply and changes:
-        apply(changes)
-        print("symbols.txt written")
-    elif changes and not args.apply:
-        print("dry run; --apply to write")
-    if args.check and changes:
-        return 1
-    return 0
+        for p in problems:
+            print(f"  {p}")
+    nfiles = len(S.src_files())
+    nfuncs = sum(len(v) for v in S.all_file_functions().values())
+    print(f"{len(problems)} problem(s); {nfiles} src file(s) define {nfuncs} function(s) "
+          f"with a symbols.txt row")
+    if args.apply:
+        print("--apply: nothing to write (names live in symbols.txt; rename with tools/rename.py)")
+    return 1 if (args.check and problems) else 0
 
 
 if __name__ == "__main__":

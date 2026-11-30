@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da01c name=WlWork_GetStationFlag
 // flags: -noThumb
 
 // Returns the requested bit of the flag word at +0x530, shifted down to 0/1.

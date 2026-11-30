@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d9860 name=WlTx_CheckReplyQueue
 // flags: -O4,s -noThumb
 
 // Checks the multiplay reply queue. A frame marked as loaded (2) whose MAC

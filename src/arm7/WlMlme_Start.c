@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dafac name=WlMlme_Start
 // flags: -O4,s -noThumb
 //
 // MLME start request: begins a BSS as parent. Valid in modes 0 and 1 with all

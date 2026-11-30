@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c2bd0 name=WlIntr_RxStart
 // flags: -O4,s -noThumb
 
 // RX-start interrupt (W_IF bit 6). While no reply is pending it peeks at the

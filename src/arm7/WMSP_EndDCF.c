@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d33c8 name=WMSP_EndDCF
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xbc, not the nominal 0xb8 - the stated size
 // excludes this function's own trailing pool word.

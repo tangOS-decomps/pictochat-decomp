@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d771c name=WlParam_SetBeaconPeriod
 // flags: -O4,s -noThumb
 
 // Stores a 10..1000 interval into +0x3b2 of the ARM7 state block and into the

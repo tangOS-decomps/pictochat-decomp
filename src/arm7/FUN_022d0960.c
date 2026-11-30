@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d0960 name=FUN_022d0960
+// flags: -noThumb
 #include "include/wl_request_arm7.h"
 
 WlConfirm *FUN_022d0960(WlRequest *req)

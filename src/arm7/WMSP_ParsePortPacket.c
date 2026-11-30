@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d5a64 name=WMSP_ParsePortPacket
 // flags: -O4,s -noThumb
 // Splits one received MP payload into its port chunks and posts each to the
 // ARM9. Size is 0x204 with the two trailing pool words (table says 0x1fc).

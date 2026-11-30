@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d6d80 name=WlWork_ClearBufLists
 // flags: -noThumb
 // Resets the eight 12-byte queue headers that start at +0x194 in the ARM7
 // state block.

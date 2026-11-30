@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7774 name=WlParam_SetDtimPeriod
 // flags: -O4,s -noThumb
 
 // Stores a 1..255 DTIM period into +0x3b8 of the ARM7 state block and into

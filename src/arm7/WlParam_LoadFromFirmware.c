@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d77ec name=WlParam_LoadFromFirmware
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x150, not the nominal 0x134 - the stated size
 // excludes this function's own trailing 7-word literal pool.

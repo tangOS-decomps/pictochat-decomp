@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dab00 name=WlMlme_Auth
 // flags: -O4,s -noThumb
 //
 // Request validator/launcher: sanity-checks a request block, and on success

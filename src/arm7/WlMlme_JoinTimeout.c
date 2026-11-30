@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022db524 name=WlMlme_JoinTimeout
 // flags: -O4,s -noThumb
 //
 // Alarm handler of WlMlme_StepJoin: no beacon arrived in time, so the join

@@ -23,6 +23,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ledger  # noqa: E402
 import match as match_mod  # noqa: E402
 import pr_linkcheck as _linkcheck  # noqa: E402   this repo's own verification gate
+import symnames as S  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 _SYMBOL_IDX = _linkcheck.build_symbol_index()
@@ -61,21 +62,13 @@ def verify(c_path, name, row, version=None):
     except ValueError:
         rel = str(c_path)
     try:
-        rep = _linkcheck.check_file(rel, _SYMBOL_IDX)
+        reps = _linkcheck.check_file(rel, _SYMBOL_IDX, cpu=S.cpu_of(row["module"]))
     except Exception as e:
         return False, f"{type(e).__name__}: {e}"
+    # The gate finds the target through the function the candidate defines (its
+    # symbols.txt row); the report for THIS function decides.
+    rep = next((r for r in reps if r.get("symbol") == name), {"verdict": f"NOTDEFINED (the candidate does not define {name})"})
     return rep.get("verdict") == "VERIFIED", (rep.get("detail") or rep.get("verdict") or "")
-
-
-def with_header(code, name, row):
-    """The `// decomp:` header the gate resolves a file's target from; //cpp stays first."""
-    if "// decomp:" in code:
-        return code
-    hdr = f"// decomp: module={row['module']} addr={row['addr']} name={name}"
-    lines = code.split("\n")
-    at = 1 if lines and lines[0].strip().startswith("//cpp") else 0
-    lines.insert(at, hdr)
-    return "\n".join(lines)
 
 
 def main():
@@ -119,7 +112,7 @@ def main():
             continue
 
         ext = "cpp" if c_source.lstrip().startswith("//cpp") else "c"
-        c_source = with_header(c_source, name, row)
+        c_source = S.strip_legacy_marker(c_source)  # an old draft's `// decomp:` line goes
         tmp = REPO / "extracted" / "_land" / f"{name}.{ext}"
         tmp.parent.mkdir(parents=True, exist_ok=True)
         tmp.write_text(c_source, encoding="utf-8")
@@ -138,8 +131,21 @@ def main():
             if args.dry_run:
                 banked.append(name)
                 continue
+            # bank() puts a mapped function into its whole file (config/file_map.json,
+            # tools/merge_files.py add_file) and re-verifies the whole file there.
             res = ledger.bank(record, c_source)
-            (banked if res != "dup" else skipped).append(name if res != "dup" else (name, "dup"))
+            if res == "banked":
+                banked.append(name)
+            elif res == "dup":
+                skipped.append((name, "dup"))
+            else:
+                # Refused (its whole file would not verify with it, a name clash ...):
+                # keep the source so the work is not lost, and say so.
+                keep = REPO / "extracted" / "_land" / "refused" / f"{name}.{ext}"
+                keep.parent.mkdir(parents=True, exist_ok=True)
+                keep.write_text(c_source, encoding="utf-8")
+                rejected.append((name, f"ledger.bank refused it (see above); source kept in "
+                                       f"{keep.relative_to(REPO).as_posix()}"))
         elif cand.get("matched"):
             # The driver said matched and the byte gate disagrees. That is the case this whole
             # re-verify exists for; say so loudly rather than banking it.

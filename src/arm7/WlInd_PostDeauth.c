@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dbc00 name=WlInd_PostDeauth
 #include "include/os_wram_arm7.h"
 
 #pragma thumb off

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dbe60 name=WlInd_PostDisassoc
 #include "include/os_wram_arm7.h"
 
 #pragma thumb off

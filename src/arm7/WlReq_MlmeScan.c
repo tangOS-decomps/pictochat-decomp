@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022cfe58 name=WlReq_MlmeScan
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 #include "include/os_wram_arm7.h"

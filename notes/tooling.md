@@ -21,24 +21,89 @@ the map of what exists and when to reach for each one.
   code; FUN_02321fbc: an extra `ldr` beside a BL). The note further down that
   the old alignment fix "can only have caused false rejections" was wrong.
 - Relocation targets: `tools/reloccheck.py --files <paths> | --base <commit> |
-  --all`. Per marker it finds the object function that byte-matches, then checks
+  --all`. Per function the file defines (by its symbols.txt row) it finds the
+  object function that byte-matches, then checks
   every ARM b/bl/blx, Thumb bl/blx/b and pool word (ABS32 + addend, Thumb bit
   tolerated) against the ROM. Names resolve via same-object functions, src
-  markers, symbols.txt, build/reloc_linkmap.json (link names seen on earlier
+  definitions, symbols.txt, build/reloc_linkmap.json (link names seen on earlier
   runs), an 8-hex address suffix, then a unique Class::Method key. Local data
   (string literals, statics) is checked by content. Verdicts: TARGETS-OK,
   WRONG-TARGET, UNRESOLVED (some slot unknown, none wrong), NOMATCH.
 - `verify_batch.py` and `pr_linkcheck.py` print that verdict beside the byte
   verdict; WRONG-TARGET fails (verify_batch does not bank it), UNRESOLVED warns.
-  `pr_linkcheck.py` checks every marker in a file and no longer skips a named
-  marker for being absent from symbols.txt (module+addr is enough).
+  `pr_linkcheck.py` checks every function a file defines that has a
+  symbols.txt row, and reports a non-static definition with no row UNRESOLVED.
 - Not checked: a placeholder name that resolves by its address after the real
   function got a new name (rulebook 10.1.20). Only a full link would catch it;
   `rename.py` updates callers in the same step so it should not arise.
-- Names: `sync_names.py` (markers -> symbols.txt), `rename.py` (one rename or a
-  sheet, ledger in config/names_ledger.tsv), `progress.py` second bar = rows of
-  symbols.txt whose name is not a placeholder (`symnames.is_placeholder`).
-  `gen_symbols.py` keeps every non-default name when regenerating.
+- Names: `config/{arm9,arm7}/symbols.txt` is the original record of every
+  function's name, module, address and size. A src file carries no address
+  line; it is tied to its functions by the names it defines, looked up in its
+  CPU's table (the top folder under src/ is the CPU at any depth:
+  src/arm7/wl/wl_mac.c -> arm7, src/arm9/... -> arm9) by
+  `symnames.file_functions()` / `all_file_functions()`, the one reader every
+  tool uses. Name a function exactly as its row; nothing else to write.
+  `rename.py` (one rename or a sheet, ledger in config/names_ledger.tsv) moves
+  the row, the definition and the callers together. `sync_names.py --check` is
+  the consistency gate: every non-static definition has a row (static/inline
+  helpers the compiler inlines need none), no name is defined in two files of
+  one CPU, no name is on two rows. `check_placement.py` also fails a file in
+  the wrong CPU dir. `progress.py` second bar = rows of symbols.txt whose name
+  is not a placeholder (`symnames.is_placeholder`). `gen_symbols.py` keeps
+  every non-default name when regenerating and lists any src definition left
+  without a row.
+
+- Function order (added 2026-11-29): mwccarm 2.0 emits functions in source
+  order, so a whole file must list its functions in ROM order. The byte compare
+  cannot see order (two functions swapped still match one by one), so
+  `pr_linkcheck.py` reads the compiled object's section order for every file
+  with two or more functions and fails ORDER unless it equals ROM address order
+  (legacy grab-bag files directly in src/<cpu>/ are exempt until they are split).
+- Placement against the file map: `check_placement.py` allows a file below
+  src/<cpu>/ only at a path `config/file_map.json` names, fails a function in a
+  file the map does not give it (the message names the right path), keeps file
+  stems unique per CPU, and fails a map name with no symbols.txt row.
+- NONMATCHING is per function: a `// NONMATCHING:` line parks the next function
+  defined after it (`symnames.parked_functions`); pr_linkcheck reports that one
+  PARKED and checks the rest, progress and chaos_db_ci count the rest as matched.
+
+## Whole source files: config/file_map.json, tools/merge_files.py
+
+`src/` is being rebuilt as the original source files. `config/file_map.json`
+(config/README.md) lists every original file with its members in ROM order, the
+evidence for the grouping and a confidence (`guess` edges are hypotheses, rulebook
+5.1.23). `tools/merge_files.py`:
+
+- `--entry <path>` / `--all [--dir <prefix>] [--confidence certain,high]`: build
+  the mapped file from its members' one-function files. Includes hoisted and
+  deduplicated, each member's declarations, statics, pragmas and comments kept with
+  it (duplicates of an earlier member's dropped), members with pragmas wrapped in
+  `#pragma push`/`pop`, one `// flags:` line from the command line most members
+  verify with, and `#pragma thumb`/`optimize_for_size` for a member that differs
+  only if it fails without them. Then the whole pr_linkcheck (bytes, relocations,
+  ORDER, DECLS, NOPROTO) and the placement rules; any failure rolls the entry back.
+  On success the old files are deleted and everything is staged. An entry with a
+  member inside some other multi-function file is not touched and is reported
+  (StringUtils.c, ChatContext.c, OS_ProtectionRegionRegs.c need splitting by hand).
+  `--dry-run` builds and checks, then restores everything byte for byte.
+- `--add <one-function file>`: insert a new match (or a parked NONMATCHING
+  function) into its mapped file at its ROM position, creating the file if needed;
+  a parked copy of the same function is replaced. `ledger.bank()` calls this for
+  every mapped function, so `land.py` and `nonmatching.py add` put new work into
+  whole files; a function the map does not know still lands as a one-function file.
+- Credit: git would see a merge as old paths deleted and a new one added, which
+  would hand every member's match to whoever merged. merge_files.py writes each
+  moved member's current author to `attribution.json` `functions` (keyed
+  `<module>:0x<addr>`), which `chaos_db_ci.py` reads before git history; `--add`
+  records the git user running it. Contributor totals stay as they were.
+- configure.py mirrors the source path into the object path
+  (build/arm9/sdk/os/os_mutex.o) and takes each file's flags the way pr_linkcheck
+  does. It builds everything with 2.0/sp2p2: run tu1129 checked every pinned build
+  alone against all 1858 matched functions and only 2.0/sp2p2, sp2p3 and sp2p4
+  verify every one (2.0/sp1 misses ten: WlMac_Start, WlAlarm_WaitUsec, OS_Sleep,
+  WMSP_SetLifeTime, ChatScene_Update, parse_format, float2str, DrawCanvas_TypeChar,
+  OS_WakeupThread, double2hex). pr_linkcheck sweeps every pinned build per function,
+  so it never needed a per-file setting.
 
 ## The order to reach for things
 
@@ -92,12 +157,19 @@ a cross-process lock so two tools banking at once can't double-write, and it
 "adopts" a merged PR's `src/` file cleanly even though the ledger never saw
 it land.
 
-Every file `ledger.bank()` writes gets a `// decomp: module=... addr=...
-name=...` marker comment prepended. This is what lets `tools/sync_ledger.py`
-rebuild the ledger from committed `src/` alone on a fresh clone - it's more
-reliable than matching by filename, because a function's Ghidra-cached name
-(`FUN_xxxxxxxx`) goes stale the moment it's renamed to a real symbol, and the
-filename convention alone can't tell the difference.
+`ledger.bank()` writes the source as given (an old draft's `// decomp:` line
+is dropped) and refuses text that does not define the function whose
+symbols.txt row is at the target address. That definition is what lets
+`tools/sync_ledger.py` rebuild the ledger from committed `src/` alone on a
+fresh clone: each defined name is looked up in config/<cpu>/symbols.txt. It's
+more reliable than matching by filename, because a function's Ghidra-cached
+name (`FUN_xxxxxxxx`) goes stale the moment it's renamed to a real symbol,
+while `tools/rename.py` moves the row and the definition together.
+
+(Until 2026-11-29 every src file started with a
+`// decomp: module=... addr=... name=...` line that carried the same data.
+symbols.txt is now the only copy, so parallel lanes and outside PRs do not
+collide on neighbouring lines of it.)
 
 ## tools/templates.py
 
@@ -159,8 +231,8 @@ Groups every Ghidra-known function by raw byte content - a function
 compiled from a genuinely identical body anywhere else in the ROM is byte-
 identical to it (real example: `FUN_0232df74` turned out to be an exact
 copy of `FUN_0232df40`, banked for zero extra work). A group with an
-already-matched member makes every other member free: same source, new
-`// decomp:` marker, still re-verified through the normal compile+compare
+already-matched member makes every other member free: same source, still
+re-verified through the normal compile+compare
 oracle before banking (`--apply` does this automatically; dry-run just
 reports).
 
@@ -630,8 +702,8 @@ early-return-vs-shared-epilogue doesn't reliably respond to source
 restructuring (tried explicit `return` vs. `if/else` on the same function,
 no difference; the opt-level switch is what mattered).
 
-To use a non-default flag on a banked file, add `// flags: ...` as the line
-right after the `// decomp:` marker (parsed by all of `match.py`/`fdiff.py`/
+To use a non-default flag on a banked file, add a `// flags: ...` line near
+the top (after `//cpp` if the file has one; parsed by all of `match.py`/`fdiff.py`/
 `nonmatching.py` via the shared `apply_flags_marker()`) - e.g. `// flags:
 -O4,s -noThumb`. Multiple tokens on one line are fine. This replaces the
 base flags' own `-O<n>,<x>` instead of appending a second one - appending
@@ -972,8 +1044,10 @@ python tools/match_advisor.py --c scratch/draft.c          # uses the pinned bui
 python tools/match_advisor.py --c draft.c --sweep          # also report which builds match
 ```
 
-Coordinates come from the file's own `// decomp:` marker, and the size from
-`funcs.true_size()`, so it cannot repeat the pool-truncation mistake.
+Coordinates come from the function the draft defines, looked up by name in
+config/<cpu>/symbols.txt (`--cpu arm7` for an ARM7 draft outside an arm7 dir),
+and the size from `funcs.true_size()`, so it cannot repeat the pool-truncation
+mistake.
 
 Signatures, each taken from a fix actually diagnosed by hand (the hint cites
 the function, so a suggestion can be checked against a worked precedent):
@@ -1174,8 +1248,10 @@ the best-drafted and the best-understood.
 Changes are applied IN MEMORY and the project is never saved, so it is safe to
 run against a shared project file.
 
-Drafts are written with a `// decomp:` marker, the true (pool-inclusive) size,
-and the exact `match.py` verify command in the header, so an edited draft drops
+Drafts define the function under its Ghidra name and carry the true
+(pool-inclusive) size and the exact `match.py` verify command in the header
+(drafts written before 2026-11-29 also start with a `// decomp:` line, which
+`land.py`/`ledger.bank()` drop when one is landed), so an edited draft drops
 straight into `scratch/batch/` for `tools/verify_batch.py`.
 
 Two Ghidra-API details worth keeping: `FunctionManager.getFunction()` takes a

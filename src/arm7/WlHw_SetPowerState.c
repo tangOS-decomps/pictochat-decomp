@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7cf0 name=WlHw_SetPowerState
 // flags: -noThumb
 
 unsigned int WlHw_SetPowerState(unsigned int value)

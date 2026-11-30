@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d05c0 name=WlReq_SetParam020e
 // flags: -O4,s -noThumb
 typedef struct Frame05c0 {
     unsigned short f0;

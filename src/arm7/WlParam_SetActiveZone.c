@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d71ec name=WlParam_SetActiveZone
 // flags: -O4,s -noThumb
 // size: 0xb0 - the stated 0xa8 excludes the two trailing pool words
 // (0x0380fff4 and 0x04808134).

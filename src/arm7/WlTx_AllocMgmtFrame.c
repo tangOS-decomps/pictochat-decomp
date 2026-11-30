@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dfe18 name=WlTx_AllocMgmtFrame
 // flags: -O4,s -noThumb
 #include "include/os_wram_arm7.h"
 

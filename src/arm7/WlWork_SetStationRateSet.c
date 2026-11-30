@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d9e48 name=WlWork_SetStationRateSet
 // flags: -O4,s -noThumb
 
 // Stores the rate set (+0x10) of peer table entry idx; bit 1 means the peer

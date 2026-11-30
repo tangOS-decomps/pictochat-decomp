@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7558 name=WlParam_SetNullKeyResMode
 // flags: -O4,s -noThumb
 // Sets a 1-bit flag (bit 7 of the halfword at +0x33a of the global WiFi
 // context) and, when enabling, copies a WiFi register.

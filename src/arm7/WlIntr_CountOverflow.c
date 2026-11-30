@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c1ff4 name=WlIntr_CountOverflow
 // flags: -O4,s -noThumb
 
 // Runs the wireless-hardware reset helper, then clears every pending source in

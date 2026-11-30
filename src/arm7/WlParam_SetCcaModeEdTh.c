@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7398 name=WlParam_SetCcaModeEdTh
 // flags: -O4,s -noThumb
 
 // Programs a two-register radio setting: rejects out-of-range values with

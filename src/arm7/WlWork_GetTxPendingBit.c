@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da03c name=WlWork_GetTxPendingBit
 // flags: -noThumb
 
 // Returns the requested bit of the flag word at +0x52e, shifted down to 0/1 -

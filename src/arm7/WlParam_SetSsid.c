@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d760c name=WlParam_SetSsid
 // flags: -O4,s -noThumb
 // size: 0x110 - 0x10c of code plus the trailing pool word for 0x0380fff4.
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7518 name=WlParam_SetBeaconSendRecvInd
 // flags: -noThumb
 
 // Sets bit 6 of the mode word at +0x33a of the ARM7 state block, rejecting

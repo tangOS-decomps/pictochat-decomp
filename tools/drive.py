@@ -38,10 +38,11 @@ class AuthFailed(RuntimeError):
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import pr_linkcheck as _linkcheck  # noqa: E402   the repo's own verification gate
+import symnames as S  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 # Built once: symbol name -> [(addr, size, module)], the sanity index pr_linkcheck checks a
-# header's name against before doing any work.
+# function's name against before doing any work.
 _SYMBOL_IDX = _linkcheck.build_symbol_index()
 _print_lock = threading.Lock()
 
@@ -133,21 +134,24 @@ def verify(c_path, name, row):
         actually reproduce perfectly.
       * It sweeps every pinned mwccarm version AND both Thumb/ARM flag variants, because this
         title's canonical version is still a guess; pinning one under-checks.
-      * The header name is often descriptive rather than the real link symbol (every C++ method
+      * The row name is often descriptive rather than the real link symbol (every C++ method
         here), so it tries each symbol the object emits.
       * `// NONMATCHING:` files are PARKED by declaration, not failures.
 
-    pr_linkcheck reads the target's address and module from the file's own `// decomp:` header,
-    so the candidate has to carry one - drive.py writes it.
+    pr_linkcheck finds the target's address and module through the function the candidate
+    defines, looked up by name in config/<cpu>/symbols.txt, so the candidate must name the
+    function exactly as its row (the worklist name). The scratch path says nothing about the
+    CPU, so it is passed from the row's module.
     """
     try:
         rel = str(pathlib.Path(c_path).resolve().relative_to(REPO))
     except ValueError:
         rel = str(c_path)
     try:
-        rep = _linkcheck.check_file(rel, _SYMBOL_IDX)
+        reps = _linkcheck.check_file(rel, _SYMBOL_IDX, cpu=S.cpu_of(row["module"]))
     except Exception as e:
         return False, 999, f"{type(e).__name__}: {e}"
+    rep = next((r for r in reps if r.get("symbol") == name), {"verdict": f"NOTDEFINED (the candidate does not define {name})"})
     verdict = rep.get("verdict")
     if verdict == "VERIFIED":
         return True, 0, ""
@@ -251,25 +255,6 @@ CODE_RE = re.compile(r"```(?:c\+\+|cpp|c)?\s*\n(.*?)```", re.S)
 def extract_code(text):
     m = CODE_RE.search(text or "")
     return (m.group(1) if m else (text or "")).strip()
-
-
-def with_header(code, name, row):
-    """Give a candidate the `// decomp:` header this repo identifies files by.
-
-    pr_linkcheck resolves a file's target from that header, not from arguments, so a candidate
-    without one is UNRESOLVED however good the C is. Note there is deliberately no size in it:
-    the span comes from what the compiler emits.
-
-    //cpp has to stay the literal first line - that is how the build picks C++ - so the header
-    goes after it rather than above.
-    """
-    if "// decomp:" in code:
-        return code
-    hdr = f"// decomp: module={row['module']} addr={row['addr']} name={name}"
-    lines = code.split("\n")
-    at = 1 if lines and lines[0].strip().startswith("//cpp") else 0
-    lines.insert(at, hdr)
-    return "\n".join(lines)
 
 
 def apply_mode_marker(code, mode):
@@ -411,7 +396,7 @@ def work_one(row, cfg, attempts, live=False):
                 break
             note_attempt(f"attempt {attempt}: no code block returned")
             continue
-        code = with_header(code, name, row)
+        code = S.strip_legacy_marker(code)  # a model echoing an old `// decomp:` line
         ext = "cpp" if code.lstrip().startswith("//cpp") else "c"
         tmp = REPO / "extracted" / "_drive" / f"{name}_{attempt}.{ext}"
         tmp.parent.mkdir(parents=True, exist_ok=True)

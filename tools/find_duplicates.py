@@ -8,7 +8,7 @@ every Ghidra-known function by raw byte content and groups exact matches.
 
 Two things fall out of that grouping:
   * A group with >=1 already-matched member: every other member is free -
-    same source (just a new `// decomp:` marker), re-verified through the
+    same source, re-verified through the
     normal oracle before banking, no drafting needed. `--apply` does this
     automatically.
   * A group with no matched member yet: these are worth targeting by hand
@@ -30,6 +30,7 @@ sys.path.insert(0, str(REPO / "tools"))
 import funcs as F   # noqa: E402
 import match as M   # noqa: E402
 import ledger as L  # noqa: E402
+import symnames as S  # noqa: E402
 
 
 def matched_index():
@@ -41,20 +42,15 @@ def matched_index():
 
 
 def marker_index():
-    """{(module, addr): path} from every `// decomp:` marker in src/ - the
-    authoritative way to find a function's file, since its name may not be
-    `<name>.c` (address-suffixed filenames disambiguate cross-module
-    same-name symbols, e.g. IRQ::DisableEv exists on both arm7 and arm9)."""
+    """{(module, addr): path} for every function defined in src/, found through
+    its symbols.txt row (tools/symnames.py file_functions) - the authoritative
+    way to find a function's file, since its name may not be `<name>.c`
+    (address-suffixed filenames disambiguate cross-module same-name symbols,
+    e.g. IRQ::DisableEv exists on both arm7 and arm9)."""
     out = {}
-    for sub in ("arm9", "arm7"):
-        d = REPO / "src" / sub
-        if not d.is_dir():
-            continue
-        for p in list(d.glob("*.c")) + list(d.glob("*.cpp")):
-            head = p.read_text(encoding="utf-8", errors="ignore")[:400]
-            m = L.MARKER_RE.search(head)
-            if m:
-                out[(m.group(1), int(m.group(2), 16))] = p
+    for p, fns in S.all_file_functions().items():
+        for _, module, addr, _ in fns:
+            out[(module, addr)] = p
     return out
 
 
@@ -143,10 +139,9 @@ def main():
         if src_path is None:
             print(f"  ! seed source not found for {seed_real_name} (0x{seed['addr']:08x}) - skipping its group")
             continue
-        seed_src = src_path.read_text(encoding="utf-8")
-        # strip the seed's own marker/header lines (bank() re-adds one per target)
-        body_lines = seed_src.splitlines(keepends=True)
-        body = "".join(l for l in body_lines if not l.startswith("// decomp:"))
+        # The seed's source as is; bank() ties the copy to the target through
+        # the function it defines (its symbols.txt row).
+        body = S.strip_legacy_marker(src_path.read_text(encoding="utf-8"))
 
         for f in members:
             if (f["module"], f["addr"]) in matched:

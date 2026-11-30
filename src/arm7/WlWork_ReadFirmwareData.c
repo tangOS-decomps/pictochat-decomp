@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022e2e4c name=WlWork_ReadFirmwareData
 // flags: -O4,s -noThumb
 
 // Copies n entries out of the table at +0x318, translating each one through

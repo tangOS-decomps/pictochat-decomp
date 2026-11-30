@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c111c name=BufList_Alloc
 // flags: -O4,s -noThumb
 // size: 0x9c - the nominal 0x94 excludes the two trailing pool words
 // (0x0380fff4 and the 0xbf1d tag).

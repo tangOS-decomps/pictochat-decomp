@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d06e0 name=WlReq_SetParam0215
 // flags: -O4,s -noThumb
 //
 // Sibling of WlReq_SetParam0212 - same command-block prologue, opcode 0x215.

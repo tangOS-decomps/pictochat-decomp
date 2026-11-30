@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da698 name=FUN_022da698
 // flags: -O4,s -noThumb
 
 // Always returns 3. Nothing in arm7 calls it directly, so it is most likely

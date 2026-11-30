@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d0494 name=WlReq_SetParam0207
 // flags: -O4,s -noThumb
 
 // Sibling of WlReq_MaClrData for frame type 0x207: zeroes the six header

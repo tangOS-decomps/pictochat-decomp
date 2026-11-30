@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d793c name=WlHw_SetChannel
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
 #include "include/nds/types.h"

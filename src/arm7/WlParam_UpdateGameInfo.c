@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7f90 name=WlParam_UpdateGameInfo
 // flags: -O4,s -noThumb
 #include "include/os_wram_arm7.h"
 

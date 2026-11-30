@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8078 name=WlWork_DropLink
 // flags: -O4,s -noThumb
 // Shuts the wireless block down: clears the busy flag, stops the hardware,
 // masks the WiFi power register and frees the pending transfer handle.

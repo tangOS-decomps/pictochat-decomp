@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d0eac name=WMSP_ReplyResetError
+// flags: -noThumb
 #include "include/os_wram_arm7.h"
 
 void WMSP_ReplyResetError(unsigned short a, unsigned short b)

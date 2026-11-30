@@ -71,7 +71,8 @@ assets/            your own dumps: pictochat.nds + bios7.bin required, firmware.
 extracted/         unpacked binaries, derived from assets/ - gitignored
 ghidra_project/    Ghidra analysis database - gitignored, see notes/ghidra-setup.md
 vendor/            cloned third-party tools (m2c, decomp-permuter) - gitignored, see notes/tooling.md
-src/arm9/ src/arm7/  matched C, one function per file - THE actual deliverable
+src/arm9/ src/arm7/  matched C, one function per file - THE actual deliverable; each function
+                   is named exactly as its config/<cpu>/symbols.txt row (no address line)
 tools/             extraction, matching, free-match, and permuter-bridge tooling
 notes/             setup docs, the memory-layout writeup, the tooling reference
 config/            per-module symbol/relocation config (dsd-format; see notes/pictochat-layout.md)

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d70c0 name=WlParam_SetWepKeyId
 // flags: -O4,s -noThumb
 //
 // Stores a 0..3 mode selector into the halfword at +0x336 of the global

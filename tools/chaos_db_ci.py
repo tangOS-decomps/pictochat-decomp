@@ -5,13 +5,16 @@ push and the tangos.dev card / any viewer always shows current numbers.
 Same shape as sm64ds-decomp's tools/chaos_db_ci.py, adapted to this repo's model:
   universe   config/{arm9,arm7}/symbols.txt  (name, module, addr, size - committed by
              tools/gen_symbols.py from the local Ghidra export; boundaries, no bytes)
-  matched    a committed src/arm9|arm7/*.c[pp] carries a `// decomp: module=.. addr=..`
-             marker (tools/ledger.py) for that function and is NOT parked `// NONMATCHING:`
+  matched    a committed .c/.cpp under src/arm9 or src/arm7 (subfolders included)
+             defines that function (by its symbols.txt name, tools/symnames.py) and
+             the function is NOT parked by a `// NONMATCHING:` line (which parks the
+             next function only)
 
-  author     git history: the FIRST contributor to land the surviving match for each
-             src file. Credit follows renames, so a later duplicate match or a mass
-             rename does not steal it (login from users.noreply emails, else the
-             email local-part, else the author name)
+  author     attribution.json `functions` first (credit tools/merge_files.py carried
+             across a file merge), then git history: the FIRST contributor to land
+             the surviving match for each src file. Credit follows renames, so a
+             later duplicate match or a mass rename does not steal it (login from
+             users.noreply emails, else the email local-part, else the author name)
 
 The `stats` block is the contract tangos.dev's romstats-sync reads: totalBytes,
 matchedBytes, moduleCount, matchedFunctions (plus totalFunctions, generatedAt).
@@ -32,11 +35,15 @@ import json
 import pathlib
 import re
 import subprocess
+import sys
 import time
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 CONFIG = REPO / "config"
 SRC = REPO / "src"
+
+sys.path.insert(0, str(REPO / "tools"))
+import symnames as S  # noqa: E402
 
 # GitHub hands out noreply commit emails as [id+]login@users.noreply.github.com, which
 # is the one git field that reliably carries the actual login.
@@ -58,31 +65,30 @@ COIN_FORMULA = 1
 # One universe line: name=.. module=.. addr=0x.. size=0x.. (tools/gen_symbols.py output).
 SYM_RE = re.compile(
     r"^name=(\S+)\s+module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+size=0x([0-9a-fA-F]+)\s*$")
-# The src-file -> function link (tools/ledger.py marker_for / MARKER_RE).
-MARKER_RE = re.compile(
-    r"^// decomp: module=(\S+) addr=(0x[0-9a-fA-F]+) name=(\S+)\s*$", re.M)
-
 CPUS = ("arm9", "arm7")
 
 
 def matched_src():
-    """{(module, addr): 'src/arm9/x.c'} for every committed, byte-matched src file -
-    keyed by its `// decomp:` marker. Parked `// NONMATCHING:` files are excluded:
-    they are logic-correct but not byte-exact, so they do not count as matched."""
+    """{(module, addr): 'src/arm9/x.c'} for every function a committed, byte-matched
+    src file defines that has a symbols.txt row (tools/symnames.py file_functions),
+    so a file holding several functions counts each of them. Parked
+    `// NONMATCHING:` files are excluded: they are logic-correct but not
+    byte-exact, so they do not count as matched.
+
+    Until 2026-11-29 this read only the first `// decomp:` marker in each file's
+    first 400 characters: 1818 matched where 1858 were (the extra functions of
+    multi-function files and 7 files whose marker sat lower down were missed)."""
     out = {}
     for cpu in CPUS:
         d = SRC / cpu
         if not d.is_dir():
             continue
-        for p in sorted(list(d.glob("*.c")) + list(d.glob("*.cpp"))):
-            head = p.read_text(encoding="utf-8", errors="ignore")[:400]
-            if "// NONMATCHING:" in head:
-                continue
-            m = MARKER_RE.search(head)
-            if not m:
-                continue
-            module, addr = m.group(1), int(m.group(2), 16)
-            out[(module, addr)] = f"src/{cpu}/{p.name}"
+        # Subfolders included (whole files live in src/<cpu>/<area>/...). A
+        # NONMATCHING line parks only the function defined next after it.
+        for p in sorted(q for q in d.rglob("*") if q.suffix in (".c", ".cpp")):
+            text = p.read_text(encoding="utf-8", errors="ignore")
+            for _, module, addr, _ in S.matched_functions(p, text, cpu):
+                out[(module, addr)] = p.relative_to(REPO).as_posix()
     return out
 
 
@@ -362,6 +368,24 @@ def attribution_overrides() -> dict[str, str]:
         return {}
 
 
+def function_credits() -> dict[str, str]:
+    """{'<module>:0x<addr8>': login} from attribution.json `functions`: credit for a
+    function carried across a file merge. When tools/merge_files.py folds one-function
+    files into a whole file, git sees the old paths deleted and one new path added, so
+    the path history alone would hand every member to whoever ran the merge;
+    merge_files.py records each member's author here first (keyed by address, which a
+    rename does not change). Priority: below `overrides`, above git history."""
+    p = REPO / "attribution.json"
+    if not p.is_file():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        fn = data.get("functions", {}) if isinstance(data, dict) else {}
+        return {k: v for k, v in fn.items() if isinstance(k, str) and isinstance(v, str) and v}
+    except Exception:
+        return {}
+
+
 def identity_aliases() -> dict[str, str]:
     """{'git_handle': 'github_login'} collapsing one person's many git identities into a
     single login -- git records vary the author email/name per machine and per squash, so
@@ -392,15 +416,18 @@ def main():
     firstmatch = first_matchers()        # src path -> first contributor to land the match
     overrides = attribution_overrides()  # manual fixes, highest priority
     aliases = identity_aliases()         # collapse one person's split git identities
+    credits = function_credits()         # per-function credit carried across file merges
 
     def canon(login):                    # apply the alias map (idempotent)
         return aliases.get(login.lower(), login)
 
-    def author_of(src_path):
-        """Priority: manual override > whoever FINISHED the match (turned the NONMATCHING
-        draft byte-identical) > whoever first added the file."""
-        who = (overrides.get(src_path) or finishers.get(src_path)
-               or firstmatch.get(src_path))
+    def author_of(src_path, module=None, addr=None):
+        """Priority: manual override > credit recorded for this function by a file merge
+        > whoever FINISHED the match (turned the NONMATCHING draft byte-identical) >
+        whoever first added the file."""
+        key = f"{module}:0x{addr:08x}" if module is not None else None
+        who = (overrides.get(src_path) or (credits.get(key) if key else None)
+               or finishers.get(src_path) or firstmatch.get(src_path))
         return canon(who) if who else None
 
     functions = []
@@ -415,7 +442,7 @@ def main():
                "addr": addr, "size": size, "matched": is_matched}
         if src_path:
             rec["srcPath"] = src_path
-            if (who := author_of(src_path)) is not None:
+            if (who := author_of(src_path, module, addr)) is not None:
                 rec["author"] = who
             matched_b += size
             matched_n += 1
@@ -436,7 +463,7 @@ def main():
         # An orphan is still a real match by a real person, so it earns like one. Leaving
         # it unauthored would drop coins for anyone whose match landed ahead of the next
         # symbols.txt export.
-        if (who := author_of(src_path)) is not None:
+        if (who := author_of(src_path, module, addr)) is not None:
             rec["author"] = who
         functions.append(rec)
 

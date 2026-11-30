@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022db644 name=WlMlme_AuthTimeout
 // flags: -O4,s -noThumb
 //
 // Alarm handler of the authentication steps (WlMlme_StepAuth): no answer in

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7bc8 name=WlParam_SetRateSet
 // flags: -noThumb
 
 // Copies the two halfwords of `a` into the pair at +0x3a4 of the ARM7 state

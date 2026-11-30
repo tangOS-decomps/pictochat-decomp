@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7374 name=WlParam_SetAuthAlgo
 // flags: -O4,s -noThumb
 // size: 0x24 - the stated 0x20 excludes the trailing pool word (0x0380fff4).
 

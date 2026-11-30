@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d6fec name=WlParam_SetRate
 // flags: -O4,s -noThumb
 
 // Stores the requested mode (0..2) into the halfword at +0x330 of the ARM7

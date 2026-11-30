@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d7c08 name=WlHw_LoadConfig140
 // flags: -O4,s -noThumb
 //
 // Programs W register 0x140 from the firmware word at 0x58 (default 0xe2e2),

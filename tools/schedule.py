@@ -187,17 +187,29 @@ def _opseq(hex_bytes, mode):
 
 
 def _src_text(name, module):
-    """The committed source for a function, or None. arm7 lives in src/arm7/, everything else
-    in src/arm9/ (the dirs are per-processor, not per-module)."""
-    d = REPO / "src" / ("arm7" if module == "arm7" else "arm9")
-    for ext in (".c", ".cpp"):
-        p = d / f"{name}{ext}"
-        if p.is_file():
-            try:
-                return p.read_text(encoding="utf-8")
-            except OSError:
-                return None
-    return None
+    """The committed source for a function as a one-function view of its file
+    (symnames.function_source), or None. arm7 lives under src/arm7/, everything else under
+    src/arm9/ (the top folders are per-processor, not per-module)."""
+    sys.path.insert(0, str(REPO / "tools"))
+    import symnames as S
+    cpu = "arm7" if module == "arm7" else "arm9"
+    p = S.source_of(name, cpu)   # whole files hold many functions: found by definition
+    if p is None:
+        return None
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    return S.function_source(p, name, text, cpu)
+
+
+def _is_parked(name, module):
+    """True when the function's committed source is parked by a `// NONMATCHING:` line
+    (which parks the next function only, so this asks about this function)."""
+    import symnames as S
+    cpu = "arm7" if module == "arm7" else "arm9"
+    p = S.source_of(name, cpu)
+    return p is not None and name in S.parked_functions(p, None, cpu)
 
 
 def _jaccard(a, b):
@@ -234,7 +246,7 @@ def _example_pool(corpus, matched_keys):
         if not ops:
             continue
         src = _src_text(f["name"], f["module"])
-        if src is None or "// NONMATCHING" in src[:200]:
+        if src is None or _is_parked(f["name"], f["module"]):
             continue
         pool.append({"name": f["name"], "ops": ops, "opset": frozenset(ops), "src": src})
     return pool

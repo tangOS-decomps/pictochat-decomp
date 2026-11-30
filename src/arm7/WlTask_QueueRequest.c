@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c0fb4 name=WlTask_QueueRequest
 // flags: -O4,s -noThumb
 
 // If the request word at *p is non-zero, hands it to the queue at +0x200 of the

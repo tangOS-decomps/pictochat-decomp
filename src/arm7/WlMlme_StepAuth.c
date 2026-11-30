@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022db560 name=WlMlme_StepAuth
 // flags: -O4,s -noThumb
 //
 // Per-frame step for channel 1 of the block at 0x0380fff4. In state 0x30 it

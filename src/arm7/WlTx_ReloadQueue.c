@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8f40 name=WlTx_ReloadQueue
 // flags: -O4,s -noThumb
 
 // If the transmit queue still holds a frame, stops the MAC and copies the

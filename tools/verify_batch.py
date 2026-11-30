@@ -9,8 +9,9 @@ time and looking each size up by hand.
     python tools/verify_batch.py --apply    # bank everything that matches
 
 Drop `FUN_<addr>.c` / `.cpp` files in scratch/batch/ - coordinates come from
-the filename via the function table, so no marker is needed while drafting
-(ledger.bank() adds one when banking). Each candidate is tried against every
+the filename via the function table; the file must define the function under
+that name, which is also what ties the banked src file to its symbols.txt row
+(tools/symnames.py). Each candidate is tried against every
 pinned build and at funcs.true_size(), the Ghidra size, and the candidate's own
 length, so a function whose cached boundary excludes its literal pool still
 matches instead of silently failing.
@@ -58,13 +59,10 @@ for cf in sorted(pathlib.Path('scratch/batch').glob('FUN_*.c*')):
     if good:
         ok.append((stem, used, len(good), RC.summary_line(rv)))
         if apply_:
-            marker = L.marker_for(f['module'], f['addr'], stem)
-            body = src
-            if '// decomp:' not in body:
-                first, rest = body.split('\n', 1) if body.startswith('//cpp') else ('', body)
-                body = (first + '\n' + marker + '\n' + rest) if first else (marker + '\n' + body)
+            # No header to add: the banked file is tied to its address by the
+            # function it defines (FUN_<addr>, already a symbols.txt row).
             print('  bank', stem, L.bank({"addr": f"0x{f['addr']:08x}", "name": stem,
-                  "size": used, "module": f['module'], "versions": good}, body))
+                  "size": used, "module": f['module'], "versions": good}, src))
     else:
         bad.append((stem, 'no match'))
 print(f"\nMATCH {len(ok)}/{len(ok)+len(bad)}")

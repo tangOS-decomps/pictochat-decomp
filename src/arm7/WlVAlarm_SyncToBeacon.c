@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d3c98 name=WlVAlarm_SyncToBeacon
 // flags: -O4,s -noThumb
 //
 // Called when the shared stamp at 0x0380fff0 may have changed. On a new stamp

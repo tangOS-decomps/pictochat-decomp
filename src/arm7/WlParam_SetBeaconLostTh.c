@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d71b4 name=WlParam_SetBeaconLostTh
 // flags: -O4,s -noThumb
 
 // Range-checks a byte-sized setting and parks it at +0x3c2 of the ARM7 state

@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d1dbc name=FUN_022d1dbc
+// flags: -noThumb
 #include "include/os_wram_arm7.h"
 
 void FUN_022d1dbc(unsigned short a, unsigned short b, int c)

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da5b4 name=WlWork_OpenStation
 // flags: -O4,s -noThumb
 #include "include/os_wram_arm7.h"
 

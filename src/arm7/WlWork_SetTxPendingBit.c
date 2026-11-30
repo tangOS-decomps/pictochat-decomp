@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d9d68 name=WlWork_SetTxPendingBit
 // flags: -noThumb
 
 // Writes bit `bit` of the pending mask at +0x52e of the ARM7 state block to

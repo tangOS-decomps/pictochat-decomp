@@ -94,16 +94,23 @@ See [notes/tooling.md](notes/tooling.md) for what each tool does and
    your source phrasing, not a reason to move the pin.
    `tools/probe_versions.py` can narrow the exact point release within
    `2.0/*` if you find a construct that discriminates them.
-5. **Promote** the matched C via `tools/ledger.py` (or just write it to
-   `src/arm9/`/`src/arm7/` by hand, following notes/matching-style.md - the
-   ledger's `bank()` isn't required, just recommended so
-   `tools/progress.py`/`tools/sync_ledger.py` see it cleanly).
+5. **Promote** the matched C into its whole source file:
+   `python tools/merge_files.py --add yourfile.c` (or `tools/ledger.py`'s
+   `bank()`, which calls it). `config/file_map.json` says which file under
+   `src/<cpu>/<area>/` the function belongs to; the tool inserts it at its ROM
+   position (a file lists its functions in ROM order), creates the file if it is
+   the first of its file, and re-verifies the whole file. Hand edits following
+   notes/matching-style.md are fine too. Name the function exactly as its row in
+   `config/<cpu>/symbols.txt`; nothing else to write (no address line - every
+   tool finds the function by that name).
+   `python tools/sync_names.py --check` and `python tools/check_placement.py`
+   confirm the file is tied to its row; CI runs both.
 6. **If it's logic-correct but genuinely can't be made byte-exact** at this
    compiler tier, park it with `tools/nonmatching.py add` instead of leaving
    it in limbo - see notes/tooling.md.
 
 See [notes/matching-style.md](notes/matching-style.md) for the full
-conventions (one function per file, naming, "import knowledge write code").
+conventions (whole files in ROM order, naming, "import knowledge write code").
 
 ## Ground rules
 

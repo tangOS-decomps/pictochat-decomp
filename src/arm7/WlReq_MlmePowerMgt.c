@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022cfdf8 name=WlReq_MlmePowerMgt
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 

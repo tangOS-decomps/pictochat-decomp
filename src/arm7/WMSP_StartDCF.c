@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d3244 name=WMSP_StartDCF
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
 

@@ -15,7 +15,7 @@ ADVISOR: every hint is a hypothesis to test with tools/match.py, not a fact.
     python tools/match_advisor.py --c scratch/draft.c
     python tools/match_advisor.py --c draft.c --version 2.0/sp2   # override pin
 
-Coordinates come from the file's own `// decomp:` marker and the function
+Coordinates come from the function the draft defines (its symbols.txt row) and the function
 table, so the size is funcs.true_size() (pool-inclusive) rather than Ghidra's
 truncated boundary - which is itself one of the recurring causes.
 """
@@ -31,7 +31,7 @@ sys.path.insert(0, str(REPO / "tools"))
 import match as M      # noqa: E402
 import funcs as F      # noqa: E402
 import templates as T  # noqa: E402
-import ledger as L     # noqa: E402
+import symnames as S   # noqa: E402
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB  # noqa: E402
 
 REG = re.compile(r"\b(r\d+|sb|sl|fp|ip|lr|sp)\b")
@@ -221,14 +221,19 @@ def main():
     ap.add_argument("--c", required=True)
     ap.add_argument("--version", default=None, help=f"default: {M.CANONICAL}")
     ap.add_argument("--sweep", action="store_true", help="also report which pinned builds match")
+    ap.add_argument("--cpu", choices=("arm9", "arm7"), default=None,
+                    help="symbols table to look the draft's function up in "
+                         "(default: arm7 for a file under an arm7 dir, else arm9)")
     a = ap.parse_args()
 
     cfile = pathlib.Path(a.c)
     src = cfile.read_text(encoding="utf-8", errors="ignore")
-    m = L.MARKER_RE.search(src[:600])
-    if not m:
-        sys.exit("no `// decomp: module=... addr=0x... name=...` marker in the draft")
-    module, addr, name = m.group(1), int(m.group(2), 16), m.group(3)
+    cpu = a.cpu or S.cpu_of_path(cfile)
+    hit = S.primary_function(cfile, src, cpu)
+    if hit is None:
+        sys.exit(f"the draft defines no function with a row in config/{cpu}/symbols.txt "
+                 "(name it exactly as its row; --cpu arm7 for an ARM7 draft outside an arm7 dir)")
+    name, module, addr, _ = hit
     f = next((x for x in F.load_funcs()
               if x.get("module") == module and x["addr"] == addr), None)
     if f is None:

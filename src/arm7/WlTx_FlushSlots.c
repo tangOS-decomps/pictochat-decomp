@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022c2e40 name=WlTx_FlushSlots
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
 

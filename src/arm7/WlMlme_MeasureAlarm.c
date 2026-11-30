@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dbae4 name=WlMlme_MeasureAlarm
 // flags: -O4,s -noThumb
 //
 // Alarm handler of WlMlme_StepMeasureChannel: the measuring time for this

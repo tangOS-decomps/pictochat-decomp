@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d8f04 name=WlHw_StopMac
 // flags: -O4,s -noThumb
 
 // Stops the MAC by clearing W_MODE_RST (0x04808004), then polls W_RF_STATUS

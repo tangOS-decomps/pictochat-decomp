@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d2ad8 name=WMSP_IndicateDisconnectionFromMyself
 // flags: -O4,s -noThumb
 // size: 0xc4 - the nominal 0xbc excludes the two trailing pool words
 // (wmspW + 0x1000 and 0x0000f001).

@@ -34,7 +34,7 @@ and the drafts get better each time.
     python tools/ghidra_batch.py --limit 50 --out scratch/drafts
     python tools/ghidra_batch.py --limit 5 --no-align        # compare quality
 
-Drafts are written as `<out>/<name>.c` with a `// decomp:` marker and the
+Drafts are written as `<out>/<name>.c` defining the function under its Ghidra name, with the
 verify command already in the header, so a draft can go straight into
 scratch/batch/ for tools/verify_batch.py once edited into shape.
 """
@@ -49,6 +49,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import funcs as F   # noqa: E402
 import match as M   # noqa: E402
+import symnames as S  # noqa: E402
 
 GHIDRA_INSTALL_DIR = os.environ.get("GHIDRA_INSTALL_DIR", r"G:\Progams\ghidra_12.1.2_PUBLIC")
 PROJECT_DIR = REPO / "ghidra_project"
@@ -70,11 +71,12 @@ def known_signatures():
         d = REPO / "src" / sub
         if not d.is_dir():
             continue
-        for p in list(d.glob("*.c")) + list(d.glob("*.cpp")):
+        for p in (q for q in d.rglob("*") if q.suffix in (".c", ".cpp")):
             txt = p.read_text(encoding="utf-8", errors="ignore")
+            own = {f[0] for f in S.matched_functions(p, txt, sub)}
             for ret, name, params in SIG_RE.findall(txt):
-                if name != p.stem:
-                    continue          # only the file's own function
+                if name not in own:
+                    continue          # only functions the file matches (not callees it declares)
                 ps = [x.strip() for x in params.split(",") if x.strip() and x.strip() != "void"]
                 out[name] = (ret.strip(), ps)
     return out
@@ -263,8 +265,7 @@ def main():
                     c = res.getDecompiledFunction().getC()
                     ts = F.true_size(f)
                     noise, stmts = triage_score(c)
-                    hdr = (f"// decomp: module={f['module']} addr=0x{f['addr']:08x} name={f['name']}\n"
-                           f"// GHIDRA DRAFT - a reading aid, NOT a matching candidate.\n"
+                    hdr = (f"// GHIDRA DRAFT - a reading aid, NOT a matching candidate.\n"
                            f"// size {ts:#x}"
                            + (f" (Ghidra's cache says {f['size']:#x} - it excludes this "
                               f"function's trailing literal pool)" if ts != f["size"] else "")
@@ -308,21 +309,26 @@ def reindex(outdir):
     it sends the next reader off to redo finished work."""
     import ledger as L
     done = L.load_done()
-    by_addr = {(f["module"], f["addr"]): f for f in F.load_funcs() if f.get("module")}
+    funcs = [f for f in F.load_funcs() if f.get("module")]
+    by_addr = {(f["module"], f["addr"]): f for f in funcs}
+    by_name = {f["name"]: f for f in funcs}
     index, dropped = [], []
     for p in sorted(outdir.rglob("*.c")):
         txt = p.read_text(encoding="utf-8", errors="ignore")
-        m = re.search(r"// decomp: module=(\S+) addr=0x([0-9a-f]+) name=(\S+)", txt)
         t = re.search(r"// triage: noise=(\d+) statements=(\d+)", txt)
-        if not m or not t:
+        if not t:
             continue
-        key = (m.group(1), int(m.group(2), 16))
-        f = by_addr.get(key)
+        # The function the draft defines, through its symbols.txt row; a draft whose
+        # Ghidra name has since been renamed in symbols.txt falls back to the file
+        # name, which is the Ghidra name the draft was written under.
+        hit = S.primary_function(p, txt)
+        f = by_addr.get((hit[1], hit[2])) if hit else by_name.get(p.stem)
         if f is None:
             continue
+        key = (f["module"], f["addr"])
         if key in done:
             p.unlink()
-            dropped.append(m.group(3))
+            dropped.append(hit[0] if hit else p.stem)
             continue
         index.append((int(t.group(1)), int(t.group(2)), F.true_size(f), f, p.parent.name))
     write_index(outdir, index, [], 0, {})

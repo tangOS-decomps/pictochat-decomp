@@ -1,4 +1,4 @@
-// decomp: module=arm7 addr=0x022d9bf0 name=WlWork_ReleaseStationRef
+// flags: -noThumb
 #include "include/os_wram_arm7.h"
 
 extern void WlHw_ClearStationBit(int id);

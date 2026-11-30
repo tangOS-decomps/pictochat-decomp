@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dc328 name=WlParam_HandleSetBeaconType
 // flags: -O4,s -noThumb
 
 // Parameter request handler: stamps 1 into the reply's length halfword; the

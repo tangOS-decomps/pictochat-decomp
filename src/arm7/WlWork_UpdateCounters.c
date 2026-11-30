@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d81e8 name=WlWork_UpdateCounters
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x1f8, not the nominal 0x1f0 - the stated size
 // excludes this function's own trailing 2-word literal pool.

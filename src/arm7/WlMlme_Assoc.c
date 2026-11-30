@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dad08 name=WlMlme_Assoc
 // flags: -O4,s -noThumb
 //
 // MLME associate request (command 0x50), station modes 2/3 only. Checks the

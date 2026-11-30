@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da948 name=WlMlme_Join
 // flags: -O4,s -noThumb
 //
 // Validates a beacon/configuration block before arming channel 1 of the block

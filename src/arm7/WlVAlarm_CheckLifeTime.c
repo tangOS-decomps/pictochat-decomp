@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d3ebc name=WlVAlarm_CheckLifeTime
 // flags: -O4,s -noThumb
 //
 // MP life-time watchdog, run from the V-alarm while MP is running.

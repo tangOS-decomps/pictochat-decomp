@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dabd4 name=WlMlme_DeAuth
 // flags: -O4,s -noThumb
 //
 // MLME deauthenticate request (command 0x41). Valid in modes 1-3; a station

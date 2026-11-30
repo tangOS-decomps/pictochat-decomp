@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dbd74 name=WlInd_PostReassoc
 // flags: -O4,s -noThumb
 // size: 0xec - the stated 0xe8 excludes the trailing pool word (0x0380fff4).
 //

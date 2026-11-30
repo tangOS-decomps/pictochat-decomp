@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d6988 name=WMSP_StartTestRxMode
 // flags: -O4,s -noThumb
 //
 // API 0x29: receive test mode is not built into this firmware, so the

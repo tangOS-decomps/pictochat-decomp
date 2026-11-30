@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da09c name=WlWork_GetStation14
 // flags: -O4,s -noThumb
 
 // Returns +0x14 of peer table entry idx (see WlWork_SetStation14).

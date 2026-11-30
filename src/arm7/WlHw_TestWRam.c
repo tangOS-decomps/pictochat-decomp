@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d93e0 name=WlHw_TestWRam
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
 

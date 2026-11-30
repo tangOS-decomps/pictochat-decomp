@@ -1,5 +1,8 @@
 import os, sys, subprocess, re, json
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import symnames as S  # noqa: E402
+
 syms_file9 = r'config\arm9\symbols.txt'
 syms_file7 = r'config\arm7\symbols.txt'
 classified_file9 = r'config\arm9\classified_symbols.json'
@@ -30,10 +33,9 @@ for ddir in [r'drafts\arm9', r'drafts\arm7']:
         print(f"Checking {fname}...", flush=True)
         with open(fpath, 'r') as fp: content = fp.read()
 
-        matches = re.findall(r'//\s*decomp:\s*module=(\S+)\s+addr=(0x[0-9a-fA-F]+)\s+name=(\S+)', content)
-        if not matches:
-            matches_alt = re.findall(r'addr=(0x[0-9a-fA-F]+)\s+name=(\S+)', content)
-            matches = [('unk_autoload_0', addr, name) for addr, name in matches_alt]
+        # The functions the draft defines, looked up by name in its CPU's symbols.txt.
+        matches = [(mod, f'0x{addr:08x}', name)
+                   for name, mod, addr, _ in S.file_functions(fpath, content, 'arm7' if is_arm7 else 'arm9')]
 
         if not matches: continue
 
@@ -110,6 +112,9 @@ for ddir in [r'drafts\arm9', r'drafts\arm7']:
                 res_mv = subprocess.run(['git', 'mv', fpath, dst_path], capture_output=True)
                 if res_mv.returncode != 0:
                     os.rename(fpath, dst_path)
+                # src files carry no `// decomp:` line; an old draft's goes
+                with open(dst_path, 'r') as fp: promoted = fp.read()
+                with open(dst_path, 'w') as fp: fp.write(S.strip_legacy_marker(promoted))
 
                 promoted_files.append((fname, dst_path, name, addr, matched_size))
                 print(f"  [100% BYTE MATCH PROMOTED] {fname} ({name} @ {addr}, size {matched_size}) -> {dst_path}", flush=True)

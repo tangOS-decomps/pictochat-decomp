@@ -53,20 +53,57 @@ define `SDK_ARM9` or `SDK_ARM7`, so one header can hold a per-CPU difference.
 `tools/check_decls.py` enforces this and `tools/pr_linkcheck.py` runs it on every
 file a PR touches.
 
-## One function per file
+## Whole files, in ROM order
 
-`src/arm9/<name>.c` or `src/arm7/<name>.c` (`.cpp` only for real C++, see "File
-extensions" above), named after the function's real symbol name if known (e.g.
-`OS_DisableInterrupts.c`), otherwise `FUN_<hex_address>.c`. If a real symbol name
-collides across modules, disambiguate with `<name>_<hex_address>.c` (see
-`tools/sync_ledger.py`).
+The source tree is being rebuilt as the original source files: one file per
+original translation unit, at the path `config/file_map.json` gives it
+(`src/<cpu>/<area>/<file>.c`, for example `src/arm9/sdk/os/os_mutex.c` or
+`src/arm7/wl/wl_rssi.c`), holding all of that file's functions. The map
+(config/README.md) records every function's file, the evidence for each grouping and
+how sure it is; a `guess` edge is a hypothesis, so move it in the map with evidence,
+never by typing a different path somewhere else.
+
+- **ROM order.** mwccarm 2.0 emits functions in source order, so a file lists its
+  functions in ROM-ascending order. `tools/pr_linkcheck.py` fails ORDER when the
+  compiled object disagrees; the per-function byte compare alone cannot see it.
+- **The CPU is the top folder.** `src/arm7/...` is ARM7 at any depth, everything
+  under `src/arm9/` is ARM9. File stems are unique per CPU.
+- **One `// flags:` line per file**, the command line most of its functions use;
+  a function that needs another mode or opt level carries `#pragma thumb on|off` /
+  `#pragma optimize_for_size on|off` inside `#pragma push` / `#pragma pop` around
+  it, and so does any function with pragmas of its own.
+- **Includes at the top**, once each. A declaration, macro or static helper sits
+  with the first function that needs it.
+- **Where a new match goes:** into its mapped file, at its ROM position. Bank it
+  with `tools/ledger.py` (land.py does) or run
+  `python tools/merge_files.py --add <your one-function file>`; either inserts it,
+  creates the file if it is the first of its file to be matched, and re-verifies
+  the whole file (every function, relocations, ORDER) before keeping it. Hand edits
+  are fine too; the same gates check them. `tools/check_placement.py` fails a
+  function in a file the map does not give it, with the map's path in the message.
+- **`// NONMATCHING:` parks one function**, the next one defined after the line;
+  the file's other functions still count as matched.
+
+Until every entry is merged, functions not yet moved still sit in one-function
+files directly in `src/arm9/` / `src/arm7/`, named after the function
+(`OS_DisableInterrupts.c`, or `<name>_<hex_address>.c` when a name collides across
+modules). `tools/merge_files.py --entry <path>` / `--all` folds them into their
+whole files. check_placement allows a one-function file only while its function's
+mapped file does not exist yet.
+
+Name every function exactly as its row in `config/<cpu>/symbols.txt`; there is
+nothing else to write. The file carries no address: every tool finds a file's
+functions from the names it defines, looked up in its CPU's symbols.txt
+(`tools/symnames.py`). A new match of `FUN_0232abcd` just defines
+`FUN_0232abcd`, which is already a row. A helper the compiler inlines (no row of
+its own) must be `static`; any other definition without a row fails
+`tools/sync_names.py --check` and `tools/check_placement.py`.
 
 Rename with `tools/rename.py OLD NEW` (or `--sheet` for a naming sheet): it
-renames definition, marker, externs, calls, the symbols.txt row and a file named
-after the old name in one go, records the evidence in config/names_ledger.tsv and
-re-verifies the touched files. Do not hand-rename across files. Small groups of
-tightly related functions (e.g. a getter/setter pair) in one file are fine;
-whole subsystems in one file are not.
+renames definition, externs, calls, the symbols.txt row, the name in
+config/file_map.json and a one-function file named after the old name in one go,
+records the evidence in config/names_ledger.tsv and re-verifies the touched files.
+Do not hand-rename across files. A whole file keeps its topic name.
 
 A function that takes an object pointer first (it looks like a method: the
 pointer arrives in r0 and every access is an offset from it) is still plain C:
@@ -122,4 +159,5 @@ extracted binary. Never paste source from another project.
    calls) rather than typing prototypes.
 3. `python tools/match.py --c yourfile.c --func name --addr 0x... --size 0x..
    --module <mod>` and iterate until every word matches.
-4. Move the finished file into `src/<cpu>/`.
+4. Bank it into its whole file: `python tools/merge_files.py --add yourfile.c` (or
+   `tools/ledger.py` bank, which does the same), see "Whole files, in ROM order".

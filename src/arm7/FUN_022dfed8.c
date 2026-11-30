@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dfed8 name=FUN_022dfed8
 // flags: -O4,s -noThumb
 //
 // Allocates a 0x36-byte request block out of the heap at G_0380fff4+0x188,

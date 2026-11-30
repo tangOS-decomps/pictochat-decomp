@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d9b60 name=WlWork_AddStationRef
 // flags: -O4,s -noThumb
 // size: 0x90 - 0x8c of code plus the trailing pool word for 0x0380fff4.
 #include "include/os_wram_arm7.h"

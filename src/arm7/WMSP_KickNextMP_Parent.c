@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d4328 name=WMSP_KickNextMP_Parent
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
 

@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022da490 name=WlWork_InitStationTable
 // flags: -O4,s -noThumb
 #include "include/os_wram_arm7.h"
 

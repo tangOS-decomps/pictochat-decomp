@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d0440 name=WlReq_ParamSetAll
 // flags: -noThumb
 #include "include/nds/types.h"
 

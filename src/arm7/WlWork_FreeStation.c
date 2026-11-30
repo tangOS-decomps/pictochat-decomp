@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d9f7c name=WlWork_FreeStation
 // flags: -O4,s -noThumb
 // size: 0x80 - the stated 0x7c excludes the trailing pool word (0x0380fff4).
 //

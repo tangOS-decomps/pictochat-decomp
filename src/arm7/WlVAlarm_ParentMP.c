@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d408c name=WlVAlarm_ParentMP
 // flags: -O4,s -noThumb
 //
 // Parent-mode V-alarm handler armed by WMSP_SetVAlarm: while MP is running it

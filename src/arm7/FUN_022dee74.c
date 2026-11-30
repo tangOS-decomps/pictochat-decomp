@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022dee74 name=FUN_022dee74
 // flags: -O4,s -noThumb
 #include "include/nds/types.h"
 

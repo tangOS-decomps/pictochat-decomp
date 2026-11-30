@@ -1,4 +1,3 @@
-// decomp: module=arm7 addr=0x022d3484 name=WMSP_SetWEPKey
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xa8, not the nominal 0xa4 - the stated size
 // excludes this function's own trailing pool word.
