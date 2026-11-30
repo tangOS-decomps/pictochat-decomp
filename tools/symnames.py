@@ -1,6 +1,13 @@
 """Shared helpers for the function-name tables (config/{arm9,arm7}/symbols.txt) and
-the `// decomp:` markers in src/. One reader/writer so sync_names.py, rename.py,
-gen_symbols.py and progress.py agree on the format and on what a placeholder is.
+the one link from a source file to its functions. One reader/writer so every tool
+agrees on the format, on what a placeholder is, and on which functions a file holds.
+
+symbols.txt is the original record of every function's name, module, address and
+size (one row per function, names unique per CPU). A source file says nothing about
+addresses: it is tied to its functions by the functions it DEFINES, each looked up
+by name in its CPU's table (file_functions / all_file_functions below). A new match
+of FUN_0232abcd just defines FUN_0232abcd (already a row); a rename edits the row,
+the definition and the callers together (tools/rename.py).
 
 symbols.txt line format (unchanged, chaos_db_ci.py and pr_linkcheck.py parse it):
     name=<name> module=<module> addr=0x<8 hex> size=0x<hex>
@@ -15,8 +22,6 @@ CPUS = ("arm9", "arm7")
 
 SYM_RE = re.compile(
     r"^name=(\S+)\s+module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+size=0x([0-9a-fA-F]+)\s*$")
-MARKER_RE = re.compile(
-    r"^(//\s*decomp:\s*module=(\S+)\s+addr=0x([0-9a-fA-F]+)\s+name=)(\S+)", re.MULTILINE)
 
 # A Ghidra placeholder (FUN_0232abcd) or a tool-made name that carries its own
 # address (msl_runtime_02339e6c, G_0234a120): the name says where, not what.
@@ -93,15 +98,6 @@ def write_symbols(cpu, lines):
 
 def src_files():
     return sorted(p for p in SRC.rglob("*") if p.suffix in (".c", ".cpp"))
-
-
-def src_markers():
-    """[(path, module, addr, name)] for every marker in src/ (duplicates kept)."""
-    out = []
-    for p in src_files():
-        for m in MARKER_RE.finditer(p.read_text(encoding="utf-8", errors="replace")):
-            out.append((p, m.group(2), int(m.group(3), 16), m.group(4)))
-    return out
 
 
 # ---------------------------------------------------------------------------

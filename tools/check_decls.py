@@ -14,7 +14,7 @@ are the first thing a reader of the code notices. This check fails on them:
   EXTDATA  an `extern` of a global some header already declares. Include the
            header and use its type; a local extern with a different type is a
            private view of shared data.
-  NOHDR    a file defines a function (its `// decomp: name=` marker) that a
+  NOHDR    a file defines a function (one with a symbols.txt row) that a
            header declares, but does not include that header, so nothing checks
            that the definition and the declaration agree.
   CPP      a .cpp file with nothing C++ in it (no class, namespace, template,
@@ -45,6 +45,8 @@ import re
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "tools"))
+import symnames as S  # noqa: E402
 
 SDK_PREFIX = re.compile(
     r"^(OSi?|MIi?|DC|IC|SVC|GX[iSx]?|G2[Sx]?|G3X?|PXIi?|SNDi?|WMi?|WMSP|FSi?|CARDi?|CTRDGi?|PMi?|TPi?|"
@@ -61,7 +63,6 @@ KEYWORDS = {"void", "int", "char", "short", "long", "unsigned", "signed", "const
             "do", "case", "goto"}
 CPP_HINT = re.compile(r"::|\bclass\s+\w|\bnamespace\b|\btemplate\s*<|\boperator\b|\bnew\b|\bdelete\b"
                       r"|\b\w+\s*&\s*\w+\s*[,)]|\bthis\b")
-MARKER = re.compile(r"//\s*decomp:.*?\bname=(\w+)")
 INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
 
 
@@ -260,10 +261,10 @@ def check(paths, idx=None):
                 hit(line, "DUPTYPE", f"{name} is defined in {tidx[name]}; use that one")
         if not is_h:
             closure = include_closure(full)
-            for m in MARKER.finditer(text):
-                name = m.group(1)
-                if name in idx and idx[name] not in closure:
-                    hit(text.count("\n", 0, m.start()) + 1, "NOHDR",
+            rows = S.symbol_rows(S.cpu_of_path(full))
+            for name, line, _ in S.file_definitions(text):
+                if name in rows and name in idx and idx[name] not in closure:
+                    hit(line, "NOHDR",
                         f"{name} is declared in {idx[name]} but this file does not include it")
         code = _strip_comments(text)
         if full.suffix == ".cpp" and not CPP_HINT.search(code.replace('extern "C"', "")):
