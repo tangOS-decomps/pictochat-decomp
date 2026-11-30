@@ -1,8 +1,8 @@
 """Rename one function everywhere, or replay a naming sheet (rulebook 13.2.20).
 
-One rename touches: the definition, its `// decomp:` marker, every extern
-declaration, call and comment mention in src/ (that CPU's half) and include/, the
-row in config/<cpu>/symbols.txt, and the file name when the file is named after the
+One rename touches: the definition, every extern declaration, call and comment
+mention in src/ (that CPU's half) and include/, the row in
+config/<cpu>/symbols.txt, and the file name when the file is named after the
 old name (FUN_<addr>.c -> <new>.c; if <new>.c/.cpp already exists the file becomes
 <new>_<addr>.<ext>, the collision rule in notes/matching-style.md). Matching is by
 whole identifier, so FUN_02320c74 never touches FUN_02320c740 or G_02320c74.
@@ -18,10 +18,14 @@ kind `kept` records a kept placeholder (evidence says what it waits on, 14.4.20)
 ledger only, nothing renamed. Every other kind (coined, sdk, msl, ...) is applied.
 A line whose row already has new_name only rewrites leftover references to the
 old name (callers still using the placeholder, rulebook 10.1.20), or is skipped
-when there are none. Same for `rename.py FUN_<addr> <name>` when the marker or
-row at <addr> is already <name>: that is how stale caller names get finished.
+when there are none. Same for `rename.py FUN_<addr> <name>` when the row at
+<addr> is already <name>: that is how stale caller names get finished.
 
-Refuses: a new name that already exists (marker, symbols.txt row, or any identifier
+The row is the only place a function's address lives; a src file is tied to it by
+the name it defines (tools/symnames.py file_functions), so the row and the
+definition always move together here.
+
+Refuses: a new name that already exists (a symbols.txt row, or any identifier
 in src/ or include/), a new name that is not a C identifier, an old name that is not
 found, and two sheet lines giving the same new name or renaming the same function.
 
@@ -81,14 +85,6 @@ class Tree:
                             "addr": int(m.group(3), 16), "size": int(m.group(4), 16)})
         return out
 
-    def markers(self):
-        out = []
-        for p, t in self.text.items():
-            if p.suffix in (".c", ".cpp"):
-                for m in S.MARKER_RE.finditer(t):
-                    out.append((p, m.group(2), int(m.group(3), 16), m.group(4)))
-        return out
-
     def files_for(self, cpu):
         """src files of this CPU plus every include/ file."""
         return [p for p in self.text if p.suffix not in (".c", ".cpp")
@@ -119,21 +115,20 @@ class Tree:
             raise Refused(f"'{new}' is not a valid identifier")
         if old == new:
             raise Refused("old and new name are the same")
-        marks = [m for m in self.markers() if m[3] == old
-                 and (module is None or m[1] == module) and (addr is None or m[2] == addr)]
-        keys = {(m[1], m[2]) for m in marks}
+        # The row is the function: a src file defines that name and nothing else
+        # records the address.
+        keys = set()
         row = None
-        if not keys:
-            for cpu in S.CPUS:
-                for r in self.rows(cpu):
-                    if r["name"] == old and (module is None or r["module"] == module) \
-                            and (addr is None or r["addr"] == addr):
-                        keys.add((r["module"], r["addr"]))
+        for cpu in S.CPUS:
+            for r in self.rows(cpu):
+                if r["name"] == old and (module is None or r["module"] == module) \
+                        and (addr is None or r["addr"] == addr):
+                    keys.add((r["module"], r["addr"]))
         if not keys and module and addr is not None:
-            # old name only in source (callers), row/marker carry another spelling
-            raise Refused(f"no marker or symbols.txt row named '{old}' at {module} 0x{addr:08x}")
+            # old name only in source (callers), the row carries another spelling
+            raise Refused(f"no symbols.txt row named '{old}' at {module} 0x{addr:08x}")
         if not keys:
-            raise Refused(f"'{old}' is not a marker name or a symbols.txt name")
+            raise Refused(f"'{old}' is not a symbols.txt name")
         if len(keys) > 1:
             raise Refused(f"'{old}' names several functions {sorted(keys)}; pass --module/--addr")
         module, addr = next(iter(keys))
@@ -286,7 +281,6 @@ def main():
         if it["addr"] is not None and it["module"]:
             cur = [r["name"] for r in tree.rows(S.cpu_of(it["module"]))
                    if r["module"] == it["module"] and r["addr"] == it["addr"]]
-            cur += [m[3] for m in tree.markers() if (m[1], m[2]) == key]
             if it["new"] in cur and it["old"] not in cur:
                 touched = tree.finish(it["old"], it["new"], S.cpu_of(it["module"]))
                 if not touched:

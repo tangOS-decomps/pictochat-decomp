@@ -1,10 +1,12 @@
 # Two cheap checks the byte gate structurally cannot make, both learned the
 # hard way from Console driver PRs:
 #
-#   placement -- pr_linkcheck resolves a file's target from its `// decomp:`
-#     header, not its path, so a file at flat src/FUN_x.c (never compiled,
-#     never counted) still byte-verifies and goes green. Six PRs landed that
-#     way on 2026-08-07. tools/check_placement.py holds the layout rules.
+#   placement -- a file at flat src/FUN_x.c (never compiled, never counted)
+#     still byte-verifies and goes green; six PRs landed that way on
+#     2026-08-07. A file in the wrong CPU dir, or one defining a function
+#     whose name has no row in config/<cpu>/symbols.txt (the name is the only
+#     link from a file to its address), fails here too.
+#     tools/check_placement.py holds the layout rules.
 #
 #   duplicate -- independent drivers bank the same function from checkouts
 #     that don't see each other, so the same byte-identical file arrives as
@@ -23,6 +25,7 @@ on:
   pull_request:
     paths:
       - 'src/**'
+      - 'config/*/symbols.txt'
 
 permissions:
   contents: read
@@ -36,6 +39,11 @@ jobs:
 
       - name: Check src/ placement
         run: python3 tools/check_placement.py
+
+      - name: Check src/ against symbols.txt
+        # Every defined function has a row, no name is defined in two files of
+        # one CPU, no name sits on two rows (tools/sync_names.py --check).
+        run: python3 tools/sync_names.py --check
 
       - name: Check for duplicate open PRs
         uses: actions/github-script@v7

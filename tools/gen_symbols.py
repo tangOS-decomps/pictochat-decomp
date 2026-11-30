@@ -14,9 +14,11 @@ already publishes as unmatched-function context: boundaries and addresses, not c
 Run it (or --check) whenever the Ghidra export changes, then commit the two files.
 
 Names: the export only knows placeholders (FUN_xxxxxxxx). A row that already carries
-any other name in the committed table (written by tools/sync_names.py or tools/rename.py)
-keeps that name when its module+addr is still in the export, so regenerating never
-throws names away. Placeholder rows take the export's name.
+any other name in the committed table (written by tools/rename.py) keeps that name when
+its module+addr is still in the export, so regenerating never throws names away.
+Placeholder rows take the export's name. The table is the only record of which name
+sits at which address (src files are tied to it by the names they define), so after
+writing, every src definition left without a row is listed (tools/sync_names.py --check).
 """
 import argparse
 import pathlib
@@ -89,6 +91,12 @@ def main() -> int:
             out.write_text(text, encoding="utf-8")
             n = sum(1 for line in text.splitlines() if line.startswith("name="))
             print(f"wrote {out.relative_to(REPO)} ({n} functions)")
+    if not args.check:
+        lost = S.consistency_problems()
+        for line in lost:
+            print(f"warning: {line}")
+        if lost:
+            print(f"{len(lost)} src/symbols.txt problem(s) after regenerating; fix before committing")
     return rc
 
 
