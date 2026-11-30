@@ -8,8 +8,6 @@
 
 #pragma thumb on
 
-// Thumb veneers to OS_DisableInterrupts / OS_RestoreInterrupts and the IRQ setup calls.
-
 void PXI_InitFifo(void)
 {
     PXISystemWork *work = PXI_SYSTEM_WORK;

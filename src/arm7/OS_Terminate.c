@@ -8,7 +8,6 @@
 // one-time notify FUN_022cc6bc through its veneer FUN_022c6ed0; either way it
 // disables interrupts and then halts forever (SVC_Halt, veneer FUN_022c5540).
 
-
 extern int G_03805224;
 
 void OS_Terminate(void)

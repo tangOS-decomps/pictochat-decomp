@@ -8,7 +8,6 @@
 // The restore helper's own return value (the REG_IME read) is discarded here,
 // which is why an otherwise dead ldrh survives.
 
-
 unsigned int OS_EnableIrqMask(unsigned int mask)
 {
     volatile unsigned int *ie = (volatile unsigned int *)0x04000210;

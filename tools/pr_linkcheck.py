@@ -191,7 +191,7 @@ def noproto_errors(path: str) -> list[tuple[int, str]]:
         try:
             r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=90)
         except subprocess.TimeoutExpired:
-            return []
+            return [(0, "-requireprotos compile timed out; not checked")]
     return [(int(m.group(2)), "function has no prototype (call with no declaration in scope)")
             for m in _NOPROTO_RE.finditer(r.stdout + "\n" + r.stderr)]
 

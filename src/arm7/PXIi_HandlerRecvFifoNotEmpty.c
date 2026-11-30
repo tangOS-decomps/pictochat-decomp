@@ -8,8 +8,6 @@
 
 #pragma thumb on
 
-// Thumb veneers to OS_DisableInterrupts / OS_RestoreInterrupts.
-
 void PXIi_HandlerRecvFifoNotEmpty(void)
 {
     PXIFifoMessage msg;

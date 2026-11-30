@@ -6,7 +6,6 @@
 // Spins on OSi_DoTryLockByWord (FIQ left enabled) until the lock is free,
 // waiting 0x400 BIOS loops between tries. Returns the last result.
 
-
 s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void))
 {
     s32 lastLockFlag;

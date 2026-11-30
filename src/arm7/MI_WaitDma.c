@@ -8,7 +8,6 @@
 
 #pragma thumb on
 
-
 #define REG_DMA0SAD_ADDR 0x040000b0
 
 void MI_WaitDma(u32 dmaNo)

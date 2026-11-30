@@ -7,8 +7,6 @@
 
 #pragma thumb on
 
-// Thumb veneers to OS_DisableInterrupts / OS_RestoreInterrupts.
-
 int PXIi_SetToFifo(u32 data)
 {
     u32 e;

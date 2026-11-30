@@ -21,7 +21,6 @@
 // as a symbol (a literal lets the compiler fold the +8 field offset into the
 // pool word and load 0x03805214 instead).
 
-
 void OSi_VAlarmHandler(void)
 {
     void (*fn)(void *);

@@ -21,7 +21,7 @@ void Comm_StartWMMP(void)
                          G_023bd698.mpSendBufSize,
                          4, 4, 1, 1, 1, 0) != 2)
         {
-            Comm_SetState(0xC);
+            Comm_SetState(COMM_STATE_FAILED);
         }
     }
 }

@@ -6,7 +6,6 @@
 
 // Idle thread body: enables interrupts and halts forever.
 
-
 void OSi_IdleThreadProc(void *arg)
 {
     (void)OS_EnableInterrupts();

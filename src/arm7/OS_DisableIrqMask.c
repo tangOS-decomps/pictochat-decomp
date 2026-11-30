@@ -10,7 +10,6 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/os_wram_arm7.h"
 
-
 unsigned int OS_DisableIrqMask(unsigned int mask) {
     volatile unsigned int *ie = (volatile unsigned int *)0x04000210;
     volatile unsigned short *ime = (volatile unsigned short *)0x04000208;

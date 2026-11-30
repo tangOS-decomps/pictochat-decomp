@@ -6,7 +6,6 @@
 // Halts until one of irqFlags shows up in the irq check word (0x0380fff8),
 // with IME forced on meanwhile; optionally clears the flags first.
 
-
 #define REG_IME             (*(volatile unsigned short *)0x04000208)
 #define OS_IRQ_CHECK_FLAG   (*(volatile unsigned int *)0x0380fff8)
 

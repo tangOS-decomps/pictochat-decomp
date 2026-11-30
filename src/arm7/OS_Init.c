@@ -15,7 +15,6 @@
 #include "include/nitro/os/tick.h"
 #include "include/os_wram_arm7.h"
 
-
 void OS_Init(void) {
     FUN_022c59fc();
     OS_InitArena();

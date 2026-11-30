@@ -12,6 +12,6 @@ void Comm_SetWMGameInfo(void)
                      G_023bd698.tgid,
                      1) != 2)
     {
-        Comm_SetState(0xC);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

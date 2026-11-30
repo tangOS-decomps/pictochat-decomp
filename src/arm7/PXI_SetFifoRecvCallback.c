@@ -15,8 +15,6 @@
 
 #pragma thumb on
 
-// Thumb veneers to OS_DisableInterrupts / OS_RestoreInterrupts.
-
 void PXI_SetFifoRecvCallback(PXIFifoTag fifotag, PXIFifoCallback callback)
 {
     PXISystemWork *work = PXI_SYSTEM_WORK;

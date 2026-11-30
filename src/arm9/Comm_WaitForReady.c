@@ -10,7 +10,7 @@ void Comm_WaitForReady(BOOL stateZeroEndsWait)
     u64 start = OS_GetTick();
 
     while (Comm_GetState() != 1 && (!stateZeroEndsWait || Comm_GetState() != 0)) {
-        if (Comm_GetState() == 14) {
+        if (Comm_GetState() == COMM_STATE_ENDED) {
             return;
         }
         if (!stateZeroEndsWait && Comm_GetState() == 0) {

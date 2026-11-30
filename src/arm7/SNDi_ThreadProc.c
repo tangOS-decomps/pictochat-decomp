@@ -10,7 +10,6 @@
 
 #pragma thumb on
 
-
 void SNDi_ThreadProc(void *arg)
 {
     FUN_022c7c8c(&SNDi_MesgQueue, SNDi_MesgBuffer, 8);

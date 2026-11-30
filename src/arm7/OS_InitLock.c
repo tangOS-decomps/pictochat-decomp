@@ -3,7 +3,6 @@
 #include "include/nitro/os/spinlock.h"
 #include "include/os_wram_arm7.h"
 
-
 // Waits for the ARM9 to finish its half of the lock setup, then hands out the
 // ARM7's lock IDs and marks its own half done.
 void OS_InitLock(void)
