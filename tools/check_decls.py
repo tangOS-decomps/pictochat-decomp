@@ -229,15 +229,20 @@ def _allowed(lines, line):
     return any("check_decls: allow" in l for l in lines[max(0, line - 4):line])
 
 
-def check(paths, idx=None):
-    """[(path, line, rule, message)] for each file in `paths` (repo-relative or absolute)."""
+def check(paths, idx=None, cpu=None):
+    """[(path, line, rule, message)] for each file in `paths` (repo-relative or absolute,
+    inside the repo or not: a scratch copy elsewhere is reported by its absolute path).
+    `cpu` overrides the path rule (symnames.cpu_of_path) for the NOHDR row lookup."""
     idx = header_index() if idx is None else idx
     didx, tidx = _index("data"), type_index()
     hits = []
     for p in paths:
         p = pathlib.Path(p)
         full = p if p.is_absolute() else REPO / p
-        rel = full.relative_to(REPO).as_posix()
+        try:
+            rel = full.resolve().relative_to(REPO.resolve()).as_posix()
+        except ValueError:
+            rel = full.as_posix()
         is_h = full.suffix == ".h"
         text = full.read_text(encoding="utf-8", errors="ignore")
         lines = text.split("\n")
@@ -261,7 +266,7 @@ def check(paths, idx=None):
                 hit(line, "DUPTYPE", f"{name} is defined in {tidx[name]}; use that one")
         if not is_h:
             closure = include_closure(full)
-            rows = S.symbol_rows(S.cpu_of_path(full))
+            rows = S.symbol_rows(cpu or S.cpu_of_path(full))
             for name, line, _ in S.file_definitions(text):
                 if name in rows and name in idx and idx[name] not in closure:
                     hit(line, "NOHDR",
@@ -279,7 +284,8 @@ def main():
     ap.add_argument("--files", nargs="*")
     ap.add_argument("--summary", action="store_true")
     args = ap.parse_args()
-    files = args.files or (sorted(str(p) for d in ("arm9", "arm7") for p in (REPO / "src" / d).glob("*.c*"))
+    files = args.files or (sorted(str(p) for d in ("arm9", "arm7") for p in (REPO / "src" / d).rglob("*")
+                                  if p.suffix in (".c", ".cpp"))
                            + [str(h) for h in _headers()])
     hits = check(files)
     if args.summary:

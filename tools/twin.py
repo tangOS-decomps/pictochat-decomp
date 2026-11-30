@@ -152,14 +152,21 @@ def rewrite(src, pairs):
 
 
 def source_of(name):
+    """The banked source of `name` as a one-function view (symnames.function_source:
+    a whole file with its other functions cut out), or None when it is not matched,
+    is parked NONMATCHING or uses asm."""
+    import symnames as S
     for sub in ("arm9", "arm7"):
-        for ext in ("cpp", "c"):
-            p = REPO / "src" / sub / f"{name}.{ext}"
-            if p.exists():
-                t = p.read_text(encoding="utf-8", errors="ignore")
-                if "NONMATCHING" in t or "asm " in t:
-                    return None
-                return t
+        p = S.source_of(name, sub)
+        if p is None:
+            continue
+        t = p.read_text(encoding="utf-8", errors="ignore")
+        if name in S.parked_functions(p, t, sub):
+            return None
+        t = S.function_source(p, name, t, sub)
+        if t is None or "NONMATCHING" in t or "asm " in t:
+            return None
+        return t
     return None
 
 

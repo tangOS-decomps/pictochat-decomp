@@ -430,9 +430,12 @@ def check_file(path, index, versions=None, cpu=None):
         return [{"file": rel, "module": None, "addr": None, "name": None,
                  "verdict": "UNRESOLVED", "slots": [],
                  "detail": f"defines no function with a row in config/{cpu}/symbols.txt"}]
-    if S.is_nonmatching(text):
-        return [{"file": rel, "module": m, "addr": a, "name": n, "verdict": "PARKED", "slots": [],
-                 "detail": "NONMATCHING file, not checked"} for m, a, n in mks]
+    parked = S.parked_functions(p, text, cpu)   # a NONMATCHING line parks the next function only
+    parked_rows = [{"file": rel, "module": m, "addr": a, "name": n, "verdict": "PARKED", "slots": [],
+                    "detail": "NONMATCHING function, not checked"} for m, a, n in mks if n in parked]
+    mks = [mk for mk in mks if mk[2] not in parked]
+    if not mks:
+        return parked_rows
     found, ver, elf_of = {}, {}, {}
     for v in versions or M.PINNED:
         for flags in P.resolve_flags(p, text, mks[0][0]):
@@ -460,7 +463,7 @@ def check_file(path, index, versions=None, cpu=None):
             row.update(check_function(elf, f, module, addr, index, local))
             row.update(link=f[0], version=ver[(module, addr)])
         out.append(row)
-    return out
+    return out + parked_rows
 
 
 def fmt_slot(s):

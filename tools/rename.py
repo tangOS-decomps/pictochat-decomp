@@ -2,9 +2,11 @@
 
 One rename touches: the definition, every extern declaration, call and comment
 mention in src/ (that CPU's half) and include/, the row in
-config/<cpu>/symbols.txt, and the file name when the file is named after the
-old name (FUN_<addr>.c -> <new>.c; if <new>.c/.cpp already exists the file becomes
-<new>_<addr>.<ext>, the collision rule in notes/matching-style.md). Matching is by
+config/<cpu>/symbols.txt, the name in config/file_map.json, and the file name when
+a one-function file directly in src/<cpu>/ is named after the old name
+(FUN_<addr>.c -> <new>.c; if <new>.c/.cpp already exists the file becomes
+<new>_<addr>.<ext>, the collision rule in notes/matching-style.md). A whole file in a
+subfolder is named after its topic and keeps its name. Matching is by
 whole identifier, so FUN_02320c74 never touches FUN_02320c740 or G_02320c74.
 
     python tools/rename.py FUN_0232abcd ChatRoom_SendLine            # dry run
@@ -69,6 +71,13 @@ class Tree:
             lines, _ = S.read_symbols(cpu)
             self.sym[cpu] = list(lines)
             self.sym_orig[cpu] = list(lines)
+        # config/file_map.json names every member of every whole file: a rename moves
+        # the name there too, so the map never points at a name symbols.txt lost.
+        import json
+        self.fmap = (json.loads(S.FILE_MAP.read_text(encoding="utf-8"))
+                     if S.FILE_MAP.is_file() else None)
+        self.fmap_changed = False
+        self.cpu = {}        # path -> CPU (top folder under src/), filled on demand
         files = S.src_files() + sorted(p for p in (S.REPO / "include").rglob("*")
                                        if p.suffix in (".h", ".hpp", ".inc"))
         for p in files:
@@ -87,8 +96,10 @@ class Tree:
 
     def files_for(self, cpu):
         """src files of this CPU plus every include/ file."""
-        return [p for p in self.text if p.suffix not in (".c", ".cpp")
-                or p.parent.name == cpu or p.parent.parent.name == cpu]
+        for p in self.text:
+            if p not in self.cpu:
+                self.cpu[p] = S.cpu_of_path(p)
+        return [p for p in self.text if p.suffix not in (".c", ".cpp") or self.cpu[p] == cpu]
 
     def name_exists(self, cpu, name):
         if any(r["name"] == name for c in S.CPUS for r in self.rows(c)):
@@ -148,9 +159,18 @@ class Tree:
             if r["module"] == module and r["addr"] == addr:
                 row = r
                 self.sym[cpu][r["i"]] = S.format_row(new, r["module"], r["addr"], r["size"])
-        # file named after the old name
+        # the name in config/file_map.json
+        for e in (self.fmap or {}).get("files", []):
+            if e.get("cpu") != cpu:
+                continue
+            for key in ("functions", "members_unmatched"):
+                if old in e.get(key, []):
+                    e[key] = [new if n == old else n for n in e[key]]
+                    self.fmap_changed = True
+        # a one-function file named after the old name (directly in src/<cpu>/; a whole
+        # file in a subfolder is named after its topic and keeps its name)
         for p in list(self.text):
-            if p.suffix in (".c", ".cpp") and p.stem == old and p.parent.name == cpu:
+            if p.suffix in (".c", ".cpp") and p.stem == old and p.parent == S.SRC / cpu:
                 dest = p.with_name(new + p.suffix)
                 if any(q.stem == new and q.parent == p.parent for q in self.text) or \
                         dest.exists() or (p.with_name(new + (".c" if p.suffix == ".cpp" else ".cpp"))).exists():
@@ -182,6 +202,10 @@ class Tree:
         for cpu in S.CPUS:
             if self.sym[cpu] != self.sym_orig[cpu]:
                 S.write_symbols(cpu, self.sym[cpu])
+        if self.fmap_changed:
+            import json
+            S.FILE_MAP.write_text(json.dumps(self.fmap, indent=1, ensure_ascii=False) + "\n",
+                                  encoding="utf-8", newline="\n")
 
 
 def read_sheet(path):

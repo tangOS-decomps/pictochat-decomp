@@ -214,13 +214,29 @@ _WRAPPER_RE = re.compile(r"extern|namespace(?:\s+\w+)?")
 
 
 def cpu_of_path(path):
-    """'arm7' for a file under an arm7 dir (src/arm7, drafts/arm7), else 'arm9'."""
+    """'arm7' or 'arm9' for a source path.
+
+    Inside the repo, a file under src/ or drafts/ takes its CPU from the top folder
+    below it: src/arm7/wl/wl_mac.c is arm7, src/arm9/x/arm7/y.c is arm9. Anywhere
+    else (a scratch copy, a file outside the repo) the folder after the last `src`
+    decides when there is one, otherwise any folder named exactly `arm7` (so
+    `arm7_rev/` does not count). No match means arm9."""
     p = pathlib.Path(path)
     try:
-        parts = p.resolve().relative_to(REPO).parts
+        full = p.resolve()
+    except OSError:
+        full = p
+    try:
+        parts = full.relative_to(REPO.resolve()).parts
+        if len(parts) > 2 and parts[0] in ("src", "drafts"):
+            return "arm7" if parts[1] == "arm7" else "arm9"
     except ValueError:
-        parts = p.parts
-    return "arm7" if "arm7" in parts[:-1] else "arm9"
+        parts = full.parts
+    dirs = parts[:-1]
+    tops = [i for i, d in enumerate(dirs) if d == "src" and i + 1 < len(dirs)]
+    if tops:
+        return "arm7" if dirs[tops[-1] + 1] == "arm7" else "arm9"
+    return "arm7" if "arm7" in dirs else "arm9"
 
 
 _ROWS = {}
@@ -277,8 +293,37 @@ def unmapped_definitions(path, text=None, cpu=None):
 
 
 def is_nonmatching(text):
-    """True for a file parked by tools/nonmatching.py (a `// NONMATCHING:` line)."""
+    """True when the file holds any `// NONMATCHING:` line (some function in it is
+    parked). Which functions: parked_functions()."""
     return bool(NONMATCHING_RE.search(text))
+
+
+def parked_functions(path, text=None, cpu=None):
+    """Names of the functions a `// NONMATCHING:` line parks (tools/nonmatching.py).
+
+    A NONMATCHING line applies to the next definition after it that has a row in the
+    file's CPU table (a static helper in between does not take it), and to that one
+    function only: the other functions of a multi-function file still count as
+    matched."""
+    text = _text_of(path, text)
+    marks = [text.count("\n", 0, m.start()) + 1 for m in NONMATCHING_RE.finditer(text)]
+    if not marks:
+        return set()
+    rows = symbol_rows(cpu or cpu_of_path(path))
+    defs = [(line, name) for name, line, _ in file_definitions(text) if name in rows]
+    out = set()
+    for mark in marks:
+        nxt = next((name for line, name in defs if line > mark), None)
+        if nxt is not None:
+            out.add(nxt)
+    return out
+
+
+def matched_functions(path, text=None, cpu=None):
+    """file_functions() without the parked ones: what the file byte-matches."""
+    text = _text_of(path, text)
+    parked = parked_functions(path, text, cpu)
+    return [f for f in file_functions(path, text, cpu) if f[0] not in parked]
 
 
 def all_file_functions(files=None):
@@ -346,3 +391,172 @@ def strip_legacy_marker(text):
     if starts_with_marker:
         out = out.lstrip("\r\n")
     return out
+
+
+# ---------------------------------------------------------------------------
+# Top-level chunks: a source file as a list of line ranges (blank, comment,
+# preprocessor, declaration, function definition). tools/merge_files.py builds
+# whole files from these, and function_source() cuts one function back out.
+# ---------------------------------------------------------------------------
+
+def top_level_chunks(text):
+    """[{kind, start, end, names}] covering every line of `text` (0-based, inclusive
+    line indices, in order). kind is 'blank', 'comment', 'pp' (a preprocessor line
+    with its continuations), 'code' (a top-level declaration, typedef, struct or
+    data definition, up to its `;`) or 'func' (a function definition, head to the
+    closing brace; `names` = the functions it defines). Raises ValueError on an
+    `extern "C" {` / `namespace {` wrapper, which no src file uses."""
+    lines = text.split("\n")
+    blines = _blank(text).split("\n")
+    defs = {}
+    for name, line, local in file_definitions(text):
+        defs.setdefault(line - 1, []).append((name, local))
+    out = []
+    i, n = 0, len(lines)
+    in_pp = False
+    while i < n:
+        b = blines[i].strip()
+        o = lines[i].strip()
+        if in_pp or (not b and o.startswith("#")):
+            out.append({"kind": "pp", "start": i, "end": i, "names": []})
+            in_pp = lines[i].rstrip("\r").endswith("\\")
+            i += 1
+            continue
+        if not b:
+            out.append({"kind": "blank" if not o else "comment", "start": i, "end": i, "names": []})
+            i += 1
+            continue
+        start, depth, acc = i, 0, []
+        while i < n:
+            bl = blines[i]
+            acc.append(bl)
+            depth += bl.count("{") - bl.count("}")
+            tail = "\n".join(acc).rstrip()
+            if depth == 0 and tail.endswith(";"):
+                break
+            if depth == 0 and tail.endswith("}"):
+                head = tail[:tail.find("{")]
+                if _WRAPPER_RE.fullmatch(head.strip()):
+                    raise ValueError(f"line {start + 1}: extern \"C\" / namespace block; "
+                                     "top_level_chunks does not split these")
+                if _def_name(head):
+                    break
+            if depth < 0:
+                raise ValueError(f"line {i + 1}: unbalanced braces")
+            i += 1
+        if depth != 0:
+            raise ValueError(f"line {start + 1}: block never closes")
+        end = min(i, n - 1)
+        names = [nm for ln in range(start, end + 1) for nm, _ in defs.get(ln, [])]
+        out.append({"kind": "func" if names else "code", "start": start, "end": end, "names": names})
+        i = end + 1
+    return out
+
+
+def function_source(path, name, text=None, cpu=None):
+    """The file's text with every OTHER function that has a row in its CPU table
+    removed (its definition and the comment lines directly above it): a one-function
+    view of a whole file that still compiles on its own (includes, declarations and
+    static helpers kept). None when the file does not define `name`."""
+    text = _text_of(path, text)
+    rows = symbol_rows(cpu or cpu_of_path(path))
+    chunks = top_level_chunks(text)
+    if not any(name in c["names"] for c in chunks):
+        return None
+    lines = text.split("\n")
+    drop = set()
+    for k, c in enumerate(chunks):
+        if c["kind"] != "func" or name in c["names"] or not any(nm in rows for nm in c["names"]):
+            continue
+        drop.update(range(c["start"], c["end"] + 1))
+        j = k - 1
+        while j >= 0 and chunks[j]["kind"] == "comment":
+            drop.update(range(chunks[j]["start"], chunks[j]["end"] + 1))
+            j -= 1
+    return "\n".join(l for i, l in enumerate(lines) if i not in drop)
+
+
+_SOURCE_INDEX = {}
+
+
+def source_of(name, cpu):
+    """Path of the src file that defines `name` (a row of `cpu`'s table), or None.
+    Whole files hold many functions, so a function's file is found by what the
+    files define, not by its file name."""
+    if cpu not in _SOURCE_INDEX:
+        idx = {}
+        for p in src_files():
+            if cpu_of_path(p) != cpu:
+                continue
+            for nm, _, _, _ in file_functions(p, cpu=cpu):
+                idx.setdefault(nm, p)
+        _SOURCE_INDEX[cpu] = idx
+    p = _SOURCE_INDEX[cpu].get(name)
+    return p if p is not None and p.is_file() else None
+
+
+# ---------------------------------------------------------------------------
+# config/file_map.json: which original source file each function belongs to.
+# ---------------------------------------------------------------------------
+FILE_MAP = CONFIG / "file_map.json"
+_MAP = {}
+
+
+def load_file_map():
+    """The parsed config/file_map.json ({} when absent), re-read when it changes."""
+    import json
+    try:
+        st = FILE_MAP.stat()
+        stamp = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return {}
+    if _MAP.get("stamp") != stamp:
+        _MAP["stamp"] = stamp
+        _MAP["data"] = json.loads(FILE_MAP.read_text(encoding="utf-8"))
+    return _MAP["data"]
+
+
+def map_members(entry):
+    """Every member of a file_map entry (matched when mapped or not), ROM order not
+    implied: `functions` + `members_unmatched`."""
+    return list(entry.get("functions", [])) + list(entry.get("members_unmatched", []))
+
+
+def map_entries():
+    return load_file_map().get("files", [])
+
+
+def mapped_entry(cpu, name):
+    """The file_map entry that holds function `name` of `cpu`, or None."""
+    fm = load_file_map()
+    idx = _MAP.get("by_name")
+    if idx is None or _MAP.get("by_name_stamp") != _MAP.get("stamp"):
+        idx = {}
+        for e in fm.get("files", []):
+            for nm in map_members(e):
+                idx[(e["cpu"], nm)] = e
+        _MAP["by_name"], _MAP["by_name_stamp"] = idx, _MAP.get("stamp")
+    return idx.get((cpu, name))
+
+
+def mapped_path(cpu, name):
+    """REPO-relative posix path the map assigns function `name` to, or None."""
+    e = mapped_entry(cpu, name)
+    return e["path"] if e else None
+
+
+def entry_for_path(rel):
+    """The file_map entry whose path is `rel` (repo-relative, posix), or None."""
+    for e in map_entries():
+        if e["path"] == rel:
+            return e
+    return None
+
+
+def rel_path(path):
+    """Repo-relative posix path of `path`, or its absolute posix path outside the repo."""
+    p = pathlib.Path(path)
+    try:
+        return p.resolve().relative_to(REPO.resolve()).as_posix()
+    except (ValueError, OSError):
+        return p.as_posix()

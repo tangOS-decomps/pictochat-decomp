@@ -36,8 +36,8 @@ import symnames as S  # noqa: E402
 
 def scan_markers():
     """{(module, addr): name} for every function defined in src/arm9 and
-    src/arm7 (tools/symnames.py file_functions), EXCLUDING files parked as
-    `// NONMATCHING:`.
+    src/arm7 (tools/symnames.py file_functions), EXCLUDING functions parked by a
+    `// NONMATCHING:` line (it parks the next function only).
 
     The NONMATCHING skip matters: those files are logic-correct decompilations
     that are NOT byte-exact (tools/nonmatching.py parks them), so banking them
@@ -47,11 +47,10 @@ def scan_markers():
     parked functions ended up recorded as matched.
     """
     out = {}
-    for p in S.src_files():
+    for p in S.src_files():   # every folder under src/ (whole files live in subfolders)
         text = p.read_text(encoding="utf-8", errors="ignore")
-        if S.is_nonmatching(text):
-            continue
-        for name, module, addr, _ in S.file_functions(p, text):
+        # a `// NONMATCHING:` line parks the next function only
+        for name, module, addr, _ in S.matched_functions(p, text):
             out[(module, addr)] = name
     return out
 

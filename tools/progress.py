@@ -16,9 +16,11 @@ ROM-derived part) and committing it as config/{arm9,arm7}/symbols.txt. Those two
 files carry every function this project knows about, so both halves of the
 fraction now come from the repo:
 
-  * matched count: every function defined in a committed src/arm{9,7} file
-    (found by its symbols.txt name, tools/symnames.py), minus the files parked
-    `// NONMATCHING:` by tools/nonmatching.py. Until 2026-11-29 this counted
+  * matched count: every function defined in a committed file under src/arm9 or
+    src/arm7 (subfolders included; found by its symbols.txt name,
+    tools/symnames.py), minus the functions parked `// NONMATCHING:` by
+    tools/nonmatching.py (a NONMATCHING line parks the next function only, so a
+    whole file's other functions still count). Until 2026-11-29 this counted
     files and sized each by its first `// decomp:` marker in the first 400
     characters, which missed the extra functions of multi-function files and
     the 7 files whose marker sat lower down (1825 functions / 146048 bytes
@@ -56,36 +58,38 @@ sys.path.insert(0, str(REPO / "tools"))
 import symnames as S  # noqa: E402
 
 
-def matched_files():
-    """[(module_sub, path), ...] for every committed src/arm{9,7}/*.c[pp] that
-    is actually byte-matched - excludes tools/nonmatching.py's parked files
-    (a `// NONMATCHING:` line anywhere in the file, symnames.is_nonmatching),
-    which are logic-correct but explicitly NOT byte-exact and shouldn't count
-    toward "matched" (see nonmatching_files() for those)."""
+def src_by_cpu():
+    """[(cpu, path), ...] for every .c/.cpp under src/arm9 and src/arm7, subfolders
+    included (the CPU is the top folder, symnames.cpu_of_path)."""
     out = []
     for sub in ("arm9", "arm7"):
         d = SRC / sub
         if not d.is_dir():
             continue
-        for p in sorted(list(d.glob("*.c")) + list(d.glob("*.cpp"))):
-            if S.is_nonmatching(p.read_text(encoding="utf-8", errors="ignore")):
-                continue
+        for p in sorted(q for q in d.rglob("*") if q.suffix in (".c", ".cpp")):
             out.append((sub, p))
     return out
 
 
+def _split(cpu, p):
+    text = p.read_text(encoding="utf-8", errors="ignore")
+    fns = S.file_functions(p, text, cpu)
+    parked = S.parked_functions(p, text, cpu)
+    return [f for f in fns if f[0] not in parked], [f for f in fns if f[0] in parked]
+
+
+def matched_files():
+    """[(module_sub, path), ...] for every committed src file that byte-matches at
+    least one function. A `// NONMATCHING:` line parks only the function defined
+    next after it (symnames.parked_functions); the file's other functions still
+    count."""
+    return [(sub, p) for sub, p in src_by_cpu() if _split(sub, p)[0]]
+
+
 def nonmatching_files():
-    """[(module_sub, path), ...] for every tools/nonmatching.py-parked file -
-    decompiled and logic-verified, but not byte-exact."""
-    out = []
-    for sub in ("arm9", "arm7"):
-        d = SRC / sub
-        if not d.is_dir():
-            continue
-        for p in sorted(list(d.glob("*.c")) + list(d.glob("*.cpp"))):
-            if S.is_nonmatching(p.read_text(encoding="utf-8", errors="ignore")):
-                out.append((sub, p))
-    return out
+    """[(module_sub, path), ...] for every file holding a tools/nonmatching.py-parked
+    function - decompiled and logic-verified, but not byte-exact."""
+    return [(sub, p) for sub, p in src_by_cpu() if _split(sub, p)[1]]
 
 
 def symbol_table():
@@ -135,7 +139,7 @@ def matched_stats(sizes=None):
     file count."""
     sizes = sizes_by_key() if sizes is None else sizes
     files = matched_files()
-    keys = {(m, a) for _, p in files for _, m, a, _ in S.file_functions(p)}
+    keys = {(m, a) for sub, p in files for _, m, a, _ in _split(sub, p)[0]}
     n = len(keys) if keys else len(files)
     if not sizes:
         return n, None
@@ -143,9 +147,9 @@ def matched_stats(sizes=None):
 
 
 def nonmatching_count():
-    """Functions defined in parked NONMATCHING files (file count without symbols.txt)."""
+    """Parked NONMATCHING functions (file count without symbols.txt)."""
     files = nonmatching_files()
-    keys = {(m, a) for _, p in files for _, m, a, _ in S.file_functions(p)}
+    keys = {(m, a) for sub, p in files for _, m, a, _ in _split(sub, p)[1]}
     return len(keys) if keys else len(files)
 
 

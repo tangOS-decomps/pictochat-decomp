@@ -71,11 +71,12 @@ def known_signatures():
         d = REPO / "src" / sub
         if not d.is_dir():
             continue
-        for p in list(d.glob("*.c")) + list(d.glob("*.cpp")):
+        for p in (q for q in d.rglob("*") if q.suffix in (".c", ".cpp")):
             txt = p.read_text(encoding="utf-8", errors="ignore")
+            own = {f[0] for f in S.matched_functions(p, txt, sub)}
             for ret, name, params in SIG_RE.findall(txt):
-                if name != p.stem:
-                    continue          # only the file's own function
+                if name not in own:
+                    continue          # only functions the file matches (not callees it declares)
                 ps = [x.strip() for x in params.split(",") if x.strip() and x.strip() != "void"]
                 out[name] = (ret.strip(), ps)
     return out

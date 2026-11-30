@@ -64,30 +64,35 @@ def list_candidates():
                     text = p.read_text(encoding="utf-8", errors="ignore")
                 except OSError:
                     continue
-                # The first function the file defines, through its symbols.txt row.
-                # A scratch draft outside an arm7 dir is tried against arm7 too.
-                hit = S.primary_function(p, text)
-                if hit is None and S.cpu_of_path(p) == "arm9":
-                    hit = S.primary_function(p, text, "arm7")
-                if hit is None:
+                # Every function the file defines, through its symbols.txt rows (a
+                # whole src file holds many). A scratch draft outside an arm7 dir is
+                # tried against arm7 too.
+                cpu = S.cpu_of_path(p)
+                hits = S.file_functions(p, text, cpu)
+                if not hits and cpu == "arm9":
+                    cpu = "arm7"
+                    hits = S.file_functions(p, text, cpu)
+                if not hits:
                     continue
-                name, module, addr, _ = hit
-                if module not in M.MODULES:
-                    continue
-                key = (module, addr, name)
-                is_nonmatching = bool(NONMATCHING_RE.search(text))
                 is_scratch = d == (REPO / "scratch") or (REPO / "scratch") in p.parents
+                # src: a NONMATCHING line parks the next function only; a scratch
+                # draft keeps the old any-mention rule.
+                parked = (({h[0] for h in hits} if NONMATCHING_RE.search(text) else set())
+                          if is_scratch else S.parked_functions(p, text, cpu))
                 rel = str(p.relative_to(REPO)).replace("\\", "/")
-                entry = groups.setdefault(key, {
-                    "module": module, "addr": addr, "addr_hex": hex(addr), "name": name,
-                    "files": [],
-                })
-                entry["files"].append({
-                    "path": rel,
-                    "mtime": p.stat().st_mtime,
-                    "editable": is_scratch,
-                    "nonmatching": is_nonmatching,
-                })
+                for name, module, addr, _ in hits:
+                    if module not in M.MODULES:
+                        continue
+                    entry = groups.setdefault((module, addr, name), {
+                        "module": module, "addr": addr, "addr_hex": hex(addr), "name": name,
+                        "files": [],
+                    })
+                    entry["files"].append({
+                        "path": rel,
+                        "mtime": p.stat().st_mtime,
+                        "editable": is_scratch,
+                        "nonmatching": name in parked,
+                    })
     ghidra = _funcs_by_addr()
     out = []
     for (module, addr, name), entry in groups.items():
