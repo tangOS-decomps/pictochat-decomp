@@ -6,7 +6,7 @@
 
 #pragma thumb on
 
-extern int G_038052dc;
+#include "include/snd_channel_arm7.h"
 
 int SND_CalcSurroundDecay(int vol, int pan)
 {

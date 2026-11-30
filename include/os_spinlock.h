@@ -40,20 +40,9 @@ typedef struct OSLockWord {
 #define REG_MI_EXMEMCNT_CP_MASK 0x0800     // card bus belongs to the ARM7
 #define REG_MI_EXMEMCNT_MP_MASK 0x0080     // cartridge bus belongs to the ARM7
 
-s32 OSi_DoLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), int disableFiq);
-s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), int disableFiq);
-s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-s32 OS_UnLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-s32 OSi_DoTryLockForWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), int disableFiq);
-
-s32 OS_UnlockCard(u16 lockID);
-s32 OS_TryLockCard(u16 lockID);
-
 // Functions in this module with no symbols.txt row yet.
 
 // ARM routines further up the module, still placeholder names.
-
 
 #ifdef __cplusplus
 }

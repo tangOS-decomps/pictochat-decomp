@@ -35,8 +35,5 @@ extern u8 G_0233b904[];
 
 TextCanvas *TextCanvas_GetMain(void);
 TextCanvas *TextCanvas_GetSub(void);
-void TextSprite_Create(TextCanvas *canvas, TextSprite *sprite, void *messages, int id);
-void TextSprite_SetText(TextSprite *sprite, const u16 *string);
-int wcsncmp(const u16 *a, const u16 *b, u32 length);
 
 #endif

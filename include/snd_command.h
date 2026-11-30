@@ -40,6 +40,16 @@ extern SNDCommandState G_023c1960;
 // sCommandMesgBuffer: lists handed to the ARM7, read back in order
 extern SNDCommand *G_023c1984[SND_PXI_FIFO_MESSAGE_BUFSIZE + 1];
 extern SNDCommand G_023c1c40[SND_COMMAND_NUM]; // sCommandArray
+
+// sCommandArray sits 0x2e0 bytes into the block that starts with the command
+// state. SND_CommandInit addresses its last entry through that block, which
+// gives the ROM's split constant (base+0x1a80, then +0x48).
+typedef struct SNDCommandBlock {
+    SNDCommandState state;
+    u8 unk_24[0x2e0 - sizeof(SNDCommandState)];
+    SNDCommand commandArray[SND_COMMAND_NUM];   // = G_023c1c40
+} SNDCommandBlock;
+#define SNDi_CommandBlock (*(SNDCommandBlock *)&G_023c1960)
 extern SNDSharedWork G_023c19c0;               // sSharedWork
 extern SNDSharedWork *G_023c34a0;              // SNDi_SharedWork
 extern SNDiAlarmCallbackInfo G_023c3440[SND_ALARM_NUM];     // sAlarm
@@ -50,15 +60,6 @@ extern OSMutex G_023c1934;                      // sSndMutex
 
 // snd_interface.c's static helper: one command with four arguments.
 void PushCommand_impl(int id, u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-
-// snd_command.c statics, here with symbols of their own.
-SNDCommand *SNDi_AllocCommand(void);
-void SNDi_RequestCommandProc(void);
-BOOL SNDi_IsCommandAvailable(void);
-void SNDi_PxiFifoCallback(int tag, u32 data, BOOL err);
-void SNDi_InitSharedWork(SNDSharedWork *work);
-u32 SNDi_GetFinishedCommandTag(void);
-void SNDi_InitPXI(void);
 
 #ifdef __cplusplus
 }

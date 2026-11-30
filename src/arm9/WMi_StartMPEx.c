@@ -16,8 +16,8 @@ int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u16 *s
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     DC_InvalidateRange(&status->aid, 2);
-    DC_InvalidateRange(&status->unk_0c6, 2);
-    if (status->aid != 0 && status->unk_0c6 != 1)
+    DC_InvalidateRange(&status->pwrMgtMode, 2);
+    if (status->aid != 0 && status->pwrMgtMode != 1)
         return WM_ERRCODE_ILLEGAL_STATE;
     DC_InvalidateRange(&status->mp_flag, 4);
     if (status->mp_flag == 1)

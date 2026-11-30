@@ -15,7 +15,10 @@ typedef struct SNDiChannelLocks {
 } SNDiChannelLocks;
 
 extern SNDiChannelLocks G_03805814;
-extern SNDExChannel G_0380583c[SND_CHANNEL_NUM];   // SNDi_Work.channel
+// SNDi_Work. Its channels and alarms are reached from this symbol; the players
+// and tracks have symbols of their own (snd_seq_player_arm7.h).
+extern SNDWork G_0380583c;
+#define SNDi_Work G_0380583c
 
 // exchannel.c statics, here with symbols of their own.
 void SndEx_StartChannel(SNDExChannel *chp, s32 length);    // StartExChannel

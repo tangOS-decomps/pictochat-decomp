@@ -1,5 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x02332d94 name=wctomb
-typedef unsigned short wchar_t;
+#include "include/msl_string.h"
 
 typedef struct _loc_ctype_cmpt {
     void *decode_mb;

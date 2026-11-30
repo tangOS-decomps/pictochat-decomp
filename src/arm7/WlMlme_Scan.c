@@ -9,6 +9,7 @@
 // including each byte of the 0x10-byte SSID, which must pass the character
 // filter. On success it programs the key and the channel list, parks the two
 // pointers in the job slot, marks it type 0x10 and posts it (0x80).
+#include "include/os_wram_arm7.h"
 
 typedef struct {
     unsigned char  pad00[0x10];
@@ -48,7 +49,6 @@ extern unsigned char WlMem_ReadByte(const void *p);
 extern int WlParam_IsChannelEnabled(int ch);
 extern void WlParam_SetBssid(void *key);
 extern void WlParam_SetSsid(int count, void *list);
-extern void FUN_037c5628(int a, int b);
 
 int WlMlme_Scan(Req *req, Ctl *ctl)
 {

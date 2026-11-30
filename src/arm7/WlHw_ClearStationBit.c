@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022da1e4 name=WlHw_ClearStationBit
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Clears one bit in the DSi SD/SDIO-side register block selected by the
 // half-word at +0x3d8 of the global context, but only for device class 0x40.
@@ -14,8 +15,6 @@
 
 extern int WlWork_GetStationState(int sel);
 extern unsigned int WlWork_GetStationAid(int sel);
-extern int FUN_037c9084(int lock);
-extern void FUN_037c904c(int token);
 extern int WlMem_ReadByte(unsigned char *src);
 extern void WlMem_WriteByte(unsigned char *dst, unsigned char v);
 

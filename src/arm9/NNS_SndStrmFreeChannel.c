@@ -1,6 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232eed8 name=NNS_SndStrmFreeChannel
 #pragma thumb on
 #include "include/nns_snd.h"
+#include "include/nns_sndarc_strm.h"
 
 void NNS_SndStrmFreeChannel(NNSSndStrm *stream)
 {

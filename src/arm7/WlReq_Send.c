@@ -1,36 +1,27 @@
 // decomp: module=arm7 addr=0x022ce1d8 name=WlReq_Send
 // flags: -O4,s -noThumb
+#include "include/wm_sp_arm7.h"
+#include "include/wl_request_arm7.h"
 
-typedef struct Rec {
-    unsigned char pad0[0xe];
-    unsigned short idx;     /* +0x0e */
-    unsigned short pad1[2]; /* +0x10, +0x12 */
-    unsigned short tbl[1];  /* +0x14 */
-} Rec;
-
-extern char G_023180dc[];
-extern char G_02318134[];
-
-extern void FUN_037c9e90(void *, int, int);
-extern void FUN_037c9f1c(void *, Rec **, int);
-extern unsigned short *FUN_037d14bc(void);
-extern void FUN_037d1464(void);
 extern void FUN_022ce250(void);
-extern void FUN_037cb674(void);
 
-Rec *WlReq_Send(int a)
+// Hands a request block to the WL driver thread (wmspW.wlRequestQ) and waits
+// for it to come back on wmspW.wlConfirmQ with the confirm appended. A
+// confirm result of 0xe is fatal: the ARM9 gets (0x80, 0x13, 0x18) and the
+// ARM7 stops.
+WlRequest *WlReq_Send(WlRequest *req)
 {
-    Rec *p;
+    WlRequest *p;
 
-    FUN_037c9e90(G_023180dc, a, 1);
-    FUN_037c9f1c(G_02318134, &p, 1);
+    FUN_037c9e90(&wmspW.wlRequestQ, req, 1);
+    FUN_037c9f1c(&wmspW.wlConfirmQ, &p, 1);
 
-    if (p->tbl[p->idx] == 0xe) {
-        unsigned short *m = FUN_037d14bc();
+    if (WL_REQ_CONFIRM(p)->resultCode == 0xe) {
+        u16 *m = FUN_037d14bc();
         m[0] = 0x80;
         m[1] = 0x13;
         m[2] = 0x18;
-        FUN_037d1464();
+        FUN_037d1464(m);
         FUN_022ce250();
         FUN_037cb674();
     }

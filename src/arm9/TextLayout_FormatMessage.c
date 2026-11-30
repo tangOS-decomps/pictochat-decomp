@@ -2,6 +2,8 @@
 #include "include/game_common.h"
 #include "include/kana.h"
 #include "include/TextLayoutEngine.h"
+#include "include/msl_string.h"
+#include "include/string_table.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -9,10 +11,6 @@
 #define TEXT_NAME_MARK      0x2229  /* replaced by the name argument */
 #define TEXT_DIGIT_MARK     0x22bf  /* replaced by the digit argument */
 #define TEXT_DIGIT_GLYPH_0  0xe029
-
-extern const u16 *StringTable_GetString(int id);
-extern void wcscpy(u16 *dest, const u16 *src);
-extern void wcscat(u16 *dest, const u16 *src);
 
 void TextLayout_FormatMessage(u16 *out, int digit, const u16 *name, int id)
 {

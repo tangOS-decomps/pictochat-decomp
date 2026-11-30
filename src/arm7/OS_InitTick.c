@@ -3,12 +3,11 @@
 // size: 0x7c - 0x70 of code plus three trailing pool words.
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/tick.h"
+#include "include/os_wram_arm7.h"
 
 // One-shot start of the tick counter: reserves hardware timer 0, clears the
 // 64-bit overflow count, restarts the timer with its overflow interrupt
 // (prescaler /64) and installs OSi_CountUpTick as the timer-0 IRQ handler.
-
-extern void FUN_037fdc84(void);   /* OSi_CountUpTick (WRAM copy) */
 
 void OS_InitTick(void)
 {

@@ -17,6 +17,7 @@ void OS_CancelAlarms(u32 tag);
 void OS_CreateAlarm(OSAlarm *alarm);
 void OS_EndAlarm(void);
 void OS_InitAlarm(void);
+BOOL OS_IsAlarmAvailable(void);
 void OS_SetAlarm(OSAlarm *alarm, OSTick tick, OSAlarmHandler handler, void *arg);
 void OS_SetAlarmTag(OSAlarm *alarm, u32 tag);
 void OS_SetPeriodicAlarm(OSAlarm *alarm, OSTick start, OSTick period, OSAlarmHandler handler, void *arg);

@@ -1,9 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02321f74 name=Dialog_Open
 #pragma optimize_for_size on
 #include "include/dialog.h"
-
-extern void ButtonBar_Deactivate(void);
-extern void Dialog_Reset(void);
+#include "include/button_bar.h"
 
 void Dialog_Open(int stringId, DialogType type)
 {

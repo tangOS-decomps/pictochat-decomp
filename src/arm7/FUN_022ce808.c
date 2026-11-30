@@ -1,41 +1,21 @@
 // decomp: module=arm7 addr=0x022ce808 name=FUN_022ce808
 // flags: -O4,s -noThumb
-#include "include/nds/types.h"
+#include "include/wm_sp_arm7.h"
 
-// Clamps a window size to 0x200 and publishes it to the active connection: the
-// raw value lands at +0x36/+0x32 and the value plus two goes to the pair of
-// fields selected by the direction flag at +0x188.
-
-typedef struct Conn {
-    char pad[0x32];
-    u16 f32;
-    char pad2[2];
-    u16 f36;
-    u16 f38;
-    u16 f3a;
-    u16 f3c;
-    u16 f3e;
-    char pad3[0x188 - 0x40];
-    u16 f188;
-} Conn;
-
-typedef struct ConnMgr {
-    char pad[0x550];
-    Conn *conn;
-} ConnMgr;
-
-extern ConnMgr G_023190dc;
-
-void FUN_022ce808(u16 v) {
-    Conn *conn = G_023190dc.conn;
-    if (v > 0x200) v = 0x200;
-    conn->f36 = v;
-    conn->f32 = v;
-    if (conn->f188 == 0) {
-        conn->f3e = (u16)(v + 2);
-        conn->f3a = (u16)(v + 2);
+// Sets the child's MP data size: clamped to 0x200 into mp_childMaxSize and
+// mp_childSize, then the size plus 2 as the receive side on a parent (aid 0)
+// or the send side on a child.
+void FUN_022ce808(u16 size)
+{
+    WMStatus *status = wmspW.status;
+    if (size > 0x200) size = 0x200;
+    status->mp_childMaxSize = size;
+    status->mp_childSize = size;
+    if (status->aid == 0) {
+        status->mp_maxRecvSize = (u16)(size + 2);
+        status->mp_recvSize = (u16)(size + 2);
     } else {
-        conn->f3c = (u16)(v + 2);
-        conn->f38 = (u16)(v + 2);
+        status->mp_maxSendSize = (u16)(size + 2);
+        status->mp_sendSize = (u16)(size + 2);
     }
 }

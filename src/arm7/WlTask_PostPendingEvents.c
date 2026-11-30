@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d90cc name=WlTask_PostPendingEvents
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // If the pending-bits halfword at +0x3f4 of the ARM7 state block is non-zero,
 // grabs a 0x12-byte message off the pool at +0x188, stamps it (0x186, 1),
@@ -7,11 +8,6 @@
 // message back to the same pool.
 // NOTE: verify with --size 0x80, not funcs.json's 0x78 - the stated size
 // excludes this function's own trailing pool words.
-
-extern void *FUN_037c58fc(void *pool, int size);
-extern void FUN_037c5de8(void *pool, void *msg);
-extern int FUN_037c9084(int lock);
-extern void FUN_037c904c(int token);
 
 typedef struct Sub90cc {
     char pad[0xb0];

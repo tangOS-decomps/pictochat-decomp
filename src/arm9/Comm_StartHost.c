@@ -1,10 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232a5f8 name=Comm_StartHost
+#include "include/comm_link.h"
 #include "include/comm_state.h"
 
-#pragma thumb on
-
-void CommLink_CancelTimer(void);
-void Comm_SetState(int state);
 void Comm_SetupParentParam(void);
 void Comm_SetWMParentParam(void);
 

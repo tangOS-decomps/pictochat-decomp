@@ -1,11 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x023298a0 name=Comm_Release
-#include "include/comm_state.h"
+#include "include/comm_link.h"
+#include "include/comm_channel.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
-
-void CommLink_Release(void);
-void CommChannels_Release(void);
 
 void Comm_Release(void)
 {

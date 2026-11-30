@@ -8,6 +8,15 @@
 #include "include/nitro/gx/gx_load.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/spi/pm.h"
+#include "include/comm_state.h"
+#include "include/msl_string.h"
+#include "include/dialog.h"
+#include "include/draw_canvas.h"
+#include "include/keyboard.h"
+#include "include/sprite_anim.h"
+#include "include/owner_info.h"
+#include "include/text_sprite.h"
+#include "include/string_table.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -22,18 +31,6 @@ struct View {
     struct TextPlace line[2];
     u16 dragText[2];        /* the character dragged off the keyboard, as a string */
     s16 corners[8];         /* x, y of the four corner marks of the touched key */
-};
-
-/* The user's language setting, read for the keyboard tab layout. */
-struct LanguageBits {
-    u16 language : 3;
-    u16 rest : 13;
-};
-
-/* Low nibble of the firmware's favourite-colour byte. */
-struct ColorNibbles {
-    u8 color : 4;
-    u8 rest : 4;
 };
 
 /* x positions of the three keyboard page tabs that move with the language. */
@@ -66,44 +63,21 @@ extern struct CanvasPenView G_023a00d8;
 extern struct CanvasRainbowView G_023a05f8;
 extern struct TabPositions G_0233a0f0;
 extern u16 G_0239fe98[];        /* text buffer after G_0239fe68 */
-extern u8 G_0233b5cc[];
-extern u8 G_0235ed70[];
 extern u8 G_02348944[];
 extern u8 G_02348ac4[];
 extern u8 G_02348d44[];
 extern u8 G_023490e4[];
 
-extern OamBuffer *Oam_GetSubBuffer(void);
-extern void OamBuffer_AddSpriteAt(OamBuffer *buf, void *sprite, void *anim, int frameNo, int x, int y);
-extern void OamBuffer_AddSpriteWithPalette(OamBuffer *buf, void *sprite, void *anim, int frameNo, int palette);
-extern void OamBuffer_AddSpriteAtWithPalette(OamBuffer *buf, void *sprite, void *anim, int frameNo, int x, int y, int palette);
-extern void OamBuffer_AddSpriteWithObjMode(OamBuffer *buf, void *sprite, void *anim, int frameNo, int objMode);
-extern void OamBuffer_AddSpriteWithPaletteAndPriority(OamBuffer *buf, void *sprite, void *anim, int frameNo, int palette, int priority);
-extern void FUN_023210c8(TextSprite *sprite, int x, int y, int priority, int objMode);
-extern const u16 *StringTable_GetString(int id);
-extern void Dialog_ShowText(int stringId, int type, const u16 *text);
-extern void Dialog_RequestClose(void);
-extern int Dialog_IsCloseRequested(void);
-extern int Dialog_IsOpen(void);
 extern int Dialog_HandleYesNoInput(void);
 extern void Dialog_RefreshLabels(void);
-extern u16 *Owner_LoadNickname(void);
-extern u16 *Owner_LoadComment(void);
-extern int Owner_GetFavoriteColor(void);
 extern void ColorCycle_Step(void);
 extern void ColorCycle_Apply(void);
 extern void ColorCycle_ShowColor(int paletteNumber);
 extern void ColorCycle_Init(int color);
-extern int Keyboard_GetDragChar(void);
-extern void Keyboard_CancelPress(void);
 extern void Keyboard_SelectPage(int index);
 extern void Keyboard_NextPage(void);
 extern void FUN_02323840(void);
-extern int Keyboard_GetEnteredKey(void);
-extern int Keyboard_IsKeyPressed(void);
-extern void Keyboard_GetTouchedKeyCorners(s16 *corners);
 extern void Keyboard_SetKeyTouched(void);
-extern void DrawCanvas_UpdatePen(DrawCanvas *canvas, int unused);
 extern void DrawCanvas_CycleLastKana(DrawCanvas *canvas);
 extern void DrawCanvas_HandleKey(DrawCanvas *canvas, int key);
 extern void DrawCanvas_UpdateOutsideTimer(DrawCanvas *canvas);
@@ -112,21 +86,11 @@ extern int App_IsVramUploaded(void);
 extern int App_IsScreenActive(void);
 extern void SubTextSlot_DrawAll(void);
 extern TouchedProfile *FUN_023277ec(int x);
-extern int NameTag_GetExtraWidth(int width, int scale);
 extern void DrawCanvas_Send(DrawCanvas *canvas);
 extern void DrawCanvas_CopyFromLog(DrawCanvas *canvas);
 extern void DrawCanvas_ClearWithSound(DrawCanvas *canvas);
 extern void NameTag_DrawFrame(void);
-extern int ButtonPanel_GetButtonFrame(int button, BOOL selected);
-extern void SubScreen_SetDimmed(int dim);
-extern void SubScreen_LoadColorPalette(int color);
-extern void Comm_ResetPeers(int leave);
 extern int Comm_GetFailureKind(void);
-extern int Comm_CanSend(void);
-extern int Comm_GetState(void);
-extern void wcscpy(u16 *dest, const u16 *src);
-extern void wcsncpy(u16 *dest, const u16 *src, int length);
-extern void Mem_ZeroBytes(void *p, int n);
 
 void ChatScene_Update(void)
 {
@@ -176,7 +140,7 @@ void ChatScene_Update(void)
             Font_DrawString(Font_GetCanvasFont(), &G_023a00c0.canvas, view.line[0].x, view.line[0].y, 1, 3, line0, 1);
             TextSprite_SetText(&G_023a060c, G_0239fe68.profileName);
             G_0239fe68.heldButton = -1;
-            SubScreen_SetDimmed(1);
+            SubScreen_SetDimmed(TRUE);
             G_0239fe68.state = 5;
             break;
         case 2:
@@ -218,7 +182,7 @@ void ChatScene_Update(void)
             Font_DrawString(Font_GetCanvasFont(), &G_023a00c0.canvas, view.line[1].x, view.line[1].y, 1, 4, line1, 1);
             G_0239fe68.heldButton = -1;
             Sound_PlaySeq(0x23);
-            SubScreen_SetDimmed(1);
+            SubScreen_SetDimmed(TRUE);
             G_0239fe68.state = 9;
             break;
         case 6:
@@ -371,7 +335,7 @@ void ChatScene_Update(void)
             TextLayout_SetLineHeight(G_0239fe98, *FUN_023260bc());
             Dialog_ShowText(0x39, 2, G_0239fe98);
             GXS_LoadOBJPltt(G_02348d44, 0x60, 0x20);
-            GXS_LoadOBJPltt(&G_023490e4[((struct ColorNibbles *)0x02FFFC82)->color * 0x20], 0x1e0, 0x20);
+            GXS_LoadOBJPltt(&G_023490e4[USER_INFO->favoriteColor * 0x20], 0x1e0, 0x20);
             G_0239fe68.state = 2;
             Sound_PlaySeq(0x1a);
         } else if (keys & 0x400) {
@@ -459,7 +423,7 @@ void ChatScene_Update(void)
             G_0239fe68.state = 6;
         }
         FUN_023210c8(&G_023a068c, 0, 0, 0, 0);
-        OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x1a, ButtonPanel_GetButtonFrame(0x10, 1));
+        OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0x1a, ButtonPanel_GetButtonFrame(0x10, 1));
         NameTag_DrawFrame();
         break;
     case 9:
@@ -489,7 +453,7 @@ void ChatScene_Update(void)
             }
         }
         FUN_023210c8(&G_023a064c, 0, 0, 0, 0);
-        OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x1a, ButtonPanel_GetButtonFrame(0x10, 1));
+        OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0x1a, ButtonPanel_GetButtonFrame(0x10, 1));
         if (G_0239fe68.state == 10) {
             Comm_ResetPeers(1);
         }
@@ -541,26 +505,26 @@ void ChatScene_Update(void)
         TextSprite_SetText(&G_023a06cc, view.dragText);
         FUN_023210c8(&G_023a06cc, Input_GetTouchX(), Input_GetTouchY(), 0, 0);
     }
-    OamBuffer_AddSpriteAt(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x1e, view.corners[0], view.corners[1]);
-    OamBuffer_AddSpriteAt(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x1f, view.corners[2], view.corners[3]);
-    OamBuffer_AddSpriteAt(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x20, view.corners[4], view.corners[5]);
-    OamBuffer_AddSpriteAt(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x21, view.corners[6], view.corners[7]);
+    OamBuffer_AddSpriteAt(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0x1e, view.corners[0], view.corners[1]);
+    OamBuffer_AddSpriteAt(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0x1f, view.corners[2], view.corners[3]);
+    OamBuffer_AddSpriteAt(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0x20, view.corners[4], view.corners[5]);
+    OamBuffer_AddSpriteAt(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0x21, view.corners[6], view.corners[7]);
     if (Comm_CanSend() != 0) {
-        OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 1, ButtonPanel_GetButtonFrame(0, 0));
-        OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 2, ButtonPanel_GetButtonFrame(0, 0));
+        OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 1, ButtonPanel_GetButtonFrame(0, 0));
+        OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 2, ButtonPanel_GetButtonFrame(0, 0));
     }
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0, ButtonPanel_GetButtonFrame(0, 0));
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 3, ButtonPanel_GetButtonFrame(1, 0));
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 4, ButtonPanel_GetButtonFrame(2, 0));
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0, ButtonPanel_GetButtonFrame(0, 0));
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 3, ButtonPanel_GetButtonFrame(1, 0));
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 4, ButtonPanel_GetButtonFrame(2, 0));
     value = ButtonPanel_GetButtonFrame(0xe, 0);
     if (value == 7) {
         id = 0x12;
     } else {
         id = 0x11;
     }
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, id, value);
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 5, ButtonPanel_GetButtonFrame(3, 0));
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 6, ButtonPanel_GetButtonFrame(4, 0));
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, id, value);
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 5, ButtonPanel_GetButtonFrame(3, 0));
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 6, ButtonPanel_GetButtonFrame(4, 0));
     id = 0;
     if (G_023a00d8.pen.tool == 2) {
         switch (G_023a05f8.rainbowMode) {
@@ -585,28 +549,28 @@ void ChatScene_Update(void)
     } else {
         ColorCycle_Init(6);
     }
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 7, id);
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 7, id);
     if (G_023a00d8.pen.tool == 3) {
         id = 6;
     } else {
         id = 0;
     }
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 8, id);
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 8, id);
     if (G_023a00d8.pen.shape == 0) {
         id = 6;
     } else {
         id = 0;
     }
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0xa, id);
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0xa, id);
     if (G_023a00d8.pen.shape == 1) {
         id = 6;
     } else {
         id = 0;
     }
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 9, id);
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 9, id);
     tbl0 = G_0233a0f0;
     Mem_ZeroBytes(&tbl1, 0xc);
-    if (((struct LanguageBits *)0x02FFFCE4)->language == 0) {
+    if (USER_INFO_FLAGS->language == LANGUAGE_JAPANESE) {
         tbl = &tbl0;
     } else {
         tbl = &tbl1;
@@ -616,35 +580,35 @@ void ChatScene_Update(void)
     } else {
         value = 0;
     }
-    OamBuffer_AddSpriteAtWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0xb, 0, tbl->a, value);
+    OamBuffer_AddSpriteAtWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0xb, 0, tbl->a, value);
     if (Keyboard_GetPage() == 2) {
         value = 6;
     } else {
         value = 0;
     }
-    OamBuffer_AddSpriteAtWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0xc, 0, tbl->b, value);
+    OamBuffer_AddSpriteAtWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0xc, 0, tbl->b, value);
     if (Keyboard_GetPage() == 1) {
         value = 6;
     } else {
         value = 0;
     }
-    OamBuffer_AddSpriteAtWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0xd, 0, tbl->c, value);
+    OamBuffer_AddSpriteAtWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0xd, 0, tbl->c, value);
     if (Keyboard_GetPage() == 3) {
         id = 6;
     } else {
         id = 0;
     }
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0xe, id);
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0xe, id);
     if (Keyboard_GetPage() == 4) {
         id = 6;
     } else {
         id = 0;
     }
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0xf, id);
-    OamBuffer_AddSpriteWithPaletteAndPriority(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x10, 6, 3);
-    OamBuffer_AddSpriteWithObjMode(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x10, 2);
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x1c, 0);
-    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, G_0233b5cc, 0x1d, 0);
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0xf, id);
+    OamBuffer_AddSpriteWithPaletteAndPriority(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0x10, 6, 3);
+    OamBuffer_AddSpriteWithObjMode(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0x10, 2);
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0x1c, 0);
+    OamBuffer_AddSpriteWithPalette(Oam_GetSubBuffer(), G_0235ed70, &G_0233b5cc, 0x1d, 0);
     if ((G_0239fe68.state == 0 || G_0239fe68.state == 7) && G_0239fe68.heldButton == -1 &&
         Keyboard_IsKeyPressed() == 0) {
         DrawCanvas_UpdatePen(app, 0);

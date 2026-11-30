@@ -16,6 +16,8 @@ void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void DC_WaitWriteBufferEmpty(void);
 
+void DC_StoreAll(void);
+
 #ifdef __cplusplus
 }
 #endif

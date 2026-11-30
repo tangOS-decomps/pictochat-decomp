@@ -1,68 +1,36 @@
 // decomp: module=arm7 addr=0x022d5d10 name=WMSP_SetEntry
 // flags: -O4,s -noThumb
-//
-// Records the caller's word at +4 into the session block's halfword at 0xf6,
-// renders the block's +0xe8 record into a small scratch buffer, expands that
-// into a larger one, then posts a type-0x21 message describing the result.
-//
-// func_037d14bc / func_037d1464 are the SDK message-slot acquire/commit pair
-// (inferred from the call shape: the first returns the slot the code fills in,
-// the second takes no arguments and closes it) - not verified elsewhere.
+#include "include/wm_sp_arm7.h"
+#include "include/wl_request_arm7.h"
 
-typedef struct Ctx {
-    char pad[0xe8];
-    unsigned char fe8[4];
-    unsigned short fec;
-    unsigned short fee;
-    unsigned short ff0;
-    unsigned short ff2;
-    unsigned short ff4;
-    unsigned short ff6;
-} Ctx;
-
-typedef struct Arg {
-    char pad[4];
-    int f04;
-} Arg;
-
-typedef struct Res {
-    char pad[4];
-    unsigned short f04;
-} Res;
-
-typedef struct Msg {
-    unsigned short f00;
-    unsigned short f02;
-    unsigned short f04;
-    unsigned short f06;
-} Msg;
-
-extern Ctx *G_023190dc[];
 extern void WlBeacon_SetGameInfo(void *dst, void *src);
-extern Res *WlReq_SetGameInfo(void *dst, unsigned short len, void *src);
-extern Msg *func_037d14bc(void);
-extern void func_037d1464(void);
+extern WlConfirm *WlReq_SetGameInfo(void *dst, u16 len, void *src);
 
-void WMSP_SetEntry(Arg *a)
+// Request handler: sets pparam.entryFlag (whether children may join) from the
+// request, rebuilds the beacon's game info from pparam and hands it to the WL
+// driver (parameter 0x0245). Replies type 0x21: (0x21, 0) on success,
+// (0x21, 1, 0x245, result) on failure.
+void WMSP_SetEntry(void *msg)
 {
-    char large[0x200];
-    char small[0x80];
-    Ctx *c = G_023190dc[0x154];
-    Res *r;
-    Msg *m;
+    u32 *req = (u32 *)msg;
+    u8 buf[0x200];
+    u8 gameInfo[0x80];
+    WMStatus *status = wmspW.status;
+    WlConfirm *cf;
+    u16 *reply;
 
-    c->ff6 = (unsigned short)a->f04;
-    WlBeacon_SetGameInfo(small, c->fe8);
-    r = WlReq_SetGameInfo(large, (unsigned short)(c->fec + 0x10), small);
+    status->pparam.entryFlag = (u16)req[1];
+    WlBeacon_SetGameInfo(gameInfo, &status->pparam);
+    cf = WlReq_SetGameInfo(buf, (u16)(status->pparam.userGameInfoLength + 0x10), gameInfo);
 
-    m = func_037d14bc();
-    m->f00 = 0x21;
-    if (r->f04 == 0) {
-        m->f02 = 0;
+    reply = FUN_037d14bc();
+    reply[0] = 0x21;
+    if (cf->resultCode == 0) {
+        reply[1] = 0;
     } else {
-        m->f02 = 1;
-        m->f04 = 0x245;
-        m->f06 = r->f04;
+        reply[1] = 1;
+        reply[2] = 0x245;
+        reply[3] = cf->resultCode;
     }
-    func_037d1464();
+    FUN_037d1464(reply);
 }

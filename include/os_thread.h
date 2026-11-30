@@ -171,14 +171,11 @@ static inline OSThread *OS_GetCurrentThread(void)
 #define OSi_LauncherThread OSi_ThreadStatics.launcherThread
 #define OSi_IdleThreadStack OSi_ThreadStatics.idleThreadStack
 
-OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);
-void OS_ExitThread(void);
-void OS_WakeupThreadDirect(OSThread *thread);
-void OS_RescheduleThread(void);
-void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
-void OS_SetThreadDestructor(OSThread *thread, void (*destructor)(void *));
-OSThread *OS_SelectThread(void);
-int OS_SetThreadPriority(OSThread *thread, u32 prio);
+#ifdef SDK_ARM7
+// The ARM7 copy of OS_CreateThread (0x022c5038) is not matched yet, so its
+// symbol still carries the address.
+void FUN_022c5038(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
+#endif
 
 #ifdef __cplusplus
 }

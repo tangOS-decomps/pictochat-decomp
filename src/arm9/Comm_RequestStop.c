@@ -3,8 +3,6 @@
 
 // The Comm_RequestEnd shape, setting the state word to 0xb instead of clearing it.
 
-#pragma thumb on
-extern int Comm_GetState(void);
 void Comm_RequestStop(void)
 {
     if (Comm_GetState() != 0) {

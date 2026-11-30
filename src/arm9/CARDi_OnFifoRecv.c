@@ -2,6 +2,7 @@
 #include "include/card_request.h"
 #include "include/nitro/card/card.h"
 #include "include/nitro/pxi/fifo.h"
+#include "include/nitro/os/thread.h"
 
 // PXI handler for the card command channel: the ARM7 answered, so wake the
 // thread that sent the command.

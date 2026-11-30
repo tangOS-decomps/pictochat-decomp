@@ -5,13 +5,6 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"
 
-typedef struct CTRDGiTaskStatics {
-    u8 unk_00[6];
-    u8 isBusy;                  // 0x06
-} CTRDGiTaskStatics;
-
-extern CTRDGiTaskStatics G_023c1508;
-
 // Body of the Game Pak task thread: sleeps until a task is queued, runs it
 // and its callback, and exits once the task work area is released.
 void CTRDGi_TaskThread(void *arg)
@@ -35,7 +28,7 @@ void CTRDGi_TaskThread(void *arg)
         enabled = OS_DisableInterrupts();
         {
             CTRDGTaskFunc callback = info.callback;
-            G_023c1508.isBusy = 0;
+            G_023c1508.busy = FALSE;
             if (callback != NULL)
                 callback(&info);
         }

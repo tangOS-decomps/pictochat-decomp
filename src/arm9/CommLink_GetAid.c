@@ -1,7 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232a4e8 name=CommLink_GetAid
+#include "include/comm_link.h"
 
-#pragma thumb on
-extern unsigned short G_023bd698[];
-unsigned short CommLink_GetAid(void) {
-    return G_023bd698[6];
+u16 CommLink_GetAid(void)
+{
+    return G_023bd698.aid;
 }

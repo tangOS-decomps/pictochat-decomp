@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d0080 name=WlReq_MlmeAssoc
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Frame builder for type 6: zeroes the six header halfwords, writes
 // type/count at +0x0c/+0x0e, copies a 6-byte payload into the body, drops
@@ -14,7 +15,6 @@ typedef struct Frame0080 {
     unsigned short body[1]; /* +0x10 */
 } Frame0080;
 
-extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 extern void WlReq_Send(Frame0080 *f);
 
 unsigned short *WlReq_MlmeAssoc(Frame0080 *p, const void *src, unsigned short c,

@@ -1,21 +1,14 @@
 // decomp: module=unk_autoload_0 addr=0x0232a368 name=Comm_EnterRoom
-#include "include/comm_state.h"
+#include "include/comm_link.h"
+#include "include/comm_port.h"
+#include "include/comm_send_queue.h"
+#include "include/comm_channel.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/tick.h"
 #include "include/nitro/wm/wm.h"
 
-#pragma thumb on
-
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
-
-void Comm_WaitForReady(int unk);
-void Comm_SelectChannel(int room);
-void CommPort_Reset(void);
-void CommSendQueue_Clear(void);
-void CommLink_ClearPeerTable(void);
-BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
-void Comm_JoinHost(CommHost *host, int unk);
 
 BOOL Comm_EnterRoom(int room, CommHost *host)
 {

@@ -3,6 +3,7 @@
 //
 // Alarm handler of WlMlme_StepReAssoc: no answer in time, so the reply gets
 // result 7, the job goes to state 0x63 and the reassoc task (2,4) runs again.
+#include "include/os_wram_arm7.h"
 
 typedef struct Rep {
     char pad0[4];
@@ -19,8 +20,6 @@ typedef struct Base {
     char pad000[0x404];
     Job job;                        /* +0x404 */
 } Base;
-
-extern void FUN_037f88d8(int cls, int id);
 
 // The ROM reads the reply through the job pointer (g+4, then +0x41c) and
 // writes the state through g+0x400 directly; without this the job pointer

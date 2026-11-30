@@ -1,13 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232a428 name=Comm_LeaveRoom
-#include "include/comm_state.h"
+#include "include/comm_channel.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/interrupt.h"
-
-#pragma thumb on
-
-int Comm_GetState(void);
-void Comm_ScheduleReset(void);
-void Comm_WaitForReady(int unk);
 
 void Comm_LeaveRoom(void)
 {
@@ -25,4 +19,3 @@ void Comm_LeaveRoom(void)
     OS_RestoreInterrupts(saved);
     Comm_WaitForReady(0);
 }
-

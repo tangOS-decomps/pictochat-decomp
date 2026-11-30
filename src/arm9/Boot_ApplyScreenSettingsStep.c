@@ -3,25 +3,15 @@
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/spi/pm.h"
 #include "include/system_state.h"
-
-typedef struct {
-    u16 language : 3;
-    u16 gbaScreen : 1;
-    u16 backlight : 2;
-    u16 unk_6 : 10;
-} UserConfig;
-
-#define USER_CONFIG ((UserConfig *)0x02FFFCE4)
+#include "include/boot.h"
+#include "include/owner_info.h"
 
 static inline u32 UserConfig_GetBacklight(void)
 {
-    return USER_CONFIG->backlight;
+    return USER_INFO_FLAGS->backlightLevel;
 }
 
 extern void Boot_RetryScreenSettingsStep(void *arg);
-
-extern OSAlarm G_0236a1a8;
-extern u32 G_0236a1a0[];
 
 void Boot_ApplyScreenSettingsStep(u32 result, void *arg)
 {
@@ -37,8 +27,8 @@ void Boot_ApplyScreenSettingsStep(u32 result, void *arg)
             break;
         case 1: {
             PMLCDTarget screen = PM_LCD_ALL;
-            if (System_GetState()->flagBits.unk_4) {
-                screen = (PMLCDTarget)USER_CONFIG->gbaScreen;
+            if (System_GetState()->flagBits.userScreenOnly) {
+                screen = (PMLCDTarget)USER_INFO_FLAGS->gbaScreen;
             }
             if (PM_SetBackLightAsync(screen, PM_BACKLIGHT_ON, Boot_ApplyScreenSettingsStep, (void *)2)) {
                 retry = 1;

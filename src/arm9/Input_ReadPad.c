@@ -1,6 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x023226d4 name=Input_ReadPad
 #pragma optimize_for_size on
 #include "include/game_common.h"
+#include "include/input.h"
 
 #define REG_KEYINPUT (*(vu16 *)0x04000130)
 #define HW_BUTTON_XY_BUF (*(vu16 *)0x02FFFFA8)

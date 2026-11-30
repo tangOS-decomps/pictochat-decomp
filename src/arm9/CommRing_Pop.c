@@ -3,9 +3,8 @@
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/interrupt.h"
 
-#pragma thumb on
-
-BOOL CommRing_Pop(CommIrqRing *ring, void *dest, u32 size)
+/* Copies the item at head out to dest. Returns FALSE when the ring is empty. */
+BOOL CommRing_Pop(CommRing *ring, void *dest, u32 size)
 {
     u32 saved = OS_DisableInterrupts();
 
@@ -18,4 +17,3 @@ BOOL CommRing_Pop(CommIrqRing *ring, void *dest, u32 size)
     OS_RestoreInterrupts(saved);
     return TRUE;
 }
-

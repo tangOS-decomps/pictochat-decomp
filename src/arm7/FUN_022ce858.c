@@ -1,29 +1,14 @@
 // decomp: module=arm7 addr=0x022ce858 name=FUN_022ce858
-#include "include/nds/types.h"
+#include "include/wm_sp_arm7.h"
 
-typedef struct Conn {
-    char pad[0x30];
-    u16 f30;
-    char pad2[6];
-    u16 f38;
-    u16 f3a;
-    char pad3[0x188 - 0x3c];
-    u16 f188;
-} Conn;
-
-typedef struct ConnMgr {
-    char pad[0x550];
-    Conn *conn;
-} ConnMgr;
-
-extern ConnMgr G_023190dc;
-
-void FUN_022ce858(u16 v) {
-    Conn *conn = G_023190dc.conn;
-    conn->f30 = v;
-    if (conn->f188 == 0) {
-        conn->f38 = v + 4;
+// Sets mp_parentSize without touching the maximums.
+void FUN_022ce858(u16 size)
+{
+    WMStatus *status = wmspW.status;
+    status->mp_parentSize = size;
+    if (status->aid == 0) {
+        status->mp_sendSize = size + 4;
     } else {
-        conn->f3a = v + 4;
+        status->mp_recvSize = size + 4;
     }
 }

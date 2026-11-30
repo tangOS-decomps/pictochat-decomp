@@ -20,6 +20,14 @@ typedef struct SNDCommand {
     u32 arg[4];                 // 0x08
 } SNDCommand;
 
+// snd_command.c statics, here with symbols of their own.
+SNDCommand *SNDi_AllocCommand(void);
+void SNDi_RequestCommandProc(void);
+BOOL SNDi_IsCommandAvailable(void);
+void SNDi_PxiFifoCallback(int tag, u32 data, BOOL err);
+u32 SNDi_GetFinishedCommandTag(void);
+void SNDi_InitPXI(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -1,7 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02329dac name=CommChannels_GetRoom
+#include "include/comm_channel.h"
 
-#pragma thumb on
-extern unsigned char G_023bd60c[];
-unsigned char CommChannels_GetRoom(void) {
-    return G_023bd60c[2];
+u8 CommChannels_GetRoom(void)
+{
+    return G_023bd60c.room;
 }

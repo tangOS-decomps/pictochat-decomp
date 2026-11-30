@@ -1,12 +1,9 @@
 // decomp: module=arm7 addr=0x022d9088 name=WlWork_RaiseError
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // ORs `bits` into the halfword at +0x3f4 of the ARM7 state block while holding
 // lock 0x01000000, then raises event (2, 0x15).
-
-extern int FUN_037c9084(int lock);
-extern void FUN_037c904c(int token);
-extern void FUN_037c5628(int a, int b);
 
 typedef struct Sub9088 {
     char pad[0xf4];

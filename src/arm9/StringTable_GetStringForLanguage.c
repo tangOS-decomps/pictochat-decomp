@@ -1,6 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02321d20 name=StringTable_GetStringForLanguage
 #pragma optimize_for_size on
 #include "include/game_common.h"
+#include "include/string_table.h"
 
 typedef struct {
     const u32 *info;    /* INF1 entries: offset of each string in data */

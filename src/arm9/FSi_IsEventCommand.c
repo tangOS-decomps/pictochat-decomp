@@ -2,6 +2,7 @@
 // Event commands notify the archive; they never carry a file result.
 
 #include "include/fs_command.h"
+#include "include/nitro/fs/fs.h"
 
 #pragma thumb on
 

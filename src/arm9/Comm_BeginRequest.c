@@ -2,17 +2,13 @@
 #include "include/comm_state.h"
 #include "include/nitro/wm/wm.h"
 
-#pragma thumb on
-
-int Comm_GetState(void);
 void Comm_ForceState(int unk);
-void Comm_SetState(int state);
 
 void Comm_BeginRequest(WMCallbackFunc callback, BOOL force)
 {
     int result;
 
-    if (G_023bd5e0.unk_10 != 0) {
+    if (G_023bd5e0.busy != 0) {
         return;
     }
     if (force) {
@@ -21,9 +17,9 @@ void Comm_BeginRequest(WMCallbackFunc callback, BOOL force)
         return;
     }
     result = WM_Reset(callback);
-    G_023bd5e0.unk_10 = 1;
+    G_023bd5e0.busy = 1;
     if (result != 2) {
         Comm_SetState(12);
-        G_023bd5e0.unk_10 = 0;
+        G_023bd5e0.busy = 0;
     }
 }

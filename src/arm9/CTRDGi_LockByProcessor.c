@@ -3,6 +3,7 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/spinlock.h"
 #include "include/nitro/os/systemCall.h"
+#include "include/nitro/ctrdg/ctrdg.h"
 
 #define HW_CTRDG_LOCK_BUF ((void *)0x02ffffe8)
 #define OS_MAINP_LOCKED_FLAG 0x40

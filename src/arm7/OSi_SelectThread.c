@@ -1,22 +1,14 @@
 // decomp: module=arm7 addr=0x022c537c name=OSi_SelectThread
 // flags: -noThumb
+#include "include/nitro/os/thread.h"
 
-typedef struct Node {
-    char pad[0x48];
-    int state;
-    struct Node *next;
-} Node;
-
-extern char G_03804f68[];
-
-Node *OSi_SelectThread(void)
+// The thread list is sorted by priority, so the first READY thread on it is
+// the one to run next (NULL if none is ready).
+OSThread *OSi_SelectThread(void)
 {
-    Node *node = (Node *)G_03804f68;
+    OSThread *t;
 
-    node = *(Node **)((char *)node + 0x24);
-
-    while (node != 0 && node->state != 1) {
-        node = node->next;
+    for (t = OSi_ThreadInfo.list; t != NULL && t->state != OS_THREAD_STATE_READY; t = t->next) {
     }
-    return node;
+    return t;
 }

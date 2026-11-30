@@ -10,6 +10,7 @@
 // WlParam_IsChannelEnabled is called with the 0x4a halfword still live in r0, so it is
 // declared as taking it (inferred from register liveness at the bl, not
 // verified against another call site).
+#include "include/os_wram_arm7.h"
 
 typedef struct Cfg {
     char pad00[0x10];
@@ -54,8 +55,6 @@ typedef struct Root {
     Chan chan[2];
 } Root;
 
-extern void func_037c62c0(int n);
-extern void func_037c5628(int a, int b);
 extern int WlParam_IsChannelEnabled(unsigned short v);
 extern int WlWork_CheckConfigCrc(int n);
 extern void WlParam_SetPreambleType(int on);
@@ -80,7 +79,7 @@ int WlMlme_Join(Cfg *cfg, Req *req)
     if (sub->f08 < 0x20)
         return 1;
 
-    func_037c62c0(0x20);
+    FUN_037c62c0(0x20);
 
     if (cfg->f18 & 1)
         return 5;
@@ -125,6 +124,6 @@ int WlMlme_Join(Cfg *cfg, Req *req)
     c->cfg = cfg;
     c->req = req;
     c->state = 0x20;
-    func_037c5628(2, 1);
+    FUN_037c5628(2, 1);
     return 0x80;
 }

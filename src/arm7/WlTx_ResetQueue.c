@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022decf0 name=WlTx_ResetQueue
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
+#include "include/os_wram_arm7.h"
 
 //
 // Under the IRQ lock: resets TX queue `queue` in W_TXREQ_RESET (bit from
@@ -21,8 +22,6 @@ typedef struct WlTxFrame {
 #define REG_W_TXREQ_RESET (*(volatile unsigned short *)0x048080b4)
 
 extern const unsigned short G_023169A8[];
-extern int FUN_037c9084(int mask);
-extern void FUN_037c904c(int saved);
 
 void WlTx_ResetQueue(unsigned int queue)
 {

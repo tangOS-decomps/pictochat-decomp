@@ -7,10 +7,10 @@
 // +0x22.  Returns the body pointer at +0x10, or 0 on allocation failure.
 // Verify with size 0xa8, not 0xa0 - the stated size excludes the two trailing
 // pool words (0x0380fff4 and 0x0000ffff).
+#include "include/os_wram_arm7.h"
 
 extern void *G_0380fff4;
 
-extern void *FUN_037c58fc(void *heap, int size);
 extern void WlWork_RaiseError(int code);
 extern void WlTx_InitFrameHeader(void *body, int dest);
 extern int WlIe_WriteSsid(void *dst);

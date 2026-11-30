@@ -4,6 +4,7 @@
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/system.h"
 #include "include/nitro/snd/snd.h"
+#include "include/nitro/snd/common/command.h"
 
 const SNDCommand *SND_RecvCommandReply(u32 flags)
 {

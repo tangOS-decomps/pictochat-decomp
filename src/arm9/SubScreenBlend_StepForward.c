@@ -1,11 +1,11 @@
 // decomp: module=unk_autoload_0 addr=0x02324448 name=SubScreenBlend_StepForward
 #include "include/screen_transition.h"
+#include "include/chat_scene.h"
+#include "include/nitro/gx/g2.h"
 
 #pragma optimize_for_size on
 
 extern void FUN_02326470(void);
-extern void ChatScene_Update(void);
-extern void FUN_02326c9c(void);
 
 BOOL SubScreenBlend_StepForward(void)
 {
@@ -19,12 +19,12 @@ BOOL SubScreenBlend_StepForward(void)
         REG_DB_DISPCNT = (REG_DB_DISPCNT & ~DISPCNT_LAYER_MASK) | DISPCNT_LAYERS_BG0_BG3;
         fadeOut = Math_RemainingRatioFx4(G_0239be50, TRANSITION_HALF);
         fadeIn = Math_RatioFx4(G_0239be50, TRANSITION_HALF);
-        G2x_SetBlendAlpha_(REG_DB_BLDCNT, BLEND_PLANE_BG0, BLEND_PLANE_BG3, fadeIn, fadeOut);
+        G2x_SetBlendAlpha_((u32 *)&reg_G2S_DB_BLDCNT, BLEND_PLANE_BG0, BLEND_PLANE_BG3, fadeIn, fadeOut);
     } else {
         REG_DB_DISPCNT = (REG_DB_DISPCNT & ~DISPCNT_LAYER_MASK) | DISPCNT_LAYERS_BG0_BG1_BG2_OBJ;
         fadeOut = Math_RemainingRatioFx4(G_0239be50 - TRANSITION_HALF, TRANSITION_HALF);
         fadeIn = Math_RatioFx4(G_0239be50 - TRANSITION_HALF, TRANSITION_HALF);
-        G2x_SetBlendAlpha_(REG_DB_BLDCNT, BLEND_PLANE_BG1_BG2_OBJ, BLEND_PLANE_BG0, fadeIn, fadeOut);
+        G2x_SetBlendAlpha_((u32 *)&reg_G2S_DB_BLDCNT, BLEND_PLANE_BG1_BG2_OBJ, BLEND_PLANE_BG0, fadeIn, fadeOut);
     }
     FUN_02326470();
     ChatScene_Update();

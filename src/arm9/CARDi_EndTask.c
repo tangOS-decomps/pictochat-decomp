@@ -2,6 +2,7 @@
 #include "include/card_common.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"
+#include "include/nitro/card/card.h"
 
 // Marks the current request finished, wakes anyone waiting on the card,
 // then runs the user's completion callback.

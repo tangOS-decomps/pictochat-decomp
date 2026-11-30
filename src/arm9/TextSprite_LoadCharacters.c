@@ -3,8 +3,7 @@
 #include "include/text_sprite.h"
 #include "include/nitro/gx/gx_load.h"
 #include "include/nitro/os/cache.h"
-
-extern void Oam_GetObjDimensions(u32 objSize, int *width, int *height);
+#include "include/oam_buffer.h"
 
 void TextSprite_LoadCharacters(TextSprite *sprite)
 {

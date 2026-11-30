@@ -2,13 +2,8 @@
 #include "include/comm_state.h"
 #include "include/nitro/os/tick.h"
 
-#pragma thumb on
-
 #define COMM_WAIT_TIMEOUT_MS 2000
 #define TICKS_PER_64MS       0x82ea   /* (ticks << 6) / this = milliseconds */
-
-void Comm_SetState(int state);
-void Comm_RequestReset(void);
 
 void Comm_WaitForReady(BOOL stateZeroEndsWait)
 {
@@ -23,7 +18,7 @@ void Comm_WaitForReady(BOOL stateZeroEndsWait)
             return;
         }
         if (((OS_GetTick() - start) << 6) / TICKS_PER_64MS > COMM_WAIT_TIMEOUT_MS || Comm_GetState() >= 12) {
-            G_023bd5e0.unk_10 = 0;
+            G_023bd5e0.busy = 0;
             Comm_RequestReset();
             Comm_SetState(2);
             start = OS_GetTick();

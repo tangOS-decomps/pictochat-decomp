@@ -2,6 +2,7 @@
 // flags: -noThumb
 #include "include/nds/types.h"
 #include "include/os_message.h"
+#include "include/msl_runtime.h"
 // HAND-ASM PRIMITIVE: Metrowerks runtime signed 64-bit divide. r4 carries the
 // result sign in bit 31 and, when _ll_mod enters with bit 0 set, asks for the
 // remainder instead of the quotient. Small operands go through _s32_div_f;

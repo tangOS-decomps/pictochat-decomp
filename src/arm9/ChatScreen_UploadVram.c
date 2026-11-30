@@ -1,6 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023245fc name=ChatScreen_UploadVram
+#include "include/chat_log.h"
+#include "include/chat_scene.h"
 
 #pragma thumb on
-extern void ChatScene_UploadCanvasAndKeys(void);
-extern void ChatLog_LoadVisibleRows(void);
 void ChatScreen_UploadVram(void) { ChatScene_UploadCanvasAndKeys(); ChatLog_LoadVisibleRows(); }

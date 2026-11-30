@@ -1,14 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x0232b6d8 name=CommChannel_ArmHostAlarms
-#include "include/comm_state.h"
+#include "include/comm_channel.h"
 #include "include/nitro/os/alarm.h"
 
-#pragma thumb on
-
-#define COMM_HOST_SLOT_USED  1
-#define COMM_ALARM_TAG_BASE  0x80
 #define MS_TO_TICKS(ms)      (((u64)(ms) * 0x82ea) >> 6)
-
-void CommChannel_OnHostExpired(void *arg);
 
 void CommChannel_ArmHostAlarms(CommChannel *channel, u32 timeoutMs)
 {

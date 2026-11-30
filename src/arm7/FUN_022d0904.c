@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022d0904 name=FUN_022d0904
-extern int FUN_02303c94(int, int, int);
-int FUN_022d0904(int a) {
-    return FUN_02303c94(a, 0x304, 1);
-}
+#include "include/wl_request_arm7.h"
 
+WlConfirm *FUN_022d0904(WlRequest *req)
+{
+    return FUN_02303c94(req, 0x0304, 1);
+}

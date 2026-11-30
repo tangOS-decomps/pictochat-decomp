@@ -8,6 +8,7 @@
 // The 64-bit shift-subtract loop at @unsigned is also entered by _ull_mod.
 // The two words after the `b @sign` are unreachable in the ROM as well.
 #include "include/os_message.h"
+#include "include/msl_runtime.h"
 
 asm void _ll_mod(void)
 {

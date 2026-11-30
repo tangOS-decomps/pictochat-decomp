@@ -1,15 +1,13 @@
 // decomp: module=arm7 addr=0x022d540c name=WMSP_PutSendQueue
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
+#include "include/os_wram_arm7.h"
 
 // Allocates a send entry off the status block's free list, fills it in from the
 // caller's parameters and appends it to the ready queue of its priority, all
 // under the send-queue mutex. Returns WM_ERRCODE_INVALID_PARAM (6) for a bad
 // length, 0xa when the free list is empty and WM_ERRCODE_OPERATING (2) once
 // the entry is queued.
-
-extern void FUN_037ca044(OSMutex *mutex);
-extern void FUN_037ca0c8(OSMutex *mutex);
 
 int WMSP_PutSendQueue(u32 childBitmap, int priority, u16 port, u32 destBitmap,
                       const u16 *sendData, u16 sendDataSize, WMCallbackFunc callback, void *arg)

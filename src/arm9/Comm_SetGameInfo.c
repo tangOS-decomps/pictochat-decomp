@@ -1,14 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x0232a51c name=Comm_SetGameInfo
-#include "include/comm_state.h"
+#include "include/comm_channel.h"
 #include "include/nitro/mi/memory.h"
-
-#pragma thumb on
 
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
 #define COMM_TAG_KEEP   0xe34d
-
-u8 CommChannels_GetRoom(void);
 
 void Comm_SetGameInfo(u16 tag, u8 unk_5)
 {

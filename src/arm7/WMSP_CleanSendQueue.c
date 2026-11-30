@@ -1,15 +1,11 @@
 // decomp: module=arm7 addr=0x022d5870 name=WMSP_CleanSendQueue
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
+#include "include/os_wram_arm7.h"
 
 // Drops the AIDs in aidBitmap from every queued MP port send. An entry left
 // with no destinations is finished: its PORT_SEND callback goes out and the
 // entry returns to the free list. The ROM walks the ready queues twice.
-
-extern WMPortSendCallback *func_037d14bc(void);
-extern void func_037d1464(WMPortSendCallback *msg);
-extern void FUN_037ca044(OSMutex *mutex);
-extern void FUN_037ca0c8(OSMutex *mutex);
 
 void WMSP_CleanSendQueue(u16 aidBitmap)
 {
@@ -46,7 +42,7 @@ void WMSP_CleanSendQueue(u16 aidBitmap)
                 e->restBitmap &= mask;
                 e->sendingBitmap &= mask;
                 if (e->restBitmap == 0) {
-                    cb = func_037d14bc();
+                    cb = FUN_037d14bc();
                     cb->apiid = 0x81;
                     cb->errcode = 0;
                     cb->state = 0x14;
@@ -63,7 +59,7 @@ void WMSP_CleanSendQueue(u16 aidBitmap)
                     childSize = status->mp_childSize;
                     cb->maxSendDataSize = (status->aid == 0) ? parentSize : childSize;
                     cb->maxRecvDataSize = (status->aid == 0) ? childSize : parentSize;
-                    func_037d1464(cb);
+                    FUN_037d1464(cb);
 
                     if (e->next == 0xffff) {
                         queue->tail = prev;

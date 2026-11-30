@@ -1,13 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x02330cc0 name=OS_InitThread
+#include "include/os_arena.h"
 #include "include/os_thread.h"
 #include "include/nitro/os/thread.h"
 
-// Linker-defined values with no symbols.txt rows; they go by their linked
-// values: the system stack size (0 here, meaning "the rest of DTCM"), the
-// IRQ stack size and the start of the free DTCM arena.
-extern char G_00000000[];
-extern char G_00001000[];
-extern char G_03000080[];
+// Linker-defined values (os_arena.h): the system stack size (0 here, meaning
+// "the rest of DTCM"), the IRQ stack size and the start of the free DTCM arena.
 #define OSi_SYS_STACKSIZE ((s32)G_00000000)
 #define OSi_IRQ_STACKSIZE ((s32)G_00001000)
 #define SDK_SECTION_ARENA_DTCM_START ((u32)G_03000080)

@@ -1,194 +1,187 @@
 // decomp: module=arm7 addr=0x022d1518 name=WMSP_StartScan
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x360, not funcs.json's 0x350 - Ghidra's boundary
-// excludes this function's own trailing literal pool (the &G_023190dc word).
-//
-// Validates an incoming request against the channel state machine at
-// 0x023190DC+0x550, builds an error response (opcode 0xa) and sends it via
-// func_037d1464 on any rejection, otherwise walks a chain of parse/verify
-// helpers (FUN_022d0960/WlParam_SendSetAll/FUN_022d08ec/WlReq_MlmePowerMgt/WlReq_MlmeScan)
-// and finally assembles a success response into a freshly allocated buffer
-// and sends it.
+// excludes this function's own trailing literal pool.
+#include "include/wm_sp_arm7.h"
+#include "include/wl_request_arm7.h"
 
-extern void *func_037d14bc(void);
-extern void func_037d1464(void *p);
-extern void func_037cb8b4(void *a, void *b, int len);
-extern void func_037cb774(int value, void *dst, int len);
-extern void func_037cb820(void *dst, int value, int len);
-extern void func_037cb78c(void *a, void *b, int len);
-extern void *FUN_022d0960(void *p);
-extern int WlParam_SendSetAll(int a, void *p);
-extern void *FUN_022d08ec(void *p);
+extern int WlParam_SendSetAll(int command, void *req);
 extern void *WlReq_MlmePowerMgt(void *p, int a, int b, int c);
-extern void *WlReq_MlmeScan(void *a, int b, void *c, int d, void *e, int f, void *g, unsigned short h);
+extern void *WlReq_MlmeScan(void *a, int b, void *c, int d, void *e, int f, void *g, u16 h);
 extern void FUN_022d1dbc(int code, int val, int zero);
 extern int FUN_022d1878(int a);
-extern int WlRssi_ToLinkLevel(void);
 extern void FUN_022d188c(int a);
 
-typedef struct ConnMgrD1518 {
-    char pad[0x550];
-    unsigned char *conn;
-} ConnMgrD1518;
-
-extern ConnMgrD1518 G_023190dc;
-
+// Request handler (API 0xa): scans one channel for a parent. Refused with
+// WM_ERRCODE_ILLEGAL_STATE unless the state is IDLE, CLASS1 or SCAN, and with
+// WM_ERRCODE_INVALID_PARAM for channel 0 or a channel that is not enabled.
+// Coming from IDLE it first brings the WL driver into class 1 (parameters,
+// WL request 0x0303, power management on). Then it runs MLME-SCAN and
+// replies PARENT_NOT_FOUND, or PARENT_FOUND with the parent's WMBssDesc
+// copied into the ARM9's scan buffer and its MAC, SSID, link level and game
+// info in the reply.
+//
+// The MLME-SCAN confirm (`cf` below): result code at +0x4, the number of
+// parents at +0x8, then the first parent's WMBssDesc at +0xa (length +0xa,
+// rssi +0xc, bssid +0xe, ssidLength +0x14, ssid +0x16, channel +0x40,
+// gameInfoLength +0x46, gameInfo +0x4a). Being 2 bytes off a word boundary it
+// cannot be spelled as a struct holding a WMBssDesc.
 void WMSP_StartScan(void *arg0)
 {
-    unsigned char sp[0x238];
+    u8 sp[0x238];
     void *r4 = sp + 0x38;
-    unsigned short f2;
-    unsigned short f8;
-    unsigned char *req = (unsigned char *)arg0;
-    unsigned char *ch = G_023190dc.conn;
-    unsigned short state = *(unsigned short *)ch;
+    u16 channel;
+    u16 maxChannelTime;
+    WMStartScanReq *req = (WMStartScanReq *)arg0;
+    WMStatus *status = wmspW.status;
+    u16 state = status->state;
 
-    if (state != 2 && state != 3 && state != 5) {
-        void *p = func_037d14bc();
-        *(unsigned short *)((char *)p + 0) = 0xa;
-        *(unsigned short *)((char *)p + 2) = 3;
-        *(unsigned short *)((char *)p + 8) = 4;
-        func_037d1464(p);
+    if (state != WM_STATE_IDLE && state != WM_STATE_CLASS1 && state != WM_STATE_SCAN) {
+        WMStartScanCallback *p = FUN_037d14bc();
+        p->apiid = 0xa;
+        p->errcode = WM_ERRCODE_ILLEGAL_STATE;
+        p->state = WM_STATECODE_PARENT_NOT_FOUND;
+        FUN_037d1464(p);
         return;
     }
 
-    *(unsigned int *)(ch + 0x184) = *(unsigned int *)(req + 4);
-    f2 = *(unsigned short *)(req + 2);
-    *(unsigned short *)(ch + 0x100 + 0x90) = f2;
-    f8 = *(unsigned short *)(req + 8);
+    status->pInfoBuf = req->scanBuf;
+    channel = req->channel;
+    status->scan_channel = channel;
+    maxChannelTime = req->maxChannelTime;
 
-    func_037cb8b4(req + 0xa, sp + 0x00, 6);
+    FUN_037cb8b4(req->bssid, sp + 0x00, 6);
 
     {
-        unsigned short v = *(unsigned short *)(sp + 0x00);
+        u16 v = *(u16 *)(sp + 0x00);
         if (v == 0xffff) {
             /* leave as-is */
         } else if (v & 1) {
-            *(unsigned short *)(sp + 0x00) = v & ~1;
+            *(u16 *)(sp + 0x00) = v & ~1;
         }
     }
 
-    if (f2 == 0) {
-        void *p = func_037d14bc();
-        *(unsigned short *)((char *)p + 0) = 0xa;
-        *(unsigned short *)((char *)p + 2) = 6;
-        *(unsigned short *)((char *)p + 8) = 4;
-        func_037d1464(p);
+    if (channel == 0) {
+        WMStartScanCallback *p = FUN_037d14bc();
+        p->apiid = 0xa;
+        p->errcode = WM_ERRCODE_INVALID_PARAM;
+        p->state = WM_STATECODE_PARENT_NOT_FOUND;
+        FUN_037d1464(p);
         return;
     }
 
     {
-        unsigned short bits = *(unsigned short *)(ch + 0x100 + 0xf4);
-        unsigned int mask = 1u << f2;
+        u16 bits = status->enableChannel;
+        u32 mask = 1u << channel;
         if (!(mask & bits)) {
-            void *p = func_037d14bc();
-            *(unsigned short *)((char *)p + 0) = 0xa;
-            *(unsigned short *)((char *)p + 2) = 6;
-            *(unsigned short *)((char *)p + 8) = 4;
-            func_037d1464(p);
+            WMStartScanCallback *p = FUN_037d14bc();
+            p->apiid = 0xa;
+            p->errcode = WM_ERRCODE_INVALID_PARAM;
+            p->state = WM_STATECODE_PARENT_NOT_FOUND;
+            FUN_037d1464(p);
             return;
         }
     }
 
-    *(unsigned short *)(ch + 0xe6) = 2;
+    status->mode = 2;
 
     {
-        void *m = FUN_022d0960(r4);
-        unsigned short e = *(unsigned short *)((char *)m + 4);
+        WlConfirm *m = FUN_022d0960(r4);
+        u16 e = m->resultCode;
         if (e != 0) {
             FUN_022d1dbc(0x308, e, 0);
             return;
         }
 
-        if (*(unsigned short *)((char *)m + 6) == 0x10) {
+        if (*(u16 *)((u8 *)m + 6) == 0x10) {
             if (!WlParam_SendSetAll(0xa, r4))
                 return;
 
             {
-                void *m2 = FUN_022d08ec(r4);
-                unsigned short e2 = *(unsigned short *)((char *)m2 + 4);
+                WlConfirm *m2 = FUN_022d08ec(r4);
+                u16 e2 = m2->resultCode;
                 if (e2 != 0) {
                     FUN_022d1dbc(0x303, e2, 0);
                     return;
                 }
             }
 
-            *(unsigned short *)ch = 3;
+            status->state = WM_STATE_CLASS1;
 
             {
                 void *m3 = WlReq_MlmePowerMgt(r4, 1, 0, 1);
-                unsigned short e3 = *(unsigned short *)((char *)m3 + 4);
+                u16 e3 = *(u16 *)((u8 *)m3 + 4);
                 if (e3 != 0) {
                     FUN_022d1dbc(1, e3, 0);
                     return;
                 }
             }
 
-            *(unsigned short *)(ch + 0xc6) = 1;
+            status->pwrMgtMode = 1;
         }
     }
 
-    *(unsigned short *)ch = 5;
+    status->state = WM_STATE_SCAN;
 
-    func_037cb774(0xffff, sp + 0x16, 0x20);
-    sp[0x06] = (unsigned char)f2;
-    func_037cb820(sp + 0x07, 0, 0xf);
+    FUN_037cb774(0xffff, sp + 0x16, 0x20);
+    sp[0x06] = (u8)channel;
+    FUN_037cb820(sp + 0x07, 0, 0xf);
 
-    r4 = WlReq_MlmeScan(r4, 0x11e, sp + 0x00, 0, sp + 0x16, 1, sp + 0x06, f8);
+    r4 = WlReq_MlmeScan(r4, 0x11e, sp + 0x00, 0, sp + 0x16, 1, sp + 0x06, maxChannelTime);
 
-    if (*(unsigned short *)((char *)r4 + 4) != 0) {
-        FUN_022d1dbc(2, *(unsigned short *)((char *)r4 + 4), 0);
+    if (*(u16 *)((u8 *)r4 + 4) != 0) {
+        FUN_022d1dbc(2, *(u16 *)((u8 *)r4 + 4), 0);
         return;
     }
 
-    void *r6 = func_037d14bc();
-    if (*(unsigned short *)((char *)r4 + 8) == 0) {
-        *(unsigned short *)((char *)r6 + 0) = 0xa;
-        *(unsigned short *)((char *)r6 + 2) = 0;
-        *(unsigned short *)((char *)r6 + 8) = 4;
-        *(unsigned short *)((char *)r6 + 0x10) = f2;
-        *(unsigned short *)((char *)r6 + 0x12) = 0;
+    WMStartScanCallback *r6 = FUN_037d14bc();
+    if (*(u16 *)((u8 *)r4 + 8) == 0) {
+        r6->apiid = 0xa;
+        r6->errcode = WM_ERRCODE_SUCCESS;
+        r6->state = WM_STATECODE_PARENT_NOT_FOUND;
+        r6->channel = channel;
+        r6->linkLevel = 0;
         goto finish;
     }
 
-    func_037cb774(0, *(char **)(ch + 0x184) + 0x40, 0x80);
-    func_037cb8b4((char *)r4 + 0xa, *(void **)(ch + 0x184), *(unsigned short *)((char *)r4 + 0xa) << 1);
+    FUN_037cb774(0, &status->pInfoBuf->gameInfo, sizeof(WMGameInfo));
+    FUN_037cb8b4((u8 *)r4 + 0xa, status->pInfoBuf, *(u16 *)((u8 *)r4 + 0xa) << 1);
 
-    *(unsigned short *)((char *)r6 + 0) = 0xa;
-    *(unsigned short *)((char *)r6 + 2) = 0;
-    *(unsigned short *)((char *)r6 + 8) = 5;
-    *(unsigned short *)((char *)r6 + 0x10) = *(unsigned short *)((char *)r4 + 0x40);
+    r6->apiid = 0xa;
+    r6->errcode = WM_ERRCODE_SUCCESS;
+    r6->state = WM_STATECODE_PARENT_FOUND;
+    r6->channel = *(u16 *)((u8 *)r4 + 0x40);
 
     {
-        int t = FUN_022d1878(*(unsigned short *)((char *)r4 + 0xc) & 0xff);
-        *(unsigned short *)((char *)r6 + 0x12) = WlRssi_ToLinkLevel();
+        int t = FUN_022d1878(*(u16 *)((u8 *)r4 + 0xc) & 0xff);
+        r6->linkLevel = WlRssi_ToLinkLevel(t);
         FUN_022d188c(t);
     }
 
-    *(unsigned short *)((char *)r6 + 0x14) = *(unsigned short *)((char *)r4 + 0x14);
-    func_037cb8b4((char *)r4 + 0xe, (char *)r6 + 0xa, 6);
-    func_037cb78c((char *)r4 + 0x16, (char *)r6 + 0x16, 0x20);
+    r6->ssidLength = *(u16 *)((u8 *)r4 + 0x14);
+    FUN_037cb8b4((u8 *)r4 + 0xe, r6->macAddress, WM_SIZE_BSSID);
+    FUN_037cb78c((u8 *)r4 + 0x16, r6->ssid, WM_SIZE_SSID);
 
     {
-        unsigned short len46 = *(unsigned short *)((char *)r4 + 0x46);
-        *(unsigned short *)((char *)r6 + 0x36) = len46;
+        u16 gameInfoLength = *(u16 *)((u8 *)r4 + 0x46);
+        r6->gameInfoLength = gameInfoLength;
 
-        if (len46 > 0x80) {
-            *(unsigned short *)((char *)r6 + 0) = 0xa;
-            *(unsigned short *)((char *)r6 + 2) = 0;
-            *(unsigned short *)((char *)r6 + 8) = 4;
-            *(unsigned short *)((char *)r6 + 0x10) = f2;
-            *(unsigned short *)((char *)r6 + 0x12) = 0;
+        if (gameInfoLength > 0x80) {
+            r6->apiid = 0xa;
+            r6->errcode = WM_ERRCODE_SUCCESS;
+            r6->state = WM_STATECODE_PARENT_NOT_FOUND;
+            r6->channel = channel;
+            r6->linkLevel = 0;
             goto finish;
         }
 
-        func_037cb774(0, (char *)r6 + 0x38, 0x80);
+        FUN_037cb774(0, &r6->gameInfo, sizeof(WMGameInfo));
         {
-            unsigned short again = *(unsigned short *)((char *)r6 + 0x36);
-            func_037cb78c((char *)r4 + 0x4a, (char *)r6 + 0x38, (again + 1) & ~1);
+            u16 again = r6->gameInfoLength;
+            FUN_037cb78c((u8 *)r4 + 0x4a, &r6->gameInfo, (again + 1) & ~1);
         }
     }
 
 finish:
-    func_037d1464(r6);
+    FUN_037d1464(r6);
 }

@@ -1,11 +1,10 @@
 // decomp: module=arm7 addr=0x022dbf50 name=WlInd_PostBeaconSend
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Queues an empty "type 0x8c" indication (a beacon went out). On allocation
 // failure it raises error bit 1 and reports 0.
 
-extern void *FUN_037c58fc(void *heap, int size);   // alloc from block pool
-extern void FUN_037c5de8(void *heap, void *block); // enqueue block
 extern void WlWork_RaiseError(int bits);
 
 typedef struct Ind {

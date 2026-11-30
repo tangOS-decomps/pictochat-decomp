@@ -5,7 +5,7 @@
 
 /* Writes the four corners of the touched key as (x, y) pairs:
    top left, top right, bottom left, bottom right. */
-void Keyboard_GetTouchedKeyCorners(u16 *corners)
+void Keyboard_GetTouchedKeyCorners(s16 *corners)
 {
     Keyboard *keyboard = &G_0238ef0c;
 

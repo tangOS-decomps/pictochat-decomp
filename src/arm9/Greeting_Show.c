@@ -2,6 +2,7 @@
 #include "include/clock.h"
 #include "include/chat_scene.h"
 #include "include/TextLayoutEngine.h"
+#include "include/owner_info.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -13,14 +14,11 @@ typedef struct {
 
 #define OWNER_BIRTHDAY ((const OwnerBirthday *)0x02fffc83)
 
-extern u16 *Owner_LoadNickname(void);
-extern void FUN_02326488(const u16 *text, int unk);
-
 void Greeting_Show(void)
 {
     u32 *format = FUN_023260bc();
     u16 text[0x80];
-    ClockDate today;
+    RTCDate today;
 
     TextLayout_DrawText(text, *format, Owner_LoadNickname());
     FUN_02326488(text, 0x10);

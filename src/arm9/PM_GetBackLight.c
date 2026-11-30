@@ -2,6 +2,7 @@
 // Reads which screens have their backlight on. Either pointer may be NULL.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

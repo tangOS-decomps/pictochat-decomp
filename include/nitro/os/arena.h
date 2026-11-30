@@ -12,11 +12,14 @@
 extern "C" {
 #endif
 
-void * OS_GetInitArenaHi(OSArenaId id);
-void * OS_GetInitArenaLo(OSArenaId id);
+void *OS_GetInitArenaHi(OSArenaId id);
+void *OS_GetInitArenaLo(OSArenaId id);
 void OS_InitArena(void);
 void OS_InitArenaEx(void);
 void OSi_InitArenaRange(int id);
+
+void OS_SetArenaHi(OSArenaId id, void *newHi);
+void OS_SetArenaLo(OSArenaId id, void *newLo);
 
 #ifdef __cplusplus
 }

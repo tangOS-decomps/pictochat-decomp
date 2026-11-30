@@ -25,7 +25,7 @@ typedef struct OSBootInfo {
     u16 bootType;
 } OSBootInfo;
 
-const OSBootInfo * OS_GetBootInfo(void);
+const OSBootInfo *OS_GetBootInfo(void);
 u16 OS_GetBootType(void);
 void OS_GetMacAddress(u8 *macAddress);
 u32 OS_GetProcMode(void);
@@ -40,6 +40,9 @@ void OSi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err);
 void OSi_ReleaseResourcesOwnedBy(u32 mask, u16 owner);
 void OSi_TerminateAfterExitHook(void);
 int OSi_UpdateVFrame(int v);
+
+u32 OS_GetConsoleType(void);
+u32 OSi_DetectDeviceType(void);
 
 #ifdef __cplusplus
 }

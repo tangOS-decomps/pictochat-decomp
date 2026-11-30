@@ -34,6 +34,21 @@ int WMi_CheckStateEx(s32 paramNum, ...);
 int WMi_InitCore(void *sysBuf, u16 dmaNo, u32 bufSize);
 void WMi_OnExit(void *arg);
 
+WMArm9Buf *WMi_GetSystemWork(void);                  // returns the WM work area
+void WMi_SetCallbackTable(int apiid, WMCallbackFunc callback);
+int WMi_SendCommand(int apiid, u16 paramNum, ...); // posts a command to the ARM7
+int WM_Init(void *wmSysBuf, u16 dmaNo);
+void WMi_RegisterExitCallback(void);
+u16 WM_GetConnectedAIDs(void);                        // connected AID bitmap
+u16 WM_GetAID(void);                        // own AID
+int WMi_SendCommandDirect(const void *req, u32 size);   // posts a request record to the ARM7
+int WMi_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo, u32 miscFlags);
+int WMi_StartParentEx(WMCallbackFunc callback, u32 powerSave);
+int WM_GetMPSendBufferSize(void);
+int WM_GetMPReceiveBufferSize(void);
+int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u16 *sendBuf,
+                  u16 sendBufSize, const WMMPTmpParam *tmpParam);
+
 #ifdef __cplusplus
 }
 #endif

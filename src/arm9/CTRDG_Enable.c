@@ -3,6 +3,9 @@
 #include "include/os_protection_region.h"
 #include "include/nitro/os/cache.h"
 #include "include/nitro/os/interrupt.h"
+#include "include/ctrdg_pxi.h"
+#include "include/nitro/ctrdg/ctrdg.h"
+#include "include/nitro/os/protectionRegion.h"
 
 #define HW_PR3_SLOT2 8      // protection region 3 bit: the Game Pak area
 #define OS_PR3_ACCESS_MASK 0xf000

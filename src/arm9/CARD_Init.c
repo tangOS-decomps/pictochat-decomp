@@ -3,6 +3,7 @@
 #include "include/nitro/card/card.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/system.h"
+#include "include/nitro/os/thread.h"
 
 #define CARD_THREAD_PRIORITY_DEFAULT 4
 

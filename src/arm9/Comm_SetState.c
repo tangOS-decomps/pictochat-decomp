@@ -1,11 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x02329bd8 name=Comm_SetState
+#include "include/comm_state.h"
 
-// Writes `v` into the field at +0x14 of G_023bd5e0, but only if the field is
-// below 0xc or `v` is exactly 0xe - a priority guard that 0xe overrides.
-
-#pragma thumb on
-extern int G_023bd5e0[];
-void Comm_SetState(int v)
+/* A failure state (12 and up) sticks: only 14 may replace it. */
+void Comm_SetState(int state)
 {
-    if (G_023bd5e0[5] < 0xc || v == 0xe) G_023bd5e0[5] = v;
+    if (G_023bd5e0.state < 12 || state == 14) {
+        G_023bd5e0.state = state;
+    }
 }

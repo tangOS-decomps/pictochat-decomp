@@ -1,57 +1,37 @@
 // decomp: module=arm7 addr=0x022d3fd4 name=WlVAlarm_StampBeacon
 // flags: -O4,s -noThumb
 //
-// Parent-side V-alarm handler. Once a second (60 calls, counted at +0xdc) it
-// writes REG_VCOUNT back to itself while the line is inside 0xcb-0xd1. Every
-// call it publishes the wireless microsecond counter, corrected for the lines
-// already drawn, into the shared stamp at 0x0380fff0 (in 64 us units) for
-// WlVAlarm_SyncToBeacon, then re-arms the alarm at 0x03807230 on line +0x40.
-
-typedef struct WlStampConn {
-    unsigned char pad0[0x40];
-    short alarmLine;            /* +0x40 */
-    unsigned char pad42[0xdc - 0x42];
-    unsigned short frameCount;  /* +0xdc */
-} WlStampConn;
-
-typedef struct WlManagerStamp {
-    unsigned char pad[0x550];
-    WlStampConn *conn;          /* +0x550 */
-} WlManagerStamp;
-
-typedef struct WlAlarm {
-    void *handler;
-} WlAlarm;
-
-extern WlManagerStamp G_023190dc;
-extern WlAlarm G_03807230;
-extern void FUN_0230733c(void);
-extern void FUN_037cb0b8(WlAlarm *alarm, int a, int b, void (*handler)(void), int arg);
+// Parent-side V-alarm handler. Once a second (60 calls, counted in
+// status->v_count) it writes REG_VCOUNT back to itself while the line is
+// inside 0xcb-0xd1. Every call it publishes the wireless microsecond counter,
+// corrected for the lines already drawn, into the shared stamp at 0x0380fff0
+// (in 64 us units) for WlVAlarm_SyncToBeacon, then re-arms the WM V-alarm on
+// the parent's V-count line.
+#include "include/wm_sp_arm7.h"
 
 #define WL_SHARED_STAMP (*(volatile unsigned short *)0x0380fff0)
-#define REG_VCOUNT   (*(volatile unsigned short *)0x04000006)
 #define REG_W_US_LO  (*(volatile unsigned short *)0x048080f8)
 #define REG_W_US_HI  (*(volatile unsigned short *)0x048080fa)
 
 void WlVAlarm_StampBeacon(void)
 {
-    WlStampConn *conn = G_023190dc.conn;
+    WMStatus *status = wmspW.status;
     int vcount;
     unsigned short lo;
     unsigned short hi;
     unsigned short lo2;
 
-    if (conn->frameCount >= 60) {
-        vcount = REG_VCOUNT;
+    if (status->v_count >= 60) {
+        vcount = reg_GX_VCOUNT;
         if (vcount >= 0xcb && vcount < 0xd2) {
-            REG_VCOUNT = vcount;
-            conn->frameCount = 0;
+            reg_GX_VCOUNT = vcount;
+            status->v_count = 0;
         }
     } else {
-        conn->frameCount++;
+        status->v_count++;
     }
 
-    vcount = REG_VCOUNT;
+    vcount = reg_GX_VCOUNT;
     lo = REG_W_US_LO;
     hi = REG_W_US_HI;
     lo2 = REG_W_US_LO;
@@ -60,5 +40,5 @@ void WlVAlarm_StampBeacon(void)
     }
     WL_SHARED_STAMP = ((((unsigned int)(lo2 | (hi << 16))) << 1) - vcount * 127) >> 7;
 
-    FUN_037cb0b8(&G_03807230, conn->alarmLine, 0x107, FUN_0230733c, 5);
+    FUN_037cb0b8(&wmspVAlarm, status->mp_parentVCount, 0x107, FUN_0230733c, (void *)5);
 }

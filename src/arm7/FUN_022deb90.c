@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022deb90 name=FUN_022deb90
 // flags: -noThumb
+#include "include/os_wram_arm7.h"
 
 // Kicks the power-management write with interrupts for the source masked out,
 // flushing the pending request at +0x468 first, then restores the mask.
@@ -13,10 +14,6 @@ typedef struct State {
     char pad[0x42c];
     Pending pending;
 } State;
-
-extern unsigned int FUN_037c9084(unsigned int mask);
-extern void FUN_037c904c(unsigned int mask);
-extern void FUN_037c7d3c(void);
 
 void FUN_022deb90(void) {
     Pending *pending = &(*(State **)0x0380fff4)->pending;

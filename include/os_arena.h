@@ -75,10 +75,6 @@ extern char G_03807258[];   // SDK_SUBPRIV_ARENA_LO: end of the ARM7 private WRA
 #define HW_PRV_WRAM 0x03800000
 #define HW_PRV_WRAM_IRQ_STACK_END 0x0380ff80
 
-
-void OS_SetArenaHi(OSArenaId id, void *newHi);
-void OS_SetArenaLo(OSArenaId id, void *newLo);
-
 #ifdef __cplusplus
 }
 #endif

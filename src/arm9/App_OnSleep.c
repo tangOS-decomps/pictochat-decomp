@@ -1,26 +1,13 @@
 // decomp: module=unk_autoload_0 addr=0x023260d8 name=App_OnSleep
-#include "include/game_common.h"
+#include "include/chat_scene.h"
 #include "include/nitro/gx/gx.h"
+#include "include/comm_state.h"
 
 #define REG_DISPCNT    (*(vu32 *)0x04000000)
 #define REG_DB_DISPCNT (*(vu32 *)0x04001000)
 
-typedef struct {
-    s32 screen;
-    s32 state;
-    BOOL exitRequested;
-    u32 unk_c;
-    BOOL vramUploaded;
-    s32 nextScreen;
-} AppState;
-
-extern AppState G_0239c914;
-
 extern BOOL ButtonBar_ItemHasString(int stringId, int index);
 extern void FUN_02324608(BOOL fromChat);
-extern void FUN_0232647c(void);
-extern void Comm_ResetPeers(int unk);
-extern int Comm_GetState(void);
 extern void Comm_StopAndWait(void);
 
 void App_OnSleep(void *arg)

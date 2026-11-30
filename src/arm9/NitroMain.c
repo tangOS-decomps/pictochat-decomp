@@ -14,6 +14,9 @@
 #include "include/input.h"
 #include "include/name_tag_cache.h"
 #include "include/sys_sync.h"
+#include "include/sound.h"
+#include "include/boot.h"
+#include "include/text_sprite.h"
 
 /* Touch-screen calibration points from the firmware user settings. */
 typedef struct {
@@ -30,7 +33,6 @@ typedef struct {
 #define USER_TOUCH_CALIBRATION ((TouchCalibrationPoints *)0x02FFFCD8)
 #define REG_IME (*(vu16 *)0x04000208)
 
-extern void SysSync_Init(void *);
 extern void System_InstallExceptionHandler(void);
 extern void System_InitState(void);
 extern void SysSync_WaitAndLoadUserInfo(void);
@@ -44,17 +46,13 @@ extern void Sound_Init(void);
 extern void FUN_023202b0(int mode);
 extern void Boot_EmptyHookLate(void);
 extern void Oam_FinishFrame(void);
-extern void TextCanvas_LoadPendingSprites(void);
 extern void System_UpdateFrame(void);
 extern void SysSync_RequestHandOff(void);
 extern void SysSync_RequestFinish(void);
-extern void Sound_Main(void);
 extern void Boot_VBlankIntr(void);
 extern void Boot_WaitAndApplyScreenSettings(void *);
 
-extern u8 G_02339f1c[];
-extern OSAlarm G_0236a1a8;
-extern u32 G_0236a1a0[];
+extern SysSyncCallbacks G_02339f1c;
 extern OSOwnerInfo G_0236a1d4;
 
 void NitroMain(void)
@@ -65,7 +63,7 @@ void NitroMain(void)
     int nextMode;
     int result;
 
-    SysSync_Init(G_02339f1c);
+    SysSync_Init(&G_02339f1c);
     OS_Init();
     OS_InitTick();
     OS_InitAlarm();
@@ -119,10 +117,8 @@ void NitroMain(void)
 
     for (;;) {
         Oam_FinishFrame();
-        TextCanvas_GetMain();
-        TextCanvas_LoadPendingSprites();
-        TextCanvas_GetSub();
-        TextCanvas_LoadPendingSprites();
+        TextCanvas_LoadPendingSprites(TextCanvas_GetMain());
+        TextCanvas_LoadPendingSprites(TextCanvas_GetSub());
         System_UpdateFrame();
 
         result = SysSync_Update();

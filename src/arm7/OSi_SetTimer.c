@@ -2,8 +2,7 @@
 // flags: -O4,s -noThumb
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/tick.h"
-
-extern void FUN_037fe118(void *arg);   // OSi_AlarmHandler (WRAM copy)
+#include "include/os_wram_arm7.h"
 
 /* Programs timer 1 to fire when the alarm's tick comes due. */
 void OSi_SetTimer(OSAlarm *alarm)

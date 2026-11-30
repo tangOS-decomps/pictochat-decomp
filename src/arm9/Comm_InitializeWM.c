@@ -2,8 +2,6 @@
 #include "include/comm_state.h"
 #include "include/nitro/wm/wm.h"
 
-extern void Comm_SetState(int);
-
 int Comm_InitializeWM(void)
 {
     WMCallbackFunc cb = Comm_OnInitialized;

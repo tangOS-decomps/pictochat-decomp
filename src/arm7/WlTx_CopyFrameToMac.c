@@ -30,7 +30,6 @@ typedef struct WlTxBuf {
 
 extern void WlWork_UpdateCounters(void);
 extern void WlRx_CopyWepFrame(WlTxBuf *dst, void *header, void *body, unsigned int length);
-extern void WlMem_Copy16(WlTxBuf *dst, void *header, unsigned int length);
 extern void WlRx_CopyFrame(WlTxBuf *dst, void *header, void *body, unsigned int length);
 
 void WlTx_CopyFrameToMac(WlTxBuf *dst, WlTxFrame *frame)

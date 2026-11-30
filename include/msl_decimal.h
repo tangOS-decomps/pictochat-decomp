@@ -23,4 +23,7 @@ typedef struct decform {
     short digits;
 } decform;
 
+void __num2dec(const decform *f, double x, decimal *d);
+void __dorounddecup(decimal *d, int digits);
+
 #endif // MSL_DECIMAL_H

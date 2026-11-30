@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d0008 name=WlReq_MlmeDeauth
 // flags: -noThumb
+#include "include/os_wram_arm7.h"
 
 // Sibling of WlReq_MlmeJoin: same fixed-header-plus-trailer shape (type=5,
 // len=4), but the caller-supplied fill value goes into the small 6-byte body
@@ -14,7 +15,6 @@ typedef struct {
     unsigned short f16;                      // +0x16
 } Hdr022d0008;
 
-extern void FUN_037cb78c(int value, void *dest, unsigned int size);
 extern void WlReq_Send(void *conn);
 
 void *WlReq_MlmeDeauth(Hdr022d0008 *hdr, unsigned short fillValue, unsigned short f16val)

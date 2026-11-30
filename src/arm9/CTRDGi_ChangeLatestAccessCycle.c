@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02332884 name=CTRDGi_ChangeLatestAccessCycle
 #include "include/ctrdg_common.h"
+#include "include/nitro/ctrdg/ctrdg.h"
 
 #define reg_MI_EXMEMCNT (*(volatile u16 *)0x04000204)
 

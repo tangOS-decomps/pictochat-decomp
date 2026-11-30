@@ -2,9 +2,6 @@
 #include "include/comm_state.h"
 #include "include/nitro/wm/wm.h"
 
-extern int Comm_HasFailed(void);
-extern void Comm_SetState(int);
-
 void Comm_SetWMGameInfo(void)
 {
     if (Comm_HasFailed() == 0 &&

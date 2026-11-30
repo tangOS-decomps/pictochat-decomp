@@ -3,6 +3,7 @@
 
 #include "include/rtc.h"
 #include "include/nitro/os/interrupt.h"
+#include "include/nitro/rtc/rtc.h"
 
 #pragma thumb on
 

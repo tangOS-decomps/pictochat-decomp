@@ -3,6 +3,7 @@
 #include "include/sys_sync.h"
 #include "include/nitro/gx/gx.h"
 #include "include/nitro/mi/memory.h"
+#include "include/nitro/os/cache.h"
 
 // Steps the start-up handshake. Returns 0 while it is still running, 2 once
 // the ARM7 has signalled completion, or 3 when the hand-off callback ran.

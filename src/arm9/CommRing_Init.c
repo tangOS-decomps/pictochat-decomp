@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232b74c name=CommRing_Init
+#include "include/comm_ring.h"
 #include "include/comm_state.h"
-
-#pragma thumb on
 
 void CommRing_Init(CommRing *ring, u32 itemSize, u16 count)
 {

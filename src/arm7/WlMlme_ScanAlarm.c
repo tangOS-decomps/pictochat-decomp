@@ -5,6 +5,7 @@
 // this channel; once that reaches the request's maximum the scan moves to the
 // next channel (0x11) or, after 16 channels, finishes (0x15). Either way the
 // scan task (2,0) runs again.
+#include "include/os_wram_arm7.h"
 
 typedef struct Req {
     char pad0[0x4a];
@@ -26,8 +27,6 @@ typedef struct Base {
     char pad000[0x404];
     Job job;                        /* +0x404 */
 } Base;
-
-extern void FUN_037f88d8(int cls, int id);
 
 void WlMlme_ScanAlarm(void)
 {

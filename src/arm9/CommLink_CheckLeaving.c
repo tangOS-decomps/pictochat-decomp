@@ -1,9 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x0232ad80 name=CommLink_CheckLeaving
-#include "include/comm_state.h"
-
-#pragma thumb on
-
-void Comm_EndWMMP(void);
+#include "include/comm_link.h"
 
 BOOL CommLink_CheckLeaving(void)
 {

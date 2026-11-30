@@ -3,6 +3,7 @@
 #include "include/dialog.h"
 #include "include/oam_buffer.h"
 #include "include/sprite_anim.h"
+#include "include/text_sprite.h"
 
 #define DIALOG_LABELS_VISIBLE_Y 0x4c
 
@@ -16,11 +17,6 @@ enum DialogFrame {
 
 extern u8 G_02349a1c[];
 extern SpriteAnim G_0233b59c;
-
-extern OamBuffer *Oam_GetSubBuffer(void);
-extern void OamBuffer_AddSpriteAt(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y);
-extern void OamBuffer_AddSpriteAtWithPalette(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y, int palette);
-extern void FUN_023210c8(TextSprite *sprite, int x, int y, int priority, int objMode);
 
 void Dialog_Draw(void)
 {

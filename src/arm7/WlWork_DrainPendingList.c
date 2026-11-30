@@ -1,12 +1,10 @@
 // decomp: module=arm7 addr=0x022da6a0 name=WlWork_DrainPendingList
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Drains the pending-entry list at +0x1f4 of the ARM7 state block: each entry
 // is handed to the queue at +0x304 and, once accepted, unlinked. Stops early
 // if the queue refuses an entry.
-
-extern int FUN_037c9e90(void *q, int item, int block);
-extern void FUN_037c583c(void *list, int item);
 
 void WlWork_DrainPendingList(void)
 {

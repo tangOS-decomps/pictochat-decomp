@@ -46,13 +46,6 @@ typedef struct CTRDGiPxiWork {
 extern CTRDGiPxiWork G_023c1310;
 #define CTRDGi_ModuleInfoReady G_023c1310.moduleInfoReady
 
-void CTRDGi_InitCommon(void);
-void CTRDG_Enable(BOOL enable);
-void CTRDG_TerminateForPulledOut(void);
-void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err);
-void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err);
-void CTRDGi_CallbackForSetPhi(PXIFifoTag tag, u32 data, BOOL err);
-
 #ifdef __cplusplus
 }
 #endif

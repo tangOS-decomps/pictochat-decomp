@@ -20,8 +20,8 @@ int WM_GetMPReceiveBufferSize(void)
     DC_InvalidateRange(&p->status->mp_maxRecvSize, 2);
     mtu = p->status->mp_maxRecvSize;
     if (isParent == 1) {
-        DC_InvalidateRange(&p->status->maxEntry, 2);
-        return (((mtu + 0xc) * p->status->maxEntry + 0x29) & ~0x1f) * 2;
+        DC_InvalidateRange(&p->status->pparam.maxEntry, 2);
+        return (((mtu + 0xc) * p->status->pparam.maxEntry + 0x29) & ~0x1f) * 2;
     }
     return ((mtu + 0x51) & ~0x1f) * 2;
 }

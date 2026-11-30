@@ -22,7 +22,7 @@ SNDExChannel *SND_AllocExChannel(u32 chBitMask, int prio, BOOL strongRequest,
         const int ch = G_038045e4[i];
 
         if (chBitMask & (1 << ch)) {
-            SNDExChannel *const candidate = &G_0380583c[ch];
+            SNDExChannel *const candidate = &SNDi_Work.channel[ch];
 
             if (chp == 0) {
                 chp = candidate;

@@ -1,5 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x02334610 name=wcscpy
-typedef unsigned short wchar_t;
+#include "include/msl_string.h"
 
 wchar_t *wcscpy(wchar_t *dst, const wchar_t *src)
 {

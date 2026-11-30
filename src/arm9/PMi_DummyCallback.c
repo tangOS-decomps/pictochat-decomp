@@ -3,6 +3,7 @@
 // through the caller's variable.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

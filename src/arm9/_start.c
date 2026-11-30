@@ -6,7 +6,7 @@
 #include "include/nitro/os/interrupt.h"
 
 extern unsigned long _start_ModuleParams[];
-extern void INITi_CpuClear32(void);
+extern void INITi_CpuClear32(u32 data, void *dest, u32 size);
 extern void do_autoload(void);
 extern void init_cp15(void);
 extern void _fp_init(void);

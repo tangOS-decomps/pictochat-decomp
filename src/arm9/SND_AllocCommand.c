@@ -2,6 +2,7 @@
 #pragma thumb on
 #include "include/snd_command.h"
 #include "include/nitro/snd/snd.h"
+#include "include/nitro/snd/common/command.h"
 
 SNDCommand *SND_AllocCommand(u32 flags)
 {

@@ -1,7 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x023294e4 name=Comm_FindPeer
 #include "include/comm_queue.h"
+#include "include/msl_string.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
 
 static inline BOOL IsSameMac(const u8 *a, const u8 *b)

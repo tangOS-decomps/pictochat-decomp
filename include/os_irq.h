@@ -45,6 +45,7 @@ typedef void (*OSIrqFunction)(void);
 #define OS_IE_DMA3       (1 << 11)
 #define OS_IE_FIFO_RECV  (1 << 18)
 #define OS_IE_CARD_IREQ  (1 << 20)
+#define OS_IE_WIFI       (1 << 24)   // ARM7 only
 #define OS_IE_MASK_ALL   0x003fffff
 
 typedef struct OSThreadQueue {
@@ -135,9 +136,6 @@ static inline u32 OS_GetVBlankCount(void)
 {
     return HW_VBLANK_COUNT;
 }
-
-OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
-void OS_WaitIrq(int clear, OSIrqMask irqFlags);
 
 #ifdef __cplusplus
 }

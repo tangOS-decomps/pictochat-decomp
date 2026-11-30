@@ -4,9 +4,6 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-int ChatLog_NextIndex(int index);
-int ChatLog_PrevIndex(int index);
-
 BOOL ChatLog_StepCursor(int direction, BOOL scrollView)
 {
     ChatLogEntry newer;

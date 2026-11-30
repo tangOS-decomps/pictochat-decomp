@@ -1,12 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02329780 name=Comm_ScheduleEnd
 #include "include/comm_state.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
-
-void Comm_RequestEnd(void);
-void Comm_Release(void);
-void Comm_SetState(int unk);
 
 void Comm_ScheduleEnd(void)
 {

@@ -2,7 +2,6 @@
 #include "include/comm_state.h"
 #include "include/nitro/wm/wm.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
 
 int Comm_GetLinkLevel(void)

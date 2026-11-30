@@ -2,12 +2,10 @@
 #pragma optimize_for_size on
 #include "include/text_sprite.h"
 #include "include/message_table.h"
+#include "include/oam_buffer.h"
+#include "include/string_table.h"
 
-#define STRING_ID_NONE 0xFFFF
-
-extern const u16 *StringTable_GetString(int stringId);
 extern u32 Oam_GetObjSizeForArea(int width, int height);
-extern void Oam_GetObjDimensions(u32 objSize, int *width, int *height);
 extern int TextCanvas_DrawMessage(TextCanvas *canvas, void *messages, int id, int originX, int originY,
                                   int width, int height, int charNo, int scrollX, int scrollY,
                                   const u16 *string, int color);

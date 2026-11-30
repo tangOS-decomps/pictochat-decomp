@@ -2,8 +2,6 @@
 #include "include/comm_state.h"
 #include "include/nitro/mi/memory.h"
 
-#pragma thumb on
-
 #define COMM_PACKET_PEER_TABLE 6
 
 void Comm_OnPeerTablePacket(const void *data);

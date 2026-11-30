@@ -2,7 +2,6 @@
 #include "include/comm_state.h"
 #include "include/nitro/os/cache.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
 
 #define COMM_STATUS_SIZE 0x7d0

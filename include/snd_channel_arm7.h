@@ -2,12 +2,12 @@
 #ifndef SND_CHANNEL_ARM7_H
 #define SND_CHANNEL_ARM7_H
 
+#include "include/nitro/snd/snd.h"
+
 extern unsigned char G_038052e0[16];   /* original pan per channel */
 extern int G_03804944;                 /* master pan, -1 when off */
 extern unsigned char G_038052f0[16];   /* original volume per channel */
 extern int G_038052dc;                 /* surround decay amount */
-
-extern int SND_CalcSurroundDecay(int volume, int pan);
 
 #define REG_SOUNDxCNT(ch)       (*(volatile unsigned int *)(((ch) << 4) + 0x04000400))
 #define REG_SOUNDxCNT_VOLS(ch)  (*(volatile unsigned short *)(((ch) << 4) + 0x04000400))

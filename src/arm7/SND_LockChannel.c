@@ -21,7 +21,7 @@ void SND_LockChannel(u32 chBitMask, u32 flags)
     i = 0;
     while (i < SND_CHANNEL_NUM && m != 0) {
         if (m & 1) {
-            chp = &G_0380583c[i];
+            chp = &SNDi_Work.channel[i];
             if (!(G_03805814.lockChannel & (1UL << i))) {
                 if (chp->callback != NULL) {
                     chp->callback(chp, SND_EX_CHANNEL_CALLBACK_DROP, chp->callbackData);

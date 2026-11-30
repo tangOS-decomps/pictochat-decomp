@@ -24,10 +24,19 @@ void OSi_ExitThread_Destroy(void);
 void OSi_IdleThreadProc(void *arg);
 void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread);
 void OSi_InsertThreadToList(OSThread *thread);
-OSThread * OSi_SelectThread(void);
-OSThread * OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
+OSThread *OSi_SelectThread(void);
+OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
 void OSi_RemoveThreadFromList(OSThread *thread);
 void OSi_RescheduleThread(void);
+
+OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);
+void OS_ExitThread(void);
+void OS_WakeupThreadDirect(OSThread *thread);
+void OS_RescheduleThread(void);
+void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
+void OS_SetThreadDestructor(OSThread *thread, void (*destructor)(void *));
+OSThread *OS_SelectThread(void);
+int OS_SetThreadPriority(OSThread *thread, u32 prio);
 
 #ifdef __cplusplus
 }

@@ -1,22 +1,10 @@
 // decomp: module=arm7 addr=0x022d89f8 name=WlWork_SetPeriodicAlarm
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
+#include "include/wl_work_arm7.h"
 
-// Restarts the periodic alarm at +0x608: cancels it, then fires `handler`
+// Restarts the periodic alarm (WL_WORK->alarm[0]): cancels it, then fires `handler`
 // every `ms` milliseconds starting one period from now.
-
-typedef struct Alarm {
-    char pad[0x2c];
-} Alarm;
-
-typedef struct State {
-    char pad[0x608];
-    Alarm periodic;             /* +0x608 */
-} State;
-
-extern void FUN_037cade0(Alarm *alarm);
-extern unsigned long long FUN_037caa3c(void);
-extern void FUN_037cad6c(Alarm *alarm, unsigned long long start, unsigned long long period,
-                         void *handler, void *arg);
 
 // Milliseconds to timer ticks: the DS system clock divided by the /64
 // prescaler is 0x82ea/64 ticks per millisecond.
@@ -24,15 +12,15 @@ extern void FUN_037cad6c(Alarm *alarm, unsigned long long start, unsigned long l
 
 #pragma opt_propagation off
 
-void WlWork_SetPeriodicAlarm(unsigned int ms, void *handler)
+void WlWork_SetPeriodicAlarm(unsigned int ms, OSAlarmHandler handler)
 {
     unsigned int mul;
     unsigned int period;
-    unsigned long long start;
+    OSTick start;
 
-    FUN_037cade0(&(*(State **)0x0380fff4)->periodic);
+    FUN_037cade0(&WL_WORK->alarm[0]);
     mul = TICKS_PER_MSEC_NUM;
     period = ((unsigned long long)ms * mul) >> 6;
     start = FUN_037caa3c() + period;
-    FUN_037cad6c(&(*(State **)0x0380fff4)->periodic, start, period, handler, 0);
+    FUN_037cad6c(&WL_WORK->alarm[0], start, period, handler, NULL);
 }

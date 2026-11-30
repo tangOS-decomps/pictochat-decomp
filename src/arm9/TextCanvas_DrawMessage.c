@@ -4,8 +4,7 @@
 #include "include/font_access.h"
 #include "include/text_canvas.h"
 #include "include/nitro/mi/memory.h"
-
-#define TEXT_COLOR_DEFAULT (-1)
+#include "include/text_sprite.h"
 
 int TextCanvas_DrawMessage(TextCanvas *canvas, void *messages, int id, int originX, int originY,
                  int width, int height, int charNo, int scrollX, int scrollY,

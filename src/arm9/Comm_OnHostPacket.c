@@ -1,10 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232ad10 name=Comm_OnHostPacket
 #include "include/comm_state.h"
 #include "include/nitro/mi/memory.h"
-
-#pragma thumb on
-
-void Comm_OnHostPeerTable(const void *data);
+#include "include/comm_link.h"
 
 void Comm_OnHostPacket(const WMPortRecvCallback *arg)
 {

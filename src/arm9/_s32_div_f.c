@@ -1,6 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02335e0c name=_s32_div_f
 // flags: -noThumb
 #include "include/nds/types.h"
+#include "include/os_message.h"
+#include "include/msl_runtime.h"
 // Compiler-runtime signed division primitive. It returns the quotient in r0
 // and the remainder in r1, so its two-result ABI cannot be represented in C.
 asm s32 _s32_div_f(s32 numerator, s32 denominator)

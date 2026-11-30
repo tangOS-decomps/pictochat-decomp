@@ -1,5 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x0233465c name=wcscat
-typedef unsigned short wchar_t;
+#include "include/msl_string.h"
 
 wchar_t *wcscat(wchar_t *dst, const wchar_t *src)
 {

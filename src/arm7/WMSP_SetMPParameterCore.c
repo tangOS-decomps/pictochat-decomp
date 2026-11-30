@@ -1,13 +1,12 @@
 // decomp: module=arm7 addr=0x022d6470 name=WMSP_SetMPParameterCore
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
+#include "include/os_wram_arm7.h"
 
 // Applies the fields of an MP parameter block that its mask selects and
 // returns the result code. Fields that must be set before MP starts are
 // dropped while MP is running. oldParam, when given, receives every field.
 
-extern int FUN_037cb520(void);
-extern void FUN_037cb534(int enabled);
 extern void FUN_022ce858(u16 size);
 extern void FUN_022ce884(u16 size);
 

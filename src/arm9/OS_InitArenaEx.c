@@ -2,6 +2,8 @@
 #include "include/os_arena.h"
 #include "include/os_protection_region.h"
 #include "include/nitro/os/arena.h"
+#include "include/nitro/os/protectionRegion.h"
+#include "include/nitro/os/system.h"
 
 #define HW_MAIN_MEM 0x02000000
 #define HW_C6_PR_4MB 0x2a

@@ -1,6 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232caa8 name=WMi_Initialize
 #pragma thumb on
 #include "include/wm_work.h"
+#include "include/nitro/wm/wm.h"
 
 int WMi_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo, u32 miscFlags)
 {

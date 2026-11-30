@@ -67,4 +67,7 @@ typedef struct {
 
 extern OamSystem G_0236c8a8;
 
+OamBuffer *Oam_GetSubBuffer(void);
+void Oam_GetObjDimensions(s32 objSize, int *width, int *height);
+
 #endif

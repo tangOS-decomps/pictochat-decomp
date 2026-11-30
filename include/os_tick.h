@@ -48,10 +48,6 @@ extern vu16 G_023c0adc;
 #define OSi_TimerReserved G_023c0adc
 #endif
 
-
-void OSi_UnsetTimerReserved(int timerNum);
-u16 OS_GetTickLo(void);
-
 #ifdef __cplusplus
 }
 #endif

@@ -42,6 +42,8 @@ typedef struct SNDWork {
 } SNDWork;
 #endif
 
+void SNDi_InitSharedWork(SNDSharedWork *work);
+
 #ifdef __cplusplus
 }
 #endif

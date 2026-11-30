@@ -1,12 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x0232bac4 name=CommPort_OnTransferDone
-#include "include/comm_state.h"
+#include "include/comm_link.h"
+#include "include/comm_port.h"
 
-#pragma thumb on
-
-u16 CommLink_GetAid(void);
-void CommPort_HostNextAnnounce(void);
-
-void CommPort_OnTransferDone(void *unused, const CommPortMsg *msg)
+void CommPort_OnTransferDone(const WMPortRecvCallback *arg, const CommPortMsg *msg)
 {
     if (G_023bd814.controlPending != 0) {
         G_023bd814.announceState = 3;
@@ -19,7 +15,7 @@ void CommPort_OnTransferDone(void *unused, const CommPortMsg *msg)
     }
     if (CommLink_GetAid() == 0 && G_023bd814.sending == 2) {
         G_023bd814.sending = 0;
-        G_023bd814.peer = 0xffff;
+        G_023bd814.peer = COMM_PEER_NONE;
     }
     CommPort_HostNextAnnounce();
 }

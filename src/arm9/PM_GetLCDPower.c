@@ -2,6 +2,7 @@
 // TRUE while the LCDs are powered (POWCNT bit 0).
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

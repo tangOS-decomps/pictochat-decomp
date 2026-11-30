@@ -7,15 +7,16 @@
 // one of the few pragmas mwccarm actually honours). Four natural loop
 // rewrites (unsigned index, while-form, explicit pointer arithmetic, named
 // byte temp) were tried first and none defeat the reduction.
-#pragma opt_strength_reduction off
-extern unsigned char G_023180dc[];
-extern int func_023018a0(unsigned int avg);
+#include "include/wm_sp_arm7.h"
 
-int WlRssi_GetAverage(void) {
+#pragma opt_strength_reduction off
+
+int WlRssi_GetAverage(void)
+{
     int i;
-    unsigned int sum = 0;
+    u32 sum = 0;
     for (i = 0; i < 0x20; i++) {
-        sum += G_023180dc[0x1554 + i];
+        sum += wmspW.rssiHistory[i];
     }
-    return func_023018a0(sum >> 5);
+    return FUN_023018a0(sum >> 5);
 }

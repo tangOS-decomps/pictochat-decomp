@@ -7,6 +7,8 @@
 
 #include "include/nds/types.h"
 #include "include/wm_work.h"
+#include "include/os_alloc.h"
+#include "include/os_message.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -29,6 +31,15 @@ extern "C" {
 #define WM_MP_PARAM_IGNORE_SIZE_PRECHECK_MODE 0x2000
 #define WM_MP_PARAM_MASK                0x3fff
 #define WM_MP_PARAM_MUST_SET_BEFORE_MP  0x2c00
+
+// One entry of WMArm7Buf.requestBuf: an API request block. Bit 15 of the id
+// word marks the slot free; FUN_022ce718 hands out a free one.
+#define WM_REQUEST_SLOT_NUM 32
+#define WM_REQUEST_SLOT_FREE 0x8000
+typedef struct WMRequestSlot {
+    u32 apiid;                      // 0x00
+    u32 arg[3];                     // 0x04
+} WMRequestSlot;
 
 typedef struct WMMPParam {
     u32 mask;                       /* 0x00 */
@@ -63,14 +74,43 @@ typedef struct WMSetMPParameterCallback {
     WMMPParam oldParam;             /* 0x08 */
 } WMSetMPParameterCallback;
 
-// The ARM7 WM library's own work area. Only the parts the matched code
-// reaches are modelled.
+// The block the ARM9 WM library sets aside for the ARM7 and hands over in the
+// Initialize/Enable request.
+typedef struct WMArm7Buf {
+    WMStatus *status;               // 0x000
+    u8 reserved_a[4];               // 0x004
+    u32 *fifo7to9;                  // 0x008: where replies to the ARM9 are built
+    u8 reserved_b[4];               // 0x00c
+    WMBssDesc connectPInfo;         // 0x010: the parent connected to
+    WMRequestSlot requestBuf[WM_REQUEST_SLOT_NUM];  // 0x0d0
+} WMArm7Buf;
+
+// The ARM7 WM library's own work area (wmspW). It is the last block of the
+// ARM7's main-memory BSS: it ends where SDK_MAIN_ARENA_LO starts. Fields past
+// 0x1000 are reached through a pool word of &wmspW + 0x1000, which is why the
+// ROM's literal pools hold 0x023190dc.
 typedef struct WMSPWork {
-    u8 unk_000[0x550];
-    WMStatus *status;               /* 0x550: the block shared with the ARM9 */
+    OSMessageQueue wlRequestQ;      // 0x0000: requests to the WL driver
+    u8 unk_0020[8];
+    OSMessageQueue wlIndicationQ;   // 0x0028
+    u8 unk_0048[0x10];
+    OSMessageQueue wlConfirmQ;      // 0x0058: the WL driver's answers
+    u8 unk_0078[0x10];
+    OSMessageQueue requestQ;        // 0x0088: API requests from the ARM9
+    u8 unk_00a8[0x149c];            // threads, stacks, message buffers
+    OSArenaId arenaId;              // 0x1544: heap the WL messages come from
+    OSHeapHandle heapHandle;        // 0x1548
+    WMArm7Buf *wm7buf;              // 0x154c
+    WMStatus *status;               // 0x1550: the block shared with the ARM9
+    u8 rssiHistory[32];             // 0x1554: last RSSI samples, a ring
+    u32 rssiIndex;                  // 0x1574: next ring slot
+    // Thread priorities while MP runs and otherwise: [0] the thread at
+    // 0x03807134, [1] the WL thread, [2] the thread at 0x03807090.
+    u32 mpPriority[3];              // 0x1578
+    u32 normalPriority[3];          // 0x1584
 } WMSPWork;
 
-int WMSP_CancelVAlarm(void);
+void WMSP_CancelVAlarm(void);
 void WMSP_CleanSendQueue(u16 aidBitmap);
 int WMSP_FlushSendQueue(int timeout, u16 pollBitmap);
 int WMSP_PutSendQueue(u32 childBitmap, int priority, u16 port, u32 destBitmap,

@@ -16,7 +16,6 @@
 #define BG_VOFS_MASK        0x01ff0000
 
 int ChatLog_IndexToPosition(int index);
-int ChatLog_PrevIndex(int index);
 
 void ChatLog_LoadVisibleRows(void)
 {
@@ -43,4 +42,3 @@ void ChatLog_LoadVisibleRows(void)
     REG_BG1OFS = ((fine + 4) << 16) & BG_VOFS_MASK;
     REG_BG2OFS = (fine << 16) & BG_VOFS_MASK;
 }
-

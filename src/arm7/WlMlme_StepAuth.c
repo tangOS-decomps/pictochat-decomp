@@ -11,6 +11,7 @@
 // The channel array lives at +4 with a 0x400 stride, which is why the state
 // halfword is reached as (root + 0x400)[4] while the channel pointer itself is
 // built as (root + 4) + 0x400.
+#include "include/os_wram_arm7.h"
 
 typedef struct Blk {
     char pad00[0x10];
@@ -53,7 +54,6 @@ extern void WlTx_ResetQueue(int chan);
 extern void FUN_022dec8c(int chan);
 extern void WlTx_FlushList(int chan, int flag);
 extern void WlTask_CompleteRequest(void);
-extern void func_037c5628(int a, int b);
 
 void WlMlme_StepAuth(void)
 {
@@ -68,7 +68,7 @@ void WlMlme_StepAuth(void)
         if (d == 0) {
             c->slot->f04 = 8;
             c->state = 0x35;
-            func_037c5628(2, 2);
+            FUN_037c5628(2, 2);
         } else {
             d->f2c = c->blk->f16;
             d->f2e = 1;

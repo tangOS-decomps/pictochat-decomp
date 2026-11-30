@@ -1,16 +1,16 @@
 // decomp: module=arm7 addr=0x022d8d6c name=WlMem_ReadByte
 // flags: -noThumb
+#include "include/wl_work_arm7.h"
 
-typedef unsigned int uint;
-typedef unsigned short ushort;
-
-uint WlMem_ReadByte(ushort *param_1)
+// Reads one byte from WL MAC memory, which only takes halfword reads: an odd
+// address reads the halfword below it and keeps the high byte.
+u32 WlMem_ReadByte(const void *addr)
 {
-    unsigned char uVar1;
-    if ((uint)param_1 & 1) {
-        uVar1 = *(ushort *)((int)param_1 - 1) >> 8;
+    u8 value;
+    if ((u32)addr & 1) {
+        value = *(const u16 *)((u32)addr - 1) >> 8;
     } else {
-        uVar1 = *param_1;
+        value = *(const u16 *)addr;
     }
-    return uVar1 & 0xff;
+    return value & 0xff;
 }

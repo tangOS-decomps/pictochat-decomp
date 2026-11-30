@@ -1,10 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232234c name=ButtonBar_Update
 #pragma optimize_for_size on
 #include "include/button_bar.h"
+#include "include/text_sprite.h"
 
 extern const HitBoxTable G_0233b4b0;
-
-extern void TextSprite_SetString(TextSprite *sprite, void *messages, int stringId);
 
 void ButtonBar_Update(void)
 {

@@ -1,21 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x023323c4 name=CARDi_NotifyEvent
-#include "include/nds/types.h"
+#include "include/card_common.h"
 #include "include/nitro/os/interrupt.h"
-
-#ifndef NULL
-#define NULL 0
-#endif
-
-typedef void (*CARDEventFunction)(void *userdata, u32 event, void *arg);
-
-typedef struct CARDEventListener {
-    struct CARDEventListener *next;     // 0x00
-    void *userdata;                     // 0x04
-    CARDEventFunction callback;         // 0x08
-} CARDEventListener;
-
-extern CARDEventListener *G_023c10c0;
-#define CARDi_EventListeners G_023c10c0
+#include "include/card_pullout.h"
+#include "include/nitro/card/card.h"
 
 // Tells every registered listener about a card event. A listener may remove
 // itself from the list from inside its callback.

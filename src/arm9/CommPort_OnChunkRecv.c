@@ -1,20 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232bb9c name=CommPort_OnChunkRecv
-#include "include/comm_state.h"
+#include "include/comm_ring.h"
+#include "include/comm_link.h"
+#include "include/comm_send_queue.h"
+#include "include/comm_port.h"
 #include "include/nitro/mi/memory.h"
-
-#pragma thumb on
-
-#define COMM_PORT_RELAY     14
-#define COMM_AID_ALL        0xffff
-#define COMM_PEER_NONE      0xffff
-
-u16 CommLink_GetAid(void);
-void CommSendQueue_Add(int port, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
-void CommPort_OnSendDone(void *arg);
-BOOL CommRing_Push(CommRing *ring, const void *src, u32 size);
-void Comm_DropLink(void);
-void Comm_SetState(int state);
-void CommPort_SendDone(int unk);
 
 void CommPort_OnChunkRecv(const WMPortRecvCallback *arg)
 {
@@ -34,7 +23,7 @@ void CommPort_OnChunkRecv(const WMPortRecvCallback *arg)
         if (G_023bd814.relayBusy == 0) {
             G_023bd814.relayBusy = 1;
             MI_CpuCopy8(arg->data, G_023bd814.buf_10, arg->length);
-            CommSendQueue_Add(COMM_PORT_RELAY, G_023bd814.buf_10, arg->length, COMM_AID_ALL, CommPort_OnSendDone);
+            CommSendQueue_Add(COMM_PORT_DATA, G_023bd814.buf_10, arg->length, COMM_AID_ALL, CommPort_OnSendDone);
             return;
         }
         if (!CommRing_Push(&G_023bd854, arg->data, arg->length)) {

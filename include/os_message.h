@@ -24,12 +24,8 @@ typedef struct OSMessageQueue {
 #define OS_MESSAGE_NOBLOCK 0
 #define OS_MESSAGE_BLOCK 1
 
-s32 _s32_div_f(s32 a, s32 b);   // returns the remainder in r1
-
-
 #ifdef __cplusplus
 }
 #endif
-
 
 #endif // OS_MESSAGE_H

@@ -1,10 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232acd8 name=Comm_OnDisconnected
-#include "include/comm_state.h"
-
-#pragma thumb on
-
-void CommPort_Reset(void);
-void FUN_0232a648(u16 aid, const u8 *macAddress);
+#include "include/comm_port.h"
+#include "include/comm_link.h"
 
 void Comm_OnDisconnected(const WMStartConnectCallback *cb)
 {

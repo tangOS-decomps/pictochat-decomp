@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022d7e6c name=WlParam_SetLifeTime
 // flags: -O4,s -noThumb
 #include "include/nds/types.h"
+#include "include/os_wram_arm7.h"
 
 // Sets the requested rate: 0xffff means "unlimited" and is stored verbatim,
 // otherwise the rate is scaled by the per-unit cost and the resulting budget is
@@ -24,8 +25,6 @@ typedef struct State {
     char pad2[0x344 - 0x33a];
     Rate rate;
 } State;
-
-extern unsigned int FUN_037c8a00(unsigned int, unsigned int);
 
 int WlParam_SetLifeTime(int v) {
     State *s = *(State **)0x0380fff4;

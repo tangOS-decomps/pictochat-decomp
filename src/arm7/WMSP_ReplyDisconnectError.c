@@ -1,6 +1,5 @@
 // decomp: module=arm7 addr=0x022d2b9c name=WMSP_ReplyDisconnectError
-extern unsigned short *FUN_037d14bc(void);
-extern void FUN_037d1464(void);
+#include "include/os_wram_arm7.h"
 
 void WMSP_ReplyDisconnectError(unsigned short a, unsigned short b, unsigned short c, unsigned short d)
 {
@@ -11,5 +10,5 @@ void WMSP_ReplyDisconnectError(unsigned short a, unsigned short b, unsigned shor
     p[3] = b;
     p[4] = c;
     p[5] = d;
-    FUN_037d1464();
+    FUN_037d1464(p);
 }

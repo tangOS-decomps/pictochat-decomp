@@ -2,7 +2,8 @@
 // flags: -O4,s -noThumb
 // Shuts the wireless block down: clears the busy flag, stops the hardware,
 // masks the WiFi power register and frees the pending transfer handle.
-extern void FUN_037c8430(void);
+#include "include/os_wram_arm7.h"
+
 extern void WlTx_CancelAid(int handle);
 extern void FUN_022d9c60(int handle, int reason);
 

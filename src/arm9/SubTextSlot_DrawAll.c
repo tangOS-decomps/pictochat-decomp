@@ -2,6 +2,7 @@
 #include "include/name_tag_cache.h"
 #include "include/oam_buffer.h"
 #include "include/sprite_anim.h"
+#include "include/text_sprite.h"
 
 #pragma thumb on
 #pragma optimize_for_size on
@@ -11,13 +12,6 @@
 #define FRAME_CELL_MIDDLE   0x16
 #define FRAME_CELL_BOTTOM   0x17
 #define FRAME_PALETTE_BASE  8
-
-extern u8 G_0235ed70[];
-extern SpriteAnim G_0233b5cc;
-
-extern void FUN_023210c8(TextSprite *sprite, int x, int y, int priority, int objMode);
-extern OamBuffer *Oam_GetSubBuffer(void);
-extern void OamBuffer_AddSpriteAtWithPalette(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y, int palette);
 
 void SubTextSlot_DrawAll(void)
 {

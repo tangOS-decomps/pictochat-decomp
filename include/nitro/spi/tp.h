@@ -17,6 +17,8 @@ void TP_RequestSamplingAsync(void);
 void TP_SetCalibrateParam(const TPCalibrateParam *param);
 u32 TP_WaitRawResult(TPData *result);
 
+void TP_WaitBusy(u32 command_flgs);
+
 #ifdef __cplusplus
 }
 #endif

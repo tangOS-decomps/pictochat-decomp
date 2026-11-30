@@ -29,4 +29,6 @@ extern u8 G_0233ff64[];                         /* the SDAT it is opened on, emb
 
 void Sound_PlaySeq(int seq);
 
+void Sound_Main(void);
+
 #endif

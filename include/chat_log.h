@@ -42,4 +42,8 @@ void ChatLog_CursorDown(void);
 void ChatLog_ScrollUp(void);
 void ChatLog_ScrollDown(void);
 
+int ChatLog_NextIndex(int index);
+int ChatLog_PrevIndex(int index);
+void ChatLog_LoadVisibleRows(void);
+
 #endif

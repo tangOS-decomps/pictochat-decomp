@@ -7,8 +7,7 @@
 // unmasks IRQ source 4.
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/valarm.h"
-
-extern void FUN_037fe5c8(void);   // OSi_VAlarmHandler (WRAM copy)
+#include "include/os_wram_arm7.h"
 
 void OSi_SetVCountTimer(OSVAlarm *alarm)
 {

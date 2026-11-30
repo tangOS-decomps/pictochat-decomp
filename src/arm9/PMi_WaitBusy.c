@@ -4,6 +4,7 @@
 
 #include "include/pm.h"
 #include "include/nitro/pxi/fifo.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

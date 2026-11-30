@@ -27,10 +27,6 @@ extern OSConsoleStatics G_02369e00;
 // Device type bits, indexed by what OS_GetBootType reports.
 extern u32 G_0233a140[];
 
-
-u32 OS_GetConsoleType(void);
-u32 OSi_DetectDeviceType(void);
-
 #ifdef __cplusplus
 }
 #endif

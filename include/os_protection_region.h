@@ -18,16 +18,6 @@ extern "C" {
 extern void (*G_02369e08[8])(u32 param);
 #define OSi_SetPRParamTable G_02369e08
 
-void OS_EnableICacheForProtectionRegion(u32 flags);
-void OS_DisableICacheForProtectionRegion(u32 flags);
-void OS_EnableDCacheForProtectionRegion(u32 flags);
-void OS_DisableDCacheForProtectionRegion(u32 flags);
-void OS_SetDPermissionsForProtectionRegion(u32 clearBits, u32 setBits);
-void OS_EnableWriteBufferForProtectionRegion(u32 flags);
-void OS_DisableWriteBufferForProtectionRegion(u32 flags);
-void OS_SetProtectionRegionParam(int regionNo, u32 param);
-void OS_SetProtectionRegionEx(int regionNo, u32 address, u32 sizeDef);
-
 #ifdef __cplusplus
 }
 #endif

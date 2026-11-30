@@ -6,8 +6,7 @@
 
 #include "include/nitro/os/context.h"
 #include "include/nitro/os/thread.h"
-
-extern void FUN_037fcc54(void *arg);
+#include "include/os_wram_arm7.h"
 
 void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg)
 {

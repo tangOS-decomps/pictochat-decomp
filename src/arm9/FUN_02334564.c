@@ -1,8 +1,11 @@
 // decomp: module=unk_autoload_0 addr=0x02334564 name=FUN_02334564
-#pragma thumb on
-extern void FUN_02334528(int, int, int, void *);
+#include "include/msl_printf.h"
 
-void FUN_02334564(int a, int b, ...)
+/* sprintf: vsnprintf with no length limit. */
+int FUN_02334564(char *s, const char *format, ...)
 {
-    FUN_02334528(a, -1, b, (char *)(((int)&b) & ~3) + 4);
+    va_list args;
+
+    va_start(args, format);
+    return FUN_02334528(s, -1, format, args);
 }

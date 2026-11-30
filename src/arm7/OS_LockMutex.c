@@ -5,8 +5,6 @@
 #include "include/nitro/os/system.h"
 #include "include/nitro/os/thread.h"
 
-extern OSThreadInfo G_03804f84;
-
 void OS_LockMutex(OSMutex *mutex)
 {
     int enabled = OS_DisableInterrupts();

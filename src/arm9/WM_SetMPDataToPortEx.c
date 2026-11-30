@@ -18,7 +18,7 @@ int WM_SetMPDataToPortEx(WMCallbackFunc callback, void *arg, const u16 *sendData
     if (status->aid == 0) {
         DC_InvalidateRange(&status->child_bitmap, 2);
         childBitmap = status->child_bitmap;
-        DC_InvalidateRange(&status->unk_086, 2);
+        DC_InvalidateRange(&status->mp_readyBitmap, 2);
     }
     if (sendData == NULL)
         return WM_ERRCODE_INVALID_PARAM;

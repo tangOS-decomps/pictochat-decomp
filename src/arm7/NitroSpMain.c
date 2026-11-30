@@ -15,6 +15,8 @@
 #include "include/nitro/os/systemCall.h"
 #include "include/nitro/pxi/fifo.h"
 #include "include/nitro/snd/snd.h"
+#include "include/os_arena.h"
+#include "include/os_wram_arm7.h"
 
 #define REG_DISPSTAT    (*(volatile unsigned short *)0x04000004)
 #define REG_IME         (*(volatile unsigned short *)0x04000208)
@@ -37,13 +39,12 @@ typedef struct RomHeaderBuf {
     unsigned short unk20;
 } RomHeaderBuf;
 
-extern unsigned char G_03807258[];
-extern unsigned char G_0380f600[];
+extern char G_0380f600[];
 /* The ROM holds two separate pool words for this buffer, so the copy
    destination and the header read go through two names. */
 extern unsigned char D_03804a20[0x2c];
 extern RomHeaderBuf G_03804a20;
-extern unsigned char G_03804a48[];
+extern OSThread G_03804a48;               // the ROM-header load thread
 extern unsigned long long G_03804aec[0x80];
 
 extern void FUN_022c08c0(Settings *s);
@@ -70,13 +71,11 @@ extern void PAD_InitXYButton(void);
 extern void FUN_022c09c4(int id);
 extern void FUN_022ca0ec(int n);
 extern int FUN_022c09d4(void);
-extern void FUN_022c09e0(void *thread, void (*proc)(void *), void *arg, void *stack, unsigned int size, unsigned int prio);
 extern void Main_GetBootProcs(void);
 extern void FUN_022c09ec(unsigned int mask, void (*fn)(void));
 extern void FUN_022c09f8(unsigned int mask);
 extern void FUN_022c0a04(void);
 extern void FUN_022c0a10(int heap);
-extern void FUN_022c0a20(void *thread);
 extern void Main_SetSyncFlags(unsigned int bits);
 extern void FUN_022c0a2c(int clear, unsigned int mask);
 extern unsigned int Main_GetBootState(void);
@@ -87,10 +86,6 @@ extern void FUN_022c0a44(void);
 /* Callbacks are passed by their WRAM run addresses (this block runs at
    0x037f8000): Main_OnResetRequest, Main_OnPxiCommand, Main_VBlankIntr and
    Main_RomLoadThread. */
-extern void FUN_037f8580(void);
-extern void FUN_037f8540(PXIFifoTag tag, u32 data, BOOL err);
-extern void FUN_037f858c(void);
-extern void FUN_037f85b4(void *arg);
 
 void NitroSpMain(void)
 {
@@ -102,7 +97,7 @@ void NitroSpMain(void)
     unsigned int zero1;
     Settings saved;
     Settings settings;
-    unsigned char *arenaLo;
+    char *arenaLo;
     void *arenaHi;
     int heap;
     unsigned int clearCtrl;
@@ -146,7 +141,7 @@ void NitroSpMain(void)
     FUN_022ca0ec(2);
     SP_MAIN_WORK->cardLockId = FUN_022c09d4();
     PXI_SetFifoRecvCallback(2, FUN_037f8540);
-    FUN_022c09e0(G_03804a48, FUN_037f85b4, 0, G_03804aec + 0x80, 0x400, 14);
+    FUN_022c09e0(&G_03804a48, FUN_037f85b4, 0, G_03804aec + 0x80, 0x400, 14);
     Main_GetBootProcs();
     FUN_022c09ec(0x80000, SP_MAIN_WORK->irqHandler);
     FUN_022c09ec(1, FUN_037f858c);
@@ -165,7 +160,7 @@ void NitroSpMain(void)
     SP_MAIN_WORK->romSize = 0x2c;
     SP_MAIN_WORK->romSizeMax = 0x2c;
     SP_MAIN_WORK->busy = 1;
-    FUN_022c0a20(G_03804a48);
+    FUN_022c0a20(&G_03804a48);
     while (SP_MAIN_WORK->busy != 0)
         SVC_Halt();
     SP_BOOT_INFO->unk08 = G_03804a20.unk20 << 3;

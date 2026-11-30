@@ -1,38 +1,36 @@
 // decomp: module=arm7 addr=0x022ce5f0 name=WlRssi_ToLinkLevel
 // flags: -O4,s -noThumb
+#include "include/wm_sp_arm7.h"
 
-// Buckets a raw index into one of four bands.  The band widths depend on the
-// byte at +0x53 of the object hanging off 0x023190dc+0x54c: mode 8 uses the
-// wide bands (0x16 / 0x1c / 0x22), everything else the narrow ones (8 / 0xe /
-// 0x14).  Every arm returns through r0 in place, which is what gives the ROM
-// its chain of movlo/bxlo pairs.
+// Buckets an RSSI value into link level 0-3. The band widths depend on the
+// platform byte of the parent we are connected to: 8 uses the wide bands
+// (0x16 / 0x1c / 0x22), everything else the narrow ones (8 / 0xe / 0x14).
+// Every arm returns through r0 in place, which is what gives the ROM its
+// chain of movlo/bxlo pairs.
 // NOTE: verify with --size 0x68, not funcs.json's 0x64 - the stated size
 // excludes this function's own trailing pool word.
-
-extern unsigned char *G_023190dc[];
-
-unsigned int WlRssi_ToLinkLevel(unsigned int n)
+u32 WlRssi_ToLinkLevel(u32 rssi)
 {
-    if (G_023190dc[0x153][0x53] == 8) {
-        if (n < 0x16) {
+    if (wmspW.wm7buf->connectPInfo.gameInfo.platform == 8) {
+        if (rssi < 0x16) {
             return 0;
         }
-        if (n < 0x1c) {
+        if (rssi < 0x1c) {
             return 1;
         }
-        if (n < 0x22) {
+        if (rssi < 0x22) {
             return 2;
         }
         return 3;
     }
 
-    if (n < 8) {
+    if (rssi < 8) {
         return 0;
     }
-    if (n < 0xe) {
+    if (rssi < 0xe) {
         return 1;
     }
-    if (n < 0x14) {
+    if (rssi < 0x14) {
         return 2;
     }
     return 3;

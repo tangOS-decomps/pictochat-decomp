@@ -1,8 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232aa0c name=CommLink_ClearPeerTable
-#include "include/comm_state.h"
+#include "include/comm_link.h"
 #include "include/nitro/mi/memory.h"
-
-#pragma thumb on
 
 void CommLink_ClearPeerTable(void)
 {

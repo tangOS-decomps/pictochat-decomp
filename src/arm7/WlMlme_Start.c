@@ -7,6 +7,7 @@
 // that the configuration CRC is good (error 0xe otherwise), then programs
 // everything through the WlParam setters. Mode 0 uses the fixed BSSID at
 // 0x023165dc, mode 1 the station's own MAC address.
+#include "include/os_wram_arm7.h"
 
 typedef struct Req {
     char pad0[0x10];
@@ -58,7 +59,6 @@ extern int WlParam_SetDtimPeriod(unsigned short period);
 extern int WlHw_SetChannel(unsigned short channel, int fromCache);
 extern int WlParam_SetRateSet(unsigned short *rateSet);
 extern int WlParam_SetGameInfo(unsigned short length, const void *data);
-extern void FUN_037c5e70(void);
 
 int WlMlme_Start(Req *req, Rep *rep)
 {

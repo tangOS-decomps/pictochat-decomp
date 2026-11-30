@@ -1,8 +1,8 @@
 // decomp: module=arm7 addr=0x022df6c0 name=FUN_022df6c0
 // flags: -noThumb -O4,s
+#include "include/os_wram_arm7.h"
 
 extern void *G_0380fff4;
-extern void *FUN_037c58fc(void *dst, int n);
 extern void WlWork_RaiseError(int n);
 extern void WlTx_InitFrameHeader(void *dst, int a0);
 

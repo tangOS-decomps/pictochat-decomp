@@ -2,6 +2,7 @@
 #pragma optimize_for_size on
 #include "include/game_common.h"
 #include "include/nitro/os/cache.h"
+#include "include/keyboard.h"
 
 #define KEYBOARD_OBJ_DATA_SIZE 0x2280
 

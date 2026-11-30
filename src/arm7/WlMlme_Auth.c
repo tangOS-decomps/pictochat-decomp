@@ -6,6 +6,7 @@
 // raises command 0x30, copies the request's +0x10 block into the reply at +8,
 // and kicks the worker.  Returns an error code (0xb wrong state, 1 not ready,
 // 5 bad parameters) or 0x80 on success.
+#include "include/os_wram_arm7.h"
 
 typedef struct Req {
     char pad0[0x10];
@@ -46,7 +47,6 @@ typedef struct Base {
 
 extern Base *G_0380fff4;
 
-extern void func_037c62c0(int n);
 extern void WlMem_CopyMac(void *dst, void *src);
 extern void WlMlme_StepAuth(void);
 
@@ -76,7 +76,7 @@ int WlMlme_Auth(Req *req, Rep *rep)
         return 5;
     }
 
-    func_037c62c0(0x20);
+    FUN_037c62c0(0x20);
     cmd->req = req;
     cmd->rep = rep;
     cmd->cmd = 0x30;

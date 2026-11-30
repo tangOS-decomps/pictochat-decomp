@@ -57,6 +57,10 @@ void SND_SetTrackAllocatableChannel(int playerNo, u32 trackBitMask, u32 chBitMas
 void SND_InvalidateBank(const void *start, const void *end);
 void SND_InvalidateWave(const void *start, const void *end);
 
+// snd_util.c
+#define SND_VOLUME_DB_MIN (-723)
+u16 SND_CalcChannelVolume(int decibel);     // shift << 8 | volume
+
 #ifdef SDK_ARM9
 void SND_Init(void);
 
@@ -96,10 +100,6 @@ void SND_SetChannelVolume(u32 chBitMask, int volume, int shift);
 u32 SND_GetPlayerStatus(void);
 u32 SND_GetChannelStatus(void);
 
-// snd_util.c
-#define SND_VOLUME_DB_MIN (-723)
-u16 SND_CalcChannelVolume(int decibel);     // shift << 8 | volume
-
 static inline s16 SND_CalcDecibelSquare(int scale)
 {
     return SNDi_DecibelSquareTable[scale];
@@ -136,6 +136,7 @@ void SND_SetupChannelPsg(int chNo, int duty, int volume, int shift, int timer, i
 void SND_SetupChannelPcm(int chNo, const void *dataAddr, int format, int loop, int loopStart,
                          int loopLen, int volume, int shift, int timer, int pan);
 void SND_StopChannel(int chNo, u32 flags);
+int SND_CalcSurroundDecay(int volume, int pan);    // CalcSurroundDecay (static in the SDK)
 
 // exchannel.c and lfo.c
 void SND_ExChannelInit(void);

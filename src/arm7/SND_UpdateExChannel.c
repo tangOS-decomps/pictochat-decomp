@@ -16,7 +16,7 @@ void SND_UpdateExChannel(void)
     int ch;
 
     for (ch = 0; ch < 16; ch++) {
-        chp = &G_0380583c[ch];
+        chp = &SNDi_Work.channel[ch];
 
         if (chp->syncFlag == 0)
             continue;
@@ -47,7 +47,7 @@ void SND_UpdateExChannel(void)
         }
     }
     for (ch = 0; ch < 16; ch++) {
-        chp = &G_0380583c[ch];
+        chp = &SNDi_Work.channel[ch];
 
         if (chp->syncFlag) {
             if (chp->syncFlag & 1)

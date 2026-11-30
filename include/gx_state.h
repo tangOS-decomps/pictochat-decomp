@@ -70,8 +70,6 @@ extern u16 G_023c1912;
 extern u32 G_0236a17c;
 #define GXi_DmaId G_0236a17c
 
-void GX_InitGXState(void);
-
 #ifdef __cplusplus
 }
 #endif

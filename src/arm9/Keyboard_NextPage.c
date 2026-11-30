@@ -12,7 +12,7 @@ void Keyboard_NextPage(void)
         { KEYBOARD_PAGE_2, KEYBOARD_PAGE_3, KEYBOARD_PAGE_1, KEYBOARD_PAGE_4, KEYBOARD_PAGE_0 },
     };
 
-    if (OWNER_CONFIG->language == LANGUAGE_JAPANESE)
+    if (USER_INFO_FLAGS->language == LANGUAGE_JAPANESE)
         Keyboard_LoadPage(nextPage[0][G_0238ef0c.panel.page]);
     else
         Keyboard_LoadPage(nextPage[1][G_0238ef0c.panel.page]);

@@ -1,19 +1,11 @@
 // decomp: module=unk_autoload_0 addr=0x0232b270 name=Comm_ReopenRoom
-#include "include/comm_state.h"
+#include "include/comm_channel.h"
+#include "include/comm_link.h"
 #include "include/nitro/os/alarm.h"
-
-#pragma thumb on
 
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
 #define OS_MilliSecondsToTicks(ms) (((u64)(ms) * 33514) / 64)
-
-void Comm_ClearBusy(void);
-void Comm_SetState(int state);
-int CommLink_GetMacRank(void);
-void CommLink_OnRejoinAlarm(void *arg);
-u8 CommChannels_GetRoom(void);
-BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
 
 void Comm_ReopenRoom(void *arg)
 {

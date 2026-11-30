@@ -3,6 +3,7 @@
 // hands it the wake-up trigger and key pattern.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

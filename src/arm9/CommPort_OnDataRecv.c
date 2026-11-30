@@ -1,15 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232bccc name=CommPort_OnDataRecv
-#include "include/comm_state.h"
-
-#pragma thumb on
+#include "include/comm_port.h"
 
 #define COMM_IND_CONNECTED    7
 #define COMM_IND_DISCONNECTED 9
 #define COMM_IND_PORT_RECV    0x15
-
-BOOL Comm_HandleRequest(void);
-void CommPort_OnChunkRecv(const WMPortRecvCallback *arg);
-void CommPort_OnPeerLeft(const WMPortRecvCallback *arg);
 
 void CommPort_OnDataRecv(void *arg)
 {

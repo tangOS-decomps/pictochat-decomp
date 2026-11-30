@@ -1,47 +1,46 @@
 // decomp: module=arm7 addr=0x022d3b3c name=WMSP_GetWirelessCounter
 // flags: -O4,s -noThumb
+#include "include/wm_sp_arm7.h"
+#include "include/wl_request_arm7.h"
 
-typedef struct Src {
-    unsigned char pad0[4];
-    unsigned short stat;      /* +0x04 */
-    unsigned short pad1;
-    unsigned char body[0xb4]; /* +0x08 */
-} Src;
+// The confirm of WL request 0x0307: the 0xb4 bytes of counters follow the
+// header.
+typedef struct WlCounterConfirm {
+    WlConfirm hdr;                  // 0x00
+    u16 pad;                        // 0x06
+    u8 counter[0xb4];               // 0x08
+} WlCounterConfirm;
 
-typedef struct Pkt {
-    unsigned short kind;      /* +0x00 */
-    unsigned short ok;        /* +0x02 */
-    unsigned short code;      /* +0x04 */
-    unsigned short err;       /* +0x06 */
-    unsigned char body[0xb4]; /* +0x08 */
-} Pkt;
-
-extern Src *FUN_022d0948(void *work);
-extern Pkt *FUN_037d14bc(void);
-extern void FUN_037d1464(Pkt *);
-extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
+// The reply to the ARM9 carries the same block.
+typedef struct WMCounterReply {
+    u16 apiid;                      // 0x00
+    u16 errcode;                    // 0x02
+    u16 wlCmdID;                    // 0x04
+    u16 wlResult;                   // 0x06
+    u8 counter[0xb4];               // 0x08
+} WMCounterReply;
 
 void WMSP_GetWirelessCounter(void)
 {
-    unsigned short stat;
-    Src *src;
-    unsigned char work[0x200];
+    u16 result;
+    WlCounterConfirm *cf;
+    u8 buf[0x200];
 
-    src = FUN_022d0948(work);
-    stat = src->stat;
+    cf = (WlCounterConfirm *)FUN_022d0948((WlRequest *)buf);
+    result = cf->hdr.resultCode;
 
-    if (stat != 0) {
-        Pkt *p = FUN_037d14bc();
-        p->kind = 0x20;
-        p->ok = 1;
-        p->code = 0x307;
-        p->err = stat;
+    if (result != 0) {
+        WMCounterReply *p = FUN_037d14bc();
+        p->apiid = 0x20;
+        p->errcode = 1;
+        p->wlCmdID = 0x307;
+        p->wlResult = result;
         FUN_037d1464(p);
     } else {
-        Pkt *p = FUN_037d14bc();
-        p->kind = 0x20;
-        p->ok = 0;
-        FUN_037cb78c(src->body, p->body, 0xb4);
+        WMCounterReply *p = FUN_037d14bc();
+        p->apiid = 0x20;
+        p->errcode = 0;
+        FUN_037cb78c(cf->counter, p->counter, 0xb4);
         FUN_037d1464(p);
     }
 }

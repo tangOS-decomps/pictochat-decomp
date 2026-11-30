@@ -1,9 +1,11 @@
 // decomp: module=unk_autoload_0 addr=0x02329338 name=ChatComm_SendProfile
 #include "include/owner_info.h"
+#include "include/comm_port.h"
+#include "include/comm_queue.h"
 #include "include/nitro/mi/memory.h"
 #include "include/nitro/os/cache.h"
+#include "include/msl_string.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
 
 typedef struct {
@@ -12,7 +14,6 @@ typedef struct {
 } OwnerBirthday;
 
 #define OWNER_BIRTHDAY ((const OwnerBirthday *)0x02fffc83)
-#define COMM_BUFFER_SIZE 0x4000
 #define PACKET_PROFILE 3
 
 /* What a console sends about its owner when it enters or leaves a room. */
@@ -27,23 +28,13 @@ typedef struct {
     u8 birthDay;            /* 0x53 */
 } ProfilePacket;
 
-extern u8 G_023a1500[COMM_BUFFER_SIZE];   /* the outgoing packet buffer */
-
-BOOL CommPort_CanSend(void);
-const u8 *Comm_GetMacAddress(void);
-BOOL CommPort_Send(const void *data, u32 size);
-void wcsncpy(u16 *dest, const u16 *src, u32 length);
-u16 *Owner_LoadNickname(void);
-u16 *Owner_LoadComment(void);
-int Owner_GetFavoriteColor(void);
-
 BOOL ChatComm_SendProfile(BOOL leaving)
 {
     ProfilePacket *packet;
 
     if (CommPort_CanSend()) {
         packet = (ProfilePacket *)G_023a1500;
-        MIi_CpuClearFast(0, packet, COMM_BUFFER_SIZE);
+        MIi_CpuClearFast(0, packet, COMM_PACKET_BUFFER_SIZE);
         MI_CpuCopy8(Comm_GetMacAddress(), packet->macAddress, sizeof(packet->macAddress));
         packet->type = PACKET_PROFILE;
         if (leaving) {
@@ -56,11 +47,10 @@ BOOL ChatComm_SendProfile(BOOL leaving)
         packet->color = Owner_GetFavoriteColor();
         packet->birthMonth = OWNER_BIRTHDAY->month;
         packet->birthDay = OWNER_BIRTHDAY->day;
-        DC_StoreRange(packet, COMM_BUFFER_SIZE);
+        DC_StoreRange(packet, COMM_PACKET_BUFFER_SIZE);
         if (CommPort_Send(packet, sizeof(ProfilePacket))) {
             return TRUE;
         }
     }
     return FALSE;
 }
-

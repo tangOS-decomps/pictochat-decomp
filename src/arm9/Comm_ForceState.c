@@ -1,5 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x02329bf0 name=Comm_ForceState
+#include "include/comm_state.h"
 
-#pragma thumb on
-extern int G_023bd5e0[];
-void Comm_ForceState(int a) { if (G_023bd5e0[5] != 14) G_023bd5e0[5] = a; }
+/* Like Comm_SetState, but replaces any state other than 14. */
+void Comm_ForceState(int state)
+{
+    if (G_023bd5e0.state != 14) {
+        G_023bd5e0.state = state;
+    }
+}

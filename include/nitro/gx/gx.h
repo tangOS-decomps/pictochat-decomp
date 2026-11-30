@@ -13,6 +13,8 @@ void GX_Init(void);
 s32 GX_VBlankIntr(BOOL enable);
 void GX_DispOff(void);
 
+void GX_InitGXState(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -2,6 +2,7 @@
 #include "include/ctrdg_common.h"
 #include "include/nitro/ctrdg/ctrdg.h"
 #include "include/nitro/os/system.h"
+#include "include/ctrdg_pxi.h"
 
 #define CTRDG_PXI_COMMAND_TERMINATE 2
 

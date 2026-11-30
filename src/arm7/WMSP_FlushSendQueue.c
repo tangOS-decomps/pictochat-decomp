@@ -1,20 +1,13 @@
 // decomp: module=arm7 addr=0x022d5540 name=WMSP_FlushSendQueue
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
+#include "include/os_wram_arm7.h"
 
 // After an MP exchange: folds the bits each queued port send reached into its
 // sent bitmap (unless the exchange timed out), drops children that left, and
 // then either keeps the entry for another try (moved to the ready queue) or
 // finishes it with a PORT_SEND callback and frees it. Returns whether anything
 // was kept. Only runs in the MP parent and child states.
-
-extern WMPortSendCallback *func_037d14bc(void);
-extern void func_037d1464(WMPortSendCallback *msg);
-extern void FUN_037ca044(OSMutex *mutex);
-extern void FUN_037ca0c8(OSMutex *mutex);
-
-extern int FUN_037cb520(void);
-extern void FUN_037cb534(int enabled);
 
 int WMSP_FlushSendQueue(int timeout, u16 pollBitmap)
 {
@@ -90,7 +83,7 @@ int WMSP_FlushSendQueue(int timeout, u16 pollBitmap)
                 }
                 lastKept = index;
             } else {
-                cb = func_037d14bc();
+                cb = FUN_037d14bc();
                 cb->apiid = 0x81;
                 cb->errcode = (e->restBitmap == 0) ? 0 : 0xf;
                 cb->state = 0x14;
@@ -107,7 +100,7 @@ int WMSP_FlushSendQueue(int timeout, u16 pollBitmap)
                 childSize = status->mp_childSize;
                 cb->maxSendDataSize = (status->aid == 0) ? parentSize : childSize;
                 cb->maxRecvDataSize = (status->aid == 0) ? childSize : parentSize;
-                func_037d1464(cb);
+                FUN_037d1464(cb);
 
                 if (e->next == WM_SEND_QUEUE_END) {
                     queue->tail = WM_SEND_QUEUE_END;

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d9ecc name=WlWork_AllocAid
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Gives peer table entry idx the lowest free association ID (1..15) from the
 // mask at +0x53a, with the wireless interrupt masked. The first station in
@@ -25,8 +26,6 @@ typedef struct WlStationWork {
     WlStation *stations;            /* +0x31c */
 } WlStationWork;
 
-extern unsigned int FUN_037c9084(unsigned int mask);    /* OS_DisableIrqMask */
-extern unsigned int FUN_037c904c(unsigned int mask);    /* OS_EnableIrqMask */
 extern void WlHw_OnFirstStation(void);
 
 unsigned int WlWork_AllocAid(int idx)

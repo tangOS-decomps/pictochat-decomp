@@ -48,7 +48,13 @@ typedef struct {
     u32 time;
 } MelodyQueue;
 
-extern const Melody G_0233ae70;
+extern const Melody G_0233ae70;    /* the default melody */
+/* Melodies a drawing carries when it is sent while holding L and up, left,
+   down or right (Comm_SendDrawing). */
+extern const Melody G_0233ae8c;
+extern const Melody G_0233aea6;
+extern const Melody G_0233aec0;
+extern const Melody G_0233aeda;
 extern MelodyQueue G_0238ee3c;
 extern MelodyPlayer G_0238ee44[MELODY_NUM_PLAYERS];
 /* The chat screen's melody buffer: a received or composed melody is copied here and queued. */

@@ -21,6 +21,9 @@ void OSi_EnterTimerCallback(u32 timerNo, void (*callback)(void *), void *arg);
 void OSi_SetTimer(OSAlarm *alarm);
 void OSi_SetTimerReserved(int timerNum);
 
+void OSi_UnsetTimerReserved(int timerNum);
+u16 OS_GetTickLo(void);
+
 #ifdef __cplusplus
 }
 #endif

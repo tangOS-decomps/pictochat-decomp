@@ -2,6 +2,7 @@
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
 #include "include/wm_sp_arm7.h"
+#include "include/os_wram_arm7.h"
 
 typedef struct WlSetLifeTimeMsg {
     unsigned int command;
@@ -16,9 +17,6 @@ typedef struct WlSetLifeTimeMsg {
 
 extern WlConfirm *WlReq_SetLifeTime(WlRequest *req, unsigned short a, unsigned short b,
                                      unsigned short c);
-extern OSTick FUN_037caa3c(void);
-extern unsigned short *FUN_037d14bc(void);
-extern void FUN_037d1464(unsigned short *reply);
 
 void WMSP_SetLifeTime(WlSetLifeTimeMsg *msg)
 {

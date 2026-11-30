@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d7d30 name=WlHw_StopRf
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Shuts a capture/camera block down: optionally issues the 0xc008 command when
 // the state word at +0x5f8 of the global context says 2, then bangs the DSi
@@ -7,7 +8,6 @@
 
 extern void WlHw_WriteRf(int cmd);
 extern void WlHw_WriteBb(int reg, int value);
-extern void FUN_037c849c(void);
 
 extern int G_0380fff4;
 

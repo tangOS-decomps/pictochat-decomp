@@ -4,6 +4,7 @@
 #include "include/nitro/os/cache.h"
 #include "include/nitro/os/message.h"
 #include "include/nitro/pxi/fifo.h"
+#include "include/nitro/wm/wm.h"
 
 #pragma thumb on
 

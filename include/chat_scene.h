@@ -7,14 +7,14 @@
 #include "include/text_sprite.h"
 #include "include/draw_canvas.h"
 
-/* State of the chat room screen at 0x0239c914. */
+/* Top-level screen state at 0x0239c914 (the App_* functions and the chat room). */
 typedef struct {
-    u32 unk_0;
-    u32 unk_4;
+    s32 screen;         /* 0x00 */
+    s32 state;          /* 0x04 */
     u32 clockTick;      /* 0x08: set once every CLOCK_TICK_FRAMES frames */
     u32 unk_c;
-    u32 unk_10;
-    u32 unk_14;
+    BOOL vramUploaded;  /* 0x10: cleared by App_ClearVramUploaded */
+    s32 nextScreen;     /* 0x14 */
 } ChatScene;
 
 #define CLOCK_TICK_FRAMES 20
@@ -56,5 +56,23 @@ extern TextSprite G_023a060c;   /* the name tag: own name, or the profile being 
 extern TextSprite G_023a064c;   /* string 0x1b */
 extern TextSprite G_023a068c;
 extern TextSprite G_023a06cc;   /* the character being dragged off the keyboard */
+
+void ChatScene_Update(void);
+void ChatScene_UploadCanvasAndKeys(void);
+int ButtonPanel_GetButtonFrame(int button, BOOL selected);
+void SubScreen_LoadColorPalette(int color);
+void SubScreen_SetDimmed(BOOL dim);
+BOOL ChatScene_IsLeaving(void);
+
+/* Sub screen palette data: the BG palette runs up to where the OBJ palette starts.
+   The favourite-colour ramps sit 0x100 bytes into the OBJ palette. */
+extern u8 G_023486e4[];
+extern u8 G_023488e4[];
+
+/* Not matched yet. */
+void FUN_02325040(void);
+void FUN_0232647c(void);
+void FUN_02326488(const u16 *text, int kind);
+void FUN_02326c9c(void);
 
 #endif

@@ -5,6 +5,7 @@
 #pragma thumb on
 #include "include/gx_state.h"
 #include "include/nitro/spi/pm.h"
+#include "include/nitro/gx/gx.h"
 
 void GX_DispOff(void)
 {

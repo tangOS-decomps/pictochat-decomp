@@ -2,6 +2,7 @@
 #include "include/os_spinlock.h"
 #include "include/nitro/mi/swap.h"
 #include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/spinlock.h"
 
 s32 OSi_DoTryLockForWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), int disableFiq)
 {

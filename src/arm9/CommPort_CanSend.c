@@ -1,9 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x0232b95c name=CommPort_CanSend
-#include "include/comm_state.h"
-
-#pragma thumb on
-
-int Comm_GetState(void);
+#include "include/comm_port.h"
 
 BOOL CommPort_CanSend(void)
 {
@@ -12,4 +8,3 @@ BOOL CommPort_CanSend(void)
     }
     return FALSE;
 }
-

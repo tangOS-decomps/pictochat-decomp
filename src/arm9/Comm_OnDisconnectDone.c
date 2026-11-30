@@ -1,11 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x0232b030 name=Comm_OnDisconnectDone
-#include "include/comm_state.h"
-
-#pragma thumb on
-
-BOOL Comm_HandleRequest(void);
-void Comm_SetState(int state);
-void CommLink_Reset(void);
+#include "include/comm_link.h"
 
 void Comm_OnDisconnectDone(void *arg)
 {

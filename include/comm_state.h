@@ -2,6 +2,7 @@
 #define COMM_STATE_H
 
 #include "include/game_common.h"
+#include "include/comm_ring.h"
 #include "include/os_alarm.h"
 #include "include/wm_work.h"
 
@@ -27,46 +28,46 @@ typedef struct {
 
 #define COMM_GAME_INFO_VERSION 4
 
+struct CommChannel;
+
+#define COMM_HOST_SLOT_USED 1
+
 /* One scanned host, 0xe0 bytes, fetched with CommChannel_GetHost. */
-typedef struct {
-    u16 length;         /* 0 = empty slot */
+typedef struct CommHost {
+    u16 length;         /* 0 = empty slot, COMM_HOST_SLOT_USED */
     u16 unk_2;
     u16 orderHi;
     u16 orderLo;
     volatile u16 tag;   /* COMM_TAG_* */
-    u8 unk_a[0x16];
-    u8 bssDesc[0xc0];   /* 0x20 */
+    u8 unk_a[0xa];
+    struct CommChannel *channel;    /* 0x14: owning table, see CommChannel_OnHostExpired */
+    u8 unk_18[8];
+    WMBssDesc bssDesc;  /* 0x20: handed to WM_StartConnectEx to join */
 } CommHost;
 
+/* Alarm tag of a channel's host alarms: id + COMM_ALARM_TAG_BASE. */
+#define COMM_ALARM_TAG_BASE 0x80
+
 /* One channel's table of scanned hosts (16 bytes; CommChannels.entries). */
-typedef struct {
+typedef struct CommChannel {
     u8 id;
     u8 hostCount;
-    u8 capacity;
+    volatile u8 capacity;   /* records in hosts; re-read on every use (CommChannel_Clear reads it twice) */
     u8 pad_3;
     CommHost *hosts;    /* capacity records */
     OSAlarm *alarms;    /* capacity alarms, one per host */
-    u32 unk_c;
+    void (*onHostExpired)(CommHost *host); /* 0x0c: never set (always NULL) */
 } CommChannel;
-
-/* Ring of fixed-size items; count must be a power of two. */
-typedef struct {
-    u8 *data;
-    u32 itemSize;
-    u16 head;           /* next item to read */
-    u16 tail;           /* next slot to write */
-    u16 count;
-} CommRing;
 
 /* Decides whether a scanned host may be joined. */
 typedef BOOL (*CommHostFilter)(const WMStartScanCallback *scan);
 
 typedef struct {
     u8 count;
-    u8 unk_1;
+    u8 capacity;        /* hosts per channel table */
     u8 room;            /* chat room index, 0-3 */
     u8 pad_3;
-    u16 unk_4;
+    u16 scanChannel;    /* 0x04: WMScanParam.channel, default 8 */
     u16 pad_6;
     u32 unk_8;
     volatile s32 phase;  /* 0 scanning, 1 connected */
@@ -75,23 +76,23 @@ typedef struct {
     WMScanParam *scanParam; /* 0x18 */
     u32 unk_1c;
     CommHostFilter hostFilter; /* 0x20, set by CommChannels_SetHostFilter */
-    void *scanBuf;      /* 0x24: 0xc0 bytes */
+    WMBssDesc *scanBuf; /* 0x24: WMScanParam.scanBuf, the last host found */
     u32 scanAlarmPending; /* 0x28: arm scanAlarm on the next scan event */
     u32 scanAlarmMs;    /* 0x2c: how long scanAlarm waits */
-    u8 *entries;        /* 0x30: count records of 16 bytes */
+    CommChannel *entries; /* 0x30: count tables, one per wireless channel */
     OSAlarm joinAlarm;  /* 0x34 (G_023bd640): delays joining a JOIN_LATER host */
     OSAlarm scanAlarm;  /* 0x60 (G_023bd66c): runs CommChannels_OnScanAlarm */
 } CommChannels;
 
-/* Wireless session state at 0x023bd5e0; FUN_0232996c returns .state. */
+/* Wireless session state at 0x023bd5e0. */
 typedef struct {
     u16 dmaNo;          /* 0x00: handed to WM_Initialize */
     u16 pad_2;
     WMArm9Buf *work;    /* 0x04: the WM system buffer handed to WM_Initialize */
     volatile BOOL endMode; /* 0x08: after a reset, 0 ends WM and releases, 11 ends WM and stops, else stays up */
     void (*free)(void *block); /* 0x0c */
-    u32 unk_10;
-    s32 state;          /* 0x14 */
+    BOOL busy;          /* 0x10: a WM_Reset from Comm_BeginRequest is in flight */
+    s32 state;          /* 0x14: see Comm_GetState / Comm_SetState */
     s32 request;        /* 0x18 */
     void *(*alloc)(u32 size, int align); /* 0x1c */
     volatile s32 retryCount;
@@ -105,8 +106,6 @@ extern void *(*CommAlloc_023bd5fc)(u32 size, int align);
 extern CommChannels G_023bd60c;
 
 BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, int align), void (*free)(void *block));
-
-int FUN_0232996c(void);
 
 #define COMM_PEER_COUNT 16
 
@@ -123,7 +122,7 @@ typedef struct {
 
 /* Link state block at 0x023bd698. */
 typedef struct {
-    u16 unk_0;
+    u16 channel;        /* 0x00: WMParentParam.channel, default 8 */
     u16 mpRecvBufSize;  /* 0x02: bytes in mpRecvBuf */
     u16 gameInfoLength; /* 0x04 */
     u16 memberCount;    /* 0x06: including ourselves */
@@ -161,6 +160,9 @@ extern OSAlarm G_023bd728;      /* rejoin timer, runs CommLink_OnRejoinAlarm */
 extern CommMacAddr G_023bd754[COMM_PEER_COUNT];
 extern CommMacAddr G_023bd7b4[COMM_PEER_COUNT];
 
+/* Called with each complete message the data port receives. */
+typedef void (*CommPortRecvFunc)(u16 sender, const void *data, u32 size);
+
 /* Data port block at 0x023bd814, set up by CommPort_Init. */
 typedef struct {
     u16 peer;           /* aid of the transfer partner, 0xffff for none */
@@ -179,7 +181,7 @@ typedef struct {
     void *buf_30;
     void *buf_34;       /* 0xc0 bytes */
     volatile u32 announceState; /* 0x38: 0 idle, 3 waiting for controlPending to clear */
-    void (*onReceive)(u16 sender, void *data, u32 size); /* 0x3c */
+    CommPortRecvFunc onReceive; /* 0x3c */
 } CommPort;
 
 #define COMM_PORT_MSG_DATA 0
@@ -210,13 +212,14 @@ typedef struct {
 } CommChunkHeader;
 
 extern CommPort G_023bd814;
+extern const void *G_02369d04;  /* the message CommPort_Send is sending */
 extern CommRing G_023bd854;
 extern CommRing G_023bd864;
 
 /* One queued port send (16 bytes), see CommSendQueue_Add. */
 typedef struct {
     void *data;
-    void *arg;          /* handed back to the completion callback */
+    WMCallbackFunc callback; /* runs when the send completes, see CommSendQueue_OnSent */
     u16 unk_8;
     u16 port;
     u16 size;
@@ -243,14 +246,46 @@ void Comm_OnDataSharingEnded(void *arg);
 void Comm_OnLinkEvent(void *arg);
 void Comm_ReopenRoom(void *arg);
 void Comm_RetryOpenRoom(void *arg);
-void CommPort_OnControlRecv(void *arg);
-void CommPort_OnDataRecv(void *arg);
-
-void CommChannels_SetHostFilter(CommHostFilter filter);
-BOOL CommLink_IsKnownPeer(const WMStartScanCallback *scan);
 
 /* Resets WM and runs callback when the reset completes. */
 void Comm_BeginRequest(WMCallbackFunc callback, BOOL force);
+
+/* Session state (CommState.state). 12 and up are failures, see
+   Comm_GetFailureKind; Comm_SetState overwrites a failure only with 14. */
+int Comm_GetState(void);
+void Comm_SetState(int state);
+BOOL Comm_HasFailed(void);
+BOOL Comm_CanSend(void);
+void Comm_ClearBusy(void);
+void Comm_ScheduleReset(void);
+BOOL Comm_HandleRequest(void);
+void Comm_RequestReset(void);
+void Comm_RequestEnd(void);
+void Comm_RequestStop(void);
+void Comm_WaitForReady(BOOL stateZeroEndsWait);
+void Comm_Release(void);
+const u8 *Comm_GetMacAddress(void);
+/* The WM status block, freshly invalidated from the data cache. */
+WMStatus *Comm_GetStatusBuffer(void);
+
+BOOL Comm_InitializeWM(void);
+void Comm_StartWMScan(void);
+void Comm_StartWMMP(void);
+void Comm_EndWMMP(void);
+void Comm_SetWMGameInfo(void);
+void Comm_SetGameInfo(u16 tag, u8 unk_5);
+
+BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
+void Comm_SelectChannel(int room);
+BOOL Comm_RunPhase(void);
+void Comm_JoinHost(CommHost *host, u32 unk_48);
+void Comm_LeaveRoom(void);
+void Comm_DropLink(void);
+void Comm_ResetPeers(BOOL leave);
+
+void Comm_StartHost(u32 unk_2c);
+void Comm_SendDrawing(const u8 *image, int size);
+void FUN_02329524(void);  /* not matched yet; runs after the peer table is wiped */
 
 #ifdef __cplusplus
 }

@@ -1,10 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02329b70 name=Comm_OnBeginRequest
 #include "include/comm_state.h"
 
-#pragma thumb on
-
-void Comm_ClearBusy(void);
-void Comm_SetState(int state);
 int Comm_EndWM(void);
 
 #define COMM_RETRY_LIMIT 16

@@ -1,9 +1,9 @@
 // decomp: module=arm7 addr=0x022dbc00 name=WlInd_PostDeauth
+#include "include/os_wram_arm7.h"
+
 #pragma thumb off
 #pragma optimize_for_size on
 
-extern void *FUN_037c58fc(void *heap, int size);
-extern void FUN_037c5de8(void *heap, void *block);
 extern void WlWork_RaiseError(int bits);
 extern void WlMem_CopyMac(unsigned short *dst, const unsigned short *src);
 

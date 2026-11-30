@@ -126,6 +126,10 @@ int DrawCanvas_GetCycleColor(DrawCanvas *canvas);
 void DrawCanvas_Clear(DrawCanvas *canvas);
 u8 *DrawCanvas_FindUsedBands(u8 *pixels, int *bandCount, BOOL skipNameTag);
 
+void DrawCanvas_UploadDisplay(DrawCanvas *canvas);
+void DrawCanvas_UpdatePen(DrawCanvas *canvas, int unused);  /* ChatScene_Update passes 0; the pen code never reads it */
+int NameTag_GetExtraWidth(int width, int scale);
+
 #ifdef __cplusplus
 }
 #endif

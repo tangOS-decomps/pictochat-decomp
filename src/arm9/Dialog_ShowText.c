@@ -2,8 +2,7 @@
 #pragma optimize_for_size on
 #include "include/dialog.h"
 #include "include/name_tag_cache.h"
-
-extern void Dialog_Open(int stringId, DialogType type);
+#include "include/text_sprite.h"
 
 void Dialog_ShowText(int stringId, DialogType type, const u16 *text)
 {

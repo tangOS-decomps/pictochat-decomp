@@ -7,6 +7,7 @@
 #include "include/nitro/os/system.h"
 #include "include/nitro/pxi/fifo.h"
 #include "include/nitro/snd/snd.h"
+#include "include/nitro/snd/common/command.h"
 
 #pragma thumb on
 

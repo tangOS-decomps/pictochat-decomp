@@ -4,8 +4,6 @@
 
 // Recounts the slots Push has handed out from the two ring indices.
 
-#pragma thumb on
-
 void CommQueue_SyncWritten(void)
 {
     u8 v = G_023bd5c0.writeIndex;

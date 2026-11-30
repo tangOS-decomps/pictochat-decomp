@@ -1,11 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x023221b0 name=Dialog_RefreshLabels
 #pragma optimize_for_size on
 #include "include/dialog.h"
+#include "include/text_sprite.h"
 
 #define STRING_YES 0x2d
 #define STRING_NO 0x2e
-
-extern void TextSprite_SetString(TextSprite *sprite, void *messages, int stringId);
 
 void Dialog_RefreshLabels(void)
 {

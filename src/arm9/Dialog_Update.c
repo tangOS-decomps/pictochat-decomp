@@ -1,6 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02322004 name=Dialog_Update
 #pragma optimize_for_size on
 #include "include/dialog.h"
+#include "include/button_bar.h"
 
 #define DIALOG_SLIDE_FRAMES 15
 #define DIALOG_X_STEP 16
@@ -12,8 +13,6 @@
 extern const u16 G_0233a000[];
 
 extern void ButtonBar_Activate(void);
-extern void ButtonBar_Deactivate(void);
-extern void Dialog_Reset(void);
 
 void Dialog_Update(void)
 {

@@ -1,4 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02329bcc name=Comm_ClearBusy
-extern int G[];
-void Comm_ClearBusy(void) { G[4] = 0; }
+#include "include/comm_state.h"
 
+void Comm_ClearBusy(void)
+{
+    G_023bd5e0.busy = FALSE;
+}

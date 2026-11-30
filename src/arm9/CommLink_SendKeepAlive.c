@@ -1,14 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x0232a8b8 name=CommLink_SendKeepAlive
-#include "include/comm_state.h"
+#include "include/comm_send_queue.h"
+#include "include/comm_link.h"
 #include "include/nitro/mi/memory.h"
-
-#pragma thumb on
 
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
-
-void CommSendQueue_Add(int unk, void *data, u32 size, u16 aidMask, void (*callback)(void *arg));
-void CommLink_OnKeepAliveSent(void *arg);
 
 void CommLink_SendKeepAlive(void)
 {

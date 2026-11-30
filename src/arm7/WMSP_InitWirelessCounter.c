@@ -1,34 +1,31 @@
 // decomp: module=arm7 addr=0x022d3ad4 name=WMSP_InitWirelessCounter
 // flags: -O4,s -noThumb
+#include "include/wm_sp_arm7.h"
+#include "include/wl_request_arm7.h"
 
-// Queries the 0x22d0918 service into a 0x200-byte scratch block and reports the
-// result over the 0x1f message channel: on a non-zero status it sends the
-// long (0x305) form carrying the status word, otherwise the short form.
-
-extern unsigned short *FUN_022d0918(void *buf);
-extern unsigned short *FUN_037d14bc(void);
-extern void FUN_037d1464(void);
-
+// Sends WL request 0x0305 (clear the counters) and replies with type 0x1f:
+// on a non-zero result the long form carrying the WL command and result,
+// otherwise the short form.
 void WMSP_InitWirelessCounter(void)
 {
-    unsigned char buf[0x200];
-    unsigned short *r;
-    unsigned short *p;
-    unsigned short status;
+    u8 buf[0x200];
+    WlConfirm *cf;
+    u16 *p;
+    u16 result;
 
-    r = FUN_022d0918(buf);
-    status = r[2];
-    if (status != 0) {
+    cf = FUN_022d0918((WlRequest *)buf);
+    result = cf->resultCode;
+    if (result != 0) {
         p = FUN_037d14bc();
         p[0] = 0x1f;
         p[1] = 1;
         p[2] = 0x305;
-        p[3] = status;
-        FUN_037d1464();
+        p[3] = result;
+        FUN_037d1464(p);
     } else {
         p = FUN_037d14bc();
         p[0] = 0x1f;
         p[1] = 0;
-        FUN_037d1464();
+        FUN_037d1464(p);
     }
 }

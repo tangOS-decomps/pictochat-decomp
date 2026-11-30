@@ -1,13 +1,11 @@
 // decomp: module=arm7 addr=0x022d2fb8 name=WMSP_SetMPData
 // flags: -O4,s -noThumb
 #include "include/wm_sp_arm7.h"
+#include "include/os_wram_arm7.h"
 
 // API 0xf: queues one port send for MP. A child always sends to the parent
 // (bitmap 1). The PORT_SEND callback goes back at once unless the send was
 // queued (result 2), in which case it follows when the frame is sent.
-
-extern WMPortSendCallback *func_037d14bc(void);
-extern void func_037d1464(WMPortSendCallback *msg);
 
 void WMSP_SetMPData(u32 *args)
 {
@@ -51,7 +49,7 @@ void WMSP_SetMPData(u32 *args)
     if (result == 2) {
         return;
     }
-    cb = func_037d14bc();
+    cb = FUN_037d14bc();
     cb->apiid = 0x81;
     cb->errcode = result;
     cb->state = 0x14;
@@ -68,5 +66,5 @@ void WMSP_SetMPData(u32 *args)
     childSize = status->mp_childSize;
     cb->maxSendDataSize = (status->aid == 0) ? parentSize : childSize;
     cb->maxRecvDataSize = (status->aid == 0) ? childSize : parentSize;
-    func_037d1464(cb);
+    FUN_037d1464(cb);
 }

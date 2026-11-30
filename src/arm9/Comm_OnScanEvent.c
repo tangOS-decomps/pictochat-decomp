@@ -1,12 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x0232a0e4 name=Comm_OnScanEvent
 #include "include/comm_scan.h"
+#include "include/comm_state.h"
 #include "include/nitro/os/alarm.h"
 
 #define OS_MilliSecondsToTicks(ms) (((u64)(ms) * 33514) / 64)
 
-BOOL Comm_HandleRequest(void);
-void Comm_SetState(int state);
-BOOL Comm_RunPhase(void);
 void Comm_OnScanResult(const WMStartScanCallback *scan);
 void CommChannels_OnScanAlarm(void *arg);
 

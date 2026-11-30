@@ -1,10 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x02329d24 name=CommChannels_SetScanChannel
-#pragma thumb on
-extern int Comm_GetState(void);
-extern unsigned short G_023bd60C[];
+#include "include/comm_channel.h"
 
-void CommChannels_SetScanChannel(unsigned short v)
+/* Only while idle (state 0 or 1). */
+void CommChannels_SetScanChannel(u16 channel)
 {
-    if (Comm_GetState() == 0 || Comm_GetState() == 1)
-        G_023bd60C[2] = v;
+    if (Comm_GetState() == 0 || Comm_GetState() == 1) {
+        G_023bd60c.scanChannel = channel;
+    }
 }

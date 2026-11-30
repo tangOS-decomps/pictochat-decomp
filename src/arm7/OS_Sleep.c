@@ -6,8 +6,7 @@
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/thread.h"
-
-extern void FUN_037fcf74(void *arg);   // OSi_SleepAlarmCallback (WRAM copy)
+#include "include/os_wram_arm7.h"
 
 void OS_Sleep(u32 msec)
 {

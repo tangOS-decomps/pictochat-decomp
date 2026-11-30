@@ -2,21 +2,6 @@
 #include "include/ctrdg_common.h"
 #include "include/nitro/ctrdg/ctrdg.h"
 
-#define CTRDG_IS_ROM_CODE 0x96
-
-// Header of whatever is in slot 2 right now, read over the Game Pak bus.
-typedef struct CTRDGHeader {
-    u8 unk_00[0xac];
-    u32 gameCode;           // 0xac
-    u16 makerCode;          // 0xb0
-    u8 isRomCode;           // 0xb2
-    u8 unk_b3[0xb];
-    u16 moduleID;           // 0xbe
-} CTRDGHeader;
-
-#define CTRDG_HEADER ((CTRDGHeader *)0x08000000)
-#define CTRDG_AGB_MODULE_ID (*(u16 *)0x0801fffe)
-
 // Checks the Game Pak seen at boot is still in the slot; latches the pulled-out bit if not.
 int CTRDG_IsExisting(void)
 {

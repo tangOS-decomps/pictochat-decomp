@@ -46,11 +46,14 @@ typedef struct {
 #define COMM_PEER_JOINED    1
 #define COMM_PEER_KNOWN     2
 
+#define COMM_PACKET_BUFFER_SIZE 0x4000
+
+extern BOOL G_023a0f0c;         /* in a room; cleared by Comm_ResetPeers */
+extern u8 G_023a1500[COMM_PACKET_BUFFER_SIZE];  /* the outgoing packet (drawing or profile) */
 extern CommSlot G_023a5500[COMM_SLOT_COUNT];
 extern CommQueue G_023bd5c0;
 extern CommPeer G_023a0f70[COMM_PEER_COUNT];
 
-int memcmp(const void *a, const void *b, u32 size);
 
 #ifdef __cplusplus
 }

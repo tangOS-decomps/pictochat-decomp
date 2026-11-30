@@ -1,12 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232ac1c name=Comm_OnChildLeft
-#include "include/comm_state.h"
-
-#pragma thumb on
-
-void FUN_0232a648(u16 aid, const u8 *macAddress);
-void CommLink_SendPeerTable(void);
-void Comm_SetState(int state);
-void CommPort_Reset(void);
+#include "include/comm_link.h"
+#include "include/comm_port.h"
 
 void Comm_OnChildLeft(const WMStartParentCallback *arg)
 {

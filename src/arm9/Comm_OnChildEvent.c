@@ -1,8 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232af58 name=Comm_OnChildEvent
 #include "include/comm_state.h"
 
-#pragma thumb on
-
 /* Child event codes (WM_STATECODE_*). */
 #define COMM_EVENT_BEACON_LOST  6
 #define COMM_EVENT_CONNECTED    7
@@ -12,9 +10,6 @@
 #define COMM_RESULT_FAILED      1
 #define COMM_RESULT_NO_ENTRY    12
 
-BOOL Comm_HandleRequest(void);
-void Comm_ScheduleReset(void);
-void Comm_SetState(int state);
 void Comm_OnBeaconLost(const WMStartConnectCallback *cb);
 void Comm_OnConnected(const WMStartConnectCallback *cb);
 void Comm_OnBeaconRecv(const WMStartConnectCallback *cb);

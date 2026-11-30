@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022d6c00 name=WlWork_ResetSlotLists
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
+#include "include/os_wram_arm7.h"
 
 //
 // Empties the four index lists of the shared wireless work area (0xffff = no
@@ -8,7 +9,6 @@
 
 extern WlWork *G_0380fff4;
 extern void *const G_02316374[24];
-extern void FUN_037c5628(int a, int b);
 
 void WlWork_ResetSlotLists(void)
 {

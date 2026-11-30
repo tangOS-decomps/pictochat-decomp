@@ -2,6 +2,7 @@
 #include "include/ctrdg_common.h"
 #include "include/nitro/os/interrupt.h"
 #include "include/nitro/os/spinlock.h"
+#include "include/nitro/ctrdg/ctrdg.h"
 
 // Releases the slot-2 lock unless the ARM9 already held it before
 // CTRDGi_LockByProcessor, then restores interrupts.

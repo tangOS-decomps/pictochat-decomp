@@ -28,6 +28,9 @@ void OS_SetIrqStackChecker(void);
 void OS_WaitVBlankIntr(void);
 void OSi_IrqCallback(int index);
 
+OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
+void OS_WaitIrq(int clear, OSIrqMask irqFlags);
+
 #ifdef __cplusplus
 }
 #endif

@@ -2,7 +2,6 @@
 #include "include/msl_decimal.h"
 
 int __must_round(const decimal *d, int digits);
-void __dorounddecup(decimal *d, int digits);
 
 // Rounds d to digits significant digits.
 void __rounddec(decimal *d, int digits)

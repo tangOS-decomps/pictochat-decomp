@@ -2,6 +2,7 @@
 // Asks the ARM7 to read status register 2.
 
 #include "include/rtc.h"
+#include "include/nitro/rtc/rtc.h"
 
 #pragma thumb on
 

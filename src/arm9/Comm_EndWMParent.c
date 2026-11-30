@@ -2,8 +2,6 @@
 #include "include/comm_state.h"
 #include "include/nitro/wm/wm.h"
 
-#pragma thumb on
-extern void Comm_SetState(int);
 void Comm_EndWMParent(void)
 {
     if (WM_EndParent(Comm_OnLinkClosed) != 2) Comm_SetState(0xc);

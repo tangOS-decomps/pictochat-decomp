@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d914c name=WlWork_Stop
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Shutdown path for the ARM7 state block at *(0x0380fff4): sets the "stopping"
 // bit, and if the subsystem at +0x34c is live, tears it down, cancels a pending
@@ -22,11 +23,8 @@ typedef struct St {
     Sub *sub;                /* +0x420 */
 } St;
 
-extern void FUN_037c6220(void);
 extern void WlTask_CompleteRequest(void);
 extern void WlHw_StopRf(void);
-extern unsigned int FUN_037c56e0(int chan);
-extern void FUN_037c5628(int chan, int what);
 
 void WlWork_Stop(void)
 {

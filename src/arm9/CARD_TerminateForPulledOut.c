@@ -4,6 +4,7 @@
 #include "include/nitro/mi/dma.h"
 #include "include/nitro/os/system.h"
 #include "include/nitro/spi/pm.h"
+#include "include/card_pullout.h"
 
 #define PM_RESULT_SUCCESS 0
 #define PM_RESULT_BUSY 4

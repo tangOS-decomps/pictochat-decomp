@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022da52c name=WlWork_ResetStations
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
+#include "include/os_wram_arm7.h"
 
 //
 // Clears every station record except entry 0 (the parent) and puts the AID
@@ -10,8 +11,6 @@ typedef struct WlStation {
     unsigned char data[0x1a];
     unsigned short unk_1a;
 } WlStation;
-
-extern void FUN_037cb774(int value, void *dst, unsigned int size);
 
 void WlWork_ResetStations(void)
 {

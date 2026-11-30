@@ -1,18 +1,13 @@
 // decomp: module=unk_autoload_0 addr=0x023296d8 name=Comm_Init
-#include "include/comm_state.h"
+#include "include/comm_link.h"
+#include "include/comm_channel.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/tick.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
 
 #define COMM_WORK_SIZE 0xf00
 #define COMM_WORK_ALIGN 0x20
-
-BOOL Comm_InitializeWM(void);
-void CommChannels_Init(int a, int b);
-void CommLink_Init(void);
-void Comm_Release(void);
 
 BOOL Comm_Init(u16 unk, void *(*alloc)(u32 size, int align), void (*free)(void *block))
 {

@@ -1,14 +1,14 @@
 // decomp: module=unk_autoload_0 addr=0x023295e4 name=CommQueue_SyncReadable
+#include "include/comm_queue.h"
 
-// Writes the gap between two byte cursors at G_023bd5c0 into the third byte,
-// wrapping the read cursor by 6 when it trails the write cursor. The wrap is
-// truncated back to 8 bits, which is the lsls/lsrs #24 pair.
-
-#pragma thumb on
-extern unsigned char G_023bd5c0[];
+/* readable = slots between the read and write cursors, allowing for the wrap.
+   The sum is truncated back to 8 bits (the lsls/lsrs #24 pair). */
 void CommQueue_SyncReadable(void)
 {
-    unsigned char v = G_023bd5c0[1];
-    if (v < G_023bd5c0[0]) v = v + 6;
-    G_023bd5c0[2] = v - G_023bd5c0[0];
+    u8 write = G_023bd5c0.writeIndex;
+
+    if (write < G_023bd5c0.readIndex) {
+        write = write + COMM_SLOT_COUNT;
+    }
+    G_023bd5c0.readable = write - G_023bd5c0.readIndex;
 }

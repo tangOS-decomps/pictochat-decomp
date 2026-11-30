@@ -8,6 +8,7 @@
 // 0x82 samples the CCA busy bit (W_RF 0x0480819c bit 0) on each wake-up;
 // 0x83 (set by the alarm) stores channel | busy percent << 8 in the reply;
 // 0x84 restores the registers and mode and completes the request.
+#include "include/os_wram_arm7.h"
 
 typedef struct Req {
     char pad0[0x12];
@@ -62,10 +63,6 @@ extern int WlHw_SetChannel(unsigned short channel, int fromCache);
 extern void WlHw_SetPowerForce(unsigned short value);
 extern void WlWork_SetAlarm(unsigned int ms, void *handler);
 extern void WlTask_CompleteRequest(void);
-extern unsigned int FUN_037c8a00(unsigned int a, unsigned int b);
-extern void FUN_037c5e70(void);
-extern void FUN_037c6220(void);
-extern void FUN_037c5628(int cls, int id);
 extern void FUN_0230ed94(void);
 
 void WlMlme_StepMeasureChannel(void)

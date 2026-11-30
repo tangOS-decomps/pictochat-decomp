@@ -1,11 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02332da4 name=wcstombs
-typedef unsigned short wchar_t;
-typedef unsigned int size_t;
+#include "include/msl_string.h"
 
 #define MB_LEN_MAX 3
-
-int wctomb(char *s, wchar_t wchar);
-char *strncpy(char *dst, const char *src, size_t n);
 
 size_t wcstombs(char *s, const wchar_t *pwcs, size_t n)
 {

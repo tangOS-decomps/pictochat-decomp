@@ -1,13 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232b984 name=CommPort_Send
-#include "include/comm_state.h"
+#include "include/comm_port.h"
 #include "include/nitro/os/interrupt.h"
-
-#pragma thumb on
-
-extern const void *G_02369d04;
-
-BOOL CommPort_CanSend(void);
-void CommPort_AnnounceSend(void);
 
 BOOL CommPort_Send(const void *data, u32 size)
 {
@@ -26,4 +19,3 @@ BOOL CommPort_Send(const void *data, u32 size)
     OS_RestoreInterrupts(saved);
     return FALSE;
 }
-

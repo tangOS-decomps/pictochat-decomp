@@ -2,6 +2,7 @@
 #include "include/os_alarm.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 // Releases timer 1; alarms stop firing.
 void OS_EndAlarm(void)

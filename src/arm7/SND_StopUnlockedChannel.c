@@ -17,7 +17,7 @@ void SND_StopUnlockedChannel(u32 chBitMask, u32 flags)
 
     for (i = 0; i < SND_CHANNEL_NUM && chBitMask != 0; i++, chBitMask >>= 1) {
         if (chBitMask & 1) {
-            chp = &G_0380583c[i];
+            chp = &SNDi_Work.channel[i];
 
             if (!(G_03805814.lockChannel & (1u << i))) {
                 if (chp->callback != NULL) {

@@ -1,17 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232aea0 name=Comm_OnLinkClosed
-#include "include/comm_state.h"
-
-#pragma thumb on
+#include "include/comm_link.h"
+#include "include/comm_channel.h"
 
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
-
-void Comm_ClearBusy(void);
-BOOL Comm_HandleRequest(void);
-void Comm_SetState(int state);
-u8 CommChannels_GetRoom(void);
-BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
-void CommLink_Reset(void);
 
 void Comm_OnLinkClosed(void *arg)
 {

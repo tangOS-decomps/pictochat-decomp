@@ -9,7 +9,7 @@ void Keyboard_SelectPage(int index)
 {
     s32 pages[5] = { KEYBOARD_PAGE_0, KEYBOARD_PAGE_2, KEYBOARD_PAGE_1, KEYBOARD_PAGE_3, KEYBOARD_PAGE_4 };
 
-    if (OWNER_CONFIG->language == LANGUAGE_JAPANESE) {
+    if (USER_INFO_FLAGS->language == LANGUAGE_JAPANESE) {
         pages[0] = KEYBOARD_PAGE_1;
         pages[1] = KEYBOARD_PAGE_0;
         pages[2] = KEYBOARD_PAGE_2;

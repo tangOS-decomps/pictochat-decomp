@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022c72f0 name=PXI_InitFifo
 // flags: -O4,s
 #include "include/nitro/pxi/fifo.h"
+#include "include/os_wram_arm7.h"
 
 // One-time PXI FIFO setup: clears the callback table, enables the FIFO and its
 // receive irq, then handshakes with the ARM9 over the sync register.
@@ -14,7 +15,6 @@ extern void FUN_022c7388(OSIrqMask mask);    /* veneer to OS_ResetRequestIrqMask
 extern void FUN_022c09ec(OSIrqMask mask, OSIrqFunction function);   /* veneer to OS_SetIrqFunction */
 extern void FUN_022c09f8(OSIrqMask mask);    /* veneer to OS_EnableIrqMask */
 extern void FUN_022c7394(u32 cycles);        /* veneer to OS_SpinWait */
-extern void FUN_037fef00(void);              /* PXIi_HandlerRecvFifoNotEmpty (WRAM) */
 
 void PXI_InitFifo(void)
 {

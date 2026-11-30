@@ -1,35 +1,22 @@
 // decomp: module=arm7 addr=0x022d1e04 name=WMSP_EndScan
 // flags: -O4,s -noThumb
+#include "include/wm_sp_arm7.h"
 #include "include/wl_request_arm7.h"
-#include "include/nitro/wm/wm_sp.h"
 
-typedef struct WlConnState {
-    unsigned short state;           /* +0x000 */
-    unsigned char unk002[0x1ec];
-    unsigned short preamble;        /* +0x1ee */
-} WlConnState;
+extern WlConfirm *WlReq_SetParam020e(WlRequest *req, u16 value);
 
-typedef struct WlManagerConn {
-    unsigned char unk000[0x550];
-    WlConnState *conn;              /* +0x550 */
-} WlManagerConn;
-
-extern WlManagerConn G_023190dc;
-
-extern unsigned short *FUN_037d14bc(void);
-extern void FUN_037d1464(unsigned short *reply);
-extern WlConfirm *FUN_022d08d4(WlRequest *req);
-extern WlConfirm *WlReq_SetParam020e(WlRequest *req, unsigned short value);
-
+// Request handler: leaves WM_STATE_SCAN for WM_STATE_IDLE (WL request
+// 0x0302), then puts the preamble back to long (WL parameter 0x020e) if the
+// scan had switched it to short.
 void WMSP_EndScan(void)
 {
-    unsigned short buf[0x100];
+    u16 buf[0x100];
     WlRequest *req = (WlRequest *)buf;
-    WlConnState *conn = G_023190dc.conn;
-    unsigned short *reply;
-    unsigned short result;
+    WMStatus *status = wmspW.status;
+    u16 *reply;
+    u16 result;
 
-    if (conn->state != 5) {
+    if (status->state != WM_STATE_SCAN) {
         reply = FUN_037d14bc();
         reply[0] = 0xb;
         reply[1] = 3;
@@ -42,15 +29,15 @@ void WMSP_EndScan(void)
         WMSP_ReplyEndScanError(0x302, result);
         return;
     }
-    conn->state = 2;
+    status->state = WM_STATE_IDLE;
 
-    if (conn->preamble == 0) {
+    if (status->preamble == 0) {
         result = WlReq_SetParam020e(req, 1)->resultCode;
         if (result != 0) {
             WMSP_ReplyEndScanError(0x20e, result);
             return;
         }
-        conn->preamble = 1;
+        status->preamble = 1;
     }
 
     reply = FUN_037d14bc();

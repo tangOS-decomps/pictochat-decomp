@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022deb1c name=WlTx_ResetHw
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
+#include "include/os_wram_arm7.h"
 
 //
 // Under the IRQ lock: unless work flag bit 7 is set, calls WlHw_StopUnlessBusy(0);
@@ -8,8 +9,6 @@
 
 #define REG_W_TXREQ_RESET (*(volatile unsigned short *)0x048080b4)
 
-extern int FUN_037c9084(int mask);
-extern void FUN_037c904c(int saved);
 extern void WlHw_StopUnlessBusy(int value);
 
 void WlTx_ResetHw(void)

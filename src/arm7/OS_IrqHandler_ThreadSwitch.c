@@ -9,7 +9,6 @@
 // calls the switch callback, saves the interrupted thread's registers and
 // restores the new one's, so the IRQ return lands in the new thread.
 
-
 asm void OS_IrqHandler_ThreadSwitch(void)
 {
         ldr     ip, =OSi_IrqThreadQueue

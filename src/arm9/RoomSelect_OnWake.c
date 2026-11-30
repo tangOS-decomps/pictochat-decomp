@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023247b4 name=RoomSelect_OnWake
 #include "include/room_select.h"
-
-extern void Dialog_RequestClose(void);
+#include "include/dialog.h"
 
 void RoomSelect_OnWake(void)
 {

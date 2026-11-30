@@ -7,6 +7,7 @@
 // src[1], then byte-copies up to 0x20 payload bytes across and zero-fills the
 // remainder of the fixed-size payload field. Returns 1 on success; on an
 // allocation failure it raises fault code 1 and returns 0.
+#include "include/os_wram_arm7.h"
 
 typedef struct {
     unsigned char  pad00[0xc];
@@ -25,8 +26,6 @@ typedef struct {
 
 extern State *G_0380fff4;
 
-extern Msg *FUN_037c58fc(void *list, int size);
-extern void FUN_037c5de8(void *list, Msg *m);
 extern void WlWork_RaiseError(int code);
 extern void WlMem_CopyMac(void *dst, const void *src);
 extern unsigned char WlMem_ReadByte(const void *p);

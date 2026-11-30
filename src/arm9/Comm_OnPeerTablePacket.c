@@ -1,11 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232ac90 name=Comm_OnPeerTablePacket
-#include "include/comm_state.h"
+#include "include/comm_link.h"
 #include "include/nitro/mi/memory.h"
-
-#pragma thumb on
-
-void CommLink_SendPeerTable(void);
-void Comm_SetState(int state);
 
 void Comm_OnPeerTablePacket(const void *data)
 {

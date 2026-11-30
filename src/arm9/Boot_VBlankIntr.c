@@ -1,11 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02320190 name=Boot_VBlankIntr
-#include "include/game_common.h"
+#include "include/os_irq.h"
 
-extern u8 G_03000000[];   /* SDK_AUTOLOAD_DTCM_START */
-#define HW_DTCM ((u32)G_03000000)
-#define HW_INTR_CHECK_BUF (HW_DTCM + 0x3ff8)
-
+/* Tells OS_WaitIrq the V-blank interrupt happened. */
 void Boot_VBlankIntr(void)
 {
-    *(vu32 *)HW_INTR_CHECK_BUF |= 1;
+    OS_IRQ_CHECK_FLAG |= 1;
 }

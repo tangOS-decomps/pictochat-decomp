@@ -7,6 +7,7 @@
 #include "include/nds/types.h"
 #include "include/os_alarm.h"
 #include "include/os_alloc.h"
+#include "include/os_thread.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -230,7 +231,8 @@ typedef struct WlWork {
     u16 taskTail[4];            // 0x008
     u16 taskLowestClass;        // 0x010
     u16 taskCurClass;           // 0x012
-    u8 unk_014[0xa8];
+    u8 unk_014[4];
+    OSThread thread;            // 0x018: the WL thread
     WlTask task[24];            // 0x0bc
     WlBufMan buf;               // 0x17c
     u8 unk_20c[0x10c];
@@ -261,6 +263,10 @@ typedef struct WlWork {
 } WlWork;
 
 #define WL_WORK (*(WlWork **)0x0380fff4)
+
+OSThread *WlWork_GetThread(void);
+void FUN_022d8bfc(void);            // cancels WL_WORK->alarm[1]
+void WlMem_Copy16(void *dst, const void *src, u32 size);
 
 #ifdef __cplusplus
 }

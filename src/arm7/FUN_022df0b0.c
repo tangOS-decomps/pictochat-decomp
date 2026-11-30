@@ -6,6 +6,7 @@
 // sentinel back to 0), copies the current global tick into the entry, bumps
 // the retry counter when the 0x4000 flag is live, then hands the entry and
 // the two global scratch blocks to the shared packer.
+#include "include/os_wram_arm7.h"
 
 typedef struct {
     unsigned short f00;
@@ -28,7 +29,6 @@ typedef struct {
 extern State *G_0380fff4;
 extern unsigned short WlWork_FindStation(void *p);
 extern void WlWork_AddStationRef(Entry *e);
-extern void FUN_037c5a18(void *dst, void *src, void *e);
 
 void FUN_022df0b0(Entry *e)
 {

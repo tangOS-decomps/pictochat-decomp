@@ -43,6 +43,8 @@ enum {
 };
 
 enum {
+    WM_STATECODE_PARENT_NOT_FOUND = 4,
+    WM_STATECODE_PARENT_FOUND = 5,
     WM_STATECODE_PORT_INIT = 25
 };
 
@@ -91,9 +93,72 @@ typedef struct WMPortSendQueue {
     u16 tail;
 } WMPortSendQueue;
 
+#define WM_SIZE_BSSID 6
+#define WM_SIZE_SSID 32
+#define WM_SIZE_USER_GAMEINFO 112
+#define WM_SIZE_WEPKEY 80
+#define WM_NUM_MAX_CHILD 15
+#define WM_NUM_PORT 16
+
+// The game information a parent puts in its beacons.
+typedef struct WMGameInfo {
+    u16 magicNumber;            // 0x00
+    u8 ver;                     // 0x02
+    u8 platform;                // 0x03
+    u32 ggid;                   // 0x04
+    u16 tgid;                   // 0x08
+    u8 userGameInfoLength;      // 0x0a
+    u8 attribute;               // 0x0b
+    u16 parentMaxSize;          // 0x0c
+    u16 childMaxSize;           // 0x0e
+    u8 userGameInfo[WM_SIZE_USER_GAMEINFO];    // 0x10
+} WMGameInfo;
+
+// One parent found by a scan.
+typedef struct WMBssDesc {
+    u16 length;                 // 0x00: in halfwords
+    u16 rssi;                   // 0x02
+    u8 bssid[WM_SIZE_BSSID];    // 0x04
+    u16 ssidLength;             // 0x0a
+    u8 ssid[WM_SIZE_SSID];      // 0x0c
+    u16 capaInfo;               // 0x2c
+    struct {
+        u16 basic;
+        u16 support;
+    } rateSet;                  // 0x2e
+    u16 beaconPeriod;           // 0x32
+    u16 dtimPeriod;             // 0x34
+    u16 channel;                // 0x36
+    u16 cfpPeriod;              // 0x38
+    u16 cfpMaxDuration;         // 0x3a
+    u16 gameInfoLength;         // 0x3c
+    u16 otherElementCount;      // 0x3e
+    WMGameInfo gameInfo;        // 0x40
+} WMBssDesc;
+
+// What a parent advertises (WM_SetParentParameter, WM_SetGameInfo).
+typedef struct WMParentParam {
+    void *userGameInfo;         // 0x00
+    u16 userGameInfoLength;     // 0x04
+    u16 padding;                // 0x06
+    u32 ggid;                   // 0x08
+    u16 tgid;                   // 0x0c
+    u16 entryFlag;              // 0x0e: children may join
+    u16 maxEntry;               // 0x10
+    u16 multiBootFlag;          // 0x12
+    u16 KS_Flag;                // 0x14
+    u16 CS_Flag;                // 0x16
+    u16 beaconPeriod;           // 0x18
+    u16 rsv1[4];                // 0x1a
+    u16 rsv2[8];                // 0x22
+    u16 channel;                // 0x32
+    u16 parentMaxSize;          // 0x34
+    u16 childMaxSize;           // 0x36
+    u16 rsv[4];
+} WMParentParam;
+
 // Status block shared with the ARM7. The ARM7 writes it, so every read on the
-// ARM9 is preceded by a cache invalidate. Fields neither side's matched code
-// touches are left as byte runs.
+// ARM9 is preceded by a cache invalidate.
 typedef struct WMStatus {
     u16 state;              // 0x000: WM_STATE_*
     u16 BusyApiid;          // 0x002
@@ -116,7 +181,7 @@ typedef struct WMStatus {
     u16 mp_recvSize;        // 0x03a
     u16 mp_maxSendSize;     // 0x03c
     u16 mp_maxRecvSize;     // 0x03e
-    u16 mp_parentVCount;    // 0x040
+    u16 mp_parentVCount;    // 0x040: V-alarm line
     u16 mp_childVCount;     // 0x042
     u16 mp_parentInterval;  // 0x044: microseconds
     u16 mp_childInterval;   // 0x046: microseconds
@@ -129,28 +194,73 @@ typedef struct WMStatus {
     u16 mp_vsyncFlag;       // 0x060
     s16 mp_count;           // 0x062
     s16 mp_limitCount;      // 0x064
-    u8 unk_066[0x16];
+    u16 mp_resumeFlag;      // 0x066
+    u16 mp_prevPollBitmap;  // 0x068
+    u16 mp_prevWmHeader;    // 0x06a
+    u16 mp_prevTxop;        // 0x06c
+    u16 mp_prevDataLength;  // 0x06e
+    u16 mp_recvBufSel;      // 0x070
+    u16 mp_recvBufSize;     // 0x072
+    void *mp_recvBuf[2];    // 0x074
     u16 *mp_sendBuf;        // 0x07c
-    u8 unk_080[6];
-    u16 unk_086;            // read by WM_SetMPDataToPortEx after child_bitmap
-    u8 unk_088[0xa];
+    u16 mp_sendBufSize;     // 0x080
+    u16 mp_ackTime;         // 0x082
+    u16 mp_waitAckFlag;     // 0x084
+    u16 mp_readyBitmap;     // 0x086: AIDs ready for MP
+    u16 mp_newFrameFlag;    // 0x088
+    u16 mp_setDataFlag;     // 0x08a
+    u16 mp_sentDataFlag;    // 0x08c
+    u16 mp_bufferEmptyFlag; // 0x08e
+    u16 mp_isPolledFlag;    // 0x090
     u16 mp_minPollBmpMode;  // 0x092
     u16 mp_singlePacketMode;    // 0x094
-    u16 unk_096;
+    u16 mp_fixFreqMode;     // 0x096
     u16 mp_defaultRetryCount;   // 0x098
     u16 mp_ignoreFatalErrorMode;    // 0x09a
     u16 mp_ignoreSizePrecheckMode;  // 0x09c
-    u8 unk_09e[0x1e];
+    u16 mp_pingFlag;        // 0x09e
+    u16 mp_pingCounter;     // 0x0a0
+    u8 dcf_destAdr[WM_SIZE_BSSID];  // 0x0a2
+    const void *dcf_sendData;   // 0x0a8
+    u16 dcf_sendSize;       // 0x0ac
+    u16 dcf_recvBufSel;     // 0x0ae
+    void *dcf_recvBuf[2];   // 0x0b0: two halves of the receive buffer
+    u16 dcf_recvBufSize;    // 0x0b8
+    u16 curr_tgid;          // 0x0ba
     u16 linkLevel;          // 0x0bc
-    u8 unk_0be[8];
-    u16 unk_0c6;            // a child may only start MP while this is 1
-    u8 unk_0c8[0x30];
-    u16 maxEntry;           // 0x0f8
-    u8 unk_0fa[0x88];
+    u16 minRssi;            // 0x0be
+    u16 rssiCounter;        // 0x0c0
+    u16 beaconIndicateFlag; // 0x0c2
+    u16 wepKeyId;           // 0x0c4
+    u16 pwrMgtMode;         // 0x0c6: a child may only start MP while this is 1
+    u32 miscFlags;          // 0x0c8: the flags WMSP_InitStatus was given
+    u16 VSyncBitmap;        // 0x0cc
+    u16 valarm_queuedFlag;  // 0x0ce: a V-alarm MP request is waiting
+    u32 v_tsf;              // 0x0d0
+    u32 v_tsf_bak;          // 0x0d4
+    u32 v_remain;           // 0x0d8
+    u16 v_count;            // 0x0dc
+    u16 reserved_d;         // 0x0de
+    u8 MacAddress[WM_SIZE_BSSID];   // 0x0e0: this console's MAC
+    u16 mode;               // 0x0e6
+    WMParentParam pparam;   // 0x0e8
+    u8 childMacAddress[WM_NUM_MAX_CHILD][WM_SIZE_BSSID]; // 0x128: per AID 1..15
     u16 child_bitmap;       // 0x182: AIDs of the connected children
-    u8 unk_184[4];
+    WMBssDesc *pInfoBuf;    // 0x184
     u16 aid;                // 0x188: own AID, 0 for the parent
-    u8 unk_18a[0x16e];
+    u8 parentMacAddress[WM_SIZE_BSSID]; // 0x18a
+    u16 scan_channel;       // 0x190
+    u8 reserved_e[4];       // 0x192
+    u16 wepMode;            // 0x196
+    BOOL wep_flag;          // 0x198
+    u16 wepKey[WM_SIZE_WEPKEY / sizeof(u16)];  // 0x19c
+    u16 rate;               // 0x1ec
+    u16 preamble;           // 0x1ee
+    u16 tmptt;              // 0x1f0
+    u16 retryLimit;         // 0x1f2
+    u16 enableChannel;      // 0x1f4: bit per usable channel
+    u16 allowedChannel;     // 0x1f6
+    u16 portSeqNo[WM_NUM_PORT][8];  // 0x1f8: per AID, the last sequence number seen on each port
     WMPortSendQueueData sendQueueData[WM_SEND_QUEUE_NUM];  // 0x2f8
     WMPortSendQueue sendQueueFreeList;  // 0x6f8
     WMPortSendQueue sendQueue[WM_PRIORITY_LEVEL];   // 0x6fc: waiting for an MP exchange
@@ -162,7 +272,8 @@ typedef struct WMStatus {
     u16 mp_current_minFreq; // 0x7c0: the values MP is running with
     u16 mp_current_freq;    // 0x7c2
     u16 mp_current_maxFreq; // 0x7c4
-    u8 unk_7c6[4];
+    u16 mp_current_minPollBmpMode;  // 0x7c6
+    u16 mp_current_singlePacketMode;    // 0x7c8
     u16 mp_current_defaultRetryCount;   // 0x7ca
     u16 mp_current_ignoreFatalErrorMode;    // 0x7cc
 } WMStatus;
@@ -181,30 +292,6 @@ typedef struct WMArm9Buf {
     u32 connectedAidBitmap;             // 0x14c
     u16 myAid;                          // 0x150
 } WMArm9Buf;
-
-typedef struct WMParentParam {
-    void *userGameInfo;         // 0x00
-    u16 userGameInfoLength;     // 0x04
-    u16 padding;
-    u32 ggid;                   // 0x08
-    u16 tgid;                   // 0x0c
-    u16 entryFlag;
-    u16 maxEntry;               // 0x10
-    u16 multiBootFlag;
-    u16 KS_Flag;                // 0x14
-    u16 CS_Flag;
-    u16 beaconPeriod;           // 0x18
-    u16 rsv1[4];
-    u16 rsv2[8];
-    u16 channel;                // 0x32
-    u16 parentMaxSize;          // 0x34
-    u16 childMaxSize;           // 0x36
-    u16 rsv[4];
-} WMParentParam;
-
-typedef struct WMBssDesc {
-    u16 length;                 // in halfwords
-} WMBssDesc;
 
 typedef struct WMScanParam {
     WMBssDesc *scanBuf;         // 0x00
@@ -295,6 +382,10 @@ typedef struct WMStartScanCallback {
     u8 macAddress[6];           // 0x0a: the parent that sent the beacon
     u16 channel;                // 0x10
     u16 linkLevel;              // 0x12
+    u16 ssidLength;             // 0x14
+    u8 ssid[WM_SIZE_SSID];      // 0x16
+    u16 gameInfoLength;         // 0x36
+    WMGameInfo gameInfo;        // 0x38
 } WMStartScanCallback;
 
 // WM_StartConnect results and the child-side indications after it.
@@ -353,25 +444,8 @@ typedef struct WMPortRecvCallback {
     u8 unk_24[0x20];
 } WMPortRecvCallback;
 
-// Internal helpers that live below this lane's range (still placeholder names).
-WMArm9Buf *WMi_GetSystemWork(void);                  // returns the WM work area
-void WMi_SetCallbackTable(int apiid, WMCallbackFunc callback);
-int WMi_SendCommand(int apiid, u16 paramNum, ...); // posts a command to the ARM7
-int WM_Init(void *wmSysBuf, u16 dmaNo);
-void WMi_RegisterExitCallback(void);
-u16 WM_GetConnectedAIDs(void);                        // connected AID bitmap
-u16 WM_GetAID(void);                        // own AID
-int WMi_SendCommandDirect(const void *req, u32 size);   // posts a request record to the ARM7
-
-// WM functions in this lane's range.
-int WMi_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo, u32 miscFlags);
+// Static in the SDK's WM library, here with a symbol of its own.
 int WmCheckParentParameter(const WMParentParam *param);
-int WMi_StartParentEx(WMCallbackFunc callback, u32 powerSave);
-int WM_GetMPSendBufferSize(void);
-int WM_GetMPReceiveBufferSize(void);
-int WMi_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u16 *sendBuf,
-                  u16 sendBufSize, const WMMPTmpParam *tmpParam);
-
 
 #ifdef __cplusplus
 }

@@ -2,12 +2,14 @@
 // CTRDG task-request reset.
 #include "include/nitro/ctrdg/ctrdg.h"
 #include "include/nitro/mi/memory.h"
+#include "include/nns_sndarc.h"
 
 // --- GetContextField14 ---
 // decomp: module=unk_autoload_0 addr=0x023381a8 name=GetContextField14
-int GetContextField14(int *p)
+// SND_GetWaveDataCount under its placeholder name.
+u32 GetContextField14(const SNDWaveArc *waveArc)
 {
-    return p[14];
+    return waveArc->waveCount;
 }
 
 // --- CTRDGi_InitTaskInfo ---

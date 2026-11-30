@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02323de0 name=Kana_ToggleSmall
 #include "include/kana.h"
+#include "include/msl_string.h"
 
 #pragma optimize_for_size on
 

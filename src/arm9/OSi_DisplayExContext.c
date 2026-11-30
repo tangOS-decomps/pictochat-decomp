@@ -1,12 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02331b6c name=OSi_DisplayExContext
 // CP15 MPU switches (named in their own files).
+#include "include/os_exception.h"
 #include "include/nitro/os/context.h"
 #include "include/nitro/os/protectionRegion.h"
-
-extern unsigned char G_023c0a40[];
-extern unsigned char G_023c0a44[];
-extern unsigned char G_023c0a48[];
-extern unsigned char G_023c0a6c[];
 
 // Runs the user exception handler (if any) in system mode on the faulting
 // stack, with the MPU on, passing the saved context and the user's argument.

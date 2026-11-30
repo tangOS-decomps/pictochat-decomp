@@ -1,8 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02331aec name=OSi_SetExContext
 // Exception context buffer (OSi_ExContext).
 #include "include/nitro/os/context.h"
-
-extern unsigned char G_023c0a6c[];
+#include "include/os_exception.h"
 
 // Called from the exception entry with r12 pointing at the registers the
 // BIOS pushed and r0 holding the exception's CP15 status: copies the

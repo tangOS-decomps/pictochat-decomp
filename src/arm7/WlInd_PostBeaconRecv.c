@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022dbfb0 name=WlInd_PostBeaconRecv
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Queues a "type 0x8d" indication for a received beacon: two status bytes
 // and the source MAC from the receive descriptor, then the game info held at
@@ -39,9 +40,6 @@ typedef struct WlGameInfoParam {
     unsigned short flags;           /* +0x3e6 */
 } WlGameInfoParam;
 
-extern void *FUN_037c58fc(void *heap, int size);   // alloc from block pool
-extern void FUN_037c5de8(void *heap, void *block); // enqueue block
-extern void FUN_037cb78c(const void *src, void *dst, unsigned int n);
 extern void WlWork_RaiseError(int bits);
 extern void WlMem_CopyMac(unsigned short *dst, const unsigned short *src);
 extern void WlMem_WriteByte(unsigned char *dst, unsigned short value);

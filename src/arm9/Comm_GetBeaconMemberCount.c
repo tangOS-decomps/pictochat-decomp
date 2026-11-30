@@ -2,8 +2,6 @@
 #include "include/game_common.h"
 #include "include/nitro/mi/memory.h"
 
-#pragma thumb on
-
 u8 Comm_GetBeaconMemberCount(const u8 *beacon)
 {
     u8 info[8];

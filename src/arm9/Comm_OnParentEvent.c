@@ -1,7 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x0232ae14 name=Comm_OnParentEvent
-#include "include/comm_state.h"
-
-#pragma thumb on
+#include "include/comm_link.h"
 
 /* Host event codes (WM_STATECODE_*). */
 #define COMM_EVENT_PARENT_START 0
@@ -9,10 +7,6 @@
 #define COMM_EVENT_CONNECTED    7
 #define COMM_EVENT_DISCONNECTED 9
 
-BOOL Comm_HandleRequest(void);
-void CommLink_CancelTimer(void);
-void Comm_SetState(int state);
-void CommLink_ArmTimer(const WMStartParentCallback *cb);
 void Comm_OnBeaconSent(const WMStartParentCallback *arg);
 void Comm_OnChildJoined(const WMStartParentCallback *arg);
 void Comm_OnChildLeft(const WMStartParentCallback *arg);

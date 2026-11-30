@@ -4,9 +4,9 @@
 #include "include/nitro/os/cache.h"
 #include "include/nitro/os/interrupt.h"
 
-#pragma thumb on
-
-BOOL CommRing_Push(CommIrqRing *ring, const void *src, u32 size)
+/* Copies one item into the slot at tail and flushes it from the data cache,
+   so the WM library sees it. Returns FALSE when the ring is full. */
+BOOL CommRing_Push(CommRing *ring, const void *src, u32 size)
 {
     u32 saved = OS_DisableInterrupts();
     u16 next = (ring->tail + 1) & (ring->count - 1);
@@ -21,4 +21,3 @@ BOOL CommRing_Push(CommIrqRing *ring, const void *src, u32 size)
     OS_RestoreInterrupts(saved);
     return TRUE;
 }
-

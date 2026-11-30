@@ -1,12 +1,10 @@
 // decomp: module=arm7 addr=0x022dbb30 name=WlTask_CompleteRequest
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Clears the "busy" bit of the state block's +0x428 control halfword, hands the
 // pending request word at +0x424 to FUN_037c5de8 together with the +0x200
 // context, and if the +0x208 counter is still non-zero raises event (2, 0xb).
-
-extern void FUN_037c5de8(void *ctx, int req);
-extern void FUN_037c5628(int a, int b);
 
 typedef struct Ctl {
     int req;

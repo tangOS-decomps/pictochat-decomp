@@ -1,55 +1,27 @@
 // decomp: module=arm7 addr=0x022d3244 name=WMSP_StartDCF
 // flags: -O4,s -noThumb
+#include "include/wm_sp_arm7.h"
 
-typedef struct WlDcfConn {
-    unsigned short state;           /* +0x00 */
-    unsigned char unk02[0x0e];
-    unsigned int dcfActive;         /* +0x10 */
-    unsigned char unk14[4];
-    unsigned int unk18;             /* +0x18 */
-    unsigned char unk1c[0x8c];
-    unsigned int recvCount;         /* +0xa8 */
-    unsigned short unkac;           /* +0xac */
-    unsigned short unkae;           /* +0xae */
-    unsigned char *recvBuf;         /* +0xb0 */
-    unsigned char *recvBufEnd;      /* +0xb4 */
-    unsigned short recvBufSize;     /* +0xb8 */
-} WlDcfConn;
-
-typedef struct WlManagerDcf {
-    unsigned char unk000[0x550];
-    WlDcfConn *conn;                /* +0x550 */
-} WlManagerDcf;
-
-typedef struct WlStartDcfMsg {
-    unsigned int command;
-    unsigned char *recvBuf;         /* +0x04 */
-    unsigned int recvBufSize;       /* +0x08 */
-} WlStartDcfMsg;
-
-extern WlManagerDcf G_023190dc;
-
-extern int FUN_037cb520(void);
-extern void FUN_037cb534(int enabled);
-extern unsigned short *FUN_037d14bc(void);
-extern void FUN_037d1464(unsigned short *reply);
-
-void WMSP_StartDCF(WlStartDcfMsg *msg)
+// Request handler: starts DCF (infrastructure-style) communication with the
+// receive buffer from the request, split in two halves, and moves to
+// WM_STATE_DCF_CHILD.
+void WMSP_StartDCF(void *msg)
 {
-    WlDcfConn *conn = G_023190dc.conn;
-    unsigned char *buf = msg->recvBuf;
-    unsigned short size = (unsigned short)msg->recvBufSize;
-    int enabled = FUN_037cb520();
-    unsigned short *reply;
+    u32 *req = (u32 *)msg;
+    WMStatus *status = wmspW.status;
+    u8 *recvBuf = (u8 *)req[1];
+    u16 recvBufSize = (u16)req[2];
+    u32 state = FUN_037cb520();
+    u16 *reply;
 
-    conn->recvBuf = buf;
-    conn->recvBufSize = size;
-    conn->recvBufEnd = buf + size;
-    conn->unkae = 0;
-    conn->recvCount = 0;
-    conn->unkac = 0;
-    conn->unk18 = 0;
-    conn->state = 0xb;
+    status->dcf_recvBuf[0] = recvBuf;
+    status->dcf_recvBufSize = recvBufSize;
+    status->dcf_recvBuf[1] = recvBuf + recvBufSize;
+    status->dcf_recvBufSel = 0;
+    status->dcf_sendData = NULL;
+    status->dcf_sendSize = 0;
+    status->dcf_sendFlag = FALSE;
+    status->state = WM_STATE_DCF_CHILD;
 
     reply = FUN_037d14bc();
     reply[0] = 0x11;
@@ -57,6 +29,6 @@ void WMSP_StartDCF(WlStartDcfMsg *msg)
     reply[2] = 0xe;
     FUN_037d1464(reply);
 
-    conn->dcfActive = 1;
-    FUN_037cb534(enabled);
+    status->dcf_flag = TRUE;
+    FUN_037cb534(state);
 }

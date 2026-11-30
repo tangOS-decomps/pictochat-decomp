@@ -1,12 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232a480 name=Comm_DropLink
-#include "include/comm_state.h"
+#include "include/comm_channel.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/interrupt.h"
-
-#pragma thumb on
-
-void Comm_EndWMMP(void);
-int Comm_GetState(void);
 
 void Comm_DropLink(void)
 {
@@ -24,4 +19,3 @@ void Comm_DropLink(void)
         Comm_EndWMMP();
     }
 }
-

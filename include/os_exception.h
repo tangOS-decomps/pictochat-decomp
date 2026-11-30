@@ -35,6 +35,13 @@ extern OSExceptionStatics G_023c0a40;
 #define OSi_DebuggerHandler G_023c0a40.debuggerHandler
 #define OSi_UserExceptionHandlerArg G_023c0a40.userExceptionHandlerArg
 #define OSi_UserExceptionHandler G_023c0a40.userExceptionHandler
+// The same fields under their own addresses: the asm in OSi_DisplayExContext
+// loads each through its own pool word.
+extern u8 G_023c0a44[];         // &G_023c0a40.userExceptionHandlerArg
+extern u8 G_023c0a48[];         // &G_023c0a40.userExceptionHandler
+// os_exception.c's exp_context (OSiExContext): saved by OSi_SetExContext,
+// passed to the user handler by OSi_DisplayExContext.
+extern u8 G_023c0a6c[];
 
 // ARM entry points with no symbols.txt rows yet.
 

@@ -1,10 +1,10 @@
 // decomp: module=arm7 addr=0x022ce658 name=FUN_022ce658
 // flags: -noThumb
 //
-// Under an IRQ-disable/restore bracket: calls func_037c9d2c(), then
-// func_037c9b84() three times with a mix of fixed string/address constants
+// Under an IRQ-disable/restore bracket: calls FUN_037c9d2c(), then
+// FUN_037c9b84() three times with a mix of fixed string/address constants
 // and 3 adjacent ConnMgr fields (+0x584/+0x588/+0x58c) - the middle call's
-// first argument is WlWork_GetThread()'s return value - then func_037c9d64().
+// first argument is WlWork_GetThread()'s return value - then FUN_037c9d64().
 //
 // History: was parked NONMATCHING on the grounds that the target reloads the
 // ConnMgr base pool constant fresh before each of the 3 field accesses (3
@@ -16,29 +16,16 @@
 // 2.0/* (notes/setup-mwccarm.md). This file compiles BYTE-EXACT on
 // 2.0/sp1..2.0/sp2p4 completely unchanged - no source edit was ever needed,
 // only the correct toolchain.
+#include "include/wm_sp_arm7.h"
+#include "include/wl_work_arm7.h"
 
-typedef struct ConnMgr6 {
-    char pad[0x584];
-    unsigned int f584;
-    unsigned int f588;
-    unsigned int f58c;
-} ConnMgr6;
-
-extern ConnMgr6 G_023190dc;
-extern int func_037cb520(void);
-extern void func_037cb534(int state);
-extern void func_037c9d2c(void);
-extern void func_037c9b84(void *a, unsigned int b);
-extern char *WlWork_GetThread(void);
-extern void func_037c9d64(void);
-
-void FUN_022ce658(void) {
-    int state = func_037cb520();
-    func_037c9d2c();
-    func_037c9b84((void *)0x03807090, G_023190dc.f58c);
-    char *r = WlWork_GetThread();
-    func_037c9b84(r, G_023190dc.f588);
-    func_037c9b84((void *)0x03807134, G_023190dc.f584);
-    func_037c9d64();
-    func_037cb534(state);
+void FUN_022ce658(void)
+{
+    u32 state = FUN_037cb520();
+    FUN_037c9d2c();
+    FUN_037c9b84((OSThread *)0x03807090, wmspW.normalPriority[2]);
+    FUN_037c9b84(WlWork_GetThread(), wmspW.normalPriority[1]);
+    FUN_037c9b84((OSThread *)0x03807134, wmspW.normalPriority[0]);
+    FUN_037c9d64();
+    FUN_037cb534(state);
 }

@@ -1,15 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232abc0 name=Comm_OnChildJoined
-#include "include/comm_state.h"
-
-#pragma thumb on
-
-void CommLink_CancelTimer(void);
-void Comm_SetState(int state);
-void CommSendQueue_Clear(void);
-void CommLink_ClearPeerTable(void);
-void Comm_SetGameInfo(u16 tag, u8 unk_5);
-void Comm_SetWMGameInfo(void);
-void FUN_0232a648(u16 aid, const u8 *macAddress);
+#include "include/comm_link.h"
+#include "include/comm_send_queue.h"
 
 void Comm_OnChildJoined(const WMStartParentCallback *arg)
 {

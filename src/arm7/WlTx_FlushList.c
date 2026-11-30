@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022df00c name=WlTx_FlushList
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
+#include "include/os_wram_arm7.h"
 
 //
 // Completes every frame on TX list `q` with result 2 (lists other than 2 also
@@ -20,7 +21,6 @@ typedef struct WlTxNode {
     WlTxFrame frame;                /* +0x10 */
 } WlTxNode;
 
-extern WlTxNode *FUN_037c5b10(WlTxNode *node);
 extern void WlWork_ReleaseStationRef(WlTxFrame *frame);
 extern void FUN_022dded8(BufList *list, WlTxNode *node);
 

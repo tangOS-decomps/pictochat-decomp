@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022dbc7c name=WlInd_PostAssoc
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
+#include "include/os_wram_arm7.h"
 
 //
 // Posts indication 0x86 (length 0x15) carrying a BSSID, a 12-bit sequence
@@ -17,8 +18,6 @@ typedef struct WlSsidInd {
     unsigned char ssid[0x20];       /* +0x1a */
 } WlSsidInd;
 
-extern void *FUN_037c58fc(BufList *list, int size);
-extern void FUN_037c5de8(BufList *list, void *msg);
 extern void WlWork_RaiseError(int bits);
 extern void WlMem_CopyMac(unsigned short *dst, const unsigned short *src);
 extern unsigned int WlMem_ReadByte(const unsigned char *addr);

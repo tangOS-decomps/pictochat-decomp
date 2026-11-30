@@ -2,6 +2,7 @@
 // Asks the ARM7 to write the clock adjust register from the raw mirror.
 
 #include "include/rtc.h"
+#include "include/nitro/rtc/rtc.h"
 
 #pragma thumb on
 

@@ -2,6 +2,7 @@
 // Synchronous RTC_GetDateTimeAsync.
 
 #include "include/rtc.h"
+#include "include/nitro/rtc/rtc.h"
 
 #pragma thumb on
 

@@ -110,8 +110,6 @@ typedef struct TPWork {
 
 extern TPWork G_023c3528;
 
-void TP_WaitBusy(u32 command_flgs);
-
 #ifdef __cplusplus
 }
 #endif

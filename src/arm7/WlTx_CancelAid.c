@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022ded7c name=WlTx_CancelAid
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
+#include "include/os_wram_arm7.h"
 
 //
 // Walks the three TX lists and cancels every frame addressed to `aid`. A frame
@@ -23,7 +24,6 @@ typedef struct WlTxNode {
 } WlTxNode;
 
 extern unsigned short FUN_022da108(unsigned int aid);
-extern WlTxNode *FUN_037c5b10(WlTxNode *node);
 extern void WlWork_ReleaseStationRef(WlTxFrame *frame);
 extern void WlWork_AddStationRef(WlTxFrame *frame);
 extern void FUN_022dded8(BufList *list, WlTxNode *node);

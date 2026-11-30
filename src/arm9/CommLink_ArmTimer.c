@@ -1,15 +1,11 @@
 // decomp: module=unk_autoload_0 addr=0x0232aadc name=CommLink_ArmTimer
-#include "include/comm_state.h"
+#include "include/comm_link.h"
 #include "include/nitro/os/alarm.h"
 #include "include/nitro/os/tick.h"
-
-#pragma thumb on
 
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
 #define LINK_ALARM_TICKS 0x7fd88
-
-void CommLink_OnTimeout(void *arg);
 
 void CommLink_ArmTimer(const WMStartParentCallback *cb)
 {

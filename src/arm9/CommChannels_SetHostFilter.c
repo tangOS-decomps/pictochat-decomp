@@ -1,8 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02329d0c name=CommChannels_SetHostFilter
-#include "include/comm_state.h"
+#include "include/comm_channel.h"
 #include "include/nitro/os/interrupt.h"
-
-#pragma thumb on
 
 void CommChannels_SetHostFilter(CommHostFilter filter)
 {
@@ -11,4 +9,3 @@ void CommChannels_SetHostFilter(CommHostFilter filter)
     G_023bd60c.hostFilter = filter;
     OS_RestoreInterrupts(saved);
 }
-

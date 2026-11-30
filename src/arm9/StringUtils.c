@@ -1,8 +1,9 @@
 // MSL C library memory and string routines, kept together as the ROM has them.
+#include "include/msl_string.h"
 
 // --- __fill_mem ---
 // decomp: module=unk_autoload_0 addr=0x02332e70 name=__fill_mem
-void __fill_mem(unsigned char *dst, int c, unsigned int n) {
+void __fill_mem(unsigned char *dst, int c, size_t n) {
     unsigned int val = (unsigned char)c;
 
     if (n >= 0x20) {
@@ -60,12 +61,13 @@ void __fill_mem(unsigned char *dst, int c, unsigned int n) {
 // return 0;`) matters for the match: it lets the compiler share a single
 // tail `movs r0,#0; bx lr` between the "n was zero" and "loop exhausted"
 // paths instead of emitting two copies.
-void *memchr(unsigned char *s, int c, unsigned int n) {
+void *memchr(const void *s, int c, size_t n) {
+    const unsigned char *p = s;
     unsigned char ch = (unsigned char)c;
     if (n != 0) {
         do {
-            if (*s++ == ch) {
-                return s - 1;
+            if (*p++ == ch) {
+                return (void *)(p - 1);
             }
         } while (--n != 0);
     }
@@ -81,7 +83,9 @@ void *memchr(unsigned char *s, int c, unsigned int n) {
 // matters for the match - it decides which branch falls straight through
 // to its own `pop {r3,r4}; bx lr` vs which one is reached by the bhs
 // branch.
-int memcmp(unsigned char *p0, unsigned char *p1, unsigned int n) {
+int memcmp(const void *a, const void *b, size_t n) {
+    const unsigned char *p0 = a;
+    const unsigned char *p1 = b;
     if (n != 0) {
         do {
             if (*p0++ != *p1++) {
@@ -106,11 +110,12 @@ int memcmp(unsigned char *p0, unsigned char *p1, unsigned int n) {
 // the incrementing src pointer - that's just how a plain `*src++` compiles
 // here for a signed-char source, not anything the source needs to spell
 // out.
-void *memcpy(char *dst, char *src, unsigned int n) {
+void *memcpy(void *dst, const void *src, size_t n) {
     char *d = dst;
+    const char *s = src;
     if (n != 0) {
         do {
-            *d++ = *src++;
+            *d++ = *s++;
         } while (--n != 0);
     }
     return dst;
@@ -118,7 +123,7 @@ void *memcpy(char *dst, char *src, unsigned int n) {
 
 // --- strlen ---
 // decomp: module=unk_autoload_0 addr=0x02334584 name=strlen
-int strlen(const signed char *p) {
+size_t strlen(const char *p) {
     int len = -1;
     int c;
     int zero = 0;
@@ -132,7 +137,7 @@ int strlen(const signed char *p) {
 
 // --- wcslen ---
 // decomp: module=unk_autoload_0 addr=0x023345fc name=wcslen
-int wcslen(const unsigned short *p) {
+size_t wcslen(const wchar_t *p) {
     int len = -1;
     do {
         len++;

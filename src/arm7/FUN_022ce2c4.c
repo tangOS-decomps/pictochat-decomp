@@ -1,14 +1,13 @@
 // decomp: module=arm7 addr=0x022ce2c4 name=FUN_022ce2c4
 // flags: -noThumb
-typedef struct ConnMgr5 {
-    char pad[0x550];
-    unsigned char *conn;
-} ConnMgr5;
+#include "include/wm_sp_arm7.h"
 
-extern ConnMgr5 G_023190dc;
+// TRUE when addr is this console's own MAC address.
+int FUN_022ce2c4(u8 *addr)
+{
+    WMStatus *status = wmspW.status;
 
-int FUN_022ce2c4(unsigned char *addr) {
-    unsigned char *conn = G_023190dc.conn;
-    return addr[0] == conn[0xe0] && addr[1] == conn[0xe1] && addr[2] == conn[0xe2] &&
-           addr[3] == conn[0xe3] && addr[4] == conn[0xe4] && addr[5] == conn[0xe5];
+    return addr[0] == status->MacAddress[0] && addr[1] == status->MacAddress[1] &&
+           addr[2] == status->MacAddress[2] && addr[3] == status->MacAddress[3] &&
+           addr[4] == status->MacAddress[4] && addr[5] == status->MacAddress[5];
 }

@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022da290 name=WlWork_TickStationTimeouts
 // flags: -O4,s -noThumb
 #include "include/wl_work_arm7.h"
+#include "include/os_wram_arm7.h"
 
 // Counts down the timeout of every live station entry (0xffff never expires).
 // An associated station that runs out goes back to state 0x20 and its queued
@@ -25,7 +26,6 @@ extern void WlWork_SetTxPendingBit(unsigned short aid, int value);
 extern unsigned short *FUN_022dfed8(unsigned short *mac, int a, int b);
 extern void FUN_022df098(void);
 extern void WlInd_PostDeauth(unsigned short *mac, int reason);
-extern void FUN_037c62c0(int value);
 extern void WlWork_DropLink(void);
 
 void WlWork_TickStationTimeouts(void)

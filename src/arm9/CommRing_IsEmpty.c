@@ -1,8 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232b834 name=CommRing_IsEmpty
-#include "include/comm_state.h"
+#include "include/comm_ring.h"
 #include "include/nitro/os/interrupt.h"
-
-#pragma thumb on
 
 BOOL CommRing_IsEmpty(CommRing *ring)
 {
@@ -17,4 +15,3 @@ BOOL CommRing_IsEmpty(CommRing *ring)
     OS_RestoreInterrupts(saved);
     return empty;
 }
-

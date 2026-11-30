@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232b124 name=Comm_OnDataEvent
-#include "include/comm_state.h"
-
-#pragma thumb on
+#include "include/comm_link.h"
+#include "include/comm_send_queue.h"
 
 /* Data-sharing event codes (WM_STATECODE_*). */
 #define COMM_EVENT_MP_START    10
@@ -9,14 +8,7 @@
 #define COMM_EVENT_MP_IND      12
 #define COMM_EVENT_MPACK_IND   13
 
-BOOL Comm_HandleRequest(void);
-void Comm_SetState(int state);
-u8 *Comm_GetStatusBuffer(void);
-void FUN_0232a648(u16 aid, const u8 *macAddress);
 void FUN_0232a7c4(void);
-BOOL CommLink_CheckLeaving(void);
-BOOL CommSendQueue_IsIdle(void);
-void CommLink_SendKeepAlive(void);
 
 void Comm_OnDataEvent(void *arg)
 {
@@ -30,7 +22,7 @@ void Comm_OnDataEvent(void *arg)
         case COMM_EVENT_MP_START:
             G_023bd698.unk_1c = 0;
             if (G_023bd698.aid == 0) {
-                FUN_0232a648(0, Comm_GetStatusBuffer() + 0xe0);
+                FUN_0232a648(0, Comm_GetStatusBuffer()->MacAddress);
                 if (Comm_GetState() == 8) {
                     Comm_SetState(10);
                 }

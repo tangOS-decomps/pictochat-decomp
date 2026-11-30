@@ -1,12 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x0232aa3c name=Comm_OnLinkEvent
-#include "include/comm_state.h"
-
-#pragma thumb on
+#include "include/comm_link.h"
 
 #define COMM_IND_STATE_PEER_CHANGED 0x15
 
-BOOL Comm_HandleRequest(void);
-BOOL CommLink_CheckLeaving(void);
 void Comm_OnHostPacket(const WMPortRecvCallback *cb);
 void Comm_OnControlPacket(const WMPortRecvCallback *cb);
 

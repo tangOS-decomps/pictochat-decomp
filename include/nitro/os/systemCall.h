@@ -4,6 +4,7 @@
 // NitroSDK os_systemCall: the BIOS calls (wait, divide, decompress, CRC).
 
 #include "include/nds/types.h"
+#include "include/nitro/mi/uncompress.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -17,6 +18,9 @@ void SVC_Halt(void);
 void SVC_SoundBiasReset(int step);
 void SVC_SoundBiasSet(int step);
 void SVC_WaitByLoop(s32 count);
+
+void SVC_UnpackBits(const void *srcp, void *destp, const MIUnpackBitsParam *paramp);   // swi 0x10, BitUnPack
+void SVC_UncompressHuffmanFromDevice(const void *srcp, void *destp, u8 *tableBufp, const MIReadStreamCallbacks *callbacks);  // swi 0x13, Huffman from device
 
 #ifdef __cplusplus
 }

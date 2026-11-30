@@ -23,4 +23,17 @@ typedef struct TextSprite {
     u8 unk_29[0x17];        /* size 0x40: Dialog holds three back to back */
 } TextSprite;
 
+#define STRING_ID_NONE 0xFFFF      /* TextSprite.stringId when the message table is used */
+#define TEXT_COLOR_DEFAULT (-1)
+
+void TextSprite_Init(TextCanvas *canvas, TextSprite *sprite, void *messages, int id, int stringId, const u16 *string,
+                     BOOL allocate, int color);
+void TextSprite_Create(TextCanvas *canvas, TextSprite *sprite, void *messages, int id);
+void TextSprite_CreateFromString(TextCanvas *canvas, TextSprite *sprite, void *messages, int stringId);
+void TextSprite_SetString(TextSprite *sprite, void *messages, int stringId);
+void TextCanvas_LoadPendingSprites(TextCanvas *canvas);
+void TextSprite_SetMessage(TextSprite *sprite, void *messages, int id);
+void TextSprite_SetText(TextSprite *sprite, const u16 *string);
+void FUN_023210c8(TextSprite *sprite, int x, int y, int priority, int objMode);  /* not matched yet; draws it */
+
 #endif

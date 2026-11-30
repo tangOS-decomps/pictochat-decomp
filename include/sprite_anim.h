@@ -29,7 +29,19 @@ typedef struct {
     u16 pad;
 } SpriteCell;
 
+/* Sub screen sprite character data and its main animation table. */
+extern u8 G_0235ed70[];
+extern SpriteAnim G_0233b5cc;
+
 BOOL OamBuffer_AddSprite(void *sprite, SpriteAnim *anim, OamBuffer *buf, int frameNo, int x, int y,
                          int palette, int objMode, int priority);
+
+void OamBuffer_AddSpriteWithPalette(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int palette);
+void OamBuffer_AddSpriteWithObjMode(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int objMode);
+void OamBuffer_AddSpriteWithPaletteAndPriority(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo,
+                                               int palette, int priority);
+void OamBuffer_AddSpriteAt(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y);
+void OamBuffer_AddSpriteAtWithPalette(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y,
+                                      int palette);
 
 #endif

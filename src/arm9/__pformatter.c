@@ -1,18 +1,11 @@
 #include "include/msl_printf.h"
-
-typedef unsigned int size_t;
-typedef unsigned short wchar_t;
+#include "include/msl_string.h"
 
 typedef void *(*__OutputProc)(void *arg, const char *s, size_t n);
 
 #define MAX_BUFF 512
 
-char *FUN_023345d0(const char *s, int c);   // strchr
-size_t strlen(const char *s);
-void *memchr(const void *s, int c, size_t n);
-size_t wcstombs(char *s, const wchar_t *pwcs, size_t n);
 const char *parse_format(const char *format_string, va_list *arg, print_format *format);
-char *long2str(long num, char *buff_ptr, print_format format);
 char *longlong2str(long long num, char *buff_ptr, print_format format);
 char *float2str(double num, char *buff, print_format format);
 char *double2hex(double num, char *buff, print_format format);

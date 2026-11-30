@@ -3,6 +3,7 @@
 
 #include "include/snd_command.h"
 #include "include/nitro/os/interrupt.h"
+#include "include/nitro/snd/common/command.h"
 
 #pragma thumb on
 

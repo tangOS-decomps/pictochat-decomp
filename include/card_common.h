@@ -13,9 +13,31 @@ extern "C" {
 
 #define OS_LOCK_ID_ERROR (-3)
 
-typedef int BOOL;
-#define TRUE 1
-#define FALSE 0
+// Listeners told about card events (CARDi_NotifyEvent); the head is at 0x023c10c0.
+typedef void (*CARDEventFunction)(void *userdata, u32 event, void *arg);
+
+typedef struct CARDEventListener {
+    struct CARDEventListener *next;     // 0x00
+    void *userdata;                     // 0x04
+    CARDEventFunction callback;         // 0x08
+} CARDEventListener;
+
+extern CARDEventListener *G_023c10c0;
+#define CARDi_EventListeners G_023c10c0
+
+// card_rom.c statics at 0x023c10c4.
+typedef int (*CARDiRomReadFunc)(void *userdata, void *buffer, u32 offset, u32 length);
+
+typedef struct CARDiRomStatics {
+    CARDiRomReadFunc readFunc;  // 0x00: how card ROM reads are carried out
+    u32 unk_04;
+    u32 cachePage;              // 0x08: ROM offset of the page held in G_023c1100
+} CARDiRomStatics;
+
+#define CARD_ROM_PAGE_SIZE 512
+
+extern CARDiRomStatics G_023c10c4;
+extern u32 G_023c1100[CARD_ROM_PAGE_SIZE / sizeof(u32)];   // the one-page ROM cache
 
 // CARDiCommon.flag bits
 #define CARD_STAT_BUSY 0x0004
@@ -52,10 +74,6 @@ typedef struct CARDiCommon {
 extern CARDiCommon G_023c0ba0;
 #define CARDi_COMMON ((CARDiCommon *)&G_023c0ba0)
 extern u32 G_023c0b34;      // set by CARD_Enable
-
-void CARD_Enable(u32 enable);
-void CARDi_EndTask(CARDiCommon *cmn);
-BOOL CARDi_ExecuteOldTypeTask(CARDiTaskFunc task, BOOL async);
 
 #ifdef __cplusplus
 }

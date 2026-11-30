@@ -1,8 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x023292b8 name=Comm_GetPeerPayload
 #include "include/game_common.h"
 #include "include/comm_queue.h"
+#include "include/comm_state.h"
+#include "include/msl_string.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
 
 #define MAC_ADDRESS_LENGTH 6
@@ -12,8 +13,6 @@ typedef struct {
     u8 data[0x4e];
     s32 kind;               /* 0x54 */
 } CommPacket;
-
-const u8 *Comm_GetMacAddress(void);
 
 static inline BOOL IsSameMac(const u8 *a, const u8 *b)
 {

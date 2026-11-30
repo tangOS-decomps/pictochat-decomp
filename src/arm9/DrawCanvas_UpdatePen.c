@@ -9,7 +9,7 @@
  * and while the pen stays down every frame draws a line from the last touch point
  * to the new one, stepping along the longer axis with a 20.12 fixed-point slope.
  */
-void DrawCanvas_UpdatePen(DrawCanvas *canvas)
+void DrawCanvas_UpdatePen(DrawCanvas *canvas, int unused)
 {
     int x1;
     int y1;

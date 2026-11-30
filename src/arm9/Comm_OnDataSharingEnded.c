@@ -1,10 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232b1e0 name=Comm_OnDataSharingEnded
 #include "include/comm_state.h"
 
-#pragma thumb on
-
-BOOL Comm_HandleRequest(void);
-void Comm_SetState(int state);
 void Comm_EndWMParent(void);
 void Comm_WMDisconnect(u16 aid);
 

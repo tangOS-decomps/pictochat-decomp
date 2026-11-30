@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022d69d0 name=WlWork_Reset
 // flags: -O4,s -noThumb
+#include "include/wl_work_arm7.h"
+
 typedef struct Ctx69d0 {
     char pad[0x31c];
     int f31c;
@@ -8,7 +10,6 @@ typedef struct Ctx69d0 {
 
 extern Ctx69d0 *G_0380fff4;
 
-extern void FUN_022d8bfc(void);
 extern void WlHw_StopRf(void);
 extern void WlHw_InitRegisters(void);
 extern void WlWork_ClearBufLists(void);

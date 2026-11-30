@@ -1,14 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x02329d44 name=Comm_SelectChannel
-#include "include/comm_state.h"
+#include "include/comm_link.h"
+#include "include/comm_channel.h"
 #include "include/nitro/wm/wm.h"
 
-#pragma thumb on
-
 #define CHANNEL_BITS 16
-
-void Comm_SetState(int state);
-void CommChannels_SetScanChannel(u16 channel);
-void CommLink_SetChannel(u16 channel);
 
 void Comm_SelectChannel(int room)
 {
