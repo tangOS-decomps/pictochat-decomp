@@ -3,5 +3,41 @@
  "aliases": {
   "mitch.cairns": "mitchellcairns"
  },
- "overrides": {}
+ "overrides": {},
+ "functions": {
+  "arm7:0x022c584c": "tangosdev",
+  "arm7:0x022c5864": "alexsobolew7",
+  "arm7:0x022c58e8": "ruspecial",
+  "arm7:0x022c5948": "tangosdev",
+  "arm7:0x022c5980": "mitch030504",
+  "arm7:0x022c59a4": "mitchellcairns",
+  "arm7:0x022c6168": "ruspecial",
+  "arm7:0x022c61e4": "tangosdev",
+  "arm7:0x022c61f4": "tangosdev",
+  "arm7:0x022c625c": "tangosdev",
+  "unk_autoload_0:0x0232308c": "tangosdev",
+  "unk_autoload_0:0x023230b0": "mitchellcairns",
+  "unk_autoload_0:0x023230cc": "tangosdev",
+  "unk_autoload_0:0x023230e0": "tangosdev",
+  "unk_autoload_0:0x023230f8": "tangosdev",
+  "unk_autoload_0:0x0232c098": "tangosdev",
+  "unk_autoload_0:0x0232c0b4": "mitchellcairns",
+  "unk_autoload_0:0x0232c0c4": "tangosdev",
+  "unk_autoload_0:0x0232c0dc": "mitchellcairns",
+  "unk_autoload_0:0x0232c100": "tangosdev",
+  "unk_autoload_0:0x0232c184": "tangosdev",
+  "unk_autoload_0:0x0232c1e0": "tangosdev",
+  "unk_autoload_0:0x02331368": "tangosdev",
+  "unk_autoload_0:0x02331374": "tangosdev",
+  "unk_autoload_0:0x023313c8": "tangosdev",
+  "unk_autoload_0:0x02331400": "tangosdev",
+  "unk_autoload_0:0x0233142c": "tangosdev",
+  "unk_autoload_0:0x0233144c": "tangosdev",
+  "unk_autoload_0:0x02331598": "tangosdev",
+  "unk_autoload_0:0x02331648": "tangosdev",
+  "unk_autoload_0:0x02331678": "tangosdev",
+  "unk_autoload_0:0x02331718": "tangosdev",
+  "unk_autoload_0:0x0233178c": "tangosdev",
+  "unk_autoload_0:0x02331798": "tangosdev"
+ }
 }
