@@ -1,4 +1,17 @@
+// flags: -O4,p
 #include "include/msl_string.h"
+
+size_t strlen(const char *p) {
+    int len = -1;
+    int c;
+    int zero = 0;
+    do {
+        len++;
+        c = p[zero];
+        p++;
+    } while (c != 0);
+    return len;
+}
 
 // The ROM addresses both strings through a second, always-zero index register;
 // the never-advanced index i is what reproduces that.

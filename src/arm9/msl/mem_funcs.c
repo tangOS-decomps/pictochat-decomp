@@ -1,3 +1,4 @@
+// flags: -O4,p
 #include "include/msl_string.h"
 
 void __fill_mem(unsigned char *dst, int c, size_t n) {

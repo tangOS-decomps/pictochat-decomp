@@ -1,5 +1,6 @@
-// flags: -noThumb
+// flags: -O4,p -noThumb
 #include "include/nds/types.h"
+
 // Compiler-runtime 64x64 multiply (low 64 bits); mwcc calls it for both
 // signed and unsigned long long products. Hand-written library code:
 // the odd three-register frame and the pop-then-bx exit are not what the

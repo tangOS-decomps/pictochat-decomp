@@ -1,3 +1,5 @@
+// flags: -O4,p
+
 // High word of a double (little-endian ARM: sign and exponent).
 #define __HI(x) *(1 + (int *)&x)
 

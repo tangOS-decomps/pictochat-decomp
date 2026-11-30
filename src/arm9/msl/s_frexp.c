@@ -1,3 +1,5 @@
+// flags: -O4,p
+
 #define __HI(x) *(1 + (int *)&x)
 #define __LO(x) *(int *)&x
 

@@ -1,4 +1,14 @@
-// flags: -noThumb
+// flags: -O4,p -noThumb
+
+// HAND-ASM PRIMITIVE: Metrowerks runtime unsigned 32-bit divide entry. A zero
+// divisor returns at once; otherwise it falls through into _u32_div_not_0_f,
+// which returns the quotient in r0 and the remainder in r1.
+asm unsigned int _u32_div_f(unsigned int numerator, unsigned int denominator)
+{
+    cmp r1, #0
+    bxeq lr
+}
+
 // HAND-ASM PRIMITIVE: Metrowerks runtime unsigned 32-bit divide for a divisor
 // already known to be non-zero (_u32_div_f tests for zero and falls through to
 // here). Quotient in r0, remainder in r1; the shift loop is a computed jump
