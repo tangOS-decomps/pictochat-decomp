@@ -1,5 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02331f54 name=OSi_ArrangeTimer
 #include "include/os_alarm.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 // Timer 1 interrupt work: fires the head alarm if it is due (re-queueing a
 // periodic one) and re-arms the timer for the next.

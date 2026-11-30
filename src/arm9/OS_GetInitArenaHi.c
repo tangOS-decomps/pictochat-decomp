@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02331678 name=OS_GetInitArenaHi
 #include "include/os_arena.h"
+#include "include/nitro/os/arena.h"
+#include "include/nitro/os/system.h"
 
 void *OS_GetInitArenaHi(OSArenaId id)
 {

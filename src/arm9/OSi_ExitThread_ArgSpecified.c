@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02330e90 name=OSi_ExitThread_ArgSpecified
 #include "include/os_thread.h"
+#include "include/nitro/os/context.h"
+#include "include/nitro/os/thread.h"
 
 // Ends the thread. With a destructor stack set up, the thread is restarted
 // on that stack inside OSi_ExitThread so its destructor can run there.

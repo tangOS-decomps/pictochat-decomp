@@ -4,12 +4,8 @@
 // Moves a thread to its new place in the priority-sorted thread list and reschedules.
 // Fails for the idle thread and for threads not on the list.
 
-#include "include/os_thread_arm7.h"
-
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern void OSi_InsertThreadToList(OSThread *thread);
-extern void OSi_RescheduleThread(void);
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 int OS_SetThreadPriority(OSThread *thread, unsigned int prio)
 {

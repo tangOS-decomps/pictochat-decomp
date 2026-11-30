@@ -1,6 +1,6 @@
 // decomp: module=arm7 addr=0x022d9bf0 name=WlWork_ReleaseStationRef
-extern int FUN_037c9084(int lock);
-extern void FUN_037c904c(int token);
+#include "include/os_wram_arm7.h"
+
 extern void WlHw_ClearStationBit(int id);
 
 typedef struct Entry {

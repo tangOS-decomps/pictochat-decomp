@@ -1,13 +1,14 @@
 // decomp: module=unk_autoload_0 addr=0x02329124 name=Comm_GetFailureKind
-extern int Comm_GetState(int);
+#include "include/comm_state.h"
 
-int Comm_GetFailureKind(int a) {
-    int r = Comm_GetState(a);
-    switch (r) {
-    case 0xc:
-    case 0xd:
+/* 0 no failure, 1 the link failed (states 12, 13), 2 ended for good (14). */
+int Comm_GetFailureKind(void)
+{
+    switch (Comm_GetState()) {
+    case COMM_STATE_FAILED:
+    case 13:
         return 1;
-    case 0xe:
+    case COMM_STATE_ENDED:
         return 2;
     default:
         return 0;

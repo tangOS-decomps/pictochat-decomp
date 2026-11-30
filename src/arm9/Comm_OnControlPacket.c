@@ -1,14 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x0232ac60 name=Comm_OnControlPacket
 #include "include/comm_state.h"
-
-#pragma thumb on
+#include "include/nitro/mi/memory.h"
 
 #define COMM_PACKET_PEER_TABLE 6
 
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void Comm_OnPeerTablePacket(const void *data);
 
-void Comm_OnControlPacket(const CommPortRecvArg *arg)
+void Comm_OnControlPacket(const WMPortRecvCallback *arg)
 {
     u16 head[2];
 

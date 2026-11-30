@@ -2,9 +2,9 @@
 // Synchronous RTC_SetAlarmStatusAsync.
 
 #include "include/rtc.h"
+#include "include/nitro/rtc/rtc.h"
 
 #pragma thumb on
-
 
 RTCResult RTC_SetAlarmStatus(RTCAlarmChan chan, const RTCAlarmStatus *status)
 {

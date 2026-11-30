@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330a1c name=OS_TryLockCartridge
 #include "include/os_spinlock.h"
-
-void OSi_AllocateCartridgeBus(void);
+#include "include/nitro/os/spinlock.h"
 
 s32 OS_TryLockCartridge(u16 lockID)
 {

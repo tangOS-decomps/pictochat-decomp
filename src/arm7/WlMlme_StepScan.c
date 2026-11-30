@@ -7,6 +7,7 @@
 // the next channel in the list, 0x12/0x13 send a probe request (active scan
 // only) and wait out the dwell time on the alarm, 0x15 finish and restore the
 // mode. When a step ends the scan it re-posts the task to reach state 0x15.
+#include "include/os_wram_arm7.h"
 
 typedef struct Req {
     char pad0[0x10];
@@ -51,10 +52,6 @@ typedef struct Base {
     Job job;                        /* +0x404 */
 } Base;
 
-extern void func_037c62c0(int n);
-extern void FUN_037c6220(void);
-extern void FUN_037c5e70(void);
-extern void FUN_037c5628(int cls, int id);
 extern unsigned short WlMem_ReadByte(unsigned char *src);
 extern int WlWork_CheckConfigCrc(int arg);
 extern int WlHw_SetChannel(unsigned short channel, int fromCache);
@@ -75,7 +72,7 @@ void WlMlme_StepScan(void)
 
     switch (job->state) {
     case 0x10:
-        func_037c62c0(0x20);
+        FUN_037c62c0(0x20);
         param->mode = 2;
         job->rep->pad8 = 0;
         job->rep->bssDescCount = 0;

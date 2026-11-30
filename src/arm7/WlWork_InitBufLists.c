@@ -1,9 +1,9 @@
 // decomp: module=arm7 addr=0x022d6ca8 name=WlWork_InitBufLists
 // flags: -noThumb
+#include "include/os_wram_arm7.h"
 
 extern void *G_0380fff4;
 extern void BufList_Init(void *dst, int n);
-extern int FUN_037c58fc(void *dst, int n);
 
 void WlWork_InitBufLists(int *a0)
 {

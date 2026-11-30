@@ -1,8 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02334b20 name=__str2dec
 #include "include/msl_decimal.h"
 
-void __dorounddecup(decimal *d, int digits);
-
 // Builds a decimal from a string of digit characters, rounding to SIGDIGLEN
 // digits. The comparisons with 5 (not '5') are in the original library too.
 void __str2dec(decimal *d, const char *s, short exp)

@@ -8,7 +8,7 @@
 
 void ChatScene_TickClock(void)
 {
-    ClockTime time;
+    RTCTime time;
 
     Clock_GetTime(&time);
     if (System_GetState()->frameCount % CLOCK_TICK_FRAMES == 0) {

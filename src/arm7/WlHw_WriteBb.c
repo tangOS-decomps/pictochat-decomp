@@ -6,12 +6,12 @@
 // The result type must be UNSIGNED: for a signed `int` mwcc lowers the
 // `cond ? -1 : 0` select to movne #1 / moveq #0 / rsb (one word too long);
 // with an unsigned result it emits the mvnne #0 / moveq #0 pair the ROM has.
-extern unsigned int func_037c849c(void);
+#include "include/os_wram_arm7.h"
 
 unsigned int WlHw_WriteBb(unsigned short cmd, unsigned short data) {
     *(volatile unsigned short *)0x0480815a = data;
     *(volatile unsigned short *)0x04808158 = cmd | 0x5000;
-    if (func_037c849c() != 0) {
+    if (FUN_037c849c() != 0) {
         return 0xffffffffU;
     }
     return 0;

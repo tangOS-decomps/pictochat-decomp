@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232fa24 name=NNSi_SndArcLoadFile
 #include "include/nns_sndarc.h"
+#include "include/nitro/os/cache.h"
 
 void *NNSi_SndArcLoadFile(u32 fileId, NNSSndHeapDisposeCallback callback, u32 data1, u32 data2,
                           NNSSndHeapHandle heap)

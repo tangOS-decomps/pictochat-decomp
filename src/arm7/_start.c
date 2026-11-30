@@ -2,12 +2,12 @@
 // flags: -noThumb
 // HAND-ASM PRIMITIVE: ARM7 crt0 entry. Switches CPU modes with msr to set up
 // the IRQ, SVC and system stacks, which C cannot express.
+#include "include/os_wram_arm7.h"
 
 extern void do_autoload(void);
 extern void detect_main_memory_size(void);
 extern unsigned int G_022c0234[];  /* crt0 module params (_start_ModuleParams) */
 extern unsigned char Boot_CopyWords[];  /* end of the static image (SDK_STATIC_BSS_END) */
-extern void FUN_037f800c(void);  /* main entry, Thumb, in WRAM */
 
 asm void _start(void)
 {

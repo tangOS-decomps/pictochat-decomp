@@ -3,6 +3,7 @@
 // setting is otherwise applied when they come back on.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

@@ -81,6 +81,17 @@ void Keyboard_LoadPage(s32 page);
 void FUN_023231f4(KeyboardPanel *panel);
 void FUN_023232e8(KeyboardPanel *panel);
 void FUN_023240f4(KeyboardPanel *panel);
+
+void Keyboard_CancelPress(void);
+u16 Keyboard_GetDragChar(void);
+u16 Keyboard_GetEnteredKey(void);
+BOOL Keyboard_IsKeyPressed(void);
+void Keyboard_GetTouchedKeyCorners(s16 *corners);
+u8 *Keyboard_GetObjCharData(void);
+u32 Keyboard_GetObjCharDataSize(void);
+void Keyboard_SetCallback(KeyboardCallback callback, void *arg);
+void Keyboard_BuildScreenMap(u16 *screen, int palette, int firstTile);
+
 #ifdef __cplusplus
 }
 #endif

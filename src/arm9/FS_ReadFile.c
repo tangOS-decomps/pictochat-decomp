@@ -2,14 +2,13 @@
 // Returns the number of bytes read, or -1 when the arguments were rejected.
 
 #include "include/fs_command.h"
+#include "include/nitro/fs/fs.h"
 
 #pragma thumb on
 
 #define FS_RESULT_INVALID_PARAMETER 6
 
-BOOL FSi_SendCommand(FSFile *file, FSCommandType command, BOOL blocking);
-
-int FS_ReadFile(FSFile *file, void *buffer, int length)
+s32 FS_ReadFile(FSFile *file, void *buffer, s32 length)
 {
     FSArgumentForReadFile arg[1];
 

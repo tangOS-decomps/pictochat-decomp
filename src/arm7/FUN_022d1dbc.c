@@ -1,6 +1,5 @@
 // decomp: module=arm7 addr=0x022d1dbc name=FUN_022d1dbc
-extern unsigned short *FUN_037d14bc(void);
-extern void FUN_037d1464(void);
+#include "include/os_wram_arm7.h"
 
 void FUN_022d1dbc(unsigned short a, unsigned short b, int c)
 {
@@ -10,5 +9,5 @@ void FUN_022d1dbc(unsigned short a, unsigned short b, int c)
     p[4] = 4;
     p[2] = a;
     p[3] = b;
-    FUN_037d1464();
+    FUN_037d1464(p);
 }

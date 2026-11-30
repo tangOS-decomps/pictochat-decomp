@@ -47,4 +47,7 @@ extern const u32 G_0233a004[BUTTON_BAR_ITEM_COUNT];            /* item flag bits
 extern const ButtonBarItemDef G_0233a00c[BUTTON_BAR_ITEM_COUNT];
 extern u8 G_0233b80c[];     /* the button bar's message table */
 
+void ButtonBar_Update(void);
+void ButtonBar_Deactivate(void);
+
 #endif

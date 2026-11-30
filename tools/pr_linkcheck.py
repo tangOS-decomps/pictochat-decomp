@@ -22,6 +22,11 @@ as a warning in the detail column and does not fail.
 Every `// decomp:` marker in a file is checked, not only the first, and a marker
 whose name is not in symbols.txt is still checked when its module+addr is.
 
+Two checks the bytes cannot see run on every file too: tools/check_decls.py
+(hand-typed declarations, verdict DECLS) and one more compile with
+-requireprotos, output discarded (a call to a function with no declaration in
+scope, verdict NOPROTO). The matching flags themselves are not changed.
+
 Usage:
   python tools/pr_linkcheck.py                          # local branch vs origin/main
   python tools/pr_linkcheck.py --base main               # vs a different base ref
@@ -150,6 +155,45 @@ def resolve_flags(cfile: pathlib.Path, src_text: str, module: str) -> list[str]:
     if " -thumb" in flags:
         return [flags, flags.replace(" -thumb", "")]
     return [flags]
+
+
+_NOPROTO_RE = re.compile(r"^(.*?):(\d+): function has no prototype", re.MULTILINE)
+
+
+def noproto_errors(path: str) -> list[tuple[int, str]]:
+    """Calls to functions with no declaration in scope: [(line, message), ...].
+
+    mwccarm under -lang c99 accepts an implicit declaration silently, so a file can
+    drop a prototype, call the function anyway, and still compile to the same bytes;
+    neither the byte compare nor check_decls notices. This compiles the file once
+    more with -requireprotos, which turns such a call into the error "function has no
+    prototype". The object is thrown away: only the diagnostics matter, and the
+    matching flags themselves are not changed. A definition without a prior
+    prototype only warns under this flag, so it is not reported."""
+    cfile = REPO / path
+    try:
+        src_text = cfile.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    mks = RC.markers(src_text)
+    module = mks[0][0] if mks else ("arm7" if "/arm7/" in path.replace("\\", "/") else "main")
+    flags = resolve_flags(cfile, src_text, module)[0] + " -requireprotos"
+    version = next((v for v in M.PINNED if (M.MW / v / "mwccarm.exe").is_file()), None)
+    if version is None:
+        return []
+    import os
+    import tempfile
+    launcher = os.environ.get("MWCCARM_LAUNCHER", "").split()
+    with tempfile.TemporaryDirectory() as td:
+        cmd = [*launcher, str(M.MW / version / "mwccarm.exe"), *flags.split(),
+               "-c", str(cfile), "-o", str(pathlib.Path(td) / "out.o")]
+        env = dict(os.environ, LM_LICENSE_FILE=str(M.LICENSE))
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=90)
+        except subprocess.TimeoutExpired:
+            return [(0, "-requireprotos compile timed out; not checked")]
+    return [(int(m.group(2)), "function has no prototype (call with no declaration in scope)")
+            for m in _NOPROTO_RE.finditer(r.stdout + "\n" + r.stderr)]
 
 
 _ADDRS = None
@@ -312,8 +356,10 @@ _LABEL = {
     "UNRESOLVED":   "🔶 unresolved (no header / not in symbols.txt)",
     "PARKED":       "⏸️ parked NONMATCHING (logic-correct, not byte-exact by declaration)",
     "NO-TOOLCHAIN": "❌ could not validate (no pinned mwccarm on the build box)",
+    "DECLS":        "❌ declaration rule broken (tools/check_decls.py)",
+    "NOPROTO":      "❌ calls a function with no declaration in scope (-requireprotos)",
 }
-_FAIL = {"NO-REPRO", "COMPILE-FAIL", "NO-TOOLCHAIN", "WRONG-TARGET"}
+_FAIL = {"NO-REPRO", "COMPILE-FAIL", "NO-TOOLCHAIN", "WRONG-TARGET", "DECLS", "NOPROTO"}
 
 
 def render_md(reports, bad):
@@ -376,6 +422,32 @@ def main():
             print(f"  {mark} {path}  ({rep['symbol'] or '?'}){rv}" + (f" -- {rep['detail']}" if rep['detail'] else ""))
             if rep["verdict"] in _FAIL:
                 bad.append((path, rep["verdict"]))
+
+    # Declarations and file type (tools/check_decls.py): a hand-typed SDK prototype or
+    # plain C in a .cpp compiles to the same bytes, so the byte check above cannot see it.
+    import check_decls  # noqa: E402
+    present = [p for p in files if (REPO / p).is_file()]
+    for path, line, rule, msg in check_decls.check(present):
+        reports.append({"file": path, "symbol": None, "verdict": "DECLS",
+                        "detail": f"line {line}: {rule}: {msg}"})
+        print(f"  DECLS   {path}:{line}  {rule}: {msg}")
+        bad.append((path, "DECLS"))
+
+    # Implicit declarations: a call to a function nothing declares compiles to the same
+    # bytes under -lang c99, so the byte check cannot see it either. One extra compile
+    # per file with -requireprotos (output discarded) turns those calls into errors.
+    n_checked = n_noproto = 0
+    for path in present:
+        if not path.endswith(".c"):
+            continue
+        n_checked += 1
+        for line, msg in noproto_errors(path):
+            n_noproto += 1
+            reports.append({"file": path, "symbol": None, "verdict": "NOPROTO",
+                            "detail": f"line {line}: {msg}"})
+            print(f"  NOPROTO {path}:{line}  {msg}")
+            bad.append((path, "NOPROTO"))
+    print(f"\n-requireprotos: {n_checked} file(s) compiled, {n_noproto} call(s) with no declaration in scope")
 
     if args.json:
         pathlib.Path(args.json).write_text(json.dumps(reports, indent=1))

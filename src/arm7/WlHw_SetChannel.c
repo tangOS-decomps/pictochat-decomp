@@ -1,36 +1,16 @@
 // decomp: module=arm7 addr=0x022d793c name=WlHw_SetChannel
 // flags: -O4,s -noThumb
+#include "include/wl_work_arm7.h"
+#include "include/nds/types.h"
 
 // Tunes the radio to a channel the enable mask allows (error 5 otherwise).
 // The RF chip type picks the register set: types 2 and 5 take two 3-byte RF
 // words per channel from firmware 0xf2, type 3 walks per-channel BB and RF
 // tables 15 bytes apart. Power is forced on around the writes.
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct WlFwRfInfo {
-    u16 rfType;                     /* +0x0 fw 0x40 */
-    u16 rfBits;                     /* +0x2 fw 0x41 */
-    u16 rfCount;                    /* +0x4 fw 0x42 */
-    u16 bbCount;                    /* +0x6 fw 0x43 */
-    u16 rfExtra;                    /* +0x8 */
-    u16 pad_a;
-    u32 rfSaved;                    /* +0xc */
-} WlFwRfInfo;
-
-typedef struct WlWork {
-    unsigned char pad000[0x32c];
-    u16 enableChannel;              /* +0x32c */
-    unsigned char pad32e[0x3be - 0x32e];
-    u16 channel;                    /* +0x3be */
-    unsigned char pad3c0[0x5f8 - 0x3c0];
-    WlFwRfInfo rf;                  /* +0x5f8 */
-} WlWork;
 
 /* Two firmware readers outside this module: a cached copy and the flash itself. */
 typedef void (*WlFirmwareReadFunc)(u32 offset, u32 length, void *dst);
 
-#define WL_WORK (*(WlWork **)0x0380fff4)
 #define REG_W_POWERSTATE (*(volatile u16 *)0x0480803c)
 #define REG_W_POWERFORCE (*(volatile u16 *)0x04808040)
 #define REG_W_POWER_UNK  (*(volatile u16 *)0x04808048)
@@ -55,7 +35,7 @@ u16 WlHw_SetChannel(u16 channel, int fromCache)
     } else {
         read = (WlFirmwareReadFunc)0x023160fc;
     }
-    if (!(WL_WORK->enableChannel & (1 << channel))) {
+    if (!(WL_WORK->cfg.enableChannel & (1 << channel))) {
         return 5;
     }
 
@@ -70,7 +50,7 @@ u16 WlHw_SetChannel(u16 channel, int fromCache)
         } while (state != 2 || (rfStatus != 0 && rfStatus != 9));
     }
 
-    WL_WORK->channel = channel;
+    WL_WORK->mac.channel = channel;
     switch (WL_WORK->rf.rfType) {
     case 2:
     case 5:

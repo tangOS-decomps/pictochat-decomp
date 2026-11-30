@@ -1,7 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232f3d4 name=NNSi_SndCaptureEndSleep
 #include "include/nns_snd.h"
-
-void MIi_CpuClear32(u32 value, void *dst, u32 size);    // MIi_CpuClear32
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/cache.h"
 
 void NNSi_SndCaptureEndSleep(void)
 {

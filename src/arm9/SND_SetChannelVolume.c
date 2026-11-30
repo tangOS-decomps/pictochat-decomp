@@ -1,7 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02337848 name=SND_SetChannelVolume
-extern void PushCommand_impl(int, int, int, int, int);
+#include "include/snd_command.h"
 
-void SND_SetChannelVolume(int a, int b, int c)
+void SND_SetChannelVolume(u32 chBitMask, int volume, int shift)
 {
-    PushCommand_impl(20, a, b, c, 0);
+    PushCommand_impl(20, chBitMask, volume, shift, 0);
 }

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c60d4 name=OSi_DisplayExContext
 // flags: -noThumb
+#include "include/nitro/os/context.h"
 
 // HAND-ASM: if a user exception handler is set, calls it in system mode with the
 // context block and the user argument.

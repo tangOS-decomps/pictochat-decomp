@@ -2,10 +2,9 @@
 // Keeps trying to power off until the ARM7 accepts.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
-
-u32 PMi_ForceToPowerOff(void);
 
 u32 PM_ForceToPowerOff(void)
 {

@@ -8,16 +8,6 @@
 
 #include "include/snd_exchannel_arm7.h"
 
-extern SNDExChannel G_0380583c[16];
-extern void SND_StopChannel(int chNo, int flags);
-extern void SND_SetupChannelPcm(int chNo, const void *dataAddr, int format, int loop, int loopStart,
-                                int loopLen, int volume, int shift, int timer, int pan);
-extern void SND_SetupChannelPsg(int chNo, int duty, int volume, int shift, int timer, int pan);
-extern void SND_SetupChannelNoise(int chNo, int volume, int shift, int timer, int pan);
-extern void SND_SetChannelTimer(int chNo, int timer);
-extern void SND_SetChannelVolume(int chNo, int volume, int shift);
-extern void SND_SetChannelPan(int chNo, int pan);
-
 #define REG_SOUNDxCNT_E(ch)   (*(volatile unsigned char *)(((ch) << 4) + 0x04000403))
 
 void SND_UpdateExChannel(void)
@@ -26,7 +16,7 @@ void SND_UpdateExChannel(void)
     int ch;
 
     for (ch = 0; ch < 16; ch++) {
-        chp = &G_0380583c[ch];
+        chp = &SNDi_Work.channel[ch];
 
         if (chp->syncFlag == 0)
             continue;
@@ -57,7 +47,7 @@ void SND_UpdateExChannel(void)
         }
     }
     for (ch = 0; ch < 16; ch++) {
-        chp = &G_0380583c[ch];
+        chp = &SNDi_Work.channel[ch];
 
         if (chp->syncFlag) {
             if (chp->syncFlag & 1)

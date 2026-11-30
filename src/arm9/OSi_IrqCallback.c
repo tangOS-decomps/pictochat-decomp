@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330660 name=OSi_IrqCallback
 #include "include/os_irq.h"
+#include "include/nitro/os/interrupt.h"
 
 extern u16 G_02369df0[8];                   // IRQ bit of each callback slot
 #define OSi_IrqCallbackInfoIndex G_02369df0

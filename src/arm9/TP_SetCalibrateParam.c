@@ -3,6 +3,8 @@
 // divider so later conversions only multiply. NULL turns calibration off.
 
 #include "include/tp.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/spi/tp.h"
 
 #pragma thumb on
 
@@ -31,9 +33,6 @@ static inline u32 CP_GetDivResult32(void)
     CP_WaitDiv();
     return REG_DIV_RESULT_L;
 }
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 void TP_SetCalibrateParam(const TPCalibrateParam *param)
 {

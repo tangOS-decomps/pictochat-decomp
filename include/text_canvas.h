@@ -2,12 +2,13 @@
 #define TEXT_CANVAS_H
 
 #include "include/game_common.h"
+#include "include/nns_fnd.h"
 
 #define TEXT_CANVAS_BUFFER_SIZE 0x10000
 
 /* Per-screen descriptor for the 4bpp character buffer text and drawings are rendered into. */
 typedef struct {
-    u8 unk_0[0xc];
+    NNSFndList sprites;     /* 0x00: TextSprites placed in the buffer, linked at offset 0 */
     u16 charBase;           /* 0x0c: first OBJ char name of the buffer in VRAM */
     u16 charBase2;          /* 0x0e */
     u16 isMainScreen;       /* 0x10 */

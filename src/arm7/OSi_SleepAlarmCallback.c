@@ -3,9 +3,8 @@
 
 // Alarm handler for OS_Sleep: clears the sleeper's pointer and wakes it.
 
-#include "include/os_thread_arm7.h"
-
-extern void FUN_037fcde0(OSThread *thread);
+#include "include/nitro/os/thread.h"
+#include "include/os_wram_arm7.h"
 
 void OSi_SleepAlarmCallback(void *arg)
 {

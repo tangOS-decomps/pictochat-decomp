@@ -1,16 +1,14 @@
 // decomp: module=unk_autoload_0 addr=0x02321e24 name=Dialog_InitSprites
 #pragma optimize_for_size on
 #include "include/dialog.h"
+#include "include/name_tag_cache.h"
+#include "include/text_sprite.h"
 
 #define STRING_DIALOG_MESSAGE 0x50
 #define STRING_YES 0x2d
 #define STRING_NO 0x2e
 #define MESSAGE_YES_LABEL 1
 #define MESSAGE_NO_LABEL 2
-
-extern void TextSprite_CreateFromString(TextCanvas *canvas, TextSprite *sprite, void *messages, int stringId);
-extern void TextSprite_Create(TextCanvas *canvas, TextSprite *sprite, void *messages, int id);
-extern void TextSprite_SetString(TextSprite *sprite, void *messages, int stringId);
 
 void Dialog_InitSprites(TextCanvas *canvas)
 {

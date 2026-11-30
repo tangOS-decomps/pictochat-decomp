@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022dfe18 name=WlTx_AllocMgmtFrame
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Allocates and primes a management frame of `len` payload bytes out of the
 // heap hanging off G_0380fff4 + 0x188, and hands back the frame body
@@ -7,7 +8,6 @@
 // allocation reports code 2 and returns null.
 
 extern int FUN_022df690(int id, unsigned short len, int extra);
-extern void *FUN_037c58fc(void *heap, int size);
 extern void WlWork_RaiseError(int code);
 extern void WlTx_InitFrameHeader(void *body, int id);
 extern void WlMem_WriteByte(unsigned char *p, unsigned char v);

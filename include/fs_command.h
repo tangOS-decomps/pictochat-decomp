@@ -167,13 +167,6 @@ typedef struct FSArchiveProcs {
     FSResult (*SetSeekCache)(FSArchive *arc, FSFile *file, void *buffer, u32 size);
 } FSArchiveProcs;
 
-FSResult FSi_WaitForArchiveCompletion(FSFile *file, FSResult result);
-void FSi_ReleaseCommand(FSFile *file, FSResult result);
-
-BOOL FSi_IsEventCommand(FSCommandType command);
-FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command);
-void FS_InitFile(FSFile *file);
-
 static inline FSCommandType FSi_GetCurrentCommand(FSFile *file)
 {
     return (FSCommandType)((file->stat >> FS_FILE_STATUS_CMD_SHIFT) & 0xff);

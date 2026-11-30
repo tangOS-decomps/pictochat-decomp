@@ -7,13 +7,11 @@
 
 #include "include/snd_seq_player_arm7.h"
 
-extern void SndSeq_ClosePlayerTrack(SNDSeqPlayer *player, int trackNo);
-
-void SndSeq_StopPlayer(SNDSeqPlayer *player)
+void SndSeq_StopPlayer(SNDPlayer *player)
 {
     int i;
 
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < SND_TRACK_NUM_PER_PLAYER; i++)
         SndSeq_ClosePlayerTrack(player, i);
-    player->activeFlag = 0;
+    player->activeFlag = FALSE;
 }

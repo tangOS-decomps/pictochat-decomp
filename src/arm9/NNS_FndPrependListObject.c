@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232e0d8 name=NNS_FndPrependListObject
 #include "include/nns_fnd.h"
 
-
 void NNS_FndPrependListObject(NNSFndList *list, void *object)
 {
     if (list->headObject == NULL) {

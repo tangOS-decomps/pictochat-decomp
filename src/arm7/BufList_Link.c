@@ -1,27 +1,13 @@
 // decomp: module=arm7 addr=0x022c12a4 name=BufList_Link
 // flags: -O4,s -noThumb
-typedef struct BufNode {
-    struct BufNode *prev;
-    struct BufNode *next;
-    unsigned short owner;
-    unsigned short magic;
-} BufNode;
-
-typedef struct BufList {
-    BufNode *head;
-    BufNode *tail;
-    unsigned short count;
-    unsigned short id;
-} BufList;
-
-extern int OS_DisableIrqMask(unsigned int mask);
-extern void OS_EnableIrqMask(int token);
+#include "include/wl_work_arm7.h"
+#include "include/nitro/os/interrupt.h"
 
 int BufList_Link(BufList *list, BufNode *node)
 {
     int token;
 
-    if (node->magic != 0xbf1d)
+    if (node->tag != BUFNODE_TAG)
         return 1;
     if (node->owner != 0)
         return 2;

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c6d2c name=OS_EnableInterrupts
 // flags: -noThumb
+#include "include/nitro/os/interrupt.h"
 
 // HAND-ASM: clears the cpsr I bit and returns its old value.
 

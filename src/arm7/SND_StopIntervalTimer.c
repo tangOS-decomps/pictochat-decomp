@@ -1,12 +1,12 @@
 // decomp: module=arm7 addr=0x022c7ba0 name=SND_StopIntervalTimer
 // flags: -O4,s
+#include "include/nitro/snd/snd.h"
+#include "include/snd_main_arm7.h"
+#include "include/os_wram_arm7.h"
 
 #pragma thumb on
 
-extern unsigned char G_03805344[];
-extern void FUN_037fe090(void *alarm);  /* OS_CancelAlarm (WRAM) */
-
 void SND_StopIntervalTimer(void)
 {
-    FUN_037fe090(G_03805344);
+    FUN_037fe090(&SNDi_Alarm);
 }

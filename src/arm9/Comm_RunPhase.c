@@ -1,12 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02329e4c name=Comm_RunPhase
-#include "include/comm_state.h"
+#include "include/comm_channel.h"
 
-#pragma thumb on
-
-#define CHANNEL_ENTRY_SIZE 16
-
-void Comm_StartWMScan(void);
-void CommChannel_CancelAlarms(u8 *entry);
 void Comm_EndWMScan(void);
 
 BOOL Comm_RunPhase(void)
@@ -16,7 +10,7 @@ BOOL Comm_RunPhase(void)
         return TRUE;
     }
     if (G_023bd60c.phase == 1) {
-        CommChannel_CancelAlarms(G_023bd60c.entries + G_023bd60c.room * CHANNEL_ENTRY_SIZE);
+        CommChannel_CancelAlarms(&G_023bd60c.entries[G_023bd60c.room]);
         Comm_EndWMScan();
         return TRUE;
     }

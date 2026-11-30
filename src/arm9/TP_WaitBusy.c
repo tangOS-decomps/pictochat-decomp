@@ -4,6 +4,7 @@
 // clears their bits from TPi_TPCallback).
 
 #include "include/tp.h"
+#include "include/nitro/spi/tp.h"
 
 #pragma thumb on
 

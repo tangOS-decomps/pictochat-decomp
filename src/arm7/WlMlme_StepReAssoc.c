@@ -4,6 +4,7 @@
 // Worker for a reassociate request (task (2,4), started by WlMlme_ReAssoc).
 // State 0x60 sends the reassociation request frame and waits on the alarm
 // (0x61); state 0x63 finishes and completes the request.
+#include "include/os_wram_arm7.h"
 
 typedef struct Req {
     char pad0[0x10];
@@ -31,13 +32,11 @@ typedef struct Base {
 
 extern void *FUN_022df7e4(unsigned short *macAdrs);
 extern void FUN_022df098(void *frame);
-extern void FUN_037c5628(int cls, int id);
 extern void WlWork_SetAlarm(unsigned int ms, void *handler);
 extern void WlTask_CompleteRequest(void);
 extern void FUN_022dec8c(int a);
 extern void WlTx_FlushList(unsigned int queue, int unlink);
 extern void FUN_0230eae8(void);
-
 
 void WlMlme_StepReAssoc(void)
 {

@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232f304 name=NNSi_SndCaptureStop
 #include "include/nns_snd.h"
+#include "include/nitro/os/message.h"
+#include "include/nitro/snd/snd.h"
 
 void NNSi_SndCaptureStop(void)
 {
@@ -18,7 +20,7 @@ void NNSi_SndCaptureStop(void)
         SND_FlushCommand(SND_COMMAND_BLOCK);
         SND_WaitForCommandProc(commandTag);
         // Drop callbacks still queued for the effect thread.
-        while (OS_ReceiveMessage(sCaptureMesgQ, NULL, 0)) {
+        while (OS_ReceiveMessage(&sCaptureMesgQ, NULL, 0)) {
         }
     }
 

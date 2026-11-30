@@ -1,28 +1,18 @@
 // decomp: module=arm7 addr=0x022c9a54 name=SND_UpdateSharedWork
 // flags: -O4,s
+#include "include/snd_seq_player_arm7.h"
 
 #pragma thumb on
 
-typedef struct SNDSharedWorkStatus {
-    unsigned int finishCommandTag;      /* +0x00 */
-    unsigned int playerStatus;          /* +0x04 */
-    unsigned short channelStatus;       /* +0x08 */
-    unsigned short captureStatus;       /* +0x0a */
-} SNDSharedWorkStatus;
-
-extern SNDSharedWorkStatus *G_03805838;
-extern int SND_IsChannelActive(int chNo);
-extern int SND_IsCaptureActive(int capture);
-
 void SND_UpdateSharedWork(void)
 {
-    unsigned short channelActiveFlag = 0;
-    unsigned short channelCaptureFlag = 0;
+    u16 channelActiveFlag = 0;
+    u16 channelCaptureFlag = 0;
     int ch;
 
-    if (G_03805838 == 0)
+    if (G_03805838 == NULL)
         return;
-    for (ch = 0; ch < 16; ch++) {
+    for (ch = 0; ch < SND_CHANNEL_NUM; ch++) {
         if (SND_IsChannelActive(ch))
             channelActiveFlag |= 1 << ch;
     }

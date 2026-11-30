@@ -1,9 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02321fbc name=Dialog_ShowText
 #pragma optimize_for_size on
 #include "include/dialog.h"
-
-extern void Dialog_Open(int stringId, DialogType type);
-extern void TextSprite_SetText(TextSprite *sprite, const u16 *string);
+#include "include/name_tag_cache.h"
+#include "include/text_sprite.h"
 
 void Dialog_ShowText(int stringId, DialogType type, const u16 *text)
 {

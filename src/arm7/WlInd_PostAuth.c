@@ -1,12 +1,11 @@
 // decomp: module=arm7 addr=0x022dbb84 name=WlInd_PostAuth
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Allocates a 0x18-byte command block out of the pool at +0x188, fills it in as
 // a "type 0x84, length 4" request carrying a 6-byte MAC plus one halfword, and
 // queues it.  On allocation failure it raises error bit 1 and reports 0.
 
-extern void *FUN_037c58fc(void *heap, int size);   // alloc from block pool
-extern void FUN_037c5de8(void *heap, void *block); // enqueue block
 extern void WlWork_RaiseError(int bits);
 extern void WlMem_CopyMac(unsigned short *dst, const unsigned short *src);
 

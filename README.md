@@ -88,7 +88,7 @@ counts as matched until that check passes.
 The compiler flags follow `sm64ds-decomp`'s for the same compiler family:
 
 ```
--O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc
+-O4,p -enum int -lang c99 -char signed -interworking -thumb -proc arm946e -gccext,on -msgstyle gcc -DSDK_ARM9
 ```
 
 but the **version** is a different story: `sm64ds-decomp` pinned `1.2/sp2p3`

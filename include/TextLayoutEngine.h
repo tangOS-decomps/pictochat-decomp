@@ -1,21 +1,19 @@
 #ifndef TEXT_LAYOUT_ENGINE_H
 #define TEXT_LAYOUT_ENGINE_H
 
-extern "C" {
-    int TextLayout_DrawText(int a, int b, int c);
-    int TextLayout_DrawGlyph(int a, int b, int c);
-    int TextLayout_SetFont(int a, int b);
-    int TextLayout_SetSpacing(int a, int b);
-    int TextLayout_SetLineHeight(int a, int b);
-}
+#include "include/game_common.h"
 
-class TextLayoutEngine {
-public:
-    inline int DrawText(int b, int c) { return TextLayout_DrawText((int)this, b, c); }
-    inline int DrawGlyph(int b, int c) { return TextLayout_DrawGlyph((int)this, b, c); }
-    inline int SetFont(int fontId) { return TextLayout_SetFont((int)this, fontId); }
-    inline int SetSpacing(int pixels) { return TextLayout_SetSpacing((int)this, pixels); }
-    inline int SetLineHeight(int height) { return TextLayout_SetLineHeight((int)this, height); }
-};
+/* Builds string-table message id into out: the name is spliced in at the name mark
+   and every digit mark becomes the glyph for digit. name may be NULL. */
+void TextLayout_FormatMessage(u16 *out, int digit, const u16 *name, int id);
+
+/* Fixed-message wrappers around TextLayout_FormatMessage (message ids 5, 6, 4, 0x34
+   and 0x39). The names were coined before the callee was understood: none of them
+   lays out or draws anything, each one only formats its message into out. */
+void TextLayout_DrawText(u16 *out, int digit, const u16 *name);
+void TextLayout_DrawGlyph(u16 *out, int digit, const u16 *name);
+void TextLayout_SetFont(u16 *out, const u16 *name);
+void TextLayout_SetSpacing(u16 *out, int digit);
+void TextLayout_SetLineHeight(u16 *out, int digit);
 
 #endif // TEXT_LAYOUT_ENGINE_H

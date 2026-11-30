@@ -1,5 +1,8 @@
 // decomp: module=arm7 addr=0x022d7db8 name=WlHw_Shutdown
 // flags: -O4,s -noThumb
+#include "include/nds/types.h"
+#include "include/os_wram_arm7.h"
+
 // NOTE: verify with --size 0xb4, not the nominal 0x98 - the stated size
 // excludes this function's own trailing 7-word literal pool.
 
@@ -11,11 +14,6 @@
 // longer wait and the common teardown WlHw_InitFromFirmware.  Phase 3 goes straight to
 // the teardown; any other phase does nothing further.
 
-typedef unsigned short u16;
-typedef volatile unsigned short vu16;
-
-extern void FUN_037c83b4(int cycles, void *arg);   // ARM<->Thumb veneer target
-extern void FUN_037c849c(void);                    // ARM<->Thumb veneer target
 extern void WlHw_WriteBb(int what, int value);
 extern void WlHw_InitFromFirmware(void);
 

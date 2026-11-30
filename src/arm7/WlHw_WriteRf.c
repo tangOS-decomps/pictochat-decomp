@@ -4,8 +4,7 @@
 // trailing literal-pool words (reg pointer, tail-call target) sit right
 // after `bx ip` and are part of the function's true byte range (same
 // excluded-pool-word issue as OSi_SetTimerReserved/SND_CalcRandom/SND_SetPlayerLocalVariable).
-
-extern void FUN_037fb780(void);
+#include "include/os_wram_arm7.h"
 
 void WlHw_WriteRf(unsigned int value)
 {

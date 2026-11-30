@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232e198 name=NNSi_FndFindContainHeap
 #include "include/nns_fnd.h"
 
-
 NNSiFndHeapHead *NNSi_FndFindContainHeap(NNSFndList *list, const void *memBlock)
 {
     NNSiFndHeapHead *heap = NULL;

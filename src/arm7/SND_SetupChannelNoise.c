@@ -4,6 +4,7 @@
 #pragma thumb on
 
 #include "include/snd_channel_arm7.h"
+#include "include/nitro/snd/snd.h"
 
 #define REG_SOUND0CNT 0x04000400
 

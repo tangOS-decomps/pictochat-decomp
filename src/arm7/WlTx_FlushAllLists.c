@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022def24 name=WlTx_FlushAllLists
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Reprograms the three channel slots (WlTx_FlushList) from the mode half-word at
 // +0x350 of the global context.  Mode 1 additionally tears down a pending
@@ -17,7 +18,6 @@ typedef struct Chan {
 } Chan;
 
 extern void WlTx_FlushList(int slot, int on);
-extern void FUN_037c5998(void *dst, void *payload);
 
 extern int G_0380fff4;
 

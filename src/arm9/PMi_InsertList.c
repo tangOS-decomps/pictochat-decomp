@@ -3,11 +3,10 @@
 // places it behind entries of equal priority, BEFORE_SAME in front of them.
 
 #include "include/pm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 void PMi_InsertList(PMGenCallbackInfo **listp, PMGenCallbackInfo *info, int priority, int method)
 {

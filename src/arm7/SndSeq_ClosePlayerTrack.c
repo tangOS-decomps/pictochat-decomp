@@ -1,33 +1,22 @@
 // decomp: module=arm7 addr=0x022c8e0c name=SndSeq_ClosePlayerTrack
 // flags: -O4,s
+#include "include/snd_seq_player_arm7.h"
 
-// Tears down slot `i` of `p`: looks the slot up through SndSeq_GetPlayerTrack, and when
-// it exists flushes it (SndSeq_ReleaseTrackChannels with value -1 = "leave alone"), releases
-// its child list, clears the enable bit of the matching 0x40-byte record in
-// G_03805fbc, and finally writes the 0xff free sentinel back into the index
-// byte at +8+i.
+// Closes slot trackNo of a player: releases and frees the track's channels,
+// marks the SNDi_Work track free and empties the slot (0xff).
 
 #pragma thumb on
 
-extern unsigned char G_03805fbc[];
-extern void *SndSeq_GetPlayerTrack(int p, int i);
-extern void SndSeq_ReleaseTrackChannels(void *obj, int arg, int value);
-extern void SndSeq_FreeTrackChannels(int p);
-
-void SndSeq_ClosePlayerTrack(int p, int i)
+void SndSeq_ClosePlayerTrack(SNDPlayer *player, int trackNo)
 {
-    unsigned char *tbl;
-    unsigned int v;
-    void *slot = SndSeq_GetPlayerTrack(p, i);
+    SNDTrack *track = SndSeq_GetPlayerTrack(player, trackNo);
 
-    if (slot == 0) {
+    if (track == NULL) {
         return;
     }
-    SndSeq_ReleaseTrackChannels(slot, p, -1);
-    SndSeq_FreeTrackChannels((int)slot);
+    SndSeq_ReleaseTrackChannels(track, player, -1);
+    SndSeq_FreeTrackChannels(track);
 
-    tbl = (unsigned char *)(p + 8);
-    v = tbl[i];
-    G_03805fbc[v * 0x40] &= ~1;
-    tbl[i] = 0xff;
+    G_03805fbc[player->tracks[trackNo]].activeFlag = FALSE;
+    player->tracks[trackNo] = 0xff;
 }

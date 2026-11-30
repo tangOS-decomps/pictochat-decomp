@@ -4,6 +4,7 @@
 // right after `bx lr` and are part of the function's true byte range
 // (same excluded-pool-word issue as OSi_SetTimerReserved/FUN_022c4854).
 // LCG PRNG step: classic Numerical-Recipes constants (0x19660D / 0x3C6EF35F).
+#include "include/nitro/snd/snd.h"
 
 extern unsigned int G_03804948;
 

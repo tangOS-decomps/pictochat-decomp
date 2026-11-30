@@ -1,5 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x02334598 name=strncpy
-typedef unsigned int size_t;
+#include "include/msl_string.h"
 
 // The ROM addresses both strings through a second, always-zero index register;
 // the never-advanced index i is what reproduces that.

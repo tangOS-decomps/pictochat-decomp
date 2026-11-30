@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x023295ac name=CommQueue_Push
 #include "include/comm_queue.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
 
 CommSlot *CommQueue_Push(void)

@@ -1,26 +1,22 @@
 // decomp: module=arm7 addr=0x022c45b8 name=OSi_IrqCallback
 // flags: -O4,s -noThumb
-typedef struct OSIrqCallbackInfo {
-    void (*func)(void *arg);
-    unsigned int enable;
-    void *arg;
-} OSIrqCallbackInfo;
+#include "include/nitro/os/interrupt.h"
 
-extern OSIrqCallbackInfo G_03804ef4[];        /* OSi_IrqCallbackInfo */
-extern const unsigned short G_038048cc[];     /* OSi_IrqCallbackInfoIndex */
-extern unsigned int OS_DisableIrqMask(unsigned int mask);
+// Runs the one-shot callback of OSi_IrqCallbackInfo slot `index` (a DMA or
+// timer interrupt), flags the interrupt in the IRQ check word, and masks the
+// interrupt again unless the slot asked to stay enabled.
 
 void OSi_IrqCallback(int index)
 {
-    unsigned int imask = 1UL << G_038048cc[index];
-    void (*callback)(void *) = G_03804ef4[index].func;
-    unsigned int enable = G_03804ef4[index].enable;
+    OSIrqMask imask = 1UL << OSi_IrqCallbackInfoIndex[index];
+    void (*callback)(void *) = OSi_IrqCallbackInfo[index].func;
+    u32 enable = OSi_IrqCallbackInfo[index].enable;
 
-    G_03804ef4[index].func = 0;
+    OSi_IrqCallbackInfo[index].func = NULL;
     if (callback)
-        callback(G_03804ef4[index].arg);
+        callback(OSi_IrqCallbackInfo[index].arg);
 
-    *(volatile unsigned int *)0x0380fff8 |= imask;
+    OS_IRQ_CHECK_FLAG |= imask;
     if (!enable)
         OS_DisableIrqMask(imask);
 }

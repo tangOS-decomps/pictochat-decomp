@@ -1,78 +1,48 @@
 #ifndef WM_SYSTEM_H
 #define WM_SYSTEM_H
 
-#include "include/game_common.h"
+// NitroSDK wm_system.c: the library's file-local state and the plumbing that
+// carries commands to the ARM7. The WM work area itself (WMArm9Buf, WMStatus,
+// the error and state codes) is modelled once, in wm_work.h.
+
+#include "include/nds/types.h"
+#include "include/msl_printf.h"  // va_list
+#include "include/os_message.h"
+#include "include/pm.h"
+#include "include/pxi_fifo.h"
+#include "include/wm_work.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-/* NitroSDK wm_system.c pieces linked into PictoChat. */
-
-#define WM_ERRCODE_SUCCESS       0
-#define WM_ERRCODE_OPERATING     2
-#define WM_ERRCODE_ILLEGAL_STATE 3
-#define WM_ERRCODE_WM_DISABLE    4
-#define WM_ERRCODE_INVALID_PARAM 6
-#define WM_ERRCODE_FIFO_ERROR    8
-
-#define WM_STATE_READY 0
-#define WM_STATE_STOP  1
-
 #define WM_APIFIFO_BUF_SIZE 0x100
-#define PXI_FIFO_TAG_WM     10
-#define OS_MESSAGE_NOBLOCK  0
-#define OS_MESSAGE_BLOCK    1
 
-typedef struct {
-    u16 state;          /* WM_STATE_* */
-} WMStatus;
-
-typedef struct {
-    u8 *arm7buf;        /* 0x00: the ARM7's half, 0x200 into the system buffer */
-    WMStatus *status;   /* 0x04: shared with the ARM7 */
-    u32 unk_8;
-    u8 *fifo9to7;       /* 0x0c */
-    u8 *fifo7to9;       /* 0x10 */
-    u16 dmaNo;          /* 0x14 */
-    u16 scanOnly;       /* 0x16: cleared on a full init */
-    void *callbackTable[45];        /* 0x18: per-API completion callbacks */
-    void *portCallbackTable[16];    /* 0xcc */
-    void *portCallbackArg[16];      /* 0x10c */
-    u32 connectedAidBitmap;         /* 0x14c */
-    u16 myAid;                      /* 0x150 */
-} WMArm9Buf;
-
-typedef struct {
-    u16 initialized;
+// wm_system.c's statics, reached through one base address (0x023bd8a0).
+typedef struct WMSystemState {
+    u16 initialized;                    // 0x00: wmInitialized
     u16 pad_2;
-    WMArm9Buf *wm9buf;
-    void (*unk_8)(void);
-    u32 unk_c;
+    WMArm9Buf *wm9buf;                  // 0x04: the work area handed to WM_Init
+    PMGenCallbackInfo exitCallbackInfo; // 0x08: runs WMi_OnExit, see WMi_RegisterExitCallback
 } WMSystemState;
 
 extern WMSystemState G_023bd8a0;
-extern u8 G_023bd8b8[];         /* OSMessageQueue of free ARM7 command buffers */
+// G_023bd8a0.exitCallbackInfo under its own symbol, as the PM calls address it.
+extern PMGenCallbackInfo G_023bd8a8;
+// Free ARM7 command buffers (WM_APIFIFO_BUF_SIZE bytes each); see WmGetCommandBuffer4Arm7.
+extern OSMessageQueue G_023bd8b8;
 
-/* mwcc's stdarg for ARM: arguments sit in 4-byte stack slots after the last named one. */
-typedef char *va_list;
+// mwcc's stdarg for ARM: arguments sit in 4-byte stack slots after the last named one.
 #define va_start(ap, last) ((ap) = (char *)(((u32)&(last) & ~3) + 4))
 #define va_arg(ap, type) (*(type *)(((ap) += 4) - 4))
 #define va_end(ap) ((void)0)
 
-int WMi_CheckInitialized(void);
 u16 *WmGetCommandBuffer4Arm7(void);
-int PXI_SendWordByFifo(int tag, u32 data, BOOL err);
-BOOL OS_SendMessage(void *queue, void *message, int flags);
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
+void WmClearFifoRecvFlag(void);
+void FUN_0232c570(int tag, u32 data, BOOL err);  // WmReceiveFifo: the PXI tag 10 handler
 
 #ifdef __cplusplus
 }
-
-namespace CP15 {
-void InvalidateDataCache(u32 addr, u32 size);
-void FlushDataCache(u32 addr, u32 size);
-}
 #endif
 
-#endif
+#endif // WM_SYSTEM_H

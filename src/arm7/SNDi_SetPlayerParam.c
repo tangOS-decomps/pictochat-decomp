@@ -4,6 +4,7 @@
 #pragma thumb on
 
 #include "include/snd_seq_player_arm7.h"
+#include "include/nitro/snd/snd.h"
 
 void SNDi_SetPlayerParam(int playerNo, unsigned int offset, unsigned int data, int size)
 {

@@ -1,27 +1,16 @@
 // decomp: module=arm7 addr=0x022ce57c name=WlRssi_Fill
 // flags: -O4,s -noThumb
+#include "include/wm_sp_arm7.h"
 
-// Fills the 32-entry log ring buffer with a single value and rewinds its write
-// index back to zero.
+// Fills the 32-entry RSSI ring with one value and rewinds its index.
 
 #pragma opt_strength_reduction off
 
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct ConnMgr2 {
-    char pad[0x574];
-    u32 f574;
-} ConnMgr2;
-
-extern u8 G_023180dc[];
-extern ConnMgr2 G_023190dc;
-
-void WlRssi_Fill(u8 v)
+void WlRssi_Fill(u8 rssi)
 {
     int i;
     for (i = 0; i < 0x20; i++) {
-        G_023180dc[0x1554 + i] = v;
+        wmspW.rssiHistory[i] = rssi;
     }
-    G_023190dc.f574 = 0;
+    wmspW.rssiIndex = 0;
 }

@@ -1,15 +1,15 @@
 // decomp: module=arm7 addr=0x022c8dec name=SndSeq_GetPlayerTrack
+#include "include/snd_seq_player_arm7.h"
 
-// Returns the 0x40-byte slot in G_03805fbc named by the byte at +8+i of `p`, or
-// null when the index is out of range or the byte is the 0xff sentinel.
+// Returns the SNDi_Work track the player's slot trackNo points at, or NULL when
+// the slot is out of range or empty (0xff).
 
 #pragma thumb on
-extern unsigned char G_03805fbc[];
-void *SndSeq_GetPlayerTrack(int p, int i)
+SNDTrack *SndSeq_GetPlayerTrack(const SNDPlayer *player, int trackNo)
 {
-    unsigned int v;
-    if (i > 0xf) return 0;
-    v = *(unsigned char *)(p + i + 8);
-    if (v == 0xff) return 0;
-    return G_03805fbc + v * 0x40;
+    u32 trackIndex;
+    if (trackNo > SND_TRACK_NUM_PER_PLAYER - 1) return NULL;
+    trackIndex = player->tracks[trackNo];
+    if (trackIndex == 0xff) return NULL;
+    return &G_03805fbc[trackIndex];
 }

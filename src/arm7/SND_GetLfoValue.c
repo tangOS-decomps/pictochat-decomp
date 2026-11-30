@@ -4,8 +4,7 @@
 #pragma thumb on
 
 #include "include/snd_exchannel_arm7.h"
-
-extern signed char SND_SinIdx(int index);
+#include "include/nitro/snd/snd.h"
 
 int SND_GetLfoValue(SNDLfo *lfo)
 {

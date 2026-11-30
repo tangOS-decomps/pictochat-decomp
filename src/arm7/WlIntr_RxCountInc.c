@@ -5,30 +5,10 @@
 // watches for a TX request that stays pending: after more than 12 ticks it
 // restarts the WEP engine and counts a hang. With feature bit 0 it pulls the
 // RX write pointer back into the buffer when it has run outside it.
+#include "include/wl_work_arm7.h"
+#include "include/nds/types.h"
 #include "include/wl_mac_regs.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct WlTxSlot {
-    u16 active;
-    unsigned char pad[0x12];
-} WlTxSlot;
-
-typedef struct WlTxWatch {
-    u16 unk_0;
-    u16 stallTicks;         /* work+0x4de */
-} WlTxWatch;
-
-typedef struct WlWork {
-    unsigned char pad0[0x3fe];
-    u16 txHangCount;        /* +0x3fe */
-    unsigned char pad1[0x690 - 0x400];
-    u16 features;           /* +0x690 */
-} WlWork;
-
-#define WL_WORK                 (*(WlWork **)0x0380fff4)
 #define W_RXBUF_BEGIN           WL_MAC_REG(0x050)
 #define W_RXBUF_END             WL_MAC_REG(0x052)
 #define W_RXBUF_WRCSR           WL_MAC_REG(0x054)
@@ -42,16 +22,16 @@ extern void FUN_00dd47ac(void);
 
 void WlIntr_RxCountInc(void)
 {
-    u8 *work = (u8 *)WL_WORK;
-    WlTxWatch *watch;
+    WlWork *work = WL_WORK;
+    WlRxState *watch;
     WlTxSlot *slot;
     u16 incIf;
     u16 txreq;
     u16 n;
 
     W_IF = 4;
-    watch = (WlTxWatch *)(work + 0x4dc);
-    slot = (WlTxSlot *)(work + 0x42c);
+    watch = &work->rx;
+    slot = work->tx.slot;
     incIf = W_RXSTAT_INC_IF;
 
     if ((WL_WORK->features & 8) && (incIf & 0x400)) {
@@ -62,14 +42,14 @@ void WlIntr_RxCountInc(void)
          && !(W_X_19C & 1)) {
             W_WEP_CNT = 0;
             W_WEP_CNT = 0x8000;
-            watch->stallTicks = 0;
+            watch->wepWatchTicks = 0;
         } else {
-            n = watch->stallTicks++;
+            n = watch->wepWatchTicks++;
             if (n > 0xc) {
-                watch->stallTicks = 0;
+                watch->wepWatchTicks = 0;
                 W_WEP_CNT = 0;
                 W_WEP_CNT = 0x8000;
-                WL_WORK->txHangCount++;
+                WL_WORK->mac.wepErrorCount++;
             }
         }
     }

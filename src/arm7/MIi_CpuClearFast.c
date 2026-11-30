@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c6ff4 name=MIi_CpuClearFast
 // flags: -noThumb
+#include "include/nitro/mi/memory.h"
 
 // HAND-ASM: fills size bytes at dest with a word, 32 bytes per pass then by words.
 

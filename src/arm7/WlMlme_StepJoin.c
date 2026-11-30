@@ -5,6 +5,7 @@
 // clears the result and status and waits for the BSS on the alarm for the
 // request's timeout (state 0x21); state 0x25 copies the result and status
 // into the reply and completes the request.
+#include "include/os_wram_arm7.h"
 
 typedef struct Req {
     char pad0[0x10];
@@ -32,8 +33,6 @@ typedef struct Base {
     Job job;                        /* +0x404 */
 } Base;
 
-extern void FUN_037c5e70(void);
-extern void FUN_037c6220(void);
 extern void WlWork_SetAlarm(unsigned int ms, void *handler);
 extern void WlTask_CompleteRequest(void);
 extern void FUN_0230e7d4(void);

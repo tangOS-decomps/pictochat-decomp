@@ -1,10 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02330784 name=OSi_EnterTimerCallback
 #include "include/os_irq.h"
-
-#define OS_IE_TIMER0_SHIFT 3
-
-// The timer entries follow the four DMA entries.
-#define OSi_TimerCallbackInfo (&OSi_IrqCallbackInfo[4])
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 void OSi_EnterTimerCallback(u32 timerNo, void (*callback)(void *), void *arg)
 {

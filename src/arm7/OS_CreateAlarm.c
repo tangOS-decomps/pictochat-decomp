@@ -1,14 +1,9 @@
 // decomp: module=arm7 addr=0x022c63e0 name=OS_CreateAlarm
 // flags: -O4,s -noThumb
-
-typedef struct OSAlarm {
-    void (*handler)(void *);
-    void *arg;
-    unsigned int tag;
-} OSAlarm;
+#include "include/nitro/os/alarm.h"
 
 void OS_CreateAlarm(OSAlarm *alarm)
 {
-    alarm->handler = 0;
+    alarm->handler = NULL;
     alarm->tag = 0;
 }

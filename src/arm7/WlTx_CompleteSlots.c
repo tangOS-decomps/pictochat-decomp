@@ -8,70 +8,30 @@
 // set resets the WEP counter and either re-queues the frame or re-arms the
 // slot.
 
+#include "include/wl_work_arm7.h"
 #include "include/wl_mac_regs.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct WlTxObj {
+// The driver frame a slot was loaded from.
+typedef struct WlTxFrame {
     unsigned char pad[8];
     u16 status;             /* +0x8 */
     unsigned char pad1[2];
     u16 retries;            /* +0xc */
     unsigned char pad2[6];
     u16 frameCtrl;          /* +0x14 */
-} WlTxObj;
-
-typedef struct WlTxFrame {
-    u16 txStatus;           /* +0x0 */
-    unsigned char pad[2];
-    u16 retryCount;         /* +0x4 */
-    unsigned char pad1[4];
-    u16 bodyLen;            /* +0xa */
-    u16 frameCtrl;          /* +0xc */
 } WlTxFrame;
 
-typedef void (*WlTxDoneFunc)(void *arg, int result);
-
-typedef struct WlTxSlot {
-    u16 active;
-    unsigned char pad[2];
-    u16 doneCount;          /* +0x4 */
-    unsigned char pad1[2];
-    WlTxFrame *frame;       /* +0x8 */
-    WlTxObj *obj;           /* +0xc */
-    WlTxDoneFunc done;      /* +0x10 */
-} WlTxSlot;
-
-typedef struct WlTxState {
-    WlTxSlot slot[3];       /* work+0x42c */
-    unsigned char pad[0xae - 0x3c];
-    u16 wepRetryCount;      /* work+0x4da */
-} WlTxState;
-
-typedef struct WlMacState {
-    unsigned char pad[0xba];
-    u16 wepErrorCount;      /* work+0x3fe */
-} WlMacState;
-
-typedef struct WlWork {
-    unsigned char pad[0x690];
-    u16 features;           /* +0x690 */
-} WlWork;
-
-#define WL_WORK         (*(WlWork **)0x0380fff4)
 #define W_TXBUF_LOC(n)  WL_MAC_REG(0x0a0 + (n) * 4)
 
-extern u32 FUN_00dd9ab8(WlTxObj *obj);
+extern u32 FUN_00dd9ab8(WlTxFrame *frame);
 
 void WlTx_CompleteSlots(void)
 {
     WlWork *work = WL_WORK;
-    WlTxState *tx = (WlTxState *)((u8 *)work + 0x42c);
-    WlMacState *mac = (WlMacState *)((u8 *)work + 0x344);
+    WlTxState *tx = &work->tx;
+    WlMacState *mac = &work->mac;
     WlTxSlot *slot;
-    WlTxFrame *frame;
+    WlTxHeader *frame;
     u16 *icv;
     int i;
 
@@ -81,10 +41,10 @@ void WlTx_CompleteSlots(void)
             continue;
         if (slot->active == 0)
             continue;
-        if (slot->obj != 0) {
-            slot->obj->status = slot->frame->txStatus;
-            slot->obj->frameCtrl = slot->frame->frameCtrl;
-            frame = slot->frame;
+        if (slot->frame != 0) {
+            slot->frame->status = slot->macFrame->status;
+            slot->frame->frameCtrl = slot->macFrame->frameCtrl;
+            frame = slot->macFrame;
             if (frame->frameCtrl & 0x4000) {
                 if (WL_WORK->features & 8) {
                     icv = (u16 *)((u32)((u8 *)&frame->frameCtrl + frame->bodyLen - 7) & ~1);
@@ -92,27 +52,27 @@ void WlTx_CompleteSlots(void)
                         W_WEP_CNT = 0;
                         W_WEP_CNT = 0x8000;
                         mac->wepErrorCount++;
-                        if (FUN_00dd9ab8(slot->obj)) {
-                            slot->obj->status = 2;
+                        if (FUN_00dd9ab8(slot->frame)) {
+                            slot->frame->status = 2;
                             slot->doneCount++;
-                            tx->wepRetryCount++;
-                            slot->done(slot->obj, 1);
+                            tx->requeueCount++;
+                            slot->done(slot->frame, 1);
                         } else {
-                            slot->obj->retries = 0;
+                            slot->frame->retries = 0;
                             W_TXBUF_LOC(i) |= 0x8000;
                         }
                         continue;
                     }
                 }
-                slot->obj->retries += frame->retryCount & 0xff;
+                slot->frame->retries += frame->retryCount & 0xff;
             } else {
-                slot->obj->retries = frame->retryCount & 0xff;
+                slot->frame->retries = frame->retryCount & 0xff;
             }
             slot->doneCount++;
-            slot->done(slot->obj, 2);
+            slot->done(slot->frame, 2);
         } else {
             slot->doneCount++;
-            slot->done(slot->frame, 3);
+            slot->done(slot->macFrame, 3);
         }
     }
 }

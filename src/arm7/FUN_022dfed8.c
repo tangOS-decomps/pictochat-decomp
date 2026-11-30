@@ -7,11 +7,11 @@
 // destination is validated by FUN_022df690 first.
 // Verify with size 0x94, not 0x8c - the stated size excludes the two trailing
 // pool words (0x0380fff4 and 0x0000ffff).
+#include "include/os_wram_arm7.h"
 
 extern void *G_0380fff4;
 
 extern int FUN_022df690(int dest);
-extern void *FUN_037c58fc(void *heap, int size);
 extern void WlWork_RaiseError(int code);
 extern void WlTx_InitFrameHeader(void *body, int dest);
 

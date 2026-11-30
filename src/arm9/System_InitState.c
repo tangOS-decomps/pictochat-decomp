@@ -4,8 +4,6 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-extern SystemState G_0238e1dc;
-
 void System_InitState(void)
 {
     G_0238e1dc.flags = 0;

@@ -1,6 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02321798 name=Oam_GetObjDimensions
 #pragma optimize_for_size on
 #include "include/game_common.h"
+#include "include/oam_buffer.h"
 
 /* OBJ shape (attribute 0 bits 14-15) combined with OBJ size (attribute 1 bits 14-15, here at bits 30-31). */
 #define OBJ_SHAPE_SQUARE 0x0000

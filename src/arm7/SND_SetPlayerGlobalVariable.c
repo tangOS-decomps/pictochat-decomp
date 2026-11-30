@@ -1,16 +1,10 @@
 // decomp: module=arm7 addr=0x022c9a40 name=SND_SetPlayerGlobalVariable
 // flags: -O4,s
+#include "include/snd_seq_player_arm7.h"
 
 #pragma thumb on
 
-typedef struct SNDSharedWorkVars {
-    unsigned char unk000[0x260];
-    short globalVariable[16];           /* +0x260 */
-} SNDSharedWorkVars;
-
-extern SNDSharedWorkVars *G_03805838;
-
-void SND_SetPlayerGlobalVariable(int varNo, short var)
+void SND_SetPlayerGlobalVariable(int varNo, s16 var)
 {
     G_03805838->globalVariable[varNo] = var;
 }

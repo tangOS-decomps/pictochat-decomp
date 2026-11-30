@@ -1,12 +1,6 @@
 // decomp: module=arm7 addr=0x022c1330 name=BufList_GetNext
 // flags: -O4,s -noThumb
-
-typedef struct BufNode {
-    struct BufNode *prev;
-    struct BufNode *next;
-    unsigned short owner;
-    unsigned short magic;
-} BufNode;
+#include "include/wl_work_arm7.h"
 
 BufNode *BufList_GetNext(BufNode *node)
 {

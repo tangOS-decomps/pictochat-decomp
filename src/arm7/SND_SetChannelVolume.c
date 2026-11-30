@@ -4,6 +4,7 @@
 #pragma thumb on
 
 #include "include/snd_channel_arm7.h"
+#include "include/nitro/snd/snd.h"
 
 void SND_SetChannelVolume(int chNo, int volume, int shift)
 {

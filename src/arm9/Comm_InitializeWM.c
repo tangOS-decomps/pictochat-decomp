@@ -1,25 +1,17 @@
 // decomp: module=unk_autoload_0 addr=0x02329a5c name=Comm_InitializeWM
-extern int WM_Initialize(void *, void (*)(void), unsigned short);
-extern void Comm_SetState(int);
-extern void Comm_OnInitialized(void);
-
-typedef struct {
-    unsigned short version;
-    unsigned short reserved;
-    void *data;
-} G_023BD5E0;
+#include "include/comm_state.h"
+#include "include/nitro/wm/wm.h"
 
 int Comm_InitializeWM(void)
 {
-    void (*cb)(void) = Comm_OnInitialized;
-    G_023BD5E0 *g = (G_023BD5E0 *)0x023BD5E0;
+    WMCallbackFunc cb = Comm_OnInitialized;
     int result;
 
     do {
-        result = WM_Initialize(g->data, cb, g->version);
-    } while (result == 4);
+        result = WM_Initialize(G_023bd5e0.work, cb, G_023bd5e0.dmaNo);
+    } while (result == WM_ERRCODE_WM_DISABLE);
 
-    if (result != 2) {
+    if (result != WM_ERRCODE_OPERATING) {
         Comm_SetState(0);
         return 0;
     }

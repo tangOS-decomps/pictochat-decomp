@@ -1,6 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02322104 name=Dialog_HandleYesNoInput
 #pragma optimize_for_size on
 #include "include/dialog.h"
+#include "include/draw_canvas.h"
+#include "include/repeat_timer.h"
 
 #define PAD_BUTTON_A 0x0001
 #define PAD_BUTTON_B 0x0002
@@ -12,12 +14,7 @@
 #define DIALOG_CHOICE_YES 1
 #define SEQ_CURSOR_MOVE 0x1d
 
-extern const u8 G_0233b4c4[];
-
-extern void TouchButton_Update(TouchButton *button, const void *hitAreas);
-extern BOOL TouchButton_WasTapped(const TouchButton *button, int id);
-extern int Input_GetTrigger(int mask);
-extern void Sound_PlaySeq(int seq);
+extern const HitBoxTable G_0233b4c4;
 
 int Dialog_HandleYesNoInput(void)
 {
@@ -27,7 +24,7 @@ int Dialog_HandleYesNoInput(void)
         BOOL tappedYes = FALSE;
         BOOL tappedNo = FALSE;
 
-        TouchButton_Update(&G_0238e028.button, G_0233b4c4);
+        TouchButton_Update(&G_0238e028.button, &G_0233b4c4);
         if (TouchButton_WasTapped(&G_0238e028.button, DIALOG_CHOICE_YES)) {
             tappedYes = TRUE;
             G_0238e028.targetXIndex = DIALOG_CHOICE_YES;

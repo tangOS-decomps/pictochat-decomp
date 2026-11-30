@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d023c name=WlReq_MaData
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Initializes two related control structures: clears the first six halfword
 // fields of `a0`, sets its capacity (+0xc = 0x100) and element-size
@@ -9,7 +10,6 @@
 // fills its size/type fields, initializes it via WlReq_Send(a0), and
 // returns a pointer 0x10 into that sub-header.
 
-extern void FUN_037cb78c(void *dst, void *src, unsigned int n);
 extern void WlReq_Send(void *ctx);
 
 void *WlReq_MaData(void *a0, void *a1)

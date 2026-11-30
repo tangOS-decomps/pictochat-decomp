@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02331ca8 name=OS_GetTick
 #include "include/os_tick.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 // Ticks since OS_InitTick: the overflow count in the high 48 bits and the
 // live timer 0 count in the low 16.

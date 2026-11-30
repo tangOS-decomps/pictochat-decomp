@@ -3,20 +3,17 @@
 
 // Pops the first mutex off a thread's held-mutex list.
 
-#include "include/os_thread_arm7.h"
-typedef struct OSMutexQueue {
-    OSMutex *head;
-    OSMutex *tail;
-} OSMutexQueue;
+#include "include/nitro/os/mutex.h"
+
 OSMutex *OSi_RemoveMutexLinkFromQueue(OSMutexQueue *queue)
 {
     OSMutex *mutex = queue->head;
     OSMutex *next;
     if (mutex != 0) {
-        next = mutex->linkNext;
+        next = mutex->link.next;
         queue->head = next;
         if (next != 0)
-            next->linkPrev = 0;
+            next->link.prev = 0;
         else
             queue->tail = 0;
     }

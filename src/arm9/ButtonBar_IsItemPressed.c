@@ -1,9 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02322438 name=ButtonBar_IsItemPressed
 #pragma optimize_for_size on
 #include "include/button_bar.h"
-
-extern BOOL TouchButton_WasTapped(const TouchButton *button, int id);
-extern int Input_GetTrigger(int mask);
+#include "include/repeat_timer.h"
 
 BOOL ButtonBar_IsItemPressed(int index)
 {

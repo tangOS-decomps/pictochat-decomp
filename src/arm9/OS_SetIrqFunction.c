@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330728 name=OS_SetIrqFunction
 #include "include/os_irq.h"
+#include "include/nitro/os/interrupt.h"
 
 void OS_SetIrqFunction(OSIrqMask intrBit, OSIrqFunction function)
 {

@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02323d3c name=Keyboard_GetObjCharDataSize
 #include "include/game_common.h"
+#include "include/keyboard.h"
 
 #pragma optimize_for_size on
 

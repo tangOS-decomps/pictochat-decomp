@@ -3,7 +3,9 @@
 // HAND-ASM PRIMITIVE: Metrowerks runtime signed 32-bit divide. Returns the
 // quotient in r0 and the remainder in r1; the shift loop is a computed jump
 // into a 32-step unrolled adcs/sublo ladder, which C cannot express.
-asm void _s32_div_f(void)
+#include "include/msl_runtime.h"
+
+asm s32 _s32_div_f(s32 numerator, s32 denominator)
 {
         eor     r12, r0, r1
         and     r12, r12, #0x80000000

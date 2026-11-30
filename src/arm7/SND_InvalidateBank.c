@@ -5,15 +5,13 @@
 
 #include "include/snd_seq_player_arm7.h"
 
-extern void SndSeq_StopPlayer(SNDSeqPlayer *player);
-
 void SND_InvalidateBank(const void *start, const void *end)
 {
     int i;
 
-    for (i = 0; i < 16; i++) {
-        SNDSeqPlayer *player = &G_03805d7c[i];
-        if (player->activeFlag && start <= player->bank && player->bank <= end)
+    for (i = 0; i < SND_PLAYER_NUM; i++) {
+        SNDPlayer *player = &G_03805d7c[i];
+        if (player->activeFlag && start <= (const void *)player->bank && (const void *)player->bank <= end)
             SndSeq_StopPlayer(player);
     }
 }

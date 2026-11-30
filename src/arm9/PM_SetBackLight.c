@@ -2,10 +2,9 @@
 // Synchronous PM_SetBackLightAsync.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
-
-u32 PM_SetBackLightAsync(PMLCDTarget target, PMBackLightSwitch sw, PMCallback callback, void *arg);
 
 u32 PM_SetBackLight(PMLCDTarget target, PMBackLightSwitch sw)
 {

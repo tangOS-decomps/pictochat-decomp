@@ -1,7 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02331c10 name=OS_InitTick
 #include "include/os_tick.h"
-
-void OSi_CountUpTick(void);
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/tick.h"
 
 // Claims timer 0 and counts its overflows from now on.
 void OS_InitTick(void)

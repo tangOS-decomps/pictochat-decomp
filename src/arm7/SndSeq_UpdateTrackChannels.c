@@ -1,11 +1,9 @@
 // decomp: module=arm7 addr=0x022c8ea8 name=SndSeq_UpdateTrackChannels
 // flags: -O4,s
-#include "include/snd_exchannel_arm7.h"
+#include "include/snd_seq_player_arm7.h"
 #pragma thumb on
 
 extern const short G_038043e0[128];     /* decibel-squared volume table */
-
-extern void SND_ReleaseExChannel(SNDExChannel *chp);
 
 /* Pushes the track's volume, pitch, pan and modulation onto its channels. */
 void SndSeq_UpdateTrackChannels(SNDTrack *track, const SNDPlayer *player, int release)
@@ -43,7 +41,7 @@ void SndSeq_UpdateTrackChannels(SNDTrack *track, const SNDPlayer *player, int re
         pan = 127;
     }
 
-    for (chp = track->channelList; chp != 0; chp = chp->nextLink) {
+    for (chp = track->channelList; chp != NULL; chp = chp->nextLink) {
         chp->userDecay2 = (short)fader;
         if (chp->envStatus == SND_ENV_RELEASE) {
             continue;

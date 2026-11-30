@@ -2,12 +2,13 @@
 // crt0 entry point: wait for VBlank line 0, set up the CP15 protection regions, carve the
 // IRQ/SVC/SYS stacks out of DTCM, clear DTCM/palette/OAM, unpack and autoload the modules,
 // clear BSS, install the IRQ handler, then jump to NitroMain.
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/crt0.h"
+
 extern unsigned long _start_ModuleParams[];
-extern void INITi_CpuClear32(void);
-extern void MIi_UncompressBackward(void);
 extern void do_autoload(void);
 extern void init_cp15(void);
-extern void OS_IrqHandler(void);
 extern void _fp_init(void);
 extern void NitroStartUp(void);
 extern void __call_static_initializers(void);

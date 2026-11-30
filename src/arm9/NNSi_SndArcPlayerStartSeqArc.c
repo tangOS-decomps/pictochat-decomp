@@ -1,8 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x0232feac name=NNSi_SndArcPlayerStartSeqArc
 #include "include/nns_sndarc.h"
 
-void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seqPlayer);
-
 BOOL NNSi_SndArcPlayerStartSeqArc(NNSSndHandle *handle, int playerNo, int bankNo, int playerPrio,
                   const NNSSndSeqArcSeqInfo *info, const NNSSndSeqArc *seqArc,
                   int seqArcNo, int index)

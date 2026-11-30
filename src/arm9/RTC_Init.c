@@ -4,10 +4,10 @@
 
 #include "include/rtc.h"
 #include "include/pxi_fifo.h"
+#include "include/nitro/pxi/fifo.h"
+#include "include/nitro/rtc/rtc.h"
 
 #pragma thumb on
-
-void PXI_Init(void);
 
 void RTC_Init(void)
 {

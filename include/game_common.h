@@ -3,12 +3,7 @@
 
 #include "include/nds/types.h"
 
-typedef int BOOL;
-#define TRUE  1
-#define FALSE 0
-
-#ifndef NULL
-#define NULL 0
-#endif
+/* Clears n bytes and returns p; a NULL p or a zero n does nothing. */
+void *Mem_ZeroBytes(void *p, int n);
 
 #endif

@@ -3,10 +3,8 @@
 
 // Ends the calling thread with interrupts left disabled.
 
-#include "include/os_thread_arm7.h"
-
-extern int OS_DisableInterrupts(void);
-extern void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg);
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 void OS_ExitThread(void)
 {

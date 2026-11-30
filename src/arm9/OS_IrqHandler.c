@@ -1,8 +1,7 @@
 // decomp: module=itcm addr=0x01ff8000 name=OS_IrqHandler
 // Lowest pending-and-enabled IRQ wins: acknowledge it in IF, then tail-call its
 // OS_IRQTable entry with OS_IrqHandler_ThreadSwitch as the return address.
-extern void *OS_IRQTable[];
-extern void OS_IrqHandler_ThreadSwitch(void);
+#include "include/nitro/os/interrupt.h"
 
 asm void OS_IrqHandler(void)
 {

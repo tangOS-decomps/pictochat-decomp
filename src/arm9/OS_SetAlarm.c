@@ -1,5 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x02331ea8 name=OS_SetAlarm
 #include "include/os_alarm.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/tick.h"
 
 // One-shot alarm: handler(arg) runs tick ticks from now.
 void OS_SetAlarm(OSAlarm *alarm, OSTick tick, OSAlarmHandler handler, void *arg)

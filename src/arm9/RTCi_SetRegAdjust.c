@@ -2,9 +2,9 @@
 // Synchronous RTCi_SetRegAdjustAsync.
 
 #include "include/rtc.h"
+#include "include/nitro/rtc/rtc.h"
 
 #pragma thumb on
-
 
 RTCResult RTCi_SetRegAdjust(const RTCRawAdjust *adjust)
 {

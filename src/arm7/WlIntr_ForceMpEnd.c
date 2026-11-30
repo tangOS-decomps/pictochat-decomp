@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022c2f08 name=WlIntr_ForceMpEnd
 // flags: -O4,s -noThumb
 // size: 0x68 - includes the two trailing pool words.
+#include "include/nitro/os/interrupt.h"
 
 // Under an interrupt lock: kicks the wifi block at +0x34 of 0x04808210, spins
 // up to 100 times waiting for the status halfword to change, then clears
@@ -16,8 +17,6 @@
 // just the value being stored. Declared `void WlIntr_MpEnd(void)` the colouring
 // comes out inverted and nothing else fixes it.
 
-extern unsigned int OS_DisableIrqMask(unsigned int mask);
-extern unsigned int OS_EnableIrqMask(unsigned int mask);
 extern void WlIntr_MpEnd(int mode);
 
 void WlIntr_ForceMpEnd(void)

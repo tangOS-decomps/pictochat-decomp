@@ -1,12 +1,11 @@
 // decomp: module=arm7 addr=0x022d0440 name=WlReq_ParamSetAll
 // flags: -noThumb
+#include "include/nds/types.h"
 
 // Resets a channel descriptor: clears the six header words, sets the default
 // span (0x200) and start slot (0x48), seeds the pair of slot entries at that
 // start with the span and a 1, re-registers the channel and returns a pointer
 // to the pair it just seeded.
-
-typedef unsigned short u16;
 
 typedef struct Chan {
     u16 f0;

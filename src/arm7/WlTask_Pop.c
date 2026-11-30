@@ -8,6 +8,7 @@
 // at +0xbc, chained through their first halfword; 0xffff is the end/NIL
 // marker. Runs with IRQs masked (OS_DisableIrqMask / OS_EnableIrqMask) and returns
 // the index of the entry that was unlinked, or 0xffff if the queue is empty.
+#include "include/nitro/os/interrupt.h"
 
 typedef struct Node {
     unsigned short next;    /* +0x0 */
@@ -23,8 +24,6 @@ typedef struct Ctx {
 } Ctx;
 
 extern Ctx *G_0380fff4;
-extern unsigned int OS_DisableIrqMask(unsigned int mask);
-extern unsigned int OS_EnableIrqMask(unsigned int mask);
 
 unsigned short WlTask_Pop(unsigned int q)
 {

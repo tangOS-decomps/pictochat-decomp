@@ -5,6 +5,8 @@
 // program image, one per memory region.
 
 #include "include/nds/types.h"
+#include "include/os_console.h"  // OS_GetConsoleType, OS_CONSOLE_SIZE_*
+#include "include/os_irq.h"   // G_03000000, the DTCM base (SDK_AUTOLOAD_DTCM_START)
 
 #ifdef __cplusplus
 extern "C" {
@@ -22,6 +24,8 @@ typedef enum {
     OS_ARENA_DTCM = 4,
     OS_ARENA_SHARED = 5,
     OS_ARENA_WRAM_MAIN = 6,
+    OS_ARENA_WRAM_SUB = 7,          // shared WRAM given to the ARM7
+    OS_ARENA_WRAM_SUBPRIV = 8,      // ARM7 private WRAM
     OS_ARENA_MAX = 9
 } OSArenaId;
 
@@ -49,9 +53,17 @@ extern char G_020010a0[];   // SDK_MAIN_ARENA_LO
 extern char G_023e0000[];   // SDK_SECTION_ARENA_EX_START
 extern char G_01ff8280[];   // SDK_SECTION_ARENA_ITCM_START
 extern char G_03000080[];   // SDK_SECTION_ARENA_DTCM_START
-extern char G_03000000[];   // SDK_AUTOLOAD_DTCM_START
 extern char G_00001000[];   // SDK_IRQ_STACKSIZE
 extern char G_00000000[];   // SDK_SYS_STACKSIZE
+
+#ifdef SDK_ARM7
+// ARM7 linker-defined bounds. The stack sizes go by name (their addresses
+// are the values); the arena starts go by their linked addresses.
+extern char SDK_SYS_STACKSIZE[];
+extern char SDK_IRQ_STACKSIZE[];
+extern char G_0231966c[];   // SDK_MAIN_ARENA_LO: main memory free for the ARM7
+extern char G_03807258[];   // SDK_SUBPRIV_ARENA_LO: end of the ARM7 private WRAM image
+#endif
 
 #define HW_MAIN_MEM_MAIN_END 0x023e0000
 #define HW_MAIN_MEM_EX_END 0x02700000
@@ -59,17 +71,9 @@ extern char G_00000000[];   // SDK_SYS_STACKSIZE
 #define HW_SHARED_ARENA_LO 0x02fff000
 #define HW_SHARED_ARENA_HI 0x02fff680
 #define HW_WRAM 0x037f8000
-
-#define OS_CONSOLE_SIZE_MASK 0x0000000f
-#define OS_CONSOLE_SIZE_4MB 0x00000001
-u32 OS_GetConsoleType(void);
-
-void OS_InitArena(void);
-void OS_InitArenaEx(void);
-void *OS_GetInitArenaHi(OSArenaId id);
-void *OS_GetInitArenaLo(OSArenaId id);
-void OS_SetArenaHi(OSArenaId id, void *newHi);
-void OS_SetArenaLo(OSArenaId id, void *newLo);
+#define HW_MAIN_MEM_SUBPRIV_END 0x027ff000
+#define HW_PRV_WRAM 0x03800000
+#define HW_PRV_WRAM_IRQ_STACK_END 0x0380ff80
 
 #ifdef __cplusplus
 }

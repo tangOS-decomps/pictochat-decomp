@@ -3,6 +3,9 @@
 // list, records the result and wakes any thread waiting on the file.
 
 #include "include/fs_command.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
+#include "include/nitro/fs/fs.h"
 
 #pragma thumb on
 

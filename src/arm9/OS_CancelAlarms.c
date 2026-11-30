@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02331ffc name=OS_CancelAlarms
 #include "include/os_alarm.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
 
 // Cancels every alarm carrying the tag; tag 0 means "untagged" and is ignored.
 void OS_CancelAlarms(u32 tag)

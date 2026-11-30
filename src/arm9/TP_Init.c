@@ -4,11 +4,10 @@
 
 #include "include/tp.h"
 #include "include/pxi_fifo.h"
+#include "include/nitro/pxi/fifo.h"
+#include "include/nitro/spi/tp.h"
 
 #pragma thumb on
-
-void PXI_Init(void);
-void TPi_TPCallback(int tag, u32 data, BOOL err);
 
 void TP_Init(void)
 {
@@ -29,5 +28,5 @@ void TP_Init(void)
 
     while (!PXI_IsCallbackReady(PXI_FIFO_TAG_TOUCHPANEL, PXI_PROC_ARM7)) {
     }
-    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_TOUCHPANEL, (PXIFifoCallback)TPi_TPCallback);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_TOUCHPANEL, TPi_TPCallback);
 }

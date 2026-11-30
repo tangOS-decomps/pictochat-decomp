@@ -29,18 +29,37 @@ Nothing is "close enough." A function that's off by one instruction is not
 matched - keep iterating, or leave it unmatched and move on rather than
 committing a near-miss as if it were done.
 
-## File extensions and C++ reorganization
+## File extensions: the extension says the language
 
-All source files in `src/arm9/` and `src/arm7/` are `.cpp` files.
-PictoChat was originally written in C++. Put `//cpp` on the first line of
-every C++ source file. Functions with C linkage should be wrapped in `extern "C"`.
+Plain C goes in a `.c` file: no `//cpp` line, no `extern "C"`. A function only
+belongs in a `.cpp` file when the code really is C++ (a class or its methods, a
+namespace, templates, references, a mangled symbol name); those files start with
+`//cpp` so the tools compile them with `-lang c++`. The NitroSDK, NITRO-System and
+most of PictoChat's own code are C. Do not invent C++ wrappers around SDK calls
+(the old `IRQ::Disable()` and `CP15::FlushDataCache()` were just
+`OS_DisableInterrupts()` and `DC_StoreRange()`).
+
+## Declarations come from headers
+
+Never type out a prototype for a function a header already declares, and never
+declare an SDK function (OS_, MI_, DC_, GX_, SND_, WM_, NNS_ ...) in a `.c` file.
+SDK prototypes live once in `include/nitro/<area>/<topic>.h`, laid out like the
+real NitroSDK (`nitro/os/interrupt.h`, `nitro/os/cache.h`, `nitro/mi/memory.h`,
+`nitro/snd/snd.h`, `nitro/wm/wm.h` ...), with the real SDK names and types. If the
+one you need is missing, add it there, matching its definition in `src/`.
+SDK structs (OSThread, OSAlarm, SNDExChannel ...) are defined once in a header too;
+a private copy in a `.c` file is a bug even when it matches. The compiler flags
+define `SDK_ARM9` or `SDK_ARM7`, so one header can hold a per-CPU difference.
+`tools/check_decls.py` enforces this and `tools/pr_linkcheck.py` runs it on every
+file a PR touches.
 
 ## One function per file
 
-`src/arm9/<name>.cpp` or `src/arm7/<name>.cpp`, named after the function's real
-symbol name if known (e.g. `_ZN3IRQ10DisableAllEv.cpp`), otherwise `FUN_<hex_address>.cpp`.
-If a real symbol name collides across modules, disambiguate with
-`<name>_<hex_address>.cpp` (see `tools/sync_ledger.py`).
+`src/arm9/<name>.c` or `src/arm7/<name>.c` (`.cpp` only for real C++, see "File
+extensions" above), named after the function's real symbol name if known (e.g.
+`OS_DisableInterrupts.c`), otherwise `FUN_<hex_address>.c`. If a real symbol name
+collides across modules, disambiguate with `<name>_<hex_address>.c` (see
+`tools/sync_ledger.py`).
 
 Rename with `tools/rename.py OLD NEW` (or `--sheet` for a naming sheet): it
 renames definition, marker, externs, calls, the symbols.txt row and a file named
@@ -49,12 +68,11 @@ re-verifies the touched files. Do not hand-rename across files. Small groups of
 tightly related functions (e.g. a getter/setter pair) in one file are fine;
 whole subsystems in one file are not.
 
-A real C++ member function (the disassembly passes `this` implicitly, the
-way a method call does, rather than as an explicit first argument) doesn't
-need a fake wrapper class to reproduce byte-for-byte - `extern "C" void
-FUN_<addr>(void* self, ...)` with `self` as an explicit first parameter
-lands in the same register (`this`'s implicit slot under the Itanium ABI)
-and compiles identically. Prefer that over inventing a placeholder class.
+A function that takes an object pointer first (it looks like a method: the
+pointer arrives in r0 and every access is an offset from it) is still plain C:
+`void FUN_<addr>(Foo *self, ...)` with the pointer as an explicit first
+parameter lands in the same register a C++ `this` would and compiles
+identically. Do not invent a placeholder class or an `extern "C"` wrapper.
 
 ## Calls into code that runs from a copy
 
@@ -84,7 +102,8 @@ constructor/destructor variants, thunk signatures, and tool usage:
 
 - `python tools/demangle.py <symbol>`: Demangle Itanium C++ names.
 - `python tools/cpp_index.py`: Class-level summary and progress tracking.
-- `python tools/cpp_rename.py`: Safely rename `FUN_ADDR.cpp` files to demangled symbol names.
+- `python tools/cpp_rename.py`: Safely rename `FUN_ADDR` files to demangled symbol names (only for
+  functions the binary really calls by a mangled name).
 - `python tools/verify_mangled.py`: Batch verify C++ functions match byte-for-byte.
 
 ## Import knowledge, write code
@@ -99,7 +118,8 @@ extracted binary. Never paste source from another project.
 1. Pick an unmatched function. `python tools/disasm.py --module <mod> --addr
    0x... --length 0x...` to read it (or open it in Ghidra - see
    `notes/ghidra-setup.md`).
-2. Write C++ for it.
-3. `python tools/match.py --c yourfile.cpp --func name --addr 0x... --size 0x..
+2. Write C for it, including the headers it needs (include/nitro/... for SDK
+   calls) rather than typing prototypes.
+3. `python tools/match.py --c yourfile.c --func name --addr 0x... --size 0x..
    --module <mod>` and iterate until every word matches.
 4. Move the finished file into `src/<cpu>/`.

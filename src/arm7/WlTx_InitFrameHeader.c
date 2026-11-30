@@ -5,8 +5,8 @@
 // timing value from WlParam_GetRateCost, then arms the sub-object at +0x18 with
 // WlMem_CopyMacTriple, handing it the caller's argument plus two fields of the
 // object behind the global at 0x0380fff4 (+0x324 and +0x3a8).
+#include "include/os_wram_arm7.h"
 
-extern void func_037cb774(int value, void *dst, int size);
 extern int WlParam_GetRateCost(void);
 extern void WlMem_CopyMacTriple(void *dst, void *arg, void *a, void *b);
 
@@ -16,7 +16,7 @@ void WlTx_InitFrameHeader(void *p, void *arg)
 {
     char *base;
 
-    func_037cb774(0, p, 0x2c);
+    FUN_037cb774(0, p, 0x2c);
     *(unsigned short *)((char *)p + 0x10) = WlParam_GetRateCost();
 
     base = G_0380fff4;

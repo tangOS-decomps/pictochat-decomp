@@ -1,0 +1,26 @@
+// decomp: module=unk_autoload_0 addr=0x0232b380 name=CommChannel_Init
+#include "include/comm_channel.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/cache.h"
+
+void CommChannel_Init(CommChannel *channel, int id, int capacity)
+{
+    u32 size;
+    int i;
+
+    channel->id = id;
+    channel->hostCount = 0;
+    channel->capacity = capacity;
+    channel->onHostExpired = NULL;
+    if (CommAlloc_023bd5fc != NULL) {
+        size = capacity * sizeof(CommHost);
+        channel->hosts = (CommHost *)CommAlloc_023bd5fc(size, 0x20);
+        channel->alarms = CommAlloc_023bd5fc(capacity * sizeof(OSAlarm), 0x20);
+        MIi_CpuClearFast(0, channel->hosts, size);
+        DC_StoreRange(channel->hosts, size);
+        for (i = 0; i < capacity; i++) {
+            OS_CreateAlarm(&channel->alarms[i]);
+        }
+    }
+}

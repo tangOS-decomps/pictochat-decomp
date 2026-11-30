@@ -1,56 +1,44 @@
 // decomp: module=arm7 addr=0x022c4c84 name=OSi_InsertLinkToQueue
 // flags: -O4,s -noThumb
+#include "include/nitro/os/thread.h"
 
-// Priority-ordered insert into a doubly linked queue: walks from the head while
-// the listed entry's key at +0x54 is not greater than the new entry's, bailing
-// out if the entry is already linked, then splices before the stopping point
-// (or onto the tail when the walk ran off the end).
+// Priority-ordered insert into a thread queue: walks from the head while the
+// listed thread's priority is not greater than the new one's, bailing out if
+// the thread is already linked, then splices before the stopping point (or
+// onto the tail when the walk ran off the end).
 
-typedef struct Entry {
-    unsigned char pad00[0x54];
-    unsigned int key;           /* 0x54 */
-    unsigned char pad58[8];
-    struct Entry *prev;         /* 0x60 */
-    struct Entry *next;         /* 0x64 */
-} Entry;
-
-typedef struct Queue {
-    Entry *head;
-    Entry *tail;
-} Queue;
-
-void OSi_InsertLinkToQueue(Queue *q, Entry *e)
+void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread)
 {
-    Entry *p;
-    Entry *link;
+    OSThread *p;
+    OSThread *link;
 
-    p = q->head;
-    while (p != 0 && p->key <= e->key) {
-        if (p == e) {
+    p = queue->head;
+    while (p != NULL && p->priority <= thread->priority) {
+        if (p == thread) {
             return;
         }
-        p = p->next;
+        p = p->link.next;
     }
 
-    if (p == 0) {
-        link = q->tail;
-        if (link == 0) {
-            q->head = e;
+    if (p == NULL) {
+        link = queue->tail;
+        if (link == NULL) {
+            queue->head = thread;
         } else {
-            link->next = e;
+            link->link.next = thread;
         }
-        e->prev = link;
-        e->next = 0;
-        q->tail = e;
+        thread->link.prev = link;
+        thread->link.next = NULL;
+        queue->tail = thread;
     } else {
-        link = p->prev;
-        if (link == 0) {
-            q->head = e;
+        link = p->link.prev;
+        if (link == NULL) {
+            queue->head = thread;
         } else {
-            link->next = e;
+            link->link.next = thread;
         }
-        e->prev = link;
-        e->next = p;
-        p->prev = e;
+        thread->link.prev = link;
+        thread->link.next = p;
+        p->link.prev = thread;
     }
 }

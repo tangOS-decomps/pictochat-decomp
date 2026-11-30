@@ -3,6 +3,7 @@
 // it to keep them on for a couple of frames before switching off again.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

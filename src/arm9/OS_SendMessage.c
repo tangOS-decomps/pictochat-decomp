@@ -1,5 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02331244 name=OS_SendMessage
 #include "include/os_message.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/message.h"
+#include "include/nitro/os/thread.h"
 
 int OS_SendMessage(OSMessageQueue *mq, OSMessage msg, s32 flags)
 {

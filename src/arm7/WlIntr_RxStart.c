@@ -6,32 +6,10 @@
 // whose AID bitmap does not include us gets the TX reply buffer cut off at
 // once. The extra block scope around `start` is what gives it the ROM's
 // register.
+#include "include/wl_work_arm7.h"
+#include "include/nds/types.h"
 #include "include/wl_mac_regs.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct WlTxState {
-    unsigned char pad[0xa4];
-    u16 pendingReply;       /* work+0x4d0 */
-} WlTxState;
-
-typedef struct WlMacState {
-    unsigned char pad[0x64];
-    u16 bssid[3];           /* work+0x3a8 */
-    unsigned char pad2[0x9a - 0x6a];
-    u16 rxBufLen;           /* work+0x3de */
-    unsigned char pad3[0xbe - 0x9c];
-    u16 rxStartHits;        /* work+0x402 */
-} WlMacState;
-
-typedef struct WlWork {
-    unsigned char pad[0x690];
-    u16 features;
-} WlWork;
-
-#define WL_WORK             (*(WlWork **)0x0380fff4)
 #define W_RXBUF_BEGIN       WL_MAC_REG(0x050)
 #define W_RXBUF_WRCSR       WL_MAC_REG(0x054)
 #define W_TXBUF_REPLY1      WL_MAC_REG(0x094)
@@ -45,7 +23,7 @@ extern u32 WlRx_WrapAddr(u32 addr);
 
 void WlIntr_RxStart(void)
 {
-    u8 *work = (u8 *)WL_WORK;
+    WlWork *work = WL_WORK;
     WlMacState *mac;
     WlTxState *tx;
     u16 *p;
@@ -56,8 +34,8 @@ void WlIntr_RxStart(void)
     u16 saved;
 
     W_IF = 0x40;
-    mac = (WlMacState *)(work + 0x344);
-    tx = (WlTxState *)(work + 0x42c);
+    mac = &work->mac;
+    tx = &work->tx;
     if (!(WL_WORK->features & 0x20))
         return;
 
@@ -119,7 +97,7 @@ void WlIntr_RxStart(void)
         W_X_228 = 8;
         W_X_228 = 0;
 
-        tx = (WlTxState *)((u8 *)WL_WORK + 0x42c);
+        tx = &WL_WORK->tx;
         reply = tx->pendingReply;
         if (reply != 0xffff) {
             saved = W_TXBUF_REPLY1;

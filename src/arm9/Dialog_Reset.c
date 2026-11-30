@@ -2,8 +2,6 @@
 #pragma optimize_for_size on
 #include "include/dialog.h"
 
-extern void TouchButton_Reset(TouchButton *button);
-
 void Dialog_Reset(void)
 {
     Dialog *dialog = &G_0238e028;

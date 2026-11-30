@@ -5,6 +5,13 @@
 
 typedef char *va_list;
 
+/* MSL's va_start on this target: the first variadic argument sits in the next
+   word after the last named one. */
+#define va_start(ap, last) ((ap) = (va_list)(((int)&(last) & ~3) + 4))
+
+int FUN_02334528(char *s, unsigned int n, const char *format, va_list arg);   /* vsnprintf */
+int FUN_02334564(char *s, const char *format, ...);                         /* sprintf */
+
 typedef struct print_format {
     unsigned char justification_options;
     unsigned char sign_options;
@@ -33,5 +40,7 @@ enum argument_options {
 
 #define bad_conversion 0xff
 #define max_width 509
+
+char *long2str(long num, char *buff_ptr, print_format format);
 
 #endif // MSL_PRINTF_H

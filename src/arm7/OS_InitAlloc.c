@@ -1,49 +1,34 @@
 // decomp: module=arm7 addr=0x022c5e30 name=OS_InitAlloc
 // flags: -O4,s -noThumb
 //
-// Publishes a fixed-slot allocator into slot `idx` of the table at G_03805168
-// and initialises it: the entry array lives immediately behind the 0x14-byte
-// header, every entry is stamped free (-1 / 0 / 0), and the heap that follows
-// the entries is rounded up to a 32-byte boundary. Returns that heap base.
+// Puts the heap table for arena `id` at the start of the arena: the HeapDesc
+// array sits right behind the OSHeapInfo header, every slot is stamped unused,
+// and the space after the array (rounded up to 32 bytes) becomes the arena
+// start that OS_CreateHeap carves heaps from. Returns that start.
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/alloc.h"
 
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-
-extern void *G_03805168[];
-
-typedef struct Ent5e30 {
-    int f0;
-    int f4;
-    int f8;
-} Ent5e30;
-
-typedef struct Pool5e30 {
-    int f0;
-    int count;
-    unsigned int f8;
-    unsigned int fc;
-    Ent5e30 *ents;
-} Pool5e30;
-
-unsigned int OS_InitAlloc(int idx, Pool5e30 *p, unsigned int limit, int count)
+void *OS_InitAlloc(OSArenaId id, void *arenaStart, void *arenaEnd, int maxHeaps)
 {
-    int state = OS_DisableInterrupts();
-    unsigned int bytes;
-    int i;
+    u32 enabled = OS_DisableInterrupts();
+    OSHeapInfo *heapInfo;
+    u32 arraySize;
+    OSHeapHandle i;
 
-    G_03805168[idx] = p;
-    p->ents = (Ent5e30 *)(p + 1);
-    bytes = count * 12;
-    p->count = count;
-    for (i = 0; i < p->count; i++) {
-        Ent5e30 *e = &p->ents[i];
-        e->f0 = -1;
-        e->f8 = 0;
-        e->f4 = 0;
+    OSiHeapInfo[id] = arenaStart;
+    heapInfo = (OSHeapInfo *)arenaStart;
+    heapInfo->heapArray = (HeapDesc *)(heapInfo + 1);
+    arraySize = sizeof(HeapDesc) * maxHeaps;
+    heapInfo->numHeaps = maxHeaps;
+    for (i = 0; i < heapInfo->numHeaps; i++) {
+        HeapDesc *hd = &heapInfo->heapArray[i];
+        hd->size = -1;
+        hd->allocated = NULL;
+        hd->free = NULL;
     }
-    p->f0 = -1;
-    p->f8 = ((unsigned int)p->ents + bytes + 0x1f) & ~0x1f;
-    p->fc = limit & ~0x1f;
-    OS_RestoreInterrupts(state);
-    return p->f8;
+    heapInfo->currentHeap = -1;
+    heapInfo->arenaStart = (void *)(((u32)heapInfo->heapArray + arraySize + (OSi_HEAP_ALIGNMENT - 1)) & ~(OSi_HEAP_ALIGNMENT - 1));
+    heapInfo->arenaEnd = (void *)((u32)arenaEnd & ~(OSi_HEAP_ALIGNMENT - 1));
+    OS_RestoreInterrupts(enabled);
+    return heapInfo->arenaStart;
 }

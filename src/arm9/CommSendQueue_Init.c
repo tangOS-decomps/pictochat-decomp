@@ -1,11 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x0232c098 name=CommSendQueue_Init
-#include "include/comm_state.h"
-
-#pragma thumb on
+#include "include/comm_ring.h"
+#include "include/comm_send_queue.h"
 
 #define SEND_QUEUE_COUNT 0x40
-
-void CommRing_Init(CommRing *ring, u32 itemSize, u16 count);
 
 void CommSendQueue_Init(void)
 {

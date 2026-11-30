@@ -1,11 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232b0d0 name=Comm_StartWMMP
-extern int Comm_HasFailed(void);
-extern void CommPort_Reset(void);
-extern void CommSendQueue_Clear(void);
-extern void Comm_OnDataEvent(void);
-extern int WM_StartMPEx(void (*)(void), int, unsigned short, int, unsigned short, int, int, int, int, int, int);
-extern void Comm_SetState(int);
-extern int G_023bd698[];
+#include "include/comm_port.h"
+#include "include/comm_send_queue.h"
+#include "include/nitro/wm/wm.h"
 
 void Comm_StartWMMP(void)
 {
@@ -14,18 +10,18 @@ void Comm_StartWMMP(void)
         CommPort_Reset();
         CommSendQueue_Clear();
 
-        G_023bd698[4] = 0;
-        G_023bd698[8] = 0;
-        G_023bd698[9] = 0;
+        G_023bd698.keepAliveBusy = 0;
+        G_023bd698.peerTableBusy = 0;
+        G_023bd698.peerTablePending = 0;
 
         if (WM_StartMPEx(Comm_OnDataEvent,
-                         G_023bd698[6],
-                         ((unsigned short *)G_023bd698)[1],
-                         G_023bd698[10],
-                         ((unsigned short *)G_023bd698)[5],
+                         G_023bd698.mpRecvBuf,
+                         G_023bd698.mpRecvBufSize,
+                         G_023bd698.mpSendBuf,
+                         G_023bd698.mpSendBufSize,
                          4, 4, 1, 1, 1, 0) != 2)
         {
-            Comm_SetState(0xC);
+            Comm_SetState(COMM_STATE_FAILED);
         }
     }
 }

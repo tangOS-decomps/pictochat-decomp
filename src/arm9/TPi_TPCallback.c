@@ -3,10 +3,10 @@
 // and completes (or fails) the request named in the message.
 
 #include "include/tp.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/spi/tp.h"
 
 #pragma thumb on
-
-void OSi_TerminateAfterExitHook(void);
 
 // Copies the sample the ARM7 left in shared memory into a TPData.
 static inline void TPi_CopyTpFromSystemWork(TPData *tp)
@@ -21,7 +21,7 @@ static inline void TPi_CopyTpFromSystemWork(TPData *tp)
     tp->validity = (u8)tp_raw.e.validity;
 }
 
-void TPi_TPCallback(int tag, u32 data, BOOL err)
+void TPi_TPCallback(PXIFifoTag tag, u32 data, BOOL err)
 {
     u16 result;
     u16 command;

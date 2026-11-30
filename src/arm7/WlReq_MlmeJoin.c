@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022cff10 name=WlReq_MlmeJoin
 // flags: -noThumb
+#include "include/os_wram_arm7.h"
 
 // Builds a fixed-format header (type=3, len=0x22, next=<param>), clears the
 // tag byte, fills the trailing body with a caller-supplied fill value, then
@@ -14,7 +15,6 @@ typedef struct {
     unsigned short f12;                      // +0x12
 } Hdr022cff10;
 
-extern void FUN_037cb78c(int value, void *dest, unsigned int size);
 extern void WlReq_Send(void *conn);
 
 void *WlReq_MlmeJoin(Hdr022cff10 *hdr, unsigned short next, int fillValue)

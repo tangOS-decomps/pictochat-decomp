@@ -2,6 +2,7 @@
 // Turns the backlight of the top, bottom or both screens on or off.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

@@ -6,52 +6,48 @@
 // successor and backward into the predecessor when they are adjacent. Returns
 // the (possibly new) list head.
 
-typedef struct Blk {
-    struct Blk *prev;   /* +0x00 */
-    struct Blk *next;   /* +0x04 */
-    unsigned int size;  /* +0x08 */
-} Blk;
+#include "include/nitro/os/alloc.h"
 
-Blk *DLInsert(Blk *head, Blk *blk)
+Cell *DLInsert(Cell *list, Cell *cell)
 {
-    Blk *prev = 0;
-    Blk *cur = head;
+    Cell *prev = NULL;
+    Cell *next = list;
 
-    while (cur != 0) {
-        if (blk <= cur) {
+    while (next != NULL) {
+        if (cell <= next) {
             break;
         }
-        prev = cur;
-        cur = cur->next;
+        prev = next;
+        next = next->next;
     }
 
-    blk->prev = prev;
-    blk->next = cur;
+    cell->prev = prev;
+    cell->next = next;
 
-    if (cur != 0) {
-        cur->prev = blk;
-        if ((Blk *)((char *)blk + blk->size) == cur) {
-            blk->size += cur->size;
-            cur = cur->next;
-            blk->next = cur;
-            if (cur != 0) {
-                cur->prev = blk;
+    if (next != NULL) {
+        next->prev = cell;
+        if ((Cell *)((char *)cell + cell->size) == next) {
+            cell->size += next->size;
+            next = next->next;
+            cell->next = next;
+            if (next != NULL) {
+                next->prev = cell;
             }
         }
     }
 
-    if (prev != 0) {
-        prev->next = blk;
-        if ((Blk *)((char *)prev + prev->size) == blk) {
-            prev->size += blk->size;
-            prev->next = cur;
-            if (cur != 0) {
-                cur->prev = prev;
+    if (prev != NULL) {
+        prev->next = cell;
+        if ((Cell *)((char *)prev + prev->size) == cell) {
+            prev->size += cell->size;
+            prev->next = next;
+            if (next != NULL) {
+                next->prev = prev;
             }
         }
     } else {
-        head = blk;
+        list = cell;
     }
 
-    return head;
+    return list;
 }

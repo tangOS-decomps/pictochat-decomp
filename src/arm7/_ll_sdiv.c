@@ -7,7 +7,8 @@
 // no label to name, so it is kept as its raw instruction word (b 0x022c3ddc).
 // The 64-bit shift-subtract loop at @unsigned is also entered by _ull_mod.
 // The two words after the `b @sign` are unreachable in the ROM as well.
-extern void _s32_div_f(void);
+#include "include/os_message.h"
+#include "include/msl_runtime.h"
 
 asm void _ll_mod(void)
 {

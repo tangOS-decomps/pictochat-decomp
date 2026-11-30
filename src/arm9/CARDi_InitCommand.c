@@ -1,15 +1,14 @@
 #include "include/card_common.h"
+#include "include/nitro/card/card.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/cache.h"
+#include "include/nitro/pxi/fifo.h"
 
 typedef struct CARDiCommandBlock {
     u8 data[0x60];
 } CARDiCommandBlock;
 
 extern CARDiCommandBlock G_023c0b40;
-
-void MIi_CpuClearFast(u32 value, void *dst, u32 size);
-void DC_FlushRange(void *start, u32 size);
-void PXI_SetFifoRecvCallback(int tag, void (*callback)(u32 tag, u32 data, BOOL err));
-void CARDi_OnFifoRecv(u32 tag, u32 data, BOOL err);
 
 // The CARD library was built with these optimizer settings.
 #pragma opt_common_subs off

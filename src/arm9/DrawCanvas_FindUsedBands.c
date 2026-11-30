@@ -1,5 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02325b74 name=DrawCanvas_FindUsedBands
 #include "include/draw_canvas.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma thumb on
 #pragma optimize_for_size on

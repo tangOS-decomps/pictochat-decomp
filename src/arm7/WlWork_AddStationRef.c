@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022d9b60 name=WlWork_AddStationRef
 // flags: -O4,s -noThumb
 // size: 0x90 - 0x8c of code plus the trailing pool word for 0x0380fff4.
+#include "include/os_wram_arm7.h"
 
 // Takes the 0x01000000 lock around a bump of the per-channel entry selected by
 // the caller's id (16-bit field at +2): if the state block's +0x350 word says 1
@@ -8,8 +9,6 @@
 // first. After releasing the lock, entries whose bit is clear in the +0x534
 // mask get their +0x18 slot refreshed from +0x1a.
 
-extern int FUN_037c9084(int lock);
-extern void FUN_037c904c(int token);
 extern void WlHw_SetStationBit(int id);
 
 typedef struct Entry {

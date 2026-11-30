@@ -2,12 +2,13 @@
 #define SLEEP_H
 
 #include "include/game_common.h"
+#include "include/rtc.h"
 
 typedef void (*SleepCallback)(void);
 
 typedef struct {
     u32 flags;
-    u32 alarmStatus;
+    RTCAlarmStatus alarmStatus; /* handed to RTC_SetAlarmStatus: both alarms off */
     SleepCallback onSleep;
     SleepCallback onWake;
     SleepCallback unk_10;
@@ -19,7 +20,6 @@ extern SleepState G_0238eda0;
 extern "C" {
 #endif
 /* RTC alarm status write that waits for the answer. */
-int RTC_SetAlarmStatus(int channel, u32 *status);
 #ifdef __cplusplus
 }
 #endif

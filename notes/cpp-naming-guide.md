@@ -31,11 +31,14 @@ The compiler (`mwccarm`) uses the standard Itanium C++ ABI for mangling symbols.
 *   `R` = Reference (`&`)
 *   `K` = `const`
 
-### Real PictoChat Examples
+### Examples
 *   `_ZN3IRQ10DisableAllEv` &rarr; `IRQ::DisableAll(void)`
-*   `_ZN3IRQ10RestoreAllEj` &rarr; `IRQ::RestoreAll(unsigned int)`
-*   `_ZN4CP1510DisableMPUEv` &rarr; `CP15::DisableMPU(void)`
 *   `_ZN4CP1514FlushDataCacheEjj` &rarr; `CP15::FlushDataCache(unsigned int, unsigned int)`
+
+PictoChat ships without symbols, so a mangled name here is only ever a label someone coined.
+Those two were early guesses for what turned out to be plain NitroSDK C functions
+(`OS_DisableInterrupts_IrqAndFiq`, `DC_StoreRange`); config/names_ledger.tsv keeps the old
+labels next to the real names. Nothing in src/ is C++ today.
 
 ## 2. Constructor & Destructor Variants
 
@@ -57,14 +60,23 @@ Thunks are small compiler-generated functions that adjust the `this` pointer bef
 *   `_ZThn<offset>_` - Non-virtual `this`-adjustment thunk.
 *   `_ZTv<voff>_n<off>_` - Virtual `this`-adjustment thunk.
 
-## 4. File Naming Conventions & Reorganization
+## 4. File Naming Conventions
 
-All source files in `src/arm9/` and `src/arm7/` use `.cpp` extensions:
+The extension says the language (notes/matching-style.md, "File extensions"):
 
-*   **Extensions:** Use `.cpp` for source files in `src/`.
-*   **The `//cpp` Marker:** Place `//cpp` on the first line of C++ source files.
-*   **`extern "C"` Patterns:** Wrap unmangled C-linkage functions or system primitives in `extern "C"`.
-*   **One Function per File:** Each file contains one function, named after its symbol (e.g. `_ZN3IRQ10DisableAllEv_023320ac.cpp` or `FUN_02320e14.cpp`).
+*   **Plain C goes in `.c`.** C linkage, no `extern "C"`, no `//cpp`. Almost everything in this
+    game is C: the NitroSDK, NITRO-System and the game code.
+*   **`.cpp` only for real C++.** Use it when the function needs a C++ feature (a class method,
+    a namespace, a template, a reference, a mangled symbol the binary really calls). Put `//cpp`
+    on the first line so the build compiles it as C++. `tools/check_decls.py` fails a `.cpp` with
+    nothing C++ in it and a `.c` with `extern "C"` or `//cpp`.
+*   **Declarations come from headers.** SDK functions are declared once in `include/nitro/...`;
+    a source file includes the header instead of typing its own prototype.
+*   **One function per file**, named after its symbol (e.g. `OS_DisableInterrupts.c`,
+    `FUN_02320e14.c`).
+
+The old class-consolidation scripts (`tools/consolidate_*.py`) wrapped C in `extern "C"` inside
+`.cpp` class files; they are retired and must not be re-run.
 
 ## 5. Tooling Reference
 

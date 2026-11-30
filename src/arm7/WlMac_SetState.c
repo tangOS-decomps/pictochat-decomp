@@ -2,6 +2,8 @@
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xa4, not the nominal 0x98 - the stated size
 // excludes this function's own trailing 3-word literal pool.
+#include "include/wl_work_arm7.h"
+#include "include/nitro/os/alarm.h"
 
 // Sets the ARM7 "media mode" state stored at +0x34c of the ARM7 state
 // block, running the necessary enter/leave hooks. A no-op if the requested
@@ -18,7 +20,6 @@ typedef struct Ctx {
     unsigned short flag;       /* +0x350 */
 } Ctx;
 
-extern void OS_CancelAlarm(void *p);
 extern void WlMac_Reset(void);
 extern void FUN_00dd3550(void);
 extern void FUN_00dd35d8(void);
@@ -27,12 +28,12 @@ extern void FUN_00dd4218(int a, void *b);
 
 void WlMac_SetState(unsigned int mode)
 {
-    unsigned char *base = *(unsigned char **)0x0380fff4;
-    Ctx *ctx = (Ctx *)(base + 0x344);
+    WlWork *work = WL_WORK;
+    Ctx *ctx = (Ctx *)((u8 *)work + 0x344);
 
     if (ctx->mode != mode) {
         if (ctx->mode == 0x40) {
-            OS_CancelAlarm(base + 0x634);
+            OS_CancelAlarm(&work->alarm[1]);
         }
         switch (mode) {
         case 0:

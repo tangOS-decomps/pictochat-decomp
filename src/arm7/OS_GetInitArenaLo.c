@@ -8,27 +8,25 @@
 //
 // The two `ldr rX,[pc,...]` of 0x03807258 are symbol relocations, not folded
 // constants - that is why the comparisons against 0x03800000 survive -O4.
+#include "include/nitro/os/arena.h"
 
-extern char G_0231966c[];
-extern char G_03807258[];
-
-void *OS_GetInitArenaLo(int id)
+void *OS_GetInitArenaLo(OSArenaId id)
 {
     switch (id) {
-    case 1:
+    case OS_ARENA_MAIN_SUBPRIV:
         return G_0231966c;
-    case 7: {
+    case OS_ARENA_WRAM_SUB: {
         char *p = G_03807258;
-        if (p > (char *)0x03800000)
-            p = (char *)0x03800000;
+        if (p > (char *)HW_PRV_WRAM)
+            p = (char *)HW_PRV_WRAM;
         return p;
     }
-    case 8: {
-        char *p = (char *)0x03800000;
-        if (G_03807258 > (char *)0x03800000)
+    case OS_ARENA_WRAM_SUBPRIV: {
+        char *p = (char *)HW_PRV_WRAM;
+        if (G_03807258 > (char *)HW_PRV_WRAM)
             p = G_03807258;
         return p;
     }
     }
-    return 0;
+    return NULL;
 }

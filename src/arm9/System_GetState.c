@@ -3,8 +3,6 @@
 
 #pragma optimize_for_size on
 
-extern SystemState G_0238e1dc;
-
 SystemState *System_GetState(void)
 {
     return &G_0238e1dc;

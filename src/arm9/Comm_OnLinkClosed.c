@@ -1,29 +1,22 @@
 // decomp: module=unk_autoload_0 addr=0x0232aea0 name=Comm_OnLinkClosed
-#include "include/comm_state.h"
-
-#pragma thumb on
+#include "include/comm_link.h"
+#include "include/comm_channel.h"
 
 #define RAND_MULTIPLIER 0x5eedf715
 #define RAND_INCREMENT  0x1b0cb173
 
-void Comm_ClearBusy(void);
-BOOL Comm_HandleRequest(void);
-void Comm_SetState(int state);
-u8 CommChannels_GetRoom(void);
-BOOL Comm_OpenRoom(int room, u32 unk_1c, u32 unk_8, u32 unk_2c);
-void CommLink_Reset(void);
-
-void Comm_OnLinkClosed(const CommCallbackArg *arg)
+void Comm_OnLinkClosed(void *arg)
 {
+    const WMCallback *cb = arg;
     int room;
 
-    if (arg->command == 1) {
+    if (cb->apiid == WM_APIID_RESET) {
         Comm_ClearBusy();
     }
     if (Comm_HandleRequest()) {
         return;
     }
-    if (arg->result == 0) {
+    if (cb->errcode == 0) {
         Comm_SetState(1);
         G_023bd698.aid = 0xffff;
         G_023bd698.leaveRequested = 0;
@@ -36,6 +29,6 @@ void Comm_OnLinkClosed(const CommCallbackArg *arg)
             CommLink_Reset();
         }
     } else {
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
     }
 }

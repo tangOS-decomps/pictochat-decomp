@@ -1,17 +1,13 @@
 // decomp: module=arm7 addr=0x022c4b8c name=OS_TryLockCartridge
 // flags: -O4,s -noThumb
+#include "include/nitro/os/spinlock.h"
+#include "include/os_wram_arm7.h"
 
 // Tries once to take the cartridge lock word (0x02ffffe8) with FIQ disabled.
 
-typedef struct OSLockWord {
-    unsigned int lockFlag;
-    unsigned short ownerID;
-    unsigned short extension;
-} OSLockWord;
+// WRAM copies of OSi_DoTryLockByWord and OSi_AllocateCartridgeBus.
 
-extern int FUN_037fc52c(unsigned short id, OSLockWord *lockp, void (*ctrl)(void), int disableFiq);
-extern void FUN_037fc63c(void);
-int OS_TryLockCartridge(unsigned short id)
+s32 OS_TryLockCartridge(u16 lockID)
 {
-    return FUN_037fc52c(id, (OSLockWord *)0x02ffffe8, FUN_037fc63c, 1);
+    return FUN_037fc52c(lockID, (OSLockWord *)HW_CTRDG_LOCK_BUF, FUN_037fc63c, TRUE);
 }

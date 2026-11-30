@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022da5b4 name=WlWork_OpenStation
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // (Re)opens slot `idx` of the 0x1c-byte connection table at +0x31c: bumps the
 // open counter at +0x52c when the slot was idle, wipes the first 0x1a bytes,
@@ -14,7 +15,6 @@
 // NOTE: verify with --size 0xe4, not funcs.json's 0xdc - the stated size
 // excludes this function's own trailing pool words.
 
-extern void FUN_037cb774(int fill, void *dst, int len);
 extern void WlWork_SetTxPendingBit(unsigned short slot, unsigned int val);
 extern void WlMem_CopyMac(unsigned short *dst, unsigned short *src);
 extern void FUN_022d9c60(unsigned short slot, int reason);

@@ -2,6 +2,7 @@
 // Releases the request lock and runs the caller's completion callback once.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

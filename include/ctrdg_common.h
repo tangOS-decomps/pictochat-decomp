@@ -10,12 +10,6 @@
 extern "C" {
 #endif
 
-typedef int BOOL;
-#ifndef TRUE
-#define TRUE 1
-#define FALSE 0
-#endif
-
 // What the launcher found in slot 2 at boot (HW_CTRDG_MODULE_INFO_BUF).
 typedef struct CTRDGModuleInfo {
     u16 moduleID;           // 0xffff when nothing was inserted
@@ -56,8 +50,31 @@ typedef struct CTRDGTaskInfo {
     CTRDGTaskFunc task;         // 0x00 runs on the task thread
     CTRDGTaskFunc callback;     // 0x04 runs after it, interrupts off
     u32 result;                 // 0x08
-    u8 unk_0c[0x18];
+    u8 *data;                   // 0x0c
+    u8 *adr;                    // 0x10
+    u32 offset;                 // 0x14
+    u32 size;                   // 0x18
+    u8 *dst;                    // 0x1c
+    u16 sec_num;                // 0x20
+    u8 busy;                    // 0x22
+    u8 param[1];                // 0x23
 } CTRDGTaskInfo;
+
+// Game Pak header, as read over the slot 2 bus or copied by the ARM7.
+typedef struct CTRDGHeader {
+    u8 unk_00[0xac];
+    u32 gameCode;           // 0xac
+    u16 makerCode;          // 0xb0
+    u8 isRomCode;           // 0xb2: CTRDG_IS_ROM_CODE on a DS option cartridge
+    u8 unk_b3[2];
+    u8 exLsiID[3];          // 0xb5
+    u8 unk_b8[6];
+    u16 moduleID;           // 0xbe
+} CTRDGHeader;
+
+#define CTRDG_IS_ROM_CODE 0x96
+#define CTRDG_HEADER ((CTRDGHeader *)0x08000000)
+#define CTRDG_AGB_MODULE_ID (*(u16 *)0x0801fffe)   // last halfword of the first 128 KB
 
 typedef struct CTRDGiTaskWork {
     OSThread thread;            // 0x00
@@ -66,13 +83,20 @@ typedef struct CTRDGiTaskWork {
 } CTRDGiTaskWork;
 
 extern CTRDGiTaskWork *G_023c14e8;     // task work area once the thread is running
+extern CTRDGTaskInfo G_023c14ec;       // request slot shared by the CTRDG task API
 
-int CTRDGi_IsInsertedAtBoot(void);
-int CTRDG_IsExisting(void);
-void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
-void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
-void CTRDGi_ChangeLatestAccessCycle(CTRDGRomCycle *saved);
-void CTRDGi_RestoreAccessCycle(volatile CTRDGRomCycle *saved);
+// G_023c14ec.busy as CTRDGi_TaskThread reaches it: the ROM holds a pool word of
+// 0x023c1508 (G_023c14ec + 0x1c) and stores at +6. Spelling it G_023c14ec.busy
+// gives a different pool word, so the thread keeps this view.
+typedef struct CTRDGiTaskBusyView {
+    u8 unk_00[6];
+    u8 busy;                    // 0x06 = G_023c14ec.busy
+} CTRDGiTaskBusyView;
+
+extern CTRDGiTaskBusyView G_023c1508;
+
+#define CTRDG_TASK_STACK_SIZE 0x400
+extern u64 G_023c1510[CTRDG_TASK_STACK_SIZE / sizeof(u64)];   // the task thread's stack
 
 #ifdef __cplusplus
 }

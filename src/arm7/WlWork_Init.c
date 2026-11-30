@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d6a1c name=WlWork_Init
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Whole-subsystem bring-up: publishes the caller's 0x694-byte context block as
 // the global at 0x0380fff4, zeroes it, then fills in the timing/queue fields
@@ -40,12 +41,6 @@ typedef struct Config {
     int f2c;           /* +0x2c */
     unsigned int f30;  /* +0x30 */
 } Config;
-
-extern void FUN_037cb7d4(int value, void *dst, unsigned int size);
-extern int FUN_037c939c(void);
-extern unsigned int FUN_037c8a00(unsigned int a, unsigned int b);
-extern void FUN_037c9818(void *a, void *b, int c, int d, int e, int f);
-extern void FUN_037c9b30(void *a);
 
 extern void WlWork_InitBufLists(void *p);
 extern void FUN_022e2f20(void);

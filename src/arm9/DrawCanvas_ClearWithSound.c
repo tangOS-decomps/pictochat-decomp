@@ -11,7 +11,7 @@ void DrawCanvas_ClearWithSound(DrawCanvas *canvas)
 {
     int bandCount;
 
-    if (DrawCanvas_FindUsedBands((u8 *)canvas->unk_3c, &bandCount, TRUE)) {
+    if (DrawCanvas_FindUsedBands((u8 *)canvas->merged, &bandCount, TRUE)) {
         Sound_PlaySeq(SOUND_CLEAR);
     } else {
         Sound_PlaySeq(SOUND_NOTHING_TO_DO);

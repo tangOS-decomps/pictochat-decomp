@@ -1,17 +1,16 @@
 // decomp: module=unk_autoload_0 addr=0x023326f0 name=CARD_TerminateForPulledOut
 #include "include/nds/types.h"
+#include "include/nitro/card/card.h"
+#include "include/nitro/mi/dma.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/spi/pm.h"
+#include "include/card_pullout.h"
 
 #define PM_RESULT_SUCCESS 0
 #define PM_RESULT_BUSY 4
 
 // Set by the launcher when the system should power off once the card is pulled.
 #define OS_SHUTDOWN_FLAG (*(volatile u16 *)0x02ffffa8)
-
-u32 PM_ForceToPowerOff(void);            // asks the ARM7 to power off (PM_ForceToPowerOff)
-void OS_SpinWaitSysCycles(u32 cycles);
-void CARDi_SendPxiWord(u32 data, s32 retryWait);
-void MI_StopAllDma(void);
-void OSi_TerminateAfterExitHook(void);
 
 // Card pulled out: power off if possible, otherwise stop the program.
 void CARD_TerminateForPulledOut(void)

@@ -4,6 +4,7 @@
 // sample. Returns 1 if the request failed.
 
 #include "include/tp.h"
+#include "include/nitro/spi/tp.h"
 
 #pragma thumb on
 

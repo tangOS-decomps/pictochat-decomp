@@ -3,6 +3,7 @@
 #include "include/button_bar.h"
 #include "include/oam_buffer.h"
 #include "include/sprite_anim.h"
+#include "include/text_sprite.h"
 
 #define BUTTON_PALETTE_INACTIVE 2
 
@@ -13,12 +14,6 @@ enum ButtonBarFrame {
 
 extern u8 G_02349a1c[];
 extern SpriteAnim G_0233b574;
-
-extern OamBuffer *Oam_GetSubBuffer(void);
-extern void OamBuffer_AddSpriteAt(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y);
-extern void OamBuffer_AddSpriteAtWithPalette(OamBuffer *buf, void *sprite, SpriteAnim *anim, int frameNo, int x, int y, int palette);
-extern void FUN_023210c8(TextSprite *sprite, int x, int y, int priority, int objMode);
-extern int TouchButton_GetPalette(const TouchButton *button, int id);
 
 void ButtonBar_Draw(void)
 {

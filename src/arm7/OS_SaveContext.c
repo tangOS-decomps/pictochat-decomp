@@ -1,9 +1,8 @@
-//cpp
-extern "C" {
 // decomp: module=arm7 addr=0x022c5628 name=OS_SaveContext
 // flags: -noThumb
+#include "include/nitro/os/context.h"
 
-asm int OS_SaveContext(void *ctx)
+asm int OS_SaveContext(OSContext *context)
 {
     add r1, r0, #0
     mrs r2, cpsr
@@ -18,5 +17,4 @@ asm int OS_SaveContext(void *ctx)
     str r0, [r1, #0x3c]
     mov r0, #0
     bx lr
-}
 }

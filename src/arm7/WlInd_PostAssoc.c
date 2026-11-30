@@ -1,5 +1,8 @@
 // decomp: module=arm7 addr=0x022dbc7c name=WlInd_PostAssoc
 // flags: -O4,s -noThumb
+#include "include/wl_work_arm7.h"
+#include "include/os_wram_arm7.h"
+
 //
 // Posts indication 0x86 (length 0x15) carrying a BSSID, a 12-bit sequence
 // value and the SSID from an SSID element (zero padded to 32 bytes). Raises
@@ -15,15 +18,6 @@ typedef struct WlSsidInd {
     unsigned char ssid[0x20];       /* +0x1a */
 } WlSsidInd;
 
-typedef struct WlWork {
-    unsigned char pad0[0x188];
-    unsigned char indQueue[1];      /* +0x188 */
-} WlWork;
-
-#define WL_WORK (*(WlWork **)0x0380fff4)
-
-extern void *FUN_037c58fc(void *pool, int size);
-extern void FUN_037c5de8(void *pool, void *msg);
 extern void WlWork_RaiseError(int bits);
 extern void WlMem_CopyMac(unsigned short *dst, const unsigned short *src);
 extern unsigned int WlMem_ReadByte(const unsigned char *addr);
@@ -34,7 +28,7 @@ int WlInd_PostAssoc(const unsigned short *bssid, unsigned int seq, const unsigne
     WlSsidInd *ind;
     unsigned int i;
 
-    ind = FUN_037c58fc(WL_WORK->indQueue, sizeof(WlSsidInd));
+    ind = FUN_037c58fc(&WL_WORK->buf.allocList, sizeof(WlSsidInd));
     if (ind == 0) {
         WlWork_RaiseError(1);
         return 0;
@@ -54,6 +48,6 @@ int WlInd_PostAssoc(const unsigned short *bssid, unsigned int seq, const unsigne
     for (; i < 0x20; i++) {
         WlMem_WriteByte(ind->ssid + i, 0);
     }
-    FUN_037c5de8(WL_WORK->indQueue, ind);
+    FUN_037c5de8(&WL_WORK->buf.allocList, ind);
     return 1;
 }

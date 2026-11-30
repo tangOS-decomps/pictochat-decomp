@@ -11,6 +11,7 @@ extern "C" {
 
 #define OS_CONSOLE_NITRO        0x80000000
 #define OS_CONSOLE_ISDEBUGGER   0x10000000
+#define OS_CONSOLE_SIZE_MASK    0x0000000f
 #define OS_CONSOLE_SIZE_4MB     0x00000001
 #define OSi_CONSOLE_NOT_DETECT  0xffffffff
 
@@ -25,12 +26,6 @@ extern OSConsoleStatics G_02369e00;
 
 // Device type bits, indexed by what OS_GetBootType reports.
 extern u32 G_0233a140[];
-
-u32 OS_GetBootType(void);
-
-u32 OS_GetConsoleType(void);
-u32 OSi_DetectDeviceType(void);
-int OS_IsRunOnDebugger(void);
 
 #ifdef __cplusplus
 }

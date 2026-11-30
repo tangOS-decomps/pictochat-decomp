@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c4490 name=OS_IrqHandler_ThreadSwitch
 // flags: -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 // HAND-ASM PRIMITIVE: runs after every IRQ handler. Wakes every thread in
 // the IRQ wait queue (G_03804eec), and when a reschedule is pending picks
@@ -7,12 +9,9 @@
 // calls the switch callback, saves the interrupted thread's registers and
 // restores the new one's, so the IRQ return lands in the new thread.
 
-extern unsigned int G_03804eec[];
-extern unsigned short G_03804f84[];
-
 asm void OS_IrqHandler_ThreadSwitch(void)
 {
-        ldr     ip, =G_03804eec
+        ldr     ip, =OSi_IrqThreadQueue
         mov     r3, #0
         ldr     ip, [ip]
         mov     r2, #1
@@ -27,7 +26,7 @@ asm void OS_IrqHandler_ThreadSwitch(void)
         mov     ip, r0
         cmp     ip, #0
         bne     @wakeLoop
-        ldr     ip, =G_03804eec
+        ldr     ip, =OSi_IrqThreadQueue
         str     r3, [ip]
         str     r3, [ip, #4]
         ldr     ip, =G_03804f84

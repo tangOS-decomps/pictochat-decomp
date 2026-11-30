@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022de130 name=WlTx_CopyFrameToMac
 // flags: -O4,s -noThumb
+#include "include/wl_work_arm7.h"
+
 //
 // Copies a TX frame into its MAC RAM buffer. A protected frame (frame control
 // bit 14) also gets a random WEP IV and the key id; flags at work+0x690 can
@@ -24,21 +26,10 @@ typedef struct WlTxBuf {
     unsigned short wepKey;          /* +0x26 */
 } WlTxBuf;
 
-typedef struct WlWork {
-    unsigned char pad0[0x336];
-    unsigned short wepKeyId;        /* +0x336 */
-    unsigned char pad1[0x18];
-    unsigned short mode;            /* +0x350 */
-    unsigned char pad2[0x33e];
-    unsigned short debugFlags;      /* +0x690 */
-} WlWork;
-
-#define WL_WORK (*(WlWork **)0x0380fff4)
 #define REG_W_RANDOM (*(volatile unsigned short *)0x04808044)
 
 extern void WlWork_UpdateCounters(void);
 extern void WlRx_CopyWepFrame(WlTxBuf *dst, void *header, void *body, unsigned int length);
-extern void WlMem_Copy16(WlTxBuf *dst, void *header, unsigned int length);
 extern void WlRx_CopyFrame(WlTxBuf *dst, void *header, void *body, unsigned int length);
 
 void WlTx_CopyFrameToMac(WlTxBuf *dst, WlTxFrame *frame)
@@ -46,7 +37,7 @@ void WlTx_CopyFrameToMac(WlTxBuf *dst, WlTxFrame *frame)
     if (frame->frameCtrl & 0x4000) {
         unsigned short *pad;
 
-        if (WL_WORK->mode == 3) {
+        if (WL_WORK->mac.mode == 3) {
             WlWork_UpdateCounters();
         }
         if (frame->unk_0c == 0xffff) {
@@ -55,8 +46,8 @@ void WlTx_CopyFrameToMac(WlTxBuf *dst, WlTxFrame *frame)
             WlRx_CopyWepFrame(dst, frame->header, frame->body, frame->bodyLength);
         }
         dst->wepIv = REG_W_RANDOM + (REG_W_RANDOM << 8);
-        dst->wepKey = (REG_W_RANDOM & 0xff) | (WL_WORK->wepKeyId << 14);
-        if (WL_WORK->debugFlags & 8) {
+        dst->wepKey = (REG_W_RANDOM & 0xff) | (WL_WORK->cfg.wepKeyId << 14);
+        if (WL_WORK->features & 8) {
             pad = (unsigned short *)(((unsigned int)(dst->data + frame->frameLength) - 7) & ~1);
             pad[0] = 0;
             pad[1] = 0;
@@ -68,7 +59,7 @@ void WlTx_CopyFrameToMac(WlTxBuf *dst, WlTxFrame *frame)
             WlRx_CopyFrame(dst, frame->header, frame->body, frame->bodyLength);
         }
     }
-    if (WL_WORK->debugFlags & 4) {
+    if (WL_WORK->features & 4) {
         unsigned short *fcs = (unsigned short *)(((unsigned int)(dst->data + frame->frameLength) - 1) & ~3);
 
         fcs[0] = 0xb6b8;

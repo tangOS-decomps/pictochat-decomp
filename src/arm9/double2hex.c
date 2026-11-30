@@ -12,8 +12,6 @@ static inline void copy_literal5(char *dst, const char *src) { *(Literal5 *)dst 
 static inline void copy_literal6(char *dst, const char *src) { *(Literal6 *)dst = *(const Literal6 *)src; }
 
 double fabs(double x);
-void __num2dec(const decform *f, double x, decimal *d);
-char *long2str(long num, char *buff_ptr, print_format format);
 
 // The byte swap below keeps its plain index form only with this off.
 #pragma opt_strength_reduction off

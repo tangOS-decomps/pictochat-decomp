@@ -7,7 +7,6 @@
 
 OamBuffer *Oam_GetMainBuffer(void);
 
-extern u8 G_0235ed70[];
 extern SpriteAnim G_0233b6e4;
 
 void ChatLog_DrawRowSprite(int row, int index, int unused, BOOL useEntryPalette)

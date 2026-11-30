@@ -1,10 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02332934 name=CTRDGi_SendtoPxi
 #include "include/nds/types.h"
-
-#define PXI_FIFO_TAG_CTRDG 13
-
-int PXI_SendWordByFifo(int fifoTag, u32 data, int err);      // PXI_SendWordByFifo, nonzero on failure
-void SVC_WaitByLoop(s32 count);
+#include "include/nitro/ctrdg/ctrdg.h"
+#include "include/nitro/os/systemCall.h"
+#include "include/nitro/pxi/fifo.h"
 
 // Sends one word to the ARM7's Game Pak handler, retrying until the FIFO takes it.
 void CTRDGi_SendtoPxi(u32 data)

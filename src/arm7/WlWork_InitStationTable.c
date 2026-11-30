@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022da490 name=WlWork_InitStationTable
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Wipes the peer table hanging off +0x31c (count entries of 0x1c bytes) plus
 // the 0x10-byte block at +0x52c, stamps every slot's id field at +0x1a back to
@@ -17,7 +18,6 @@ typedef struct Peer {
 
 extern unsigned char *G_0380fff4;
 
-extern void func_037cb774(int value, void *dst, int size);
 extern void WlWork_OpenStation(int port, void *fn);
 extern void FUN_022d9c60(int port, int state);
 
@@ -29,8 +29,8 @@ void WlWork_InitStationTable(void)
 
     count = *(unsigned short *)(G_0380fff4 + 0x322);
     tbl = *(Peer **)(G_0380fff4 + 0x31c);
-    func_037cb774(0, tbl, count * sizeof(Peer));
-    func_037cb774(0, G_0380fff4 + 0x52c, 0x10);
+    FUN_037cb774(0, tbl, count * sizeof(Peer));
+    FUN_037cb774(0, G_0380fff4 + 0x52c, 0x10);
 
     tbl[0].id = 0xffff;
     for (i = 1; i < count; i++) {

@@ -1,7 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02337750 name=SND_SetTrackAllocatableChannel
-extern void PushCommand_impl(int, int, int, int, int);
+#include "include/snd_command.h"
 
-void SND_SetTrackAllocatableChannel(int a, int b, int c)
+void SND_SetTrackAllocatableChannel(int playerNo, u32 trackBitMask, u32 chBitMask)
 {
-    PushCommand_impl(9, a, b, c, 0);
+    PushCommand_impl(9, playerNo, trackBitMask, chBitMask, 0);
 }

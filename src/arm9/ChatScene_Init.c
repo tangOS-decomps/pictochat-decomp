@@ -1,75 +1,49 @@
 // decomp: module=unk_autoload_0 addr=0x023279bc name=ChatScene_Init
+#include "include/chat_scene.h"
+#include "include/name_tag_cache.h"
+#include "include/oam_buffer.h"
+#include "include/nitro/gx/gx_load.h"
+#include "include/nitro/mi/memory.h"
+#include "include/dialog.h"
+#include "include/keyboard.h"
+#include "include/owner_info.h"
+#include "include/text_sprite.h"
+#include "include/string_table.h"
+#include "include/sprite_anim.h"
 
 // Sub-screen setup for the chat scene: palettes, BG0, OBJ characters, the
 // nickname/label text sprites, sub-text slots, the draw canvas and dialogs.
 
-typedef unsigned short u16;
-
-extern char G_0239fe78[];
-extern char G_0239fe80[];
-extern char G_023488e4[];      /* start of the second region */
-extern char G_endB_02348ae4[]; /* one past its end */
-extern char G_02348d24[];
-extern char G_023486e4[];      /* start of the first region */
-extern char G_endA_023488e4[]; /* one past its end */
-extern char G_02348ae4[];      /* per-slot table */
-extern char G_0233b4ac[];
-extern char G_02348704[];
-extern char G_023464e4[];
-extern char G_02346ce4[];
-extern char G_0235ed70[];
-extern char G_02349a1c[];
-extern char G_023a060c[];
-extern char G_0233b904[];
-extern char G_023a064c[];
-extern char G_023a068c[];
-extern char G_023a06cc[];
-extern char G_023a0098[];
-
-struct State {
-    char pad00[0x20];
-    int f20;    /* 0x20 */
-};
-
-extern struct State G_0239fe68;
+extern u8 G_0239fe78[];         /* G_0239fe68 from .state on */
+extern u8 G_endB_02348ae4[];    /* one past its end */
+extern u8 G_02348d24[];
+extern u8 G_endA_023488e4[];    /* one past its end */
+extern u8 G_02348ae4[];         /* per-slot table */
+extern u8 G_0233b4ac[];
+extern u8 G_02348704[];
+extern u8 G_023464e4[];
+extern u8 G_02346ce4[];
+extern u8 G_02349a1c[];
 
 #define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
 #define REG_DB_BG0OFS  (*(volatile int *)0x04001010)
 
-extern void MIi_CpuClearFast(int, void *, int);
-extern void Keyboard_CancelPress(void);
-extern void RepeatTimer_InitDefault(void *);
-extern void GXS_LoadOBJPltt(void *, int, int);
-extern int Owner_GetFavoriteColor(void);
-extern void SubScreen_LoadColorPalette(void);
-extern void GXS_LoadBGPltt(void *, int, int);
-extern void GXS_LoadBG0Scr(void *, int, int);
-extern void *Oam_GetSubBuffer(void);
-extern void OamBuffer_Reset(void *);
-extern void OamBuffer_LoadCharacters(void *, void *);
-extern void *TextCanvas_GetSub(void);
-extern void TextCanvas_Init(void *, int);
-extern void TextSprite_Create(void *, void *, void *, int);
-extern int Owner_LoadNickname(void);
-extern void TextSprite_SetText(void *, int);
-extern void TextSprite_CreateFromString(void *, void *, void *, int);
-extern int StringTable_GetString(int);
+extern void OamBuffer_Reset(OamBuffer *buf);
+extern void OamBuffer_LoadCharacters(OamBuffer *buf, void *charData);
+extern void TextCanvas_Init(TextCanvas *canvas, u32 charVramOffset);
 extern void SubTextSlot_InitAll(void);
 extern void SubScreen_ResetBgOffsets(void);
-extern void DrawCanvas_Clear(void *);
-extern void Dialog_Reset(void);
-extern void Dialog_InitSprites(void *);
+extern void Dialog_InitSprites(TextCanvas *canvas);
 
 void ChatScene_Init(void)
 {
     MIi_CpuClearFast(0, G_0239fe78, 0x20);
     Keyboard_CancelPress();
-    G_0239fe68.f20 = -1;
-    RepeatTimer_InitDefault(G_0239fe80);
+    G_0239fe68.heldButton = -1;
+    RepeatTimer_InitDefault(&G_0239fe80);
     GXS_LoadOBJPltt(G_023488e4, 0, G_endB_02348ae4 - G_023488e4);
     GXS_LoadOBJPltt(G_02348d24, 0x40, 0x20);
-    Owner_GetFavoriteColor();
-    SubScreen_LoadColorPalette();
+    SubScreen_LoadColorPalette(Owner_GetFavoriteColor());
     GXS_LoadBGPltt(G_023486e4, 0, G_endA_023488e4 - G_023486e4);
     GXS_LoadBGPltt(G_0233b4ac, 0, 2);
     GXS_LoadBGPltt(G_02348704, 5 << 6, 0x16);
@@ -80,16 +54,16 @@ void ChatScene_Init(void)
     OamBuffer_Reset(Oam_GetSubBuffer());
     OamBuffer_LoadCharacters(Oam_GetSubBuffer(), G_0235ed70);
     OamBuffer_LoadCharacters(Oam_GetSubBuffer(), G_02349a1c);
-    TextCanvas_Init(TextCanvas_GetSub(), *(int *)((char *)Oam_GetSubBuffer() + 0x62c));
-    TextSprite_Create(TextCanvas_GetSub(), G_023a060c, G_0233b904, 0);
-    TextSprite_SetText(G_023a060c, Owner_LoadNickname());
-    TextSprite_CreateFromString(TextCanvas_GetSub(), G_023a064c, G_0233b904, 3);
-    TextSprite_SetText(G_023a064c, StringTable_GetString(0x1b));
-    TextSprite_CreateFromString(TextCanvas_GetSub(), G_023a068c, G_0233b904, 3);
-    TextSprite_Create(TextCanvas_GetSub(), G_023a06cc, G_0233b904, 5);
+    TextCanvas_Init(TextCanvas_GetSub(), Oam_GetSubBuffer()->charVramOffset);
+    TextSprite_Create(TextCanvas_GetSub(), &G_023a060c, G_0233b904, 0);
+    TextSprite_SetText(&G_023a060c, Owner_LoadNickname());
+    TextSprite_CreateFromString(TextCanvas_GetSub(), &G_023a064c, G_0233b904, 3);
+    TextSprite_SetText(&G_023a064c, StringTable_GetString(0x1b));
+    TextSprite_CreateFromString(TextCanvas_GetSub(), &G_023a068c, G_0233b904, 3);
+    TextSprite_Create(TextCanvas_GetSub(), &G_023a06cc, G_0233b904, 5);
     SubTextSlot_InitAll();
     SubScreen_ResetBgOffsets();
-    DrawCanvas_Clear(G_023a0098);
+    DrawCanvas_Clear(&G_023a0098);
     Dialog_Reset();
     Dialog_InitSprites(TextCanvas_GetSub());
 }

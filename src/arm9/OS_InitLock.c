@@ -1,5 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x0233088c name=OS_InitLock
 #include "include/os_spinlock.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/spinlock.h"
+#include "include/nitro/os/systemCall.h"
 
 extern int G_023c07c0;
 #define sLockInitialized G_023c07c0

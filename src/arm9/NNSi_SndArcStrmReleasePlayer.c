@@ -11,7 +11,7 @@ void NNSi_SndArcStrmReleasePlayer(NNSSndArcStrmPlayer *player)
 
     NNSi_SndArcStrmCancelCommands(&G_023c0750, player);
     if (G_023bf050.work != NULL)
-        NNSi_SndArcStrmCancelCommands((NNSFndList *)(G_023bf050.work + STRM_PEER_LIST_OFFSET), player);
+        NNSi_SndArcStrmCancelCommands(&G_023bf050.work->commandList, player);
 
     NNSi_SndArcStrmShutdownPlayer(player);
 }

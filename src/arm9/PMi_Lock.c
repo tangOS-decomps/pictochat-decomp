@@ -2,11 +2,10 @@
 // Takes the PM request lock. FALSE if a request is already in flight.
 
 #include "include/pm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 BOOL PMi_Lock(void)
 {

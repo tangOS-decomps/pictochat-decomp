@@ -65,9 +65,10 @@ extern GXState G_023c1914;
 // G_023c1910.vramLockId).
 extern u16 G_023c1912;
 
-void GX_InitGXState(void);
-void MIi_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size, BOOL dmaEnable);
-void MIi_CpuClear32(u32 data, void *dest, u32 size);
+// GXi_DmaId as files outside gx.c see it (the same word as G_0236a178.dmaId):
+// the DMA channel GX_Load* copies with, or GX_DMA_NOT_USE for CPU copies.
+extern u32 G_0236a17c;
+#define GXi_DmaId G_0236a17c
 
 #ifdef __cplusplus
 }

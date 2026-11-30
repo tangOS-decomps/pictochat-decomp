@@ -1,25 +1,19 @@
 // decomp: module=unk_autoload_0 addr=0x0232ba40 name=CommPort_OnHostData
-#include "include/comm_state.h"
+#include "include/comm_ring.h"
+#include "include/comm_link.h"
+#include "include/comm_port.h"
 
-#pragma thumb on
-
-u16 CommLink_GetAid(void);
-BOOL CommRing_Push(CommRing *ring, const void *src, u32 size);
-void Comm_DropLink(void);
-void Comm_SetState(int state);
-void CommPort_HostNextAnnounce(void);
-
-void CommPort_OnHostData(const CommPortRecvArg *arg)
+void CommPort_OnHostData(const WMPortRecvCallback *arg, const CommPortMsg *msg)
 {
     if (CommLink_GetAid() != 0) {
         return;
     }
     if (!CommRing_Push(&G_023bd864, arg->data, arg->length)) {
         Comm_DropLink();
-        Comm_SetState(12);
+        Comm_SetState(COMM_STATE_FAILED);
         return;
     }
-    if (G_023bd814.unk_38 == 0) {
+    if (G_023bd814.announceState == 0) {
         CommPort_HostNextAnnounce();
     }
 }

@@ -5,7 +5,7 @@
 //   0 - a single byte
 //   1 - a little-endian halfword
 //   2 - a 7-bit-per-byte varint, high bit continues
-//   4 - a byte used as a key into the table argument, yielding a signed word
+//   4 - a byte naming a sequence variable of the player, read as a signed word
 //   3 - a signed halfword range [a,b], resolved to a random value inside it
 // An unrecognised tag falls straight through to the shared epilogue, returning
 // the still-uninitialised accumulator - that is the ROM's behaviour, not a
@@ -14,16 +14,15 @@
 //
 // Stated size 0xae stops inside the case-3 block; the function really runs to
 // 0x022c8cf0, i.e. 0xb8 bytes including the two-halfword-aligned jump table.
+#include "include/snd_seq_player_arm7.h"
 
 #pragma thumb on
 
 typedef struct Stream Stream;
 
 extern unsigned char SndSeq_FetchByte(Stream *s);
-extern short *SndSeq_GetVariablePtr(void *tbl, int key);
-extern int SND_CalcRandom(void);
 
-int SndSeq_ReadArg(Stream *s, void *tbl, int tag)
+int SndSeq_ReadArg(Stream *s, const SNDPlayer *player, int tag)
 {
     int v;
     int lo;
@@ -31,7 +30,7 @@ int SndSeq_ReadArg(Stream *s, void *tbl, int tag)
     int a;
     int r;
     unsigned short b;
-    short *p;
+    vs16 *p;
 
     switch (tag) {
     case 0:
@@ -52,7 +51,7 @@ int SndSeq_ReadArg(Stream *s, void *tbl, int tag)
         break;
 
     case 4:
-        p = SndSeq_GetVariablePtr(tbl, SndSeq_FetchByte(s));
+        p = SndSeq_GetVariablePtr(player, SndSeq_FetchByte(s));
         if (p != 0)
             v = *p;
         break;

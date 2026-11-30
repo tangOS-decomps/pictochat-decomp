@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022dee74 name=FUN_022dee74
 // flags: -O4,s -noThumb
+#include "include/nds/types.h"
+
 // NOTE: verify with --size 0xb0, not the nominal 0xac - the stated size
 // excludes this function's own trailing 1-word literal pool.
 
@@ -25,8 +27,6 @@
 // The redundant-looking guard on state+0x322 before the loop is real: the guard
 // reads through the hoisted `state` snapshot while the loop condition re-derefs
 // 0x0380fff4 every trip, so mwcc cannot fold the two into one test.
-
-typedef unsigned short u16;
 
 extern int WlTx_CancelAid(int slot);
 extern int WlWork_FindStation(const u16 *flags);

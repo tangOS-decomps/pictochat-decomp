@@ -1,11 +1,9 @@
 // decomp: module=unk_autoload_0 addr=0x0232234c name=ButtonBar_Update
 #pragma optimize_for_size on
 #include "include/button_bar.h"
+#include "include/text_sprite.h"
 
-extern const u8 G_0233b4b0[];
-
-extern void TextSprite_SetString(TextSprite *sprite, void *messages, int stringId);
-extern void TouchButton_Update(TouchButton *button, const void *hitAreas);
+extern const HitBoxTable G_0233b4b0;
 
 void ButtonBar_Update(void)
 {
@@ -42,5 +40,5 @@ void ButtonBar_Update(void)
             item->slideOffset -= BUTTON_BAR_SLIDE_STEP;
         }
     }
-    TouchButton_Update(&G_0238e11c.button, G_0233b4b0);
+    TouchButton_Update(&G_0238e11c.button, &G_0233b4b0);
 }

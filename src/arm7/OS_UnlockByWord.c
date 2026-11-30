@@ -1,14 +1,9 @@
 // decomp: module=arm7 addr=0x022c4a8c name=OS_UnlockByWord
 // flags: -O4,s -noThumb
+#include "include/nitro/os/spinlock.h"
+#include "include/os_wram_arm7.h"
 
-typedef struct OSLockWord {
-    unsigned int lockFlag;
-    unsigned short ownerID;
-    unsigned short extension;
-} OSLockWord;
-
-extern int FUN_037fc4a0(unsigned short id, OSLockWord *lockp, void (*ctrl)(void), int disableFiq);
-int OS_UnlockByWord(unsigned short id, OSLockWord *lockp, void (*ctrl)(void))
+s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void))
 {
-    return FUN_037fc4a0(id, lockp, ctrl, 0);
+    return FUN_037fc4a0(lockID, lockp, ctrlFuncp, FALSE);
 }

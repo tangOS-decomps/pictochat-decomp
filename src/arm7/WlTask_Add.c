@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c0e48 name=WlTask_Add
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/message.h"
 
 // Appends slot `id` to the singly-linked pending list for class `cls` inside
 // the global block at *0x0380fff4, under the OS_DisableIrqMask/OS_EnableIrqMask mask
@@ -29,10 +31,6 @@ typedef struct PendBlock {
     char pad1[0x308 - 0xbc - 0x49 * 8];
     void *queue;
 } PendBlock;
-
-extern int OS_DisableIrqMask(unsigned int mask);
-extern void OS_EnableIrqMask(int token);
-extern int OS_SendMessage(void *q, void *msg, int flags);
 
 #define G_0380fff4 (*(PendBlock **)0x0380fff4)
 

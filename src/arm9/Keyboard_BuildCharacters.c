@@ -1,14 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x023234d0 name=Keyboard_BuildCharacters
 #include "include/game_common.h"
+#include "include/nitro/mi/memory.h"
 
 #pragma optimize_for_size on
 
 #define KEYBOARD_COLUMNS 25
 #define KEYBOARD_ROWS 11
 #define TILE_BYTES 32
-
-extern void MIi_CpuCopy32(const void *src, void *dest, u32 size);
-extern void MIi_CpuClear32(u32 value, void *dest, u32 size);
 
 void Keyboard_BuildCharacters(u8 *dest, const u8 *tiles, const u8 *map)
 {

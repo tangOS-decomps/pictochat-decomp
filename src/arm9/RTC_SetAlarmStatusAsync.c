@@ -3,11 +3,10 @@
 // RtcCommonCallback then patches the enable bit and writes it back.
 
 #include "include/rtc.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/rtc/rtc.h"
 
 #pragma thumb on
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 RTCResult RTC_SetAlarmStatusAsync(RTCAlarmChan chan, const RTCAlarmStatus *status, RTCCallback callback, void *arg)
 {

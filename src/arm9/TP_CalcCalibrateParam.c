@@ -5,6 +5,8 @@
 
 #include "include/tp.h"
 #include "include/cp_div.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/spi/tp.h"
 
 #pragma thumb on
 
@@ -13,9 +15,6 @@
 #define GX_LCD_SIZE_Y 192
 
 #define IN_S16_RANGE(x) ((x) < 0x8000 && (x) >= -0x8000)
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 raw_x1, u16 raw_y1, u16 dx1, u16 dy1,
                  u16 raw_x2, u16 raw_y2, u16 dx2, u16 dy2)

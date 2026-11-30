@@ -1,11 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x02329228 name=Comm_CanSend
 #include "include/game_common.h"
+#include "include/comm_port.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
-
-int Comm_GetState(void);
-BOOL CommPort_CanSend(void);
 
 BOOL Comm_CanSend(void)
 {

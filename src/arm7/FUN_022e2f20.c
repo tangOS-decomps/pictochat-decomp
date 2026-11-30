@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022e2f20 name=FUN_022e2f20
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Reads the 2-byte payload length out of the device (property 0x2c), sanity
 // checks it against [0xa4, 0x1d6], allocates length+2 bytes from the pool at
@@ -12,7 +13,6 @@ extern void FUN_022e2efc(int port);
 extern void FUN_022e2df4(void);
 extern void FUN_022e2f08(int prop, unsigned int size, void *buf);
 extern void FUN_022e2f14(int port);
-extern void *FUN_037c58fc(void *heap, unsigned int size);
 
 typedef struct Ctx {
     char pad0[0x188];

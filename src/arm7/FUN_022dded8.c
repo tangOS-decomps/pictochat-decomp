@@ -5,7 +5,8 @@
 // block `p` (the same overlay WlReq_SetParam0212 builds): lifts the trailer's first
 // halfword back into the block's opcode field, then stamps the trailer with
 // status 2, a zero, and the block's +0x18 halfword, before forwarding the
-// block to func_037c5de8.
+// block to FUN_037c5de8.
+#include "include/os_wram_arm7.h"
 
 typedef struct CmdBlock {
     unsigned short f00;
@@ -19,8 +20,6 @@ typedef struct CmdBlock {
     unsigned short data[8];
 } CmdBlock;
 
-extern void func_037c5de8(void *a, CmdBlock *p);
-
 void FUN_022dded8(void *a, CmdBlock *p)
 {
     CmdBlock *tail = (CmdBlock *)((unsigned short *)p + p->count);
@@ -30,5 +29,5 @@ void FUN_022dded8(void *a, CmdBlock *p)
     tail->data[2] = 0;
     tail->data[3] = p->data[4];
 
-    func_037c5de8(a, p);
+    FUN_037c5de8(a, p);
 }

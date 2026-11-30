@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02331ddc name=OSi_InsertAlarm
 #include "include/os_alarm.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/tick.h"
 
 // Puts the alarm into the queue by fire time. A periodic alarm fires at the
 // first multiple of its period after now; a new head re-arms timer 1.

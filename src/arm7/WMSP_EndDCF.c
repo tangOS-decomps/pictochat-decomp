@@ -2,70 +2,48 @@
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xbc, not the nominal 0xb8 - the stated size
 // excludes this function's own trailing pool word.
-//
-// "Disconnect" request handler. Only legal while the connection block is in
-// state 0xb; otherwise it answers immediately with indication 0x13 result 3
-// (bad state). In state 0xb it clears the pending-reason word, moves to
-// state 8 and issues the teardown command through WlReq_MaClrData using a
-// 0x200-byte scratch frame on the stack. A non-zero status word in the
-// command result is reported as indication 0x13 result 1 with the failing
-// code in the 0x104 slot; success answers 0x13 result 0.
+#include "include/wm_sp_arm7.h"
+#include "include/wl_request_arm7.h"
 
-typedef struct Conn {
-    unsigned short state;       /* +0x00 */
-    unsigned char pad[0xe];
-    int reason;                 /* +0x10 */
-} Conn;
+extern WlConfirm *WlReq_MaClrData(void *frame, int cmd);
 
-typedef struct ConnMgr {
-    unsigned char pad[0x550];
-    Conn *conn;                 /* +0x550 */
-} ConnMgr;
-
-typedef struct CmdResult {
-    unsigned char pad[4];
-    unsigned short status;      /* +0x4 */
-} CmdResult;
-
-extern ConnMgr G_023190dc;
-extern int func_037cb520(void);
-extern void func_037cb534(int state);
-extern void *func_037d14bc(void);
-extern void func_037d1464(void *ind);
-extern CmdResult *WlReq_MaClrData(void *frame, int cmd);
-
+// Request handler: ends DCF. Only legal in WM_STATE_DCF_CHILD; otherwise it
+// replies (0x13, 3). Otherwise it clears dcf_flag, goes back to
+// WM_STATE_CHILD and flushes the WL send buffer (MA-CLRDATA, 0x0104) using a
+// 0x200-byte scratch request on the stack. A failure is reported as
+// (0x13, 1, 0x104, result); success as (0x13, 0).
 void WMSP_EndDCF(void)
 {
-    unsigned char frame[0x200];
-    Conn *conn = G_023190dc.conn;
-    int irq = func_037cb520();
-    unsigned short *ind;
-    unsigned short status;
+    u8 frame[0x200];
+    WMStatus *status = wmspW.status;
+    u32 state = FUN_037cb520();
+    u16 *ind;
+    u16 result;
 
-    if (conn->state != 0xb) {
-        func_037cb534(irq);
-        ind = (unsigned short *)func_037d14bc();
+    if (status->state != WM_STATE_DCF_CHILD) {
+        FUN_037cb534(state);
+        ind = FUN_037d14bc();
         ind[0] = 0x13;
         ind[1] = 3;
-        func_037d1464(ind);
+        FUN_037d1464(ind);
     } else {
-        conn->reason = 0;
-        conn->state = 8;
-        func_037cb534(irq);
+        status->dcf_flag = FALSE;
+        status->state = WM_STATE_CHILD;
+        FUN_037cb534(state);
 
-        status = WlReq_MaClrData(frame, 7)->status;
-        if (status != 0) {
-            ind = (unsigned short *)func_037d14bc();
+        result = WlReq_MaClrData(frame, 7)->resultCode;
+        if (result != 0) {
+            ind = FUN_037d14bc();
             ind[0] = 0x13;
             ind[1] = 1;
             ind[2] = 0x104;
-            ind[3] = status;
-            func_037d1464(ind);
+            ind[3] = result;
+            FUN_037d1464(ind);
         } else {
-            ind = (unsigned short *)func_037d14bc();
+            ind = FUN_037d14bc();
             ind[0] = 0x13;
             ind[1] = 0;
-            func_037d1464(ind);
+            FUN_037d1464(ind);
         }
     }
 }

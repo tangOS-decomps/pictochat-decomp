@@ -1,11 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x0232a1e4 name=CommLink_Reset
-#include "include/comm_state.h"
-
-#pragma thumb on
-
-void MI_CpuFill8(void *dest, u8 value, u32 size);
-void CommPort_Reset(void);
-void CommSendQueue_Clear(void);
+#include "include/comm_link.h"
+#include "include/comm_port.h"
+#include "include/comm_send_queue.h"
+#include "include/nitro/mi/memory.h"
 
 void CommLink_Reset(void)
 {
@@ -19,15 +16,15 @@ void CommLink_Reset(void)
     G_023bd698.leaving = 0;
     G_023bd698.unk_2c = 0;
     G_023bd698.unk_48 = 0;
-    G_023bd698.unk_14 = 0;
+    G_023bd698.rejoining = 0;
     G_023bd698.unk_1c = 0;
-    G_023bd698.unk_10 = 0;
-    G_023bd698.unk_20 = 0;
-    G_023bd698.unk_24 = 0;
-    G_023bd698.unk_0 = 8;
+    G_023bd698.keepAliveBusy = 0;
+    G_023bd698.peerTableBusy = 0;
+    G_023bd698.peerTablePending = 0;
+    G_023bd698.channel = 8;
     G_023bd698.tickLo = 0;
     G_023bd698.tickHi = 0;
-    G_023bd698.unk_58 = 0;
+    G_023bd698.timeoutMs = 0;
     MI_CpuFill8(&zero, 0, sizeof(zero));
     for (i = 0; i < COMM_PEER_COUNT; i++) {
         none = zero;

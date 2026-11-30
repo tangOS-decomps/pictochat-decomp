@@ -39,4 +39,13 @@ typedef struct Dialog {
 extern Dialog G_0238e028;
 extern u8 G_0233b8c4[];     /* the dialog's message table */
 
+void Dialog_Reset(void);
+void Dialog_Open(int stringId, DialogType type);
+void Dialog_ShowText(int stringId, DialogType type, const u16 *text);
+void Dialog_RequestClose(void);
+void Dialog_Update(void);
+void Dialog_ShowString(int stringId, DialogType type);
+BOOL Dialog_IsOpen(void);
+BOOL Dialog_IsCloseRequested(void);
+
 #endif

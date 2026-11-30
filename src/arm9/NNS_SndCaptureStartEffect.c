@@ -1,5 +1,8 @@
 // decomp: module=unk_autoload_0 addr=0x0232efec name=NNS_SndCaptureStartEffect
 #include "include/nns_snd.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/cache.h"
+#include "include/snd_effect.h"
 
 BOOL NNS_SndCaptureStartEffect(void *buffer, u32 bufSize, int format, int sampleRate, int numBlocks,
                                NNSSndCaptureCallback callback, void *arg)

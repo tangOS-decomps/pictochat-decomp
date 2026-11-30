@@ -1,10 +1,10 @@
 // decomp: module=unk_autoload_0 addr=0x02332698 name=CARDi_PulledOutCallback
 #include "include/card_pullout.h"
-
-void OSi_TerminateAfterExitHook(void);
+#include "include/nitro/os/system.h"
+#include "include/nitro/card/card.h"
 
 // PXI handler for the pull-out channel.
-void CARDi_PulledOutCallback(u32 tag, u32 data, int err)
+void CARDi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err)
 {
     u32 command = data & CARD_PXI_COMMAND_MASK;
 

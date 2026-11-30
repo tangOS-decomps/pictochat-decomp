@@ -1,13 +1,8 @@
 // decomp: module=arm7 addr=0x022c58e8 name=OS_UnlockMutex
 // flags: -O4,s -noThumb
-#include "include/os_thread_arm7.h"
-
-extern OSThreadInfo G_03804f84;
-
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
-extern void OS_WakeupThread(OSThreadQueue *queue);
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/mutex.h"
+#include "include/nitro/os/thread.h"
 
 void OS_UnlockMutex(OSMutex *mutex)
 {

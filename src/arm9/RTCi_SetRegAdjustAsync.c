@@ -2,11 +2,10 @@
 // Starts writing the clock adjust register.
 
 #include "include/rtc.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/rtc/rtc.h"
 
 #pragma thumb on
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 RTCResult RTCi_SetRegAdjustAsync(const RTCRawAdjust *adjust, RTCCallback callback, void *arg)
 {

@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022d677c name=WMSP_SetBeaconPeriod
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
+#include "include/os_wram_arm7.h"
 
 typedef struct WMSetBeaconPeriodMsg {
     unsigned short apiid;
@@ -8,8 +9,6 @@ typedef struct WMSetBeaconPeriodMsg {
     unsigned int beaconPeriod;      /* +0x4 */
 } WMSetBeaconPeriodMsg;
 
-extern unsigned short *FUN_037d14bc(void);
-extern void FUN_037d1464(unsigned short *reply);
 extern WlConfirm *WlReq_SetBeaconPeriod(WlRequest *req, unsigned short period);
 
 void WMSP_SetBeaconPeriod(WMSetBeaconPeriodMsg *msg)

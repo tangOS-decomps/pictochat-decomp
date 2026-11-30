@@ -3,20 +3,11 @@
 #include "include/snd_exchannel_arm7.h"
 #pragma thumb on
 
-typedef struct SNDiChannelLocks {
-    unsigned int weakLockChannel;
-    unsigned int lockChannel;
-} SNDiChannelLocks;
-
-extern SNDiChannelLocks G_03805814;
 extern const unsigned char G_038045e4[SND_CHANNEL_NUM];   /* channel allocation order */
 extern const unsigned char G_038045e0[4];                 /* volume shift per divider */
-extern SNDExChannel G_0380583c[SND_CHANNEL_NUM];
 
-extern void SND_InitLfoParam(SNDLfo *lfo);
-
-SNDExChannel *SND_AllocExChannel(unsigned int chBitMask, int prio, int strongRequest,
-                           SNDExChannelCallback callback, void *callbackData)
+SNDExChannel *SND_AllocExChannel(u32 chBitMask, int prio, BOOL strongRequest,
+                                 SNDExChannelCallback callback, void *callbackData)
 {
     SNDExChannel *chp;
     int i;
@@ -31,7 +22,7 @@ SNDExChannel *SND_AllocExChannel(unsigned int chBitMask, int prio, int strongReq
         const int ch = G_038045e4[i];
 
         if (chBitMask & (1 << ch)) {
-            SNDExChannel *const candidate = &G_0380583c[ch];
+            SNDExChannel *const candidate = &SNDi_Work.channel[ch];
 
             if (chp == 0) {
                 chp = candidate;
@@ -101,6 +92,6 @@ SNDExChannel *SND_AllocExChannel(unsigned int chBitMask, int prio, int strongReq
     chp->decay = 0xffff;
     chp->sustain = 127;
     chp->release = 0xffff;
-    SND_InitLfoParam(&chp->lfo);
+    SND_InitLfoParam(&chp->lfo.param);
     return chp;
 }

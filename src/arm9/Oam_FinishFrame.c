@@ -1,11 +1,11 @@
 // decomp: module=unk_autoload_0 addr=0x02320b9c name=Oam_FinishFrame
 #pragma optimize_for_size on
 #include "include/oam_buffer.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/cache.h"
+#include "include/nitro/os/interrupt.h"
 
-extern void MIi_CpuClearFast(u32 value, void *dest, u32 size);
 extern void OamBuffer_PackAffine(OamEntry *dest, const OamAffine *src);
-extern void DC_StoreRange(const void *addr, u32 size);
-extern void OS_WaitVBlankIntr(void);
 
 #define OAM_HIDDEN_FILL 0xC0
 

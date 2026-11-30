@@ -10,9 +10,29 @@
 extern "C" {
 #endif
 
-#define OS_IE_V_COUNT (1 << 2)
+// Display status (V-count compare line, V-count IRQ enable) and current line.
+#ifndef reg_GX_DISPSTAT
+#define reg_GX_DISPSTAT (*(vu16 *)0x04000004)
+#define reg_GX_VCOUNT (*(vu16 *)0x04000006)
+#endif
+#define REG_GX_DISPSTAT_VQI_MASK 0x0020
 
 typedef struct OSVAlarm OSVAlarm;
+typedef void (*OSVAlarmHandler)(void *arg);
+
+struct OSVAlarm {
+    OSVAlarmHandler handler;    // 0x00: NULL while the alarm is not set
+    void *arg;                  // 0x04
+    u32 tag;                    // 0x08
+    u32 frame;                  // 0x0c: V-blank count it fires in
+    s16 fire;                   // 0x10: line it fires on
+    s16 delay;                  // 0x12: how many lines late it may still fire
+    OSVAlarm *prev;             // 0x14
+    OSVAlarm *next;             // 0x18
+    BOOL period;                // 0x1c: fires again every frame
+    BOOL finish;                // 0x20
+    BOOL canceled;              // 0x24
+};
 
 typedef struct OSVAlarmQueue {
     OSVAlarm *head;
@@ -28,13 +48,17 @@ typedef struct OSVAlarmStatics {
     OSVAlarmQueue vAlarmQueue;  // 0x0c
 } OSVAlarmStatics;
 
+#ifdef SDK_ARM7
+extern OSVAlarmStatics G_0380520c;
+#define OSi_VAlarmStatics G_0380520c
+#else
 extern OSVAlarmStatics G_023c0afc;
-#define OSi_UseVAlarm G_023c0afc.useVAlarm
-#define OSi_PreviousVCount G_023c0afc.previousVCount
-#define OSi_VFrameCount G_023c0afc.vFrameCount
-#define OSi_VAlarmQueue G_023c0afc.vAlarmQueue
-
-void OS_InitVAlarm(void);
+#define OSi_VAlarmStatics G_023c0afc
+#endif
+#define OSi_UseVAlarm OSi_VAlarmStatics.useVAlarm
+#define OSi_PreviousVCount OSi_VAlarmStatics.previousVCount
+#define OSi_VFrameCount OSi_VAlarmStatics.vFrameCount
+#define OSi_VAlarmQueue OSi_VAlarmStatics.vAlarmQueue
 
 #ifdef __cplusplus
 }

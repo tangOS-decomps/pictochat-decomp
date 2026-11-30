@@ -1,15 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232f0d0 name=NNSi_SndCaptureStart
 #include "include/nns_snd.h"
-
-void SND_SetupChannelPcm(int chNo, int format, void *data, int loop, int loopStart, int loopLen,
-                  int volume, int shift, int timer, int pan);    // SND_SetupChannelPcm
-void SND_SetupCapture(int capture, int format, void *buffer, u32 length, BOOL repeat,
-                  int in, int out);                               // SND_SetupCapture
-void SND_SetupAlarm(int alarmNo, u32 tick, u32 period, void (*callback)(void *), void *arg);  // SND_SetupAlarm
-enum { SND_WAVE_FORMAT_PCM8 = 0, SND_WAVE_FORMAT_PCM16 = 1 };
-enum { SND_CAPTURE_FORMAT_PCM16 = 0, SND_CAPTURE_FORMAT_PCM8 = 1 };
-
-void NNSi_SndCaptureAlarmCallback(void *arg);
+#include "include/nitro/os/cache.h"
+#include "include/nitro/snd/snd.h"
 
 BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int format, int capIn,
                   int capOut, BOOL repeat, int sampleRate, int volume, int panL, int panR,
@@ -76,9 +68,9 @@ BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int for
         return FALSE;
     }
 
-    SND_SetupChannelPcm(1, waveFormat, bufL, repeat ? 1 : 2, 0, bufSize >> 2, volume, 0, timer, panL);
+    SND_SetupChannelPcm(1, waveFormat, bufL, repeat ? SND_CHANNEL_LOOP_REPEAT : SND_CHANNEL_LOOP_1SHOT, 0, bufSize >> 2, volume, 0, timer, panL);
     SND_SetupCapture(0, capFormat, bufL, bufSize >> 2, repeat, capIn, capOut);
-    SND_SetupChannelPcm(3, waveFormat, bufR, repeat ? 1 : 2, 0, bufSize >> 2, volume, 0, timer, panR);
+    SND_SetupChannelPcm(3, waveFormat, bufR, repeat ? SND_CHANNEL_LOOP_REPEAT : SND_CHANNEL_LOOP_1SHOT, 0, bufSize >> 2, volume, 0, timer, panR);
     SND_SetupCapture(1, capFormat, bufR, bufSize >> 2, repeat, capIn, capOut);
 
     if (alarmNo >= 0)

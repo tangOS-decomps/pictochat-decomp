@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c88bc name=SndSeq_FetchByte
 // flags: -O4,s
+#include "include/nds/types.h"
 
 // Reads the next byte out of the windowed cache at G_03805828: if the cursor
 // has fallen outside the currently-loaded [start, end) window the window is
@@ -7,9 +8,6 @@
 // cursor advances.
 
 #pragma thumb on
-
-typedef unsigned char u8;
-typedef unsigned int u32;
 
 typedef struct Window {
     u32 f0;

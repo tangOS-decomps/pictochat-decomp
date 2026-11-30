@@ -5,6 +5,7 @@
 // target is not a group address, the listen interval is 1..255 and the
 // timeout 10..2000, reserves buffers, drops any old link, latches the listen
 // interval at +0x3b4/+0x3b6 and starts the association steps.
+#include "include/os_wram_arm7.h"
 
 typedef struct Req {
     char pad0[0x10];
@@ -42,7 +43,6 @@ typedef struct Base {
     Cmd cmd;                        /* +0x404 */
 } Base;
 
-extern void func_037c62c0(int n);
 extern void WlWork_DropLink(void);
 extern void WlMlme_StepAssoc(void);
 
@@ -74,7 +74,7 @@ int WlMlme_Assoc(Req *req, Rep *rep)
     if (req->timeout < 10) {
         return 5;
     }
-    func_037c62c0(0x30);
+    FUN_037c62c0(0x30);
     WlWork_DropLink();
     param->listenInterval = req->listenInterval;
     param->listenCount = req->listenInterval;

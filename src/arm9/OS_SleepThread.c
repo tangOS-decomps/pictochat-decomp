@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x02330f38 name=OS_SleepThread
 #include "include/os_thread.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 void OS_SleepThread(OSThreadQueue *queue)
 {

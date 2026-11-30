@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d7f90 name=WlParam_UpdateGameInfo
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Replaces the running parent's beacon game info (at most 0x80 bytes) and
 // flags it for the next beacon (+0x3e8). When bit 0 of +0x3e6 is set the
@@ -15,7 +16,6 @@ typedef struct WlGameInfoParam {
     unsigned short updated;     /* +0x3e8 */
 } WlGameInfoParam;
 
-extern void FUN_037cb78c(const void *src, void *dst, unsigned int n);
 extern void WlMem_WriteByte(unsigned char *dst, unsigned short value);
 extern unsigned short WlMem_ReadByte(unsigned char *src);
 

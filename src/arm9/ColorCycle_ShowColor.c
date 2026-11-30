@@ -1,5 +1,5 @@
 // decomp: module=unk_autoload_0 addr=0x02322d68 name=ColorCycle_ShowColor
-extern void ColorCycle_LoadColor(int paletteNumber);
+#include "include/screen_fade.h"
 
 void ColorCycle_ShowColor(int paletteNumber)
 {

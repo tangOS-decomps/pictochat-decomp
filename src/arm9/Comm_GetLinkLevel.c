@@ -1,14 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x023299ac name=Comm_GetLinkLevel
 #include "include/comm_state.h"
+#include "include/nitro/wm/wm.h"
 
-#pragma thumb on
 #pragma optimize_for_size on
-
-int WM_GetLinkLevel(void);
 
 int Comm_GetLinkLevel(void)
 {
-    if (Comm_GetState() == 0 || Comm_GetState() >= 12) {
+    if (Comm_GetState() == 0 || Comm_GetState() >= COMM_STATE_FAILED) {
         return 5;
     }
     if (Comm_GetState() == 7 || Comm_GetState() == 6) {

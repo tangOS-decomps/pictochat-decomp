@@ -66,8 +66,8 @@ MODULES = {
 # the real binary has as Thumb. Not every function will be Thumb (some hot
 # paths may be -noThumb) - override per-function with --flags if a candidate
 # that otherwise looks right comes out the wrong size.
-DEFAULT_FLAGS = "-O4,p -enum int -lang c99 -char signed -interworking -thumb -proc arm946e -gccext,on -msgstyle gcc"
-DEFAULT_FLAGS_ARM7 = "-O4,p -enum int -lang c99 -char signed -interworking -thumb -proc arm7tdmi -gccext,on -msgstyle gcc"
+DEFAULT_FLAGS = "-O4,p -enum int -lang c99 -char signed -interworking -thumb -proc arm946e -gccext,on -msgstyle gcc -DSDK_ARM9"
+DEFAULT_FLAGS_ARM7 = "-O4,p -enum int -lang c99 -char signed -interworking -thumb -proc arm7tdmi -gccext,on -msgstyle gcc -DSDK_ARM7"
 DSI_SWEEP = ["dsi/1.1", "dsi/1.1p1", "dsi/1.2", "dsi/1.2p1", "dsi/1.2p2",
              "dsi/1.3", "dsi/1.3p1", "dsi/1.6sp1", "dsi/1.6sp2"]
 CW20_SWEEP = ["2.0/base", "2.0/sp1", "2.0/sp1p2", "2.0/sp1p5", "2.0/sp1p6",

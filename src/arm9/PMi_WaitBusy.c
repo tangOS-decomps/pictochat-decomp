@@ -3,13 +3,11 @@
 // pumping the PXI FIFO by hand when called from an IRQ handler.
 
 #include "include/pm.h"
+#include "include/nitro/pxi/fifo.h"
+#include "include/nitro/spi/pm.h"
+#include "include/nitro/os/system.h"
 
 #pragma thumb on
-
-#define OS_PROCMODE_IRQ 0x12
-
-u32 ARMProcessorMode(void);
-void PXIi_HandlerRecvFifoNotEmpty(void);
 
 void PMi_WaitBusy(void)
 {

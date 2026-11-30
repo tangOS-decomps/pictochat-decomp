@@ -5,18 +5,7 @@
 // bookkeeping built on them.
 
 #include "include/nds/types.h"
-
-#ifndef NULL
-#define NULL 0
-#endif
-#ifndef NNS_BOOL_DEFINED
-#define NNS_BOOL_DEFINED
-typedef int BOOL;
-#endif
-#ifndef TRUE
-#define TRUE 1
-#define FALSE 0
-#endif
+#include "include/nitro/mi/memory.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -50,6 +39,8 @@ typedef struct NNSiFndHeapHead {
     void *heapEnd;          // 0x1c
     u32 attribute;          // 0x20
 } NNSiFndHeapHead;
+
+typedef NNSiFndHeapHead *NNSFndHeapHandle;
 
 #define NNSI_HEAP_LINK_OFFSET ((u16)(u32)&((NNSiFndHeapHead *)0)->link)
 
@@ -152,12 +143,12 @@ void NNSi_FndFrmFreeHead(NNSiFndHeapHead *heap);
 void NNSi_FndFrmFreeTail(NNSiFndHeapHead *heap);
 NNSiFndHeapHead *NNSi_FndInitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
 NNSiFndHeapHead *NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFlag);
+void NNS_FndDestroyExpHeap(NNSiFndHeapHead *heap);
+void *NNS_FndAllocFromExpHeapEx(NNSiFndHeapHead *heap, u32 size, int alignment);
 void NNS_FndFreeToExpHeap(NNSiFndHeapHead *heap, void *memBlock);
 NNSiFndHeapHead *NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
 void *NNS_FndAllocFromFrmHeapEx(NNSiFndHeapHead *heap, u32 size, int alignment);
 void NNS_FndFreeToFrmHeap(NNSiFndHeapHead *heap, int mode);
-
-void MIi_CpuClear32(u32 value, void *dst, u32 size);    // MIi_CpuClear32, not matched yet
 
 // Small helpers the expanded-heap code inlines.
 #define NNSI_EXPHEAP_MIN_FREE_BLOCK_SIZE 4

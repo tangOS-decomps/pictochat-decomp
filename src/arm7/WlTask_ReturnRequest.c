@@ -2,6 +2,7 @@
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0x88, not the nominal 0x84 - the stated size
 // excludes this function's own trailing literal pool word.
+#include "include/nitro/os/message.h"
 
 // Dispatches an incoming request (a0/a1) against the ARM7 state block. If
 // the sub-state flag at +0x1fc is already set, forwards straight to
@@ -19,7 +20,6 @@ typedef struct Ctx {
 
 extern void BufList_Move(void *a0, void *a1, void *a2);
 extern void WlTask_Add(int a, int b);
-extern int OS_SendMessage(int a, void *b, int c);
 extern void BufList_Remove(void *a0, void *a1);
 
 void WlTask_ReturnRequest(void *a0, void *a1)

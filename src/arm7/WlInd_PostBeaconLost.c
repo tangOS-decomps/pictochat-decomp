@@ -1,12 +1,11 @@
 // decomp: module=arm7 addr=0x022dbedc name=WlInd_PostBeaconLost
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Queues a "type 0x8b, length 3" indication carrying a 6-byte MAC address (the
 // BSS whose beacons stopped). On allocation failure it raises error bit 1 and
 // reports 0.
 
-extern void *FUN_037c58fc(void *heap, int size);   // alloc from block pool
-extern void FUN_037c5de8(void *heap, void *block); // enqueue block
 extern void WlWork_RaiseError(int bits);
 extern void WlMem_CopyMac(unsigned short *dst, const unsigned short *src);
 

@@ -2,14 +2,7 @@
 #define INPUT_H
 
 #include "include/game_common.h"
-
-/* Touch-panel sample in screen coordinates (TPData layout). */
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 touch;
-    u16 validity;
-} TouchSample;
+#include "include/tp.h"
 
 typedef enum {
     TOUCH_STATE_NONE = 0,
@@ -24,7 +17,7 @@ typedef struct {
     u16 held;               /* 0x06 */
     u16 release;            /* 0x08 */
     u16 holdMask;           /* 0x0a */
-    TouchSample lastSample; /* 0x0c */
+    TPData lastSample;      /* 0x0c: last calibrated touch-panel sample */
     u16 touchX;             /* 0x14: last touched position */
     u16 touchY;             /* 0x16 */
     u32 touchFrames;        /* 0x18 */
@@ -35,5 +28,17 @@ typedef struct {
 } InputState;
 
 extern InputState G_0236d50c;
+
+void Input_Init(void);
+void Input_Update(void);
+void Input_EnableTouch(void);
+u16 Input_ReadPad(void);
+int Input_GetTrigger(int mask);
+int Input_GetHeld(int mask);
+int Input_GetRelease(int mask);
+u16 Input_IsTouching(void);
+TouchState Input_GetTouchState(void);
+u16 Input_GetTouchX(void);
+u16 Input_GetTouchY(void);
 
 #endif

@@ -1,14 +1,14 @@
 // decomp: module=arm7 addr=0x022c7a5c name=SND_CalcChannelVolume
 // flags: -O4,s
+#include "include/nitro/os/systemCall.h"
+#include "include/nitro/snd/snd.h"
 
 // Turns a level in decibels (clamped to -723..0) into the channel volume byte
 // plus the shift that extends its range.
 
 #pragma thumb on
 
-extern unsigned char SVC_GetVolumeTable(int index);
-
-unsigned short SND_CalcChannelVolume(int dB)
+u16 SND_CalcChannelVolume(int dB)
 {
     int vol;
     int shift;

@@ -1,5 +1,7 @@
 // decomp: module=arm7 addr=0x022c0bf4 name=Main_PatchBootEntry
 // flags: -O4,s
+#include "include/nitro/os/systemCall.h"
+#include "include/os_wram_arm7.h"
 
 // Before a reset: if the ARM9 image is one it knows, finds the routine to
 // patch in this ARM7 image and either patches it in place or stages the
@@ -7,13 +9,11 @@
 // (0x02fffe34) at the stub, so the patch lands after the next load.
 
 #pragma thumb on
-extern void *FUN_022c0cec(const unsigned int *pattern, int count, int offset);
 extern const unsigned int G_0380431c[];
 extern const unsigned int G_03804324[];
 extern const unsigned int G_03804338[];
 extern const unsigned int G_0380434c[];
 extern const unsigned int G_03804384[];
-extern void SVC_CpuSetFast(const void *src, void *dst, unsigned int ctrl);
 void Main_PatchBootEntry(void)
 {
     unsigned int *hit;

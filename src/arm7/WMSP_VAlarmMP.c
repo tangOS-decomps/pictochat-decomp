@@ -1,120 +1,81 @@
 // decomp: module=arm7 addr=0x022d4188 name=WMSP_VAlarmMP
 // flags: -O4,s -noThumb
-//
-// API 0x1c, queued once a frame by WMSP_PostVAlarmMP. Clears the busy flag,
-// feeds the frame's link level into the RSSI average every +0xc0 frames, then
-// tops up the parent's MP credit (capped at 0x100) and starts an exchange when
-// one is due; a child instead kicks its queued send if the queue is idle.
+#include "include/wm_sp_arm7.h"
 
-typedef struct Status {
-    unsigned short state;           /* +0x000 */
-    unsigned char pad002[0x60 - 0x2];
-    unsigned short childSendReq;    /* +0x060 */
-    short mpCount;                  /* +0x062 */
-    short mpLimitCount;             /* +0x064 */
-    unsigned char pad066[0x88 - 0x66];
-    unsigned short vblankFlag;      /* +0x088 */
-    unsigned char pad08a[0x9e - 0x8a];
-    unsigned short keepAlive;       /* +0x09e */
-    unsigned short keepAliveTimer;  /* +0x0a0 */
-    unsigned char pad0a2[0xbc - 0xa2];
-    unsigned short linkLevel;       /* +0x0bc */
-    unsigned short rssiSample;      /* +0x0be */
-    unsigned short rssiTimer;       /* +0x0c0 */
-    unsigned char pad0c2[0xce - 0xc2];
-    unsigned short valarmBusy;      /* +0x0ce */
-    unsigned char pad0d0[0x182 - 0xd0];
-    unsigned short mpActive;        /* +0x182 */
-    unsigned char pad184[0x734 - 0x184];
-    int sendQueueInUse;             /* +0x734 */
-    unsigned char pad738[0x7c2 - 0x738];
-    short mpCurrentFreq;            /* +0x7c2 */
-    unsigned short mpCurrentMaxFreq; /* +0x7c4 */
-    unsigned short keepAliveMode;   /* +0x7c6 */
-} Status;
-
-typedef struct StatusRef {
-    unsigned char pad[0x550];
-    Status *status;                 /* +0x550 */
-} StatusRef;
-
-extern StatusRef G_023190dc;
-extern int func_037cb520(void);
-extern void func_037cb534(int state);
-extern void WlRssi_Push(unsigned char rssi);
-extern unsigned short WlRssi_GetAverage(void);
-extern void FUN_022d4968(unsigned short mask);
-extern void FUN_022d4470(void);
-
-void WMSP_VAlarmMP(void *req)
+// Request handler (API 0x1c), queued once a frame by WMSP_PostVAlarmMP.
+// Clears valarm_queuedFlag, feeds the frame's RSSI into the average every
+// rssiCounter frames, then on a parent tops up mp_count by mp_current_freq
+// (capped at 0x100) and starts an exchange when one is due; a child instead
+// kicks its queued send if the send queue is idle.
+void WMSP_VAlarmMP(void *msg)
 {
-    Status *status = G_023190dc.status;
-    int enabled;
+    WMStatus *status = wmspW.status;
+    u32 state;
     int start;
 
-    status->valarmBusy = 0;
-    status->vblankFlag = 1;
+    status->valarm_queuedFlag = 0;
+    status->mp_newFrameFlag = 1;
 
-    status->rssiTimer--;
-    if (status->rssiTimer == 0) {
-        if (status->rssiSample == 0xffff) {
-            status->rssiSample = 4;
+    status->rssiCounter--;
+    if (status->rssiCounter == 0) {
+        if (status->minRssi == 0xffff) {
+            status->minRssi = 4;
         }
-        WlRssi_Push((unsigned char)status->rssiSample);
+        WlRssi_Push((u8)status->minRssi);
         status->linkLevel = WlRssi_GetAverage();
-        status->rssiSample = 0xffff;
-        status->rssiTimer = 1;
+        status->minRssi = 0xffff;
+        status->rssiCounter = 1;
     }
 
-    if (status->state == 9) {
+    if (status->state == WM_STATE_MP_PARENT) {
         int idle;
 
-        enabled = func_037cb520();
-        if (status->mpActive == 0) {
-            status->mpCount = 0;
-            func_037cb534(enabled);
+        state = FUN_037cb520();
+        if (status->child_bitmap == 0) {
+            status->mp_count = 0;
+            FUN_037cb534(state);
             return;
         }
 
         idle = 1;
-        if (status->mpCount > 0 && status->mpLimitCount > 0) {
+        if (status->mp_count > 0 && status->mp_limitCount > 0) {
             idle = 0;
         }
-        if (status->mpCount < 0) {
-            status->mpCount = 0;
+        if (status->mp_count < 0) {
+            status->mp_count = 0;
         }
-        status->mpCount += status->mpCurrentFreq;
-        if (status->mpCount > 0x100) {
-            status->mpCount = 0x100;
+        status->mp_count += (s16)status->mp_current_freq;
+        if (status->mp_count > 0x100) {
+            status->mp_count = 0x100;
         }
-        status->mpLimitCount = status->mpCurrentMaxFreq;
+        status->mp_limitCount = status->mp_current_maxFreq;
 
-        if (idle && status->mpCount > 0 && status->mpLimitCount > 0) {
+        if (idle && status->mp_count > 0 && status->mp_limitCount > 0) {
             start = 1;
         } else {
             start = 0;
         }
-        func_037cb534(enabled);
+        FUN_037cb534(state);
 
         if (start) {
             FUN_022d4968(0xffff);
         }
 
-        if (status->keepAliveMode == 1) {
-            status->keepAliveTimer--;
-            if (status->keepAliveTimer == 0) {
-                status->keepAlive = 1;
-                status->keepAliveTimer = 60;
+        if (status->mp_current_minPollBmpMode == 1) {
+            status->mp_pingCounter--;
+            if (status->mp_pingCounter == 0) {
+                status->mp_pingFlag = 1;
+                status->mp_pingCounter = 60;
             }
         }
-    } else if (status->state == 10) {
+    } else if (status->state == WM_STATE_MP_CHILD) {
         start = 0;
-        enabled = func_037cb520();
-        if (status->sendQueueInUse != 1) {
-            status->childSendReq = 0;
+        state = FUN_037cb520();
+        if (status->sendQueueInUse != TRUE) {
+            status->mp_vsyncFlag = 0;
             start = 1;
         }
-        func_037cb534(enabled);
+        FUN_037cb534(state);
 
         if (start == 1) {
             FUN_022d4470();

@@ -1,123 +1,90 @@
 // decomp: module=arm7 addr=0x022d5e9c name=WMSP_InitStatus
 // flags: -O4,s -noThumb
-//
-// (Re)initialises the work area published by WMSP_Enable: tears down a live
-// session if one is still flagged at +0x0c, resets the counters/parameter block
-// and mirrors the timing triple at +0x58..+0x5c into the shadow copy at
-// +0x7c0, clears the 0x50-byte scratch at +0x19c, reloads the default timing
-// parameters, marks all 0x20 context entries free, and finally publishes the
-// "ready" state in the first halfword.  Bit 1 of the caller's flag word
-// suppresses the trailing notification.
-// Verify with size 0x1ac, not 0x1a0 - the stated size excludes this function's
-// own three trailing pool words.
+#include "include/wm_sp_arm7.h"
 
-typedef struct Ent5e9c {
-    unsigned int state;
-    char pad4[0xc];
-} Ent5e9c;
-
-typedef struct Ctx5e9c {
-    char pad0[0xd0];
-    Ent5e9c ents[0x20];
-} Ctx5e9c;
-
-typedef struct Mgr5e9c {
-    char pad0[0x54c];
-    Ctx5e9c *ctx;
-    void *work;
-} Mgr5e9c;
-
-extern Mgr5e9c G_023190dc;
-
-extern int FUN_037cb520(void);
-extern void FUN_037cb534(int token);
-extern void FUN_037cb820(void *dst, int fill, int len);
-extern void FUN_037cb774(int a, void *p, int len);
-extern void FUN_037ca02c(void *p);
-extern void WMSP_CancelVAlarm(void);
-extern void FUN_022ce658(void);
-extern void FUN_022ce784(void);
-extern void WMSP_CleanSendQueue(int aidBitmap);
-extern void FUN_022cfcd8(void);
-extern void WMSP_InitVAlarm(void);
-extern void FUN_022d0f8c(int arg);
-
-void WMSP_InitStatus(int flags) {
-    // Declaration order is load-bearing: it is what colours ctx/torndown/token
-    // into r4/r5/r6 and leaves r7 for the work pointer.
-    Ctx5e9c *ctx;
-    int torndown = 0;
-    int token;
-    char *w;
+// (Re)initialises the status block published by WMSP_Enable: stops MP if it
+// is still running, resets the flags and the MP parameters (copying them into
+// the mp_current_* set), clears the WEP key, the MP sizes and the V-alarm
+// timing, marks all request slots free, resets the port sequence numbers,
+// creates the alarms, the send queue mutex and the V-alarm, and finally
+// moves to WM_STATE_STOP. Bit 1 of `flags` skips FUN_022d0f8c(0xf).
+// Verify with size 0x1ac, not 0x1a0 - the stated size excludes this
+// function's own three trailing pool words.
+void WMSP_InitStatus(int flags)
+{
+    // Declaration order is load-bearing: it is what colours buf/wasRunning/
+    // state into r4/r5/r6 and leaves r7 for the status pointer.
+    WMArm7Buf *buf;
+    int wasRunning = 0;
+    u32 state;
+    WMStatus *status;
     int i;
 
-    w = (char *)G_023190dc.work;
-    ctx = G_023190dc.ctx;
-    token = FUN_037cb520();
+    status = wmspW.status;
+    buf = wmspW.wm7buf;
+    state = FUN_037cb520();
 
-    if (*(int *)(w + 0xc) == 1) {
-        *(int *)(w + 0xc) = 0;
-        torndown = 1;
+    if (status->mp_flag == 1) {
+        status->mp_flag = 0;
+        wasRunning = 1;
         WMSP_CancelVAlarm();
         FUN_022ce658();
     }
 
-    *(unsigned short *)(w + 0x182) = 0;
-    *(unsigned short *)(w + 0x86) = 0;
-    *(int *)(w + 0x14) = 0;
-    *(int *)(w + 0x10) = 0;
-    *(int *)(w + 0x1c) = 0;
-    *(unsigned short *)(w + 0xce) = 0;
-    *(unsigned short *)(w + 0xc2) = 0;
-    *(unsigned short *)(w + 0x58) = 1;
-    *(unsigned short *)(w + 0x5a) = 1;
-    *(unsigned short *)(w + 0x5c) = 6;
-    *(unsigned short *)(w + 0x98) = 0;
-    *(unsigned short *)(w + 0x92) = 0;
-    *(unsigned short *)(w + 0x94) = 0;
-    *(unsigned short *)(w + 0x9a) = 0;
-    *(unsigned short *)(w + 0x9c) = 0;
-    *(unsigned short *)(w + 0x7c0) = *(unsigned short *)(w + 0x58);
-    *(unsigned short *)(w + 0x7c2) = *(unsigned short *)(w + 0x5a);
-    *(unsigned short *)(w + 0x7c4) = *(unsigned short *)(w + 0x5c);
-    *(unsigned short *)(w + 0x7ca) = *(unsigned short *)(w + 0x98);
-    *(unsigned short *)(w + 0x7c6) = *(unsigned short *)(w + 0x92);
-    *(unsigned short *)(w + 0x7c8) = *(unsigned short *)(w + 0x94);
-    *(unsigned short *)(w + 0x7cc) = *(unsigned short *)(w + 0x9a);
-    *(int *)(w + 0x198) = 0;
-    *(unsigned short *)(w + 0x196) = 0;
-    FUN_037cb820(w + 0x19c, 0, 0x50);
+    status->child_bitmap = 0;
+    status->mp_readyBitmap = 0;
+    status->ks_flag = FALSE;
+    status->dcf_flag = FALSE;
+    status->VSyncFlag = FALSE;
+    status->valarm_queuedFlag = 0;
+    status->beaconIndicateFlag = 0;
+    status->mp_minFreq = 1;
+    status->mp_freq = 1;
+    status->mp_maxFreq = 6;
+    status->mp_defaultRetryCount = 0;
+    status->mp_minPollBmpMode = 0;
+    status->mp_singlePacketMode = 0;
+    status->mp_ignoreFatalErrorMode = 0;
+    status->mp_ignoreSizePrecheckMode = 0;
+    status->mp_current_minFreq = status->mp_minFreq;
+    status->mp_current_freq = status->mp_freq;
+    status->mp_current_maxFreq = status->mp_maxFreq;
+    status->mp_current_defaultRetryCount = status->mp_defaultRetryCount;
+    status->mp_current_minPollBmpMode = status->mp_minPollBmpMode;
+    status->mp_current_singlePacketMode = status->mp_singlePacketMode;
+    status->mp_current_ignoreFatalErrorMode = status->mp_ignoreFatalErrorMode;
+    status->wep_flag = FALSE;
+    status->wepMode = 0;
+    FUN_037cb820(status->wepKey, 0, WM_SIZE_WEPKEY);
     FUN_022ce784();
 
-    *(unsigned short *)(w + 0x40) = 0x104;
-    *(unsigned short *)(w + 0x42) = 0xf0;
-    *(unsigned short *)(w + 0x44) = 0x3e8;
-    *(unsigned short *)(w + 0x46) = 0;
-    *(int *)(w + 0x48) = 0x20b;
-    *(int *)(w + 0x4c) = 0;
-    *(int *)(w + 0x50) = 0;
-    *(int *)(w + 0x54) = 0;
-    *(unsigned short *)(w + 0xc6) = 0;
-    *(unsigned short *)(w + 0x1ee) = 1;
-    *(int *)(w + 0xc8) = flags;
-    FUN_037cb534(token);
+    status->mp_parentVCount = 0x104;
+    status->mp_childVCount = 0xf0;
+    status->mp_parentInterval = 1000;
+    status->mp_childInterval = 0;
+    status->mp_parentIntervalTick = 0x20b;
+    status->mp_childIntervalTick = 0;
+    status->pwrMgtMode = 0;
+    status->preamble = 1;
+    status->miscFlags = flags;
+    FUN_037cb534(state);
 
-    if (torndown != 0) {
+    if (wasRunning != 0) {
         WMSP_CleanSendQueue(0xffff);
     }
 
-    for (i = 0; i < 0x20; i++) {
-        ctx->ents[i].state = 0x8000;
+    for (i = 0; i < WM_REQUEST_SLOT_NUM; i++) {
+        buf->requestBuf[i].apiid = WM_REQUEST_SLOT_FREE;
     }
 
-    FUN_037cb774(1, w + 0x1f8, 0x100);
+    FUN_037cb774(1, status->portSeqNo, sizeof(status->portSeqNo));
     FUN_022cfcd8();
-    FUN_037ca02c(w + 0x71c);
+    FUN_037ca02c(&status->sendQueueMutex);
     WMSP_InitVAlarm();
 
     if ((flags & 2) == 0) {
         FUN_022d0f8c(0xf);
     }
 
-    *(unsigned short *)w = 1;
+    status->state = WM_STATE_STOP;
 }

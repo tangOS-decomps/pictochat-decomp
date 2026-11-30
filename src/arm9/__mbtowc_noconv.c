@@ -1,7 +1,6 @@
-typedef unsigned short wchar_t;
-typedef unsigned long size_t;
-
 // decomp: module=unk_autoload_0 addr=0x02332d5c name=__mbtowc_noconv
+#include "include/msl_string.h"
+
 int __mbtowc_noconv(wchar_t *pwc, const char *s, size_t n)
 {
     if (s == 0)

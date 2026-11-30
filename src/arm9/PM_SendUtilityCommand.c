@@ -2,6 +2,7 @@
 // Synchronous PM_SendUtilityCommandAsync.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

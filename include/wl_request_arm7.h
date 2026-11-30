@@ -2,6 +2,8 @@
 #ifndef WL_REQUEST_ARM7_H
 #define WL_REQUEST_ARM7_H
 
+#include "include/nds/types.h"
+
 /* Header, then `length` halfwords of parameters; the confirm area follows the
  * parameters and starts with the echoed code and the confirm length. */
 typedef struct WlRequest {
@@ -35,5 +37,23 @@ typedef struct WlConfirm {
 #define WL_REQ_PARAM_SET_ALL    0x0200
 #define WL_REQ_PARAM_SET_LIFETIME 0x0211
 #define WL_REQ_PARAM_SET_GAMEINFO 0x0245
+
+// Code outside this image: fills in the request header (code, number of
+// parameter halfwords), sends the request and returns its confirm.
+WlConfirm *FUN_02303c94(WlRequest *req, u16 code, u16 length);
+
+// One wrapper per parameterless request code (0x028x read a WL parameter,
+// 0x030x are device control).
+WlConfirm *FUN_022d0878(WlRequest *req);   // 0x0281
+WlConfirm *FUN_022d0890(WlRequest *req);   // 0x0283
+WlConfirm *FUN_022d08a8(WlRequest *req);   // 0x0284
+WlConfirm *FUN_022d08bc(WlRequest *req);   // 0x0301
+WlConfirm *FUN_022d08d4(WlRequest *req);   // 0x0302
+WlConfirm *FUN_022d08ec(WlRequest *req);   // 0x0303
+WlConfirm *FUN_022d0904(WlRequest *req);   // 0x0304
+WlConfirm *FUN_022d0918(WlRequest *req);   // 0x0305
+WlConfirm *FUN_022d0930(WlRequest *req);   // 0x0306
+WlConfirm *FUN_022d0948(WlRequest *req);   // 0x0307
+WlConfirm *FUN_022d0960(WlRequest *req);   // 0x0308
 
 #endif

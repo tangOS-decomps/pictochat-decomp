@@ -2,6 +2,8 @@
 // Detaches every bank link that still points at this archive before it is freed.
 
 #include "include/snd_bank.h"
+#include "include/nitro/os/cache.h"
+#include "include/nitro/snd/snd.h"
 
 #pragma thumb on
 

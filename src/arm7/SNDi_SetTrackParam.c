@@ -4,17 +4,16 @@
 #pragma thumb on
 
 #include "include/snd_seq_player_arm7.h"
+#include "include/nitro/snd/snd.h"
 
-extern unsigned char *SndSeq_GetPlayerTrack(SNDSeqPlayer *player, int trackNo);
-
-void SNDi_SetTrackParam(int playerNo, unsigned int trackBitMask, unsigned int offset, unsigned int data, int size)
+void SNDi_SetTrackParam(int playerNo, u32 trackBitMask, u32 offset, u32 data, int size)
 {
     int i;
-    SNDSeqPlayer *player = &G_03805d7c[playerNo];
+    SNDPlayer *player = &G_03805d7c[playerNo];
 
     for (i = 0; i < 16 && trackBitMask != 0; i++, trackBitMask >>= 1) {
         if (trackBitMask & 1) {
-            unsigned char *track = SndSeq_GetPlayerTrack(player, i);
+            u8 *track = (u8 *)SndSeq_GetPlayerTrack(player, i);
             if (track) {
                 switch (size) {
                 case 1:

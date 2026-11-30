@@ -5,7 +5,8 @@
 // FUN_022c4854 / inlined-swap-back pair.
 // NOTE: verify with --size 0x34, not funcs.json's 0x30 - the stated size
 // excludes this function's own trailing pool word.
-extern unsigned short FUN_022c4854(void);
+
+#include "include/os_wram_arm7.h"
 
 unsigned int FUN_022c48e0(unsigned int value) {
     volatile unsigned int *irqflags = (volatile unsigned int *)0x04000214;

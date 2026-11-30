@@ -4,6 +4,8 @@
 // and the amp is muted while they are off.
 
 #include "include/pm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 
@@ -17,8 +19,6 @@
 // Frames the LCDs must stay off, and stay on before going off again.
 #define PMi_LCD_OFF_FRAMES  7
 #define PMi_LCD_ON_FRAMES   2
-
-void OS_WaitVBlankIntr(void);
 
 BOOL PMi_SetLCDPower(u32 sw, PMLEDStatus led, BOOL skip, BOOL isSync)
 {

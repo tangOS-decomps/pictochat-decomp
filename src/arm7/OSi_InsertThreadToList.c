@@ -1,39 +1,26 @@
 // decomp: module=arm7 addr=0x022c4d84 name=OSi_InsertThreadToList
 // flags: -O4,s -noThumb
+#include "include/nitro/os/thread.h"
 
-// Inserts `item` into the singly linked list hanging off +0x24 of the
-// scheduler block at 0x03804f68, keeping it sorted by the key at +0x54 in
-// ascending order (the new node lands after every strictly smaller key).
+// Inserts `thread` into the all-threads list (OSi_ThreadInfo.list), keeping
+// it sorted by priority in ascending order (the new thread lands after every
+// strictly smaller value).
 
-typedef struct Node {
-    char pad[0x4c];
-    struct Node *next;
-    char pad2[4];
-    unsigned int key;
-} Node;
-
-typedef struct Sched {
-    char pad[0x24];
-    Node *head;
-} Sched;
-
-extern Sched G_03804f68;
-
-void OSi_InsertThreadToList(Node *item)
+void OSi_InsertThreadToList(OSThread *thread)
 {
-    Node *cur;
-    Node *prev = 0;
-    Node *head = G_03804f68.head;
+    OSThread *cur;
+    OSThread *prev = NULL;
+    OSThread *head = OSi_ThreadInfo.list;
 
-    for (cur = head; cur != 0 && cur->key < item->key; cur = cur->next) {
+    for (cur = head; cur != NULL && cur->priority < thread->priority; cur = cur->next) {
         prev = cur;
     }
 
-    if (prev == 0) {
-        item->next = head;
-        G_03804f68.head = item;
+    if (prev == NULL) {
+        thread->next = head;
+        OSi_ThreadInfo.list = thread;
     } else {
-        item->next = prev->next;
-        prev->next = item;
+        thread->next = prev->next;
+        prev->next = thread;
     }
 }

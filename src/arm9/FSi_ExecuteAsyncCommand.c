@@ -4,10 +4,11 @@
 // run it on its own thread).
 
 #include "include/fs_command.h"
+#include "include/nitro/fs/fs.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 #pragma thumb on
-
-FSFile *FSi_NextCommand(FSArchive *arc, BOOL owner);
 
 void FSi_ExecuteAsyncCommand(FSFile *file)
 {

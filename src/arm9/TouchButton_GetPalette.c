@@ -2,8 +2,6 @@
 #pragma optimize_for_size on
 #include "include/touch_button.h"
 
-extern int TouchButton_GetState(const TouchButton *button, int id);
-
 int TouchButton_GetPalette(const TouchButton *button, int id)
 {
     switch (TouchButton_GetState(button, id)) {

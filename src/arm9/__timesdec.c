@@ -1,8 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02334a18 name=__timesdec
 #include "include/msl_decimal.h"
 
-void __dorounddecup(decimal *d, int digits);
-
 // result = x * y, long multiplication on the digit strings.
 void __timesdec(decimal *result, const decimal *x, const decimal *y)
 {

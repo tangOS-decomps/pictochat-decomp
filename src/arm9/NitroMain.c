@@ -1,5 +1,22 @@
 // decomp: module=unk_autoload_0 addr=0x02320000 name=NitroMain
 #include "include/nds/types.h"
+#include "include/nitro/gx/gx.h"
+#include "include/nitro/gx/gx_vramcnt.h"
+#include "include/nitro/mi/memory.h"
+#include "include/nitro/os/alarm.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/ownerInfo.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/tick.h"
+#include "include/nitro/rtc/rtc.h"
+#include "include/nitro/spi/tp.h"
+#include "include/font_access.h"
+#include "include/input.h"
+#include "include/name_tag_cache.h"
+#include "include/sys_sync.h"
+#include "include/sound.h"
+#include "include/boot.h"
+#include "include/text_sprite.h"
 
 /* Touch-screen calibration points from the firmware user settings. */
 typedef struct {
@@ -16,73 +33,44 @@ typedef struct {
 #define USER_TOUCH_CALIBRATION ((TouchCalibrationPoints *)0x02FFFCD8)
 #define REG_IME (*(vu16 *)0x04000208)
 
-extern void SysSync_Init(void *);
-extern void OS_Init(void);
-extern void OS_InitTick(void);
-extern void OS_InitAlarm(void);
 extern void System_InstallExceptionHandler(void);
-extern void OS_CreateAlarm(void *alarm);
-extern void GX_Init(void);
-extern void OS_SetAlarm(void *alarm, u64 ticks, void (*handler)(void *), void *arg);
-extern void TP_Init(void);
-extern void GX_SetBankForLCDC(u32 banks);
-extern void MIi_CpuClearFast(u32 value, void *dest, u32 size);
-extern void GX_DisableBankForLCDC(void);
-extern void OS_SetIrqFunction(u32 mask, void (*handler)(void));
-extern void OS_EnableIrqMask(u32 mask);
-extern void OS_EnableInterrupts(void);
-extern void GX_VBlankIntr(u32);
-extern void RTC_Init(void);
 extern void System_InitState(void);
 extern void SysSync_WaitAndLoadUserInfo(void);
 extern void FUN_02322554(void);
 extern void System_CheckBootButtons(void);
-extern void SysSync_SetFlags(u32);
-extern void OS_CancelAlarm(void *alarm);
 extern void Boot_EmptyHookEarly(void);
 extern int SysSync_Update(void);
 extern void Sleep_Init(void);
-extern void Font_InitAll(void);
 extern void FUN_02321c70(void);
 extern void Sound_Init(void);
 extern void FUN_023202b0(int mode);
-extern void OS_GetOwnerInfo(void *);
 extern void Boot_EmptyHookLate(void);
-extern void TP_CalcCalibrateParam(void *param, u16 rawX1, u16 rawY1, u8 dx1, u8 dy1, u16 rawX2, u16 rawY2, u8 dx2, u8 dy2);
-extern void TP_SetCalibrateParam(void *param);
-extern void Input_EnableTouch(void);
 extern void Oam_FinishFrame(void);
-extern void TextCanvas_GetMain(void);
-extern void TextCanvas_LoadPendingSprites(void);
-extern void TextCanvas_GetSub(void);
 extern void System_UpdateFrame(void);
 extern void SysSync_RequestHandOff(void);
 extern void SysSync_RequestFinish(void);
-extern void Sound_Main(void);
 extern void Boot_VBlankIntr(void);
 extern void Boot_WaitAndApplyScreenSettings(void *);
 
-extern u8 G_02339f1c[];
-extern u8 G_0236a1a8[];
-extern u32 G_0236a1a0[];
-extern u8 G_0236a1d4[];
+extern SysSyncCallbacks G_02339f1c;
+extern OSOwnerInfo G_0236a1d4;
 
 void NitroMain(void)
 {
-    u8 calibration[8];
+    TPCalibrateParam calibration;
     TouchCalibrationPoints *points;
     int pending;
     int nextMode;
     int result;
 
-    SysSync_Init(G_02339f1c);
+    SysSync_Init(&G_02339f1c);
     OS_Init();
     OS_InitTick();
     OS_InitAlarm();
     System_InstallExceptionHandler();
-    OS_CreateAlarm(G_0236a1a8);
+    OS_CreateAlarm(&G_0236a1a8);
     GX_Init();
-    OS_SetAlarm(G_0236a1a8, 0x2CBEF, Boot_WaitAndApplyScreenSettings, 0);
+    OS_SetAlarm(&G_0236a1a8, 0x2CBEF, Boot_WaitAndApplyScreenSettings, 0);
     TP_Init();
 
     GX_SetBankForLCDC(0x1FF);
@@ -106,7 +94,7 @@ void NitroMain(void)
     FUN_02322554();
     System_CheckBootButtons();
     SysSync_SetFlags(0x10000);
-    OS_CancelAlarm(G_0236a1a8);
+    OS_CancelAlarm(&G_0236a1a8);
     Boot_EmptyHookEarly();
     SysSync_Update();
     Sleep_Init();
@@ -118,21 +106,19 @@ void NitroMain(void)
 
     nextMode = 2;
     pending = 1;
-    OS_GetOwnerInfo(G_0236a1d4);
+    OS_GetOwnerInfo(&G_0236a1d4);
     Boot_EmptyHookLate();
 
     points = USER_TOUCH_CALIBRATION;
-    TP_CalcCalibrateParam(calibration, points->rawX1, points->rawY1, points->dx1, points->dy1,
+    TP_CalcCalibrateParam(&calibration, points->rawX1, points->rawY1, points->dx1, points->dy1,
                  points->rawX2, points->rawY2, points->dx2, points->dy2);
-    TP_SetCalibrateParam(calibration);
+    TP_SetCalibrateParam(&calibration);
     Input_EnableTouch();
 
     for (;;) {
         Oam_FinishFrame();
-        TextCanvas_GetMain();
-        TextCanvas_LoadPendingSprites();
-        TextCanvas_GetSub();
-        TextCanvas_LoadPendingSprites();
+        TextCanvas_LoadPendingSprites(TextCanvas_GetMain());
+        TextCanvas_LoadPendingSprites(TextCanvas_GetSub());
         System_UpdateFrame();
 
         result = SysSync_Update();

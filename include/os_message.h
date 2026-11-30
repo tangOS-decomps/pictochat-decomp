@@ -24,13 +24,6 @@ typedef struct OSMessageQueue {
 #define OS_MESSAGE_NOBLOCK 0
 #define OS_MESSAGE_BLOCK 1
 
-s32 _s32_div_f(s32 a, s32 b);   // returns the remainder in r1
-
-void OS_InitMessageQueue(OSMessageQueue *mq, OSMessage *msgArray, s32 msgCount);
-int OS_SendMessage(OSMessageQueue *mq, OSMessage msg, s32 flags);
-int OS_ReceiveMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags);
-int OS_JamMessage(OSMessageQueue *mq, OSMessage msg, s32 flags);
-
 #ifdef __cplusplus
 }
 #endif

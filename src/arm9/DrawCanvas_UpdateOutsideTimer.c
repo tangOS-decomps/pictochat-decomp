@@ -6,8 +6,6 @@
 
 #define PEN_OUTSIDE_LIMIT 60
 
-void Input_Init(void);
-
 void DrawCanvas_UpdateOutsideTimer(DrawCanvas *canvas)
 {
     if (!canvas->pen.down || DrawCanvas_IsInDrawArea(Input_GetTouchX(), Input_GetTouchY())) {

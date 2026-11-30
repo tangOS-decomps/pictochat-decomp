@@ -1,13 +1,8 @@
 // decomp: module=arm7 addr=0x022c4efc name=OS_InitThread
 // flags: -O4,s -noThumb
-#include "include/os_thread_arm7.h"
-
-
-extern char SDK_SYS_STACKSIZE[];
-extern char SDK_IRQ_STACKSIZE[];
-extern void OS_SetSwitchThreadCallback(void *callback);
-extern void FUN_022c5038(OSThread *thread, void (*func)(void *), void *arg, void *stack, unsigned int stackSize, unsigned int prio);
-extern void FUN_037fcfc0(void *arg);
+#include "include/nitro/os/thread.h"
+#include "include/os_arena.h"
+#include "include/os_wram_arm7.h"
 
 void OS_InitThread(void)
 {

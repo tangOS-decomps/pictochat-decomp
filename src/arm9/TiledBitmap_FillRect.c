@@ -1,6 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232153c name=TiledBitmap_FillRect
 #pragma optimize_for_size on
 #include "include/tiled_bitmap.h"
+#include "include/draw_canvas.h"
 
 extern void TiledBitmap_DrawLine(TiledBitmap *bitmap, int x0, int y0, int x1, int y1, u8 color);
 

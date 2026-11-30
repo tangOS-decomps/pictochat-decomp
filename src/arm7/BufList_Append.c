@@ -1,21 +1,7 @@
 // decomp: module=arm7 addr=0x022c0fec name=BufList_Append
 // flags: -O4,s -noThumb
-typedef struct BufNode {
-    struct BufNode *prev;
-    struct BufNode *next;
-    unsigned short owner;
-    unsigned short magic;
-} BufNode;
-
-typedef struct BufList {
-    BufNode *head;
-    BufNode *tail;
-    unsigned short count;
-    unsigned short id;
-} BufList;
-
-extern int OS_DisableIrqMask(unsigned int mask);
-extern void OS_EnableIrqMask(int token);
+#include "include/wl_work_arm7.h"
+#include "include/nitro/os/interrupt.h"
 
 int BufList_Append(BufList *list, BufNode *node)
 {
@@ -31,7 +17,7 @@ int BufList_Append(BufList *list, BufNode *node)
     }
     node->next = (BufNode *)-1;
     node->owner = list->id;
-    node->magic = 0xbf1d;
+    node->tag = BUFNODE_TAG;
     list->tail = node;
     list->count++;
     OS_EnableIrqMask(token);

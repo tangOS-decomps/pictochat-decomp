@@ -5,6 +5,9 @@
 // `owner` is TRUE when the caller is the one currently driving the queue.
 
 #include "include/fs_command.h"
+#include "include/nitro/fs/fs.h"
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
 #pragma thumb on
 

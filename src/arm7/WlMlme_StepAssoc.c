@@ -4,6 +4,7 @@
 // Worker for an associate request (task (2,3), started by WlMlme_Assoc).
 // State 0x50 sends the association request frame and waits for the answer
 // on the alarm (0x51); state 0x53 finishes and completes the request.
+#include "include/os_wram_arm7.h"
 
 typedef struct Req {
     char pad0[0x10];
@@ -31,7 +32,6 @@ typedef struct Base {
 
 extern void *FUN_022df73c(unsigned short *macAdrs);
 extern void FUN_022df098(void *frame);
-extern void FUN_037c5628(int cls, int id);
 extern void WlWork_SetAlarm(unsigned int ms, void *handler);
 extern void WlTask_CompleteRequest(void);
 extern void FUN_022dec8c(int a);

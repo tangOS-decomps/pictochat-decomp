@@ -4,6 +4,7 @@
 // otherwise the command is released unless it is still in flight.
 
 #include "include/fs_command.h"
+#include "include/nitro/fs/fs.h"
 
 #pragma thumb on
 

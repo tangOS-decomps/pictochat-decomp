@@ -1,24 +1,21 @@
 // decomp: module=arm7 addr=0x022c5dfc name=OS_SetCurrentHeap
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
 
-// Atomically swaps the word pointed at by slot `i` of the pointer table at
-// G_03805168 and hands back the previous value. The interrupt state from
-// OS_DisableInterrupts rides in r0 untouched all the way to OS_RestoreInterrupts.
+// Makes `heap` the arena's current heap (used when a caller passes a negative
+// handle) and returns the previous one, with interrupts held off.
 // NOTE: verify with --size 0x34, not funcs.json's 0x30 - the boundary excludes
 // this function's own trailing pool word.
 
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
+#include "include/nitro/os/alloc.h"
 
-extern int *G_03805168[];
-
-int OS_SetCurrentHeap(int i, int value)
+OSHeapHandle OS_SetCurrentHeap(OSArenaId id, OSHeapHandle heap)
 {
-    int state = OS_DisableInterrupts();
-    int *slot = G_03805168[i];
-    int old = *slot;
+    u32 enabled = OS_DisableInterrupts();
+    OSHeapInfo *heapInfo = OSiHeapInfo[id];
+    OSHeapHandle prev = heapInfo->currentHeap;
 
-    *slot = value;
-    OS_RestoreInterrupts(state);
-    return old;
+    heapInfo->currentHeap = heap;
+    OS_RestoreInterrupts(enabled);
+    return prev;
 }

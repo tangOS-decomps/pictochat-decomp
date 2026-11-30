@@ -1,18 +1,12 @@
 // decomp: module=unk_autoload_0 addr=0x02320c84 name=OamBuffer_AddSprite
 #pragma optimize_for_size on
-#include "include/sprite_anim.h"
-
-extern SpriteFrameSize *SpriteData_GetFrame(void *sprite, u32 frame);
-extern int Font_GetStartX(SpriteAnchor anchor, int width);
-extern int Font_GetStartY(SpriteAnchor anchor, int height);
-extern u16 SpriteData_GetCellCount(void *sprite, u32 frame);
-extern SpriteCell *SpriteData_GetCells(void *sprite, u32 frame);
+#include "include/sprite_data.h"
 
 BOOL OamBuffer_AddSprite(void *sprite, SpriteAnim *anim, OamBuffer *buf, int frameNo, int x, int y,
                   int palette, int objMode, int priority)
 {
     SpriteAnimFrame *animFrame;
-    SpriteFrameSize *size;
+    SpriteFrame *size;
     u32 frame;
     u32 charBase;
     int cellCount;
@@ -22,8 +16,8 @@ BOOL OamBuffer_AddSprite(void *sprite, SpriteAnim *anim, OamBuffer *buf, int fra
 
     animFrame = &anim->frames[frameNo];
     size = SpriteData_GetFrame(sprite, animFrame->frame);
-    x += Font_GetStartX(animFrame->x, size->width);
-    y += Font_GetStartY(animFrame->y, size->height);
+    x += Font_GetStartX(animFrame->x, size->size.width);
+    y += Font_GetStartY(animFrame->y, size->size.height);
 
     frame = animFrame->frame;
     cellCount = SpriteData_GetCellCount(sprite, frame);

@@ -7,12 +7,14 @@
 // Thumb->ARM veneer at 0x022c029c to the word-copy routine that is autoloaded
 // from 0x022c024c to 0x0380f600.
 
+#include "include/os_wram_arm7.h"
+
 #pragma thumb on
 
 typedef struct Region {
-    int src;
-    int dst;
-    void *size;
+    void *src;
+    void *dst;
+    u32 size;
     unsigned int flag : 1;
 } Region;
 
@@ -20,8 +22,6 @@ typedef struct RegionSet {
     char header[0xc];
     Region ch[3];
 } RegionSet;
-
-extern void FUN_022c029c(int src, int dst, void *size);
 
 void Boot_CopyRegions(RegionSet *set, unsigned int flag)
 {

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d8a9c name=WlWork_PeriodicTick
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 /// Timer tick work (no direct caller in arm7; most likely the handler given
 // to WlWork_SetPeriodicAlarm): counts the tick at +0x3ec and queues the
@@ -14,8 +15,6 @@ typedef struct WlTickWork {
     unsigned char pad3f0[0x3f4 - 0x3f0];
     unsigned short flag3f4;         /* +0x3f4 */
 } WlTickWork;
-
-extern void FUN_037c5628(int cls, int id);
 
 void WlWork_PeriodicTick(void)
 {

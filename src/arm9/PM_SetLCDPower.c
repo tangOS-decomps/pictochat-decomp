@@ -2,6 +2,7 @@
 // Public LCD power switch: anything but ON means OFF; leaves the LED alone.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
 

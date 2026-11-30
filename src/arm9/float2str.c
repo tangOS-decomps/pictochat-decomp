@@ -12,7 +12,6 @@ static inline void copy_literal5(char *dst, const char *src) { *(Literal5 *)dst 
 extern const unsigned short G_0233a154[];   // __ctype_map
 static inline int isupper(int c) { return (c < 0 || c >= 0x80) ? 0 : (G_0233a154[c] & 0x200); }
 
-void __num2dec(const decform *f, double x, decimal *d);
 void round_decimal(decimal *dec, int new_length);
 
 // MSL printf: formats a double for %e %E %f %F %g %G, written backwards

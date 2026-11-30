@@ -1,5 +1,8 @@
 // decomp: module=arm7 addr=0x022ded7c name=WlTx_CancelAid
 // flags: -O4,s -noThumb
+#include "include/wl_work_arm7.h"
+#include "include/os_wram_arm7.h"
+
 //
 // Walks the three TX lists and cancels every frame addressed to `aid`. A frame
 // on list 1, or the one its queue is sending, only loses its AID; any other is
@@ -20,31 +23,10 @@ typedef struct WlTxNode {
     WlTxFrame frame;                /* +0x10 */
 } WlTxNode;
 
-typedef struct WlTxList {
-    WlTxNode *head;                 /* +0x0 */
-    unsigned char pad[8];
-} WlTxList;
-
-typedef struct WlTxQueue {
-    unsigned char pad0[0xc];
-    WlTxFrame *frame;               /* +0x0c */
-    unsigned char pad1[4];
-} WlTxQueue;
-
-typedef struct WlWork {
-    unsigned char pad0[0x194];
-    WlTxList txList[3];             /* +0x194 */
-    unsigned char pad1[0x42c - 0x194 - 3 * sizeof(WlTxList)];
-    WlTxQueue txQueue[3];           /* +0x42c */
-} WlWork;
-
-#define WL_WORK (*(WlWork **)0x0380fff4)
-
 extern unsigned short FUN_022da108(unsigned int aid);
-extern WlTxNode *FUN_037c5b10(WlTxNode *node);
 extern void WlWork_ReleaseStationRef(WlTxFrame *frame);
 extern void WlWork_AddStationRef(WlTxFrame *frame);
-extern void FUN_022dded8(WlTxList *list, WlTxNode *node);
+extern void FUN_022dded8(BufList *list, WlTxNode *node);
 
 void WlTx_CancelAid(unsigned short aid)
 {
@@ -58,7 +40,7 @@ void WlTx_CancelAid(unsigned short aid)
         return;
     }
     for (q = 0; q < 3; q++) {
-        node = WL_WORK->txList[q].head;
+        node = (WlTxNode *)WL_WORK->buf.txList[q].head;
         if (node == WL_LIST_END) {
             continue;
         }
@@ -66,14 +48,14 @@ void WlTx_CancelAid(unsigned short aid)
             next = FUN_037c5b10(node);
             frame = &node->frame;
             if (frame->aid == aid) {
-                if (q == 1 || frame == WL_WORK->txQueue[q].frame) {
+                if (q == 1 || frame == WL_WORK->tx.slot[q].frame) {
                     WlWork_ReleaseStationRef(frame);
                     frame->aid = 0;
                     WlWork_AddStationRef(frame);
                 } else {
                     frame->result = 2;
                     WlWork_ReleaseStationRef(frame);
-                    FUN_022dded8(&WL_WORK->txList[q], node);
+                    FUN_022dded8(&WL_WORK->buf.txList[q], node);
                     if (!removed) {
                         removed = 1;
                     }

@@ -41,11 +41,6 @@ void SndEffect_ProcessSurround(void *bufL, void *bufR, u32 len, SndEffect *effec
 void FUN_023303cc(void *bufL, void *bufR, u32 len, SndEffect *effect);
 void FUN_02330518(void *bufL, void *bufR, u32 len, SndEffect *effect);
 
-void SND_SetSurroundDecay(int decay);                           // SND_SetSurroundDecay (command 22)
-void MIi_CpuClear16(u32 value, void *dst, u32 size);      // MI_CpuFill-style clear
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
-void NNS_SndCaptureStopEffect(void);
 BOOL NNS_SndCaptureStartEffect(void *buffer, u32 bufSize, int format, int sampleRate,
                                int numBlocks, NNSSndCaptureCallback callback, void *arg);
 

@@ -1,38 +1,34 @@
 // decomp: module=unk_autoload_0 addr=0x0232bb1c name=CommPort_OnControlRecv
-#include "include/comm_state.h"
-
-#pragma thumb on
+#include "include/comm_port.h"
+#include "include/nitro/mi/memory.h"
 
 #define COMM_IND_PORT_RECV 0x15
 
-BOOL Comm_HandleRequest(void);
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
-void CommPort_OnHostData(const CommPortRecvArg *arg, const CommPortMsg *msg);
-void FUN_0232ba7c(const CommPortRecvArg *arg, const CommPortMsg *msg);
-void CommPort_OnTransferDone(const CommPortRecvArg *arg, const CommPortMsg *msg);
+void FUN_0232ba7c(const WMPortRecvCallback *arg, const CommPortMsg *msg);
 
-void CommPort_OnControlRecv(const CommPortRecvArg *arg)
+void CommPort_OnControlRecv(void *arg)
 {
+    const WMPortRecvCallback *cb = arg;
     CommPortMsg peek;
     CommPortMsg msg;
 
     if (Comm_HandleRequest()) {
         return;
     }
-    if (arg->result == 0 && arg->length != 0 && arg->state == COMM_IND_PORT_RECV) {
-        MI_CpuCopy8(arg->data, &peek, sizeof(peek));
+    if (cb->errcode == 0 && cb->length != 0 && cb->state == COMM_IND_PORT_RECV) {
+        MI_CpuCopy8(cb->data, &peek, sizeof(peek));
     }
-    if (arg->result == 0 && arg->length != 0 && arg->state == COMM_IND_PORT_RECV) {
-        MI_CpuCopy8(arg->data, &msg, sizeof(msg));
+    if (cb->errcode == 0 && cb->length != 0 && cb->state == COMM_IND_PORT_RECV) {
+        MI_CpuCopy8(cb->data, &msg, sizeof(msg));
         switch (msg.kind) {
         case COMM_PORT_MSG_DATA:
-            CommPort_OnHostData(arg, &msg);
+            CommPort_OnHostData(cb, &msg);
             break;
         case COMM_PORT_MSG_ACK:
-            FUN_0232ba7c(arg, &msg);
+            FUN_0232ba7c(cb, &msg);
             break;
         case COMM_PORT_MSG_DONE:
-            CommPort_OnTransferDone(arg, &msg);
+            CommPort_OnTransferDone(cb, &msg);
             break;
         }
     }

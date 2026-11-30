@@ -5,9 +5,6 @@
 #pragma thumb on
 #pragma optimize_for_size on
 
-int ChatLog_PrevIndex(int index);
-int ChatLog_NextIndex(int index);
-
 BOOL ChatLog_OverlayScrolledImage(u8 *dest)
 {
     int index;

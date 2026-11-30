@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022da128 name=WlHw_SetStationBit
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Sets this port's bit in the hardware key map at 0x0480425c + the base offset
 // held at +0x3d8, under the usual 0x01000000 critical section, but only while
@@ -12,8 +13,6 @@ extern int WlWork_GetStationState(int port);
 extern unsigned int WlWork_GetStationAid(int port);
 extern unsigned char WlMem_ReadByte(unsigned char *addr);
 extern void WlMem_WriteByte(unsigned char *addr, unsigned char value);
-extern int FUN_037c9084(int lock);
-extern void FUN_037c904c(int token);
 
 void WlHw_SetStationBit(int port)
 {

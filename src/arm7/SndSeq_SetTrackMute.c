@@ -1,35 +1,38 @@
 // decomp: module=arm7 addr=0x022c97cc name=SndSeq_SetTrackMute
 // flags: -O4,s
 
-// Four-way visibility/teardown command on the widget `p`: clear the "shown"
-// bit (0x04) of the flag byte at +0, set it, set it and repaint the child list
-// with no colour override (-1), or set it, repaint with 0x7f and then release
-// every child.
+// Mutes or unmutes a track. Muting can also release the notes already
+// playing (mode 2) or release and free them at once (mode 3).
 // NOTE: verify with --size 0x5a, not funcs.json's 0x52 - the boundary lands
 // inside the last BL.
+#include "include/snd_seq_player_arm7.h"
 
 #pragma thumb on
 
-extern void SndSeq_ReleaseTrackChannels(void *obj, int arg, int value);
-extern void SndSeq_FreeTrackChannels(int p);
+enum {
+    SND_SEQ_MUTE_OFF = 0,
+    SND_SEQ_MUTE_NO_STOP = 1,
+    SND_SEQ_MUTE_RELEASE = 2,
+    SND_SEQ_MUTE_STOP = 3
+};
 
-void SndSeq_SetTrackMute(unsigned char *p, int arg, int cmd)
+void SndSeq_SetTrackMute(SNDTrack *track, SNDPlayer *player, int muteMode)
 {
-    switch (cmd) {
-    case 0:
-        p[0] &= ~4;
+    switch (muteMode) {
+    case SND_SEQ_MUTE_OFF:
+        track->muteFlag = FALSE;
         break;
-    case 1:
-        p[0] |= 4;
+    case SND_SEQ_MUTE_NO_STOP:
+        track->muteFlag = TRUE;
         break;
-    case 2:
-        p[0] |= 4;
-        SndSeq_ReleaseTrackChannels(p, arg, -1);
+    case SND_SEQ_MUTE_RELEASE:
+        track->muteFlag = TRUE;
+        SndSeq_ReleaseTrackChannels(track, player, -1);
         break;
-    case 3:
-        p[0] |= 4;
-        SndSeq_ReleaseTrackChannels(p, arg, 0x7f);
-        SndSeq_FreeTrackChannels((int)p);
+    case SND_SEQ_MUTE_STOP:
+        track->muteFlag = TRUE;
+        SndSeq_ReleaseTrackChannels(track, player, 127);
+        SndSeq_FreeTrackChannels(track);
         break;
     }
 }

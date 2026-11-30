@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022c6054 name=OSi_SetExContext
 // flags: -noThumb
+#include "include/nitro/os/context.h"
 
 // HAND-ASM: fills the exception context block at 0x03805198 from the registers
 // saved on the exception stack (ip) and the banked sp/lr of the faulting mode.

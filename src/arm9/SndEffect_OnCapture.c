@@ -1,7 +1,6 @@
 // decomp: module=unk_autoload_0 addr=0x02330248 name=SndEffect_OnCapture
 #include "include/snd_effect.h"
-
-void DC_FlushRange(void *start, u32 size);
+#include "include/nitro/os/cache.h"
 
 // Capture callback: run the hooks and the effect over the block, then write
 // it back so the ARM7 plays the processed sound.

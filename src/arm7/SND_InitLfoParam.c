@@ -1,9 +1,11 @@
 // decomp: module=arm7 addr=0x022c857c name=SND_InitLfoParam
-void SND_InitLfoParam(unsigned char *object)
+#include "include/nitro/snd/snd.h"
+
+void SND_InitLfoParam(SNDLfoParam *param)
 {
-    object[0] = 0;
-    object[2] = 0;
-    object[3] = 1;
-    object[1] = 0x10;
-    *(unsigned short *)(object + 4) = 0;
+    param->target = 0;
+    param->depth = 0;
+    param->range = 1;
+    param->speed = 16;
+    param->delay = 0;
 }

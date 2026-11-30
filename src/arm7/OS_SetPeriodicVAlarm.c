@@ -8,50 +8,34 @@
 // OS_Terminate.
 // NOTE: verify with --size 0x90, not funcs.json's 0x8c - the stated size
 // excludes this function's own trailing pool word.
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/system.h"
+#include "include/nitro/os/valarm.h"
 
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-extern void OS_Terminate(void);
-extern int OSi_UpdateVFrame(int vcount);
-extern void OSi_InsertVAlarm(void *node);
-
-typedef struct Alarm {
-    void *fn;      /* +0x00 */
-    void *arg;     /* +0x04 */
-    char pad8[4];  /* +0x08 */
-    int tick;      /* +0x0c */
-    short line;    /* +0x10 */
-    short f12;     /* +0x12 */
-    char pad14[8]; /* +0x14 */
-    int armed;     /* +0x1c */
-    char pad20[4]; /* +0x20 */
-    int f24;       /* +0x24 */
-} Alarm;
-
-void OS_SetPeriodicVAlarm(Alarm *n, int line, int f12, void *fn, void *arg)
+void OS_SetPeriodicVAlarm(OSVAlarm *alarm, s16 count, s16 delay, OSVAlarmHandler handler, void *arg)
 {
-    int state = OS_DisableInterrupts();
-    int vcount;
-    int tick;
+    u32 state = OS_DisableInterrupts();
+    s32 vcount;
+    s32 frame;
 
-    if (n == 0 || n->fn != 0) {
+    if (alarm == NULL || alarm->handler != NULL) {
         OS_Terminate();
     }
 
-    vcount = *(volatile unsigned short *)0x04000006;
-    tick = OSi_UpdateVFrame(vcount);
+    vcount = reg_GX_VCOUNT;
+    frame = OSi_UpdateVFrame(vcount);
 
-    n->armed = 1;
-    n->line = line;
-    if (line <= vcount) {
-        tick = tick + 1;
+    alarm->period = TRUE;
+    alarm->fire = count;
+    if (count <= vcount) {
+        frame = frame + 1;
     }
-    n->tick = tick;
-    n->f12 = f12;
-    n->fn = fn;
-    n->arg = arg;
-    n->f24 = 0;
+    alarm->frame = frame;
+    alarm->delay = delay;
+    alarm->handler = handler;
+    alarm->arg = arg;
+    alarm->canceled = FALSE;
 
-    OSi_InsertVAlarm(n);
+    OSi_InsertVAlarm(alarm);
     OS_RestoreInterrupts(state);
 }

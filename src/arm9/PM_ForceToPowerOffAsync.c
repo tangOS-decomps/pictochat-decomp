@@ -3,9 +3,9 @@
 // shutdown sequence starts from a known state.
 
 #include "include/pm.h"
+#include "include/nitro/spi/pm.h"
 
 #pragma thumb on
-
 
 u32 PM_ForceToPowerOffAsync(PMCallback callback, void *arg)
 {

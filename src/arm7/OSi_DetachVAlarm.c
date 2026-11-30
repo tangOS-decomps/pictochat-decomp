@@ -5,37 +5,26 @@
 // Node layout: prev at +0x14, next at +0x18.  A null node is ignored.
 // NOTE: verify with --size 0x38, not funcs.json's 0x34 - the stated size
 // excludes this function's own trailing pool word.
-typedef struct Node {
-    char pad[0x14];
-    struct Node *prev;
-    struct Node *next;
-} Node;
+#include "include/nitro/os/valarm.h"
 
-typedef struct NodeList {
-    char pad[0xc];
-    Node *head;
-    Node *tail;
-} NodeList;
+void OSi_DetachVAlarm(OSVAlarm *alarm)
+{
+    OSVAlarm *prev;
+    OSVAlarm *next;
 
-extern NodeList G_0380520c;
-
-void OSi_DetachVAlarm(Node *n) {
-    Node *prev;
-    Node *next;
-
-    if (n == 0) {
+    if (alarm == NULL) {
         return;
     }
-    next = n->next;
-    prev = n->prev;
-    if (next != 0) {
+    next = alarm->next;
+    prev = alarm->prev;
+    if (next != NULL) {
         next->prev = prev;
     } else {
-        G_0380520c.tail = prev;
+        OSi_VAlarmQueue.tail = prev;
     }
-    if (prev != 0) {
+    if (prev != NULL) {
         prev->next = next;
     } else {
-        G_0380520c.head = next;
+        OSi_VAlarmQueue.head = next;
     }
 }

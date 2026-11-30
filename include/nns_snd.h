@@ -6,31 +6,13 @@
 
 #include "include/nds/types.h"
 #include "include/nns_fnd.h"
-
-#ifndef NULL
-#define NULL 0
-#endif
-#ifndef NNS_BOOL_DEFINED
-#define NNS_BOOL_DEFINED
-typedef int BOOL;
-#endif
-#ifndef TRUE
-#define TRUE 1
-#define FALSE 0
-#endif
+#include "include/nitro/spi/pm.h"
+#include "include/os_message.h"
+#include "include/nitro/snd/snd.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-typedef void (*PMSleepCallback)(void *arg);
-
-typedef struct PMSleepCallbackInfo {
-    PMSleepCallback callback;
-    void *arg;
-    struct PMSleepCallbackInfo *next;
-    u32 unk_0c;
-} PMSleepCallbackInfo;
 
 // File-scope state of snd main.c, laid out as the linker placed it.
 typedef struct NNSiSndMainWork {
@@ -39,8 +21,8 @@ typedef struct NNSiSndMainWork {
     int surroundDecayFlag;              // 0x04
     u32 unk_08;
     int initialized;                    // 0x0c
-    PMSleepCallbackInfo preSleepCallback;   // 0x10
-    PMSleepCallbackInfo postSleepCallback;  // 0x20
+    PMGenCallbackInfo preSleepCallback;   // 0x10
+    PMGenCallbackInfo postSleepCallback;  // 0x20
 } NNSiSndMainWork;
 
 // File-scope state of snd resource.c: hardware resources handed out by bit.
@@ -52,8 +34,6 @@ typedef struct NNSiSndResourceWork {
 
 extern NNSiSndResourceWork G_023be560;
 #define sSndResource G_023be560
-
-#define SND_ALARM_NUM 8
 
 // Volume ramp: value goes from origin to target over frame steps (in 1/256).
 typedef struct NNSSndFader {
@@ -145,24 +125,6 @@ void NNSi_SndFaderSet(NNSSndFader *fader, int target, int frame);
 int NNSi_SndFaderGet(const NNSSndFader *fader);
 void NNSi_SndFaderUpdate(NNSSndFader *fader);
 BOOL NNSi_SndFaderIsFinished(const NNSSndFader *fader);
-u32 SND_GetPlayerStatus(void);                                      // SND_GetPlayerStatus
-BOOL SND_IsFinishedCommandTag(u32 commandTag);                           // SND_IsFinishedCommandTag
-void SND_StartPreparedSeq(int playerNo);                             // SND_StartPreparedSeq
-extern const s16 G_0233a354[];                               // SND decibel table, 0..127 -> 1/10 dB
-
-static inline s16 SND_CalcDecibelSquare(int scale)
-{
-    return G_0233a354[scale];
-}
-
-void SND_PrepareSeq(int playerNo, const void *seqBase, u32 seqOffset, const void *bank);  // SND_PrepareSeq
-void SND_SetTrackAllocatableChannel(int playerNo, u32 trackBitMask, u32 chBitMask);  // SND_SetTrackAllocatableChannel
-u32 SND_GetCurrentCommandTag(void);                                      // SND_GetCurrentCommandTag
-void SND_SetPlayerVolume(int playerNo, int volume);                 // SND_SetPlayerVolume
-void SND_StopSeq(int playerNo);                             // SND_StopSeq
-
-#define SND_VOLUME_DB_MIN (-723)
-
 void NNSi_SndForceStopSeq(NNSSndSeqPlayer *seqPlayer);
 void NNSi_SndShutdownPlayer(NNSSndSeqPlayer *seqPlayer);
 void NNSi_SndSetPlayerPriority(NNSSndSeqPlayer *seqPlayer, int prio);
@@ -177,11 +139,17 @@ static inline BOOL NNS_SndHandleIsValid(const NNSSndHandle *handle)
 
 void NNSi_SndStopSeq(NNSSndSeqPlayer *seqPlayer, int fadeFrame);
 void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
+void NNS_SndHandleInit(NNSSndHandle *handle);
+void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int fadeFrame);
+void NNS_SndPlayerStopSeqAll(int fadeFrame);
+void NNS_SndPlayerMoveVolume(NNSSndHandle *handle, int targetVolume, int frames);
+void NNS_SndPlayerSetTrackPitch(NNSSndHandle *handle, u32 trackBitMask, int pitch);
+void NNS_SndPlayerSetTrackPan(NNSSndHandle *handle, u32 trackBitMask, int pan);
+int NNS_SndPlayerCountPlayingSeqByPlayerNo(int playerNo);
+void NNS_SndInit(void);
+void NNS_SndMain(void);
 NNSSndSeqPlayer *NNSi_SndAllocSeqPlayer(int prio);
 void NNSi_SndPlayerHeapDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
-void SND_SetPlayerChannelPriority(int playerNo, int prio);                           // SND_SetPlayerChannelPriority
-void SND_SetTrackPitch(int playerNo, u32 trackBitMask, int pitch);        // SND_SetTrackPitch
-void SND_SetTrackPan(int playerNo, u32 trackBitMask, int pan);          // SND_SetTrackPan
 
 // Per player-number settings and lists, snd player.c sPlayer[].
 typedef struct NNSiSndPlayer {
@@ -202,8 +170,8 @@ extern NNSiSndPlayer G_023be9c4[];
 // are named.
 typedef struct NNSSndStrm {
     u8 unk_00[8];
-    PMSleepCallbackInfo preSleepCallback;   // 0x08
-    PMSleepCallbackInfo postSleepCallback;  // 0x18
+    PMGenCallbackInfo preSleepCallback;   // 0x08
+    PMGenCallbackInfo postSleepCallback;  // 0x18
     u32 unk_28;
     int activeFlag : 1;                     // 0x2c
     int startFlag : 1;
@@ -226,16 +194,6 @@ extern NNSFndList G_023bee48;
 #define sStrmList G_023bee48
 extern NNSiSndStrmChannel G_023bee54[16];
 #define sStrmChannel G_023bee54
-
-void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);   // SND_StartTimer
-void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);   // SND_StopTimer
-void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);       // PM_DeletePreSleepCallback
-void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);       // PM_DeletePostSleepCallback
-void SND_WaitForCommandProc(u32 commandTag);                  // SND_WaitForCommandProc
-int SND_CalcChannelVolume(int decibel);                      // SND_CalcChannelVolume: shift << 8 | volume
-void SND_SetChannelVolume(u32 chBitMask, int volume, int shift);   // SND_SetChannelVolume
-
-#define SND_COMMAND_BLOCK 1
 
 void NNSi_SndStrmForceStop(NNSSndStrm *stream);
 void NNSi_SndStrmShutdown(NNSSndStrm *stream);
@@ -286,26 +244,22 @@ typedef struct NNSiSndCaptureThreadWork {
 
 extern NNSiSndCaptureThreadWork G_023beed4;
 #define sCaptureThread G_023beed4
-extern u8 G_023beedc[];             // OSMessageQueue for the effect callbacks
+extern OSMessageQueue G_023beedc;   // hands captured blocks to the effect thread
 #define sCaptureMesgQ G_023beedc
 
 void NNSi_SndCaptureStop(void);
+void NNSi_SndCaptureBeginSleep(void);
+void NNSi_SndCaptureEndSleep(void);
+void NNSi_SndCaptureAlarmCallback(void *arg);
 void NNS_SndCaptureStopEffect(void);
 BOOL NNSi_SndCaptureStart(int type, void *bufL, void *bufR, u32 bufSize, int format, int capIn,
                   int capOut, BOOL repeat, int sampleRate, int volume, int panL, int panR,
                   int numBlocks, NNSSndCaptureCallback callback, void *arg);  // StartCapture
-void DC_FlushRange(void *start, u32 size);
-
-int OS_ReceiveMessage(void *mq, void **msg, int flags);
-void SND_SetOutputSelector(int left, int right, int ch1, int ch3);  // SND_SetOutputSelector
 
 extern NNSiSndMainWork G_023be530;
 #define sSndMain G_023be530
 
 // SDK and NNS calls not matched yet.
-void SND_Init(void);                                    // SND_Init
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);               // PM_AppendPreSleepCallback
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);               // PM_AppendPostSleepCallback
 void NNSi_SndBeginSleep(void *arg);                               // BeginSleep (no symbol row)
 void NNSi_SndEndSleep(void *arg);                               // EndSleep (no symbol row)
 void NNSi_SndInitResourceMgr(void);
@@ -319,16 +273,9 @@ int NNSi_SndAllocAlarm(void);
 void NNSi_SndFreeAlarm(int alarmNo);
 void NNSi_SndCaptureInit(void);
 void NNSi_SndPlayerInit(void);                                    // NNSi_SndPlayerInit
-void *SND_RecvCommandReply(int flags);                              // SND_RecvCommandReply
-int SND_FlushCommand(int flags);                                // SND_FlushCommand
 void NNSi_SndPlayerMain(void);                                    // NNSi_SndPlayerMain
 void NNSi_SndCaptureMain(void);
 void NNSi_SndArcStrmMain(void);                                    // NNSi_SndArcStrmMain
-
-void SND_LockChannel(u32 chBitFlag, u32 flags);              // SND_LockChannel
-void SND_UnlockChannel(u32 chBitFlag, u32 flags);              // SND_UnlockChannel
-
-#define SND_COMMAND_NOBLOCK 0
 
 #ifdef __cplusplus
 }

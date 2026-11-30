@@ -2,65 +2,40 @@
 // flags: -O4,s -noThumb
 // NOTE: verify with --size 0xa8, not the nominal 0xa4 - the stated size
 // excludes this function's own trailing pool word.
-//
-// Applies a "set security mode" request to the connection block: latches the
-// requested mode, decides whether that mode uses a key (modes 1..3 do, mode 0
-// and anything out of range do not), then either copies the caller's 0x50-byte
-// key material into the connection or clears the stored key. Finally posts a
-// completion indication (type 0x14, result 0).
+#include "include/wm_sp_arm7.h"
 
-typedef struct Conn {
-    unsigned char pad[0x196];
-    unsigned short mode;        /* +0x196 */
-    int keyed;                  /* +0x198 */
-    unsigned char key[0x50];    /* +0x19c */
-} Conn;
-
-typedef struct ConnMgr {
-    unsigned char pad[0x550];
-    Conn *conn;                 /* +0x550 */
-} ConnMgr;
-
-typedef struct Req {
-    unsigned char pad[4];
-    int mode;                   /* +0x4 */
-    void *key;                  /* +0x8 */
-} Req;
-
-extern ConnMgr G_023190dc;
-extern void func_037cb8b4(void *dst, void *src, int len);
-extern void func_037cb820(void *dst, int fill, int len);
-extern void *func_037d14bc(void);
-extern void func_037d1464(void *ind);
-
-void WMSP_SetWEPKey(Req *req)
+// Request handler: sets the WEP mode from the request. Modes 1..3 use a key
+// (copied from the request into wepKey); mode 0 and anything out of range
+// do not (wepKey is cleared). Replies with type 0x14, result 0.
+void WMSP_SetWEPKey(void *msg)
 {
-    Conn *conn = G_023190dc.conn;
-    unsigned short *ind;
+    u32 *req = (u32 *)msg;
+    WMStatus *status = wmspW.status;
+    u16 *ind;
 
-    conn->mode = (unsigned short)req->mode;
-    switch (conn->mode) {
+    status->wepMode = (u16)req[1];
+    switch (status->wepMode) {
     case 0:
-        conn->keyed = 0;
+        status->wep_flag = FALSE;
         break;
     case 1:
     case 2:
     case 3:
-        conn->keyed = 1;
+        status->wep_flag = TRUE;
         break;
     default:
-        conn->keyed = 0;
+        status->wep_flag = FALSE;
         break;
     }
 
-    if (conn->keyed == 1) {
-        func_037cb8b4(req->key, conn->key, 0x50);
+    if (status->wep_flag == TRUE) {
+        FUN_037cb8b4((void *)req[2], status->wepKey, WM_SIZE_WEPKEY);
     } else {
-        func_037cb820(conn->key, 0, 0x50);
+        FUN_037cb820(status->wepKey, 0, WM_SIZE_WEPKEY);
     }
 
-    ind = (unsigned short *)func_037d14bc();
+    ind = FUN_037d14bc();
     ind[0] = 0x14;
     ind[1] = 0;
-    func_037d1464(ind);
+    FUN_037d1464(ind);
 }

@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022d91ec name=WlWork_Release
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 // Teardown: removes the wireless interrupt, returns the two blocks at +0x318
 // and +0x3e0 (the game info buffer) to the heap at +0x188 (their headers sit
@@ -14,8 +15,6 @@ typedef struct WlReleaseWork {
 } WlReleaseWork;
 
 extern void WlIntr_Disable(void);
-extern void FUN_037c5998(void *heap, void *block);
-extern void FUN_037c9920(void);
 
 void WlWork_Release(void)
 {

@@ -1,23 +1,20 @@
 // decomp: module=arm7 addr=0x022c5504 name=OS_SetSwitchThreadCallback
 // flags: -O4,s -noThumb
+#include "include/nitro/os/interrupt.h"
+#include "include/nitro/os/thread.h"
 
-// Installs `p` into slot 10 of the table at G_03804f68 under the usual
+// Installs `callback` as OSi_ThreadInfo.switchCallback under the usual
 // interrupt-off critical section and hands back whatever was there before.
 // The interrupt state from OS_DisableInterrupts rides in r0 untouched all the way to
 // OS_RestoreInterrupts, which keeps r0 out of the temp pool and pushes the argument
 // and the saved old value into r5/r4.
 
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
-
-extern void *G_03804f68[];
-
-void *OS_SetSwitchThreadCallback(void *p)
+OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback)
 {
-    int state = OS_DisableInterrupts();
-    void *old = G_03804f68[10];
+    u32 state = OS_DisableInterrupts();
+    OSSwitchThreadCallback old = OSi_ThreadInfo.switchCallback;
 
-    G_03804f68[10] = p;
+    OSi_ThreadInfo.switchCallback = callback;
     OS_RestoreInterrupts(state);
     return old;
 }

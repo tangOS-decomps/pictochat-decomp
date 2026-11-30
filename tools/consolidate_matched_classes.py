@@ -1,3 +1,5 @@
+# RETIRED: this wrapped plain C in extern "C" inside .cpp class files. Nothing in src/ is C++
+# any more and check_decls.py rejects that layout; see notes/matching-style.md "File extensions".
 import os, sys, subprocess, re
 
 CLASS_MAPPINGS = {

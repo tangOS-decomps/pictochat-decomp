@@ -9,11 +9,13 @@
 // single result variable with one return - four separate `return`s make mwcc
 // emit four copies of the pop/pop/bx tail (exactly 0xc bytes too many).
 
+#include "include/snd_exchannel_arm7.h"
+
 #pragma thumb on
 
 extern int FUN_022c8640(int num, int den);
 
-unsigned short SndEx_CalcDecayCoeff(int n)
+u16 SndEx_CalcDecayCoeff(int n)
 {
     unsigned short r;
     if (n == 0x7f) {

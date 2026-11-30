@@ -2,8 +2,6 @@
 #pragma optimize_for_size on
 #include "include/button_bar.h"
 
-extern void TouchButton_Reset(TouchButton *button);
-
 void ButtonBar_Init(int stringId0, int stringId1, u32 flags)
 {
     int i;

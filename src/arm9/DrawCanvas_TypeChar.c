@@ -8,8 +8,6 @@
 #define TEXT_RIGHT_EDGE 0xe1
 #define TEXT_LAYER_LEFT 0x18
 
-BOOL DrawCanvas_NewLine(DrawCanvas *canvas);
-
 void DrawCanvas_TypeChar(DrawCanvas *canvas, u16 ch)
 {
     u16 width;
@@ -28,7 +26,7 @@ void DrawCanvas_TypeChar(DrawCanvas *canvas, u16 ch)
     canvas->lines[canvas->currentLine].chars[length] = ch;
 
     line = canvas->currentLine;
-    Font_DrawChar(Font_GetCanvasFont(), &canvas->layers[1].target,
+    Font_DrawChar(Font_GetCanvasFont(), &canvas->layers[1].target.canvas,
                  canvas->lines[line].x + TEXT_LAYER_LEFT - offset,
                  canvas->textTop + line * TEXT_LINE_HEIGHT, ch, 1);
     canvas->lines[canvas->currentLine].x += width + 1;

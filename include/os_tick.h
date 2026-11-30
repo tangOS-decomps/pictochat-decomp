@@ -28,25 +28,25 @@ typedef struct OSTickStatics {
     vu64 tickCounter;       // 0x08: timer 0 overflows so far
 } OSTickStatics;
 
+#ifdef SDK_ARM7
+extern OSTickStatics G_038051f0;
+#define OSi_TickStatics G_038051f0
+#else
 extern OSTickStatics G_023c0ae0;
-#define OSi_UseTick G_023c0ae0.useTick
-#define OSi_NeedResetTimer G_023c0ae0.needResetTimer
-#define OSi_TickCounter G_023c0ae0.tickCounter
+#define OSi_TickStatics G_023c0ae0
+#endif
+#define OSi_UseTick OSi_TickStatics.useTick
+#define OSi_NeedResetTimer OSi_TickStatics.needResetTimer
+#define OSi_TickCounter OSi_TickStatics.tickCounter
 
 // os_timer.c: one bit per hardware timer the SDK has reserved.
+#ifdef SDK_ARM7
+extern vu16 G_038051ec;
+#define OSi_TimerReserved G_038051ec
+#else
 extern vu16 G_023c0adc;
 #define OSi_TimerReserved G_023c0adc
-
-void OSi_CountUpTick(void);    // OSi_CountUpTick (no symbols.txt row)
-
-void OSi_SetTimerReserved(int timerNum);
-void OSi_UnsetTimerReserved(int timerNum);
-void OS_InitTick(void);
-int OS_IsTickAvailable(void);
-OSTick OS_GetTick(void);
-u16 OS_GetTickLo(void);
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
+#endif
 
 #ifdef __cplusplus
 }

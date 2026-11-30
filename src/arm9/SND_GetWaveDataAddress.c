@@ -3,6 +3,7 @@
 // an address set by SND_SetWaveDataAddress.
 
 #include "include/snd_bank.h"
+#include "include/nitro/snd/snd.h"
 
 #define HW_MAIN_MEM 0x02000000
 

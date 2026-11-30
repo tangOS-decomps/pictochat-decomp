@@ -1,5 +1,7 @@
 // decomp: module=unk_autoload_0 addr=0x0232fc94 name=NNSi_SndArcLoadSingleWave
 #include "include/nns_sndarc.h"
+#include "include/nitro/os/cache.h"
+#include "include/nitro/snd/snd.h"
 
 BOOL NNSi_SndArcLoadSingleWave(SNDWaveArc *waveArc, u32 index, u32 fileId, NNSSndHeapHandle heap)
 {

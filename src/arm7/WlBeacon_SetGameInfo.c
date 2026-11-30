@@ -1,5 +1,6 @@
 // decomp: module=arm7 addr=0x022ce324 name=WlBeacon_SetGameInfo
 // flags: -O4,s -noThumb
+#include "include/os_wram_arm7.h"
 
 /* Parent settings as the ARM9 hands them over (WMParentParam layout). */
 typedef struct WlParentParam {
@@ -35,8 +36,6 @@ typedef struct WlGameInfo {
 #define WM_ATTR_FLAG_ENTRY  1
 #define WM_ATTR_FLAG_MB     2
 #define WM_ATTR_FLAG_KS     4
-
-extern void FUN_037cb8b4(const void *src, void *dst, unsigned int size);
 
 void WlBeacon_SetGameInfo(WlGameInfo *info, const WlParentParam *param)
 {

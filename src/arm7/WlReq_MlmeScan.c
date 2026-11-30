@@ -1,6 +1,7 @@
 // decomp: module=arm7 addr=0x022cfe58 name=WlReq_MlmeScan
 // flags: -O4,s -noThumb
 #include "include/wl_request_arm7.h"
+#include "include/os_wram_arm7.h"
 
 typedef struct WlScanParam {
     unsigned short bssid[3];        /* +0x10 */
@@ -12,7 +13,6 @@ typedef struct WlScanParam {
     unsigned short bssidMaskCount;  /* +0x4c */
 } WlScanParam;
 
-extern void FUN_037cb78c(const void *src, void *dst, unsigned int size);
 extern void WlReq_Send(WlRequest *req);
 
 WlConfirm *WlReq_MlmeScan(WlRequest *req, unsigned int bufSize, const void *bssid,

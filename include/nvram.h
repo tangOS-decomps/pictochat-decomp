@@ -21,7 +21,7 @@ typedef struct NvramState {
 extern NvramState G_023be404;
 #define nvramState G_023be404
 
-u16 Nvram_OnPxiReply(u32 tag, u32 data, BOOL err);
+u16 Nvram_OnPxiReply(int tag, u32 data, BOOL err);
 
 #ifdef __cplusplus
 }
